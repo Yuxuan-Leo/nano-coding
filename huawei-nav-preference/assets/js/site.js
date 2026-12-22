@@ -14,7 +14,10 @@
     });
   }
 
+  var lockUntil = 0;
+
   function update() {
+    if (Date.now() < lockUntil) return;
     var offset = window.innerWidth <= 900 ? 110 : 120;
     var current = sections[0].id;
     sections.forEach(function (s) {
@@ -31,6 +34,7 @@
 
   links.forEach(function (a) {
     a.addEventListener('click', function () {
+      lockUntil = Date.now() + 1200;
       setActive(a.getAttribute('href').slice(1));
     });
   });

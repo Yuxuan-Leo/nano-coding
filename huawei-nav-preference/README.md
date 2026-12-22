@@ -32,6 +32,7 @@
 | `assets/css/style.css` | 页面样式（深色底 + 米白卡片 + 金色章节标题，左侧可点击目录） |
 | `assets/js/site.js` | 左侧目录的当前章节高亮 |
 | `assets/team/` | 团队成员头像（4 张） |
+| `assets/docs/` | 两份 PDF 的首页预览缩略图（页面项目概述里的预览块） |
 | `docs/Capstone项目信息_华为汽车.pdf` | 华为汽车 Capstone 项目信息（原始资料） |
 | `docs/Capstone 项目指南（中文翻译）.pdf` | Capstone 项目指南中文翻译 |
 | `README.md` | 本说明 |

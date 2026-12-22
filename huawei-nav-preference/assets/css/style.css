@@ -47,9 +47,12 @@ h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(20px,2.5vw,
 .meta{margin:12px 0 12px;font-size:12.5px;line-height:1.7;color:#6f6657}
 .lede:last-child,.meta:last-child{margin-bottom:0}
 .todo{margin:0;padding:14px 16px;border:1.5px dashed rgba(181,58,45,.28);border-radius:12px;color:#8a7f6c;font-size:13.5px;line-height:1.7;background:rgba(255,255,255,.35)}
-.doc-links{display:flex;flex-wrap:wrap;gap:10px 30px;margin:2px 0 0;font-size:15.5px}
-.doc-links a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:4px}
-.doc-links a:hover{color:#fff4d2}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:2px 0 0}
+.doc-card{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:14px;background:rgba(18,19,23,.72);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s,transform .2s}
+.doc-card:hover{border-color:rgba(233,214,164,.45);background:rgba(30,32,37,.85);transform:translateY(-2px)}
+.doc-thumb{display:block;border-radius:10px;overflow:hidden;background:#fff;aspect-ratio:4 / 3;display:flex;align-items:center;justify-content:center}
+.doc-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.doc-name{font-size:14.5px;font-weight:600;color:var(--gold-soft)}
 
 .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
 .member{background:var(--cream);color:#2b2620;border-radius:16px;padding:22px 14px 20px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.24)}

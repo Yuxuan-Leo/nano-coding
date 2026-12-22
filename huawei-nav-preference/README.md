@@ -1,10 +1,14 @@
 # 华为汽车面向多具身智能体的个性化导航偏好建模研究
 
-> 港中深（CUHK-Shenzhen）Capstone 项目
+> 港中深（CUHK-Shenzhen）Capstone 项目 · 合作方：华为智能汽车解决方案 BU
 
 **项目网页**：<https://yuxuan-leo.github.io/nano-coding/huawei-nav-preference/>
 
-## 团队
+## 项目概述
+
+在机共居环境中，不同使用者、不同机器人智能体有着差异化的通行偏好，通用导航策略难以兼顾多样的主观习惯。本课题基于公开迭代视觉导航数据集 IR2R 开展离线回放验证，设计统一的偏好表征空间，区分用户长期稳定习惯、临时任务意图与场景约束，支持不同智能体根据所属用户偏好动态调整导航行为。
+
+## 成员介绍
 
 | 成员 | 身份 |
 |---|---|
@@ -20,16 +24,18 @@
 
 ## 目录说明
 
-| 文件 | 说明 |
+| 路径 | 说明 |
 |---|---|
-| `index.html` | 项目网页（团队 + 参考资料） |
+| `index.html` | 项目网页入口（项目概述 / 成员介绍 / 参考资料） |
+| `assets/css/style.css` | 页面样式（深色底 + 米白卡片 + 金色章节标题，左侧可点击目录） |
+| `assets/js/site.js` | 左侧目录的当前章节高亮 |
 | `assets/team/` | 团队成员头像（4 张） |
-| `Capstone项目信息_华为汽车.pdf` | 华为汽车 Capstone 项目信息（原始资料） |
-| `Capstone 项目指南（中文翻译）.pdf` | Capstone 项目指南中文翻译 |
+| `docs/Capstone项目信息_华为汽车.pdf` | 华为汽车 Capstone 项目信息（原始资料） |
+| `docs/Capstone 项目指南（中文翻译）.pdf` | Capstone 项目指南中文翻译 |
 | `README.md` | 本说明 |
 
 ## 如何更新网页
 
-1. 直接编辑 `index.html`。
-2. 需要新增参考资料时，在 `<ol class="ref-list">` 里复制一个 `<li>` 填入标题与链接。
+1. 直接编辑 `index.html`（正文内容）或 `assets/css/style.css`（样式）。
+2. 参考资料在 `<ol class="ref-list">` 里复制一个 `<li>` 填入标题与链接。
 3. 提交并推送到 `main` 分支后，GitHub Pages 会自动发布。

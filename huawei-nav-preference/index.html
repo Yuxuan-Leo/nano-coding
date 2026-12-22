@@ -3,126 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>华为汽车面向多具身智能体的个性化导航偏好建模研究 · 团队与参考资料</title>
+<title>华为汽车面向多具身智能体的个性化导航偏好建模研究</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e11'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d6b25e'%3E%26%3C/text%3E%3C/svg%3E">
-<style>
-  :root{--bg:#0d0e11;--cream:#f4efe4;--gold:#d6b25e;--gold-soft:#e9d6a4;--red:#b53a2d;--ink:#efe9dd;--muted:#a59d91;--line:rgba(233,214,164,.18);--serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;--sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased}
-  a{color:var(--gold-soft);text-underline-offset:3px}
-  a:hover{color:#fff4d2}
-  .topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px clamp(16px,4vw,48px);background:rgba(13,14,17,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  .brand{font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:.02em;color:var(--gold);text-decoration:none}
-  .crumbs{font-size:12px;color:var(--muted)}
-  .nav{margin-left:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px}
-  .nav a{color:var(--muted);text-decoration:none}
-  .nav a:hover{color:var(--gold-soft)}
-  main{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-  .hero{padding:clamp(52px,7vw,96px) 0 clamp(36px,4vw,56px)}
-  .eyebrow{margin:0 0 18px;font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:600}
-  h1{margin:0 0 20px;font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.6vw,56px);line-height:1.25;letter-spacing:.01em;color:#f7f1e5}
-  .sub{margin:0;color:var(--gold-soft);font-size:clamp(14px,1.6vw,17px)}
-  .block{padding:0 0 clamp(48px,6vw,84px)}
-  .sec-head{display:flex;align-items:center;gap:14px;margin:0 0 18px}
-  .sec-head h2{margin:0;font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);color:var(--ink);font-weight:600;white-space:nowrap}
-  .sec-head .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--gold),rgba(214,178,94,0))}
-  .paper{background:var(--cream);color:#2b2620;border-radius:18px;padding:clamp(20px,3.2vw,34px);box-shadow:0 18px 50px rgba(0,0,0,.28)}
-  .ref-list{margin:0;padding-left:1.5em;display:grid;gap:18px}
-  .ref-list li{padding-left:4px}
-  .ref-list li::marker{color:var(--red);font-weight:700}
-  .ref-title{font-family:var(--serif);font-weight:600;font-size:clamp(17px,2vw,21px);line-height:1.45;color:#1f1a14;text-decoration:none;border-bottom:2px solid rgba(181,58,45,.35)}
-  .ref-title:hover{color:var(--red);border-bottom-color:var(--red)}
-  .ref-meta{margin-top:8px;font-size:13px;color:#6f6657;word-break:break-all}
-  .ref-meta a{color:#8a3026}
-  .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
-  .member{background:var(--cream);color:#2b2620;border-radius:16px;padding:22px 14px 20px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.24)}
-  .member .avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;border:3px solid rgba(214,178,94,.55);background:#e7e0d2}
-  .member h3{margin:0 0 4px;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.35}
-  .member p{margin:0;font-size:12.5px;line-height:1.55;color:#6f6657}
-  .member.empty{background:rgba(244,239,228,.06);border:1.5px dashed rgba(233,214,164,.4);box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .member.empty .avatar{display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:300;color:#b9ae98;border:1.5px dashed rgba(233,214,164,.5);border-style:dashed;background:rgba(244,239,228,.04)}
-  .member.empty h3{color:var(--ink);font-size:16px}
-  .member.empty p{color:var(--muted)}
-  .foot{max-width:1120px;margin:0 auto;padding:22px clamp(16px,4vw,48px) 34px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
-  .foot a{color:var(--muted)}
-  .foot a:hover{color:var(--gold-soft)}
-  @media(max-width:640px){
-    .topbar{gap:10px}
-    .crumbs{width:100%;order:3}
-    .nav{margin-left:0;gap:14px}
-    h1 br{display:none}
-    .paper{border-radius:16px;padding:20px 18px}
-  }
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/site.js" defer></script>
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="../">nano-coding<span>.</span></a>
-  <span class="crumbs">港中深 · Capstone 项目</span>
-  <nav class="nav" aria-label="页面导航">
-    <a href="#team">团队</a>
-    <a href="#references">参考资料</a>
-    <a href="../">项目首页</a>
-    <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a>
-  </nav>
-</header>
-
-<main>
-  <section class="hero">
-    <p class="eyebrow">香港中文大学（深圳）· Capstone 项目</p>
-    <h1>华为汽车面向多具身智能体的<br>个性化导航偏好建模研究</h1>
-    <p class="sub">港中深（香港中文大学（深圳））Capstone 项目</p>
-  </section>
-
-  <section class="block" id="team">
-    <div class="sec-head"><h2>团队</h2><span class="rule"></span></div>
-    <div class="team-grid">
-      <article class="member">
-        <img class="avatar" src="assets/team/yanfangyi.jpg" alt="燕方毅">
-        <h3>燕方毅</h3>
-        <p>MAIR 26 级硕士生</p>
-      </article>
-      <article class="member">
-        <img class="avatar" src="assets/team/liuyuxuan.jpg" alt="刘宇轩">
-        <h3>刘宇轩</h3>
-        <p>MAIR 26 级硕士生</p>
-      </article>
-      <article class="member">
-        <img class="avatar" src="assets/team/liuzexuan.jpg" alt="刘泽轩">
-        <h3>刘泽轩</h3>
-        <p>24 级 CSE 本科生</p>
-      </article>
-      <article class="member">
-        <img class="avatar" src="assets/team/lijiabao.jpg" alt="李家宝">
-        <h3>李家宝</h3>
-        <p>24 级 SDS 学院本科生</p>
-      </article>
-      <article class="member empty">
-        <div class="avatar" aria-hidden="true">+</div>
-        <h3>虚位以待</h3>
-        <p>即将到来的人</p>
-      </article>
+<div class="shell">
+  <aside class="side">
+    <div class="side-head">
+      <a class="brand" href="../">nano-coding<span>.</span></a>
+      <p class="side-kicker">港中深 · Capstone 项目</p>
     </div>
-  </section>
-
-  <section class="block" id="references">
-    <div class="sec-head"><h2>参考资料</h2><span class="rule"></span></div>
-    <div class="paper">
-      <ol class="ref-list">
-        <li>
-          <a class="ref-title" href="https://doi.org/10.1609/aaai.v40i9.37709" target="_blank" rel="noopener">Connecting the Dots: Training-Free Visual Grounding via Agentic Reasoning</a>
-          <div class="ref-meta">DOI：<a href="https://doi.org/10.1609/aaai.v40i9.37709" target="_blank" rel="noopener">10.1609/aaai.v40i9.37709</a></div>
-        </li>
-      </ol>
+    <nav class="toc" aria-label="页面目录">
+      <a class="on" href="#overview"><span class="num">1.</span>项目概述</a>
+      <a href="#members"><span class="num">2.</span>成员介绍</a>
+      <a href="#references"><span class="num">3.</span>参考资料</a>
+    </nav>
+    <div class="side-foot">
+      <a href="../">项目首页</a>
+      <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a>
     </div>
-  </section>
-</main>
+  </aside>
 
-<footer class="foot">
-  <span>港中深（香港中文大学（深圳））Capstone 项目 · 华为汽车面向多具身智能体的个性化导航偏好建模研究</span>
-  <span><a href="../">nano-coding 首页</a> · <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a></span>
-</footer>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">香港中文大学（深圳）· Capstone 项目</p>
+      <h1>华为汽车面向多具身智能体的<br>个性化导航偏好建模研究</h1>
+      <p class="sub">港中深（香港中文大学（深圳））Capstone 项目 · 合作方：华为智能汽车解决方案 BU</p>
+    </header>
+
+    <section class="block" id="overview">
+      <div class="sec-head"><h2>项目概述</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="lede">本项目为港中深（香港中文大学（深圳））Capstone 项目，课题为「面向多具身智能体的个性化导航偏好建模研究」。在人机共居环境中，不同使用者、不同机器人智能体有着差异化的通行偏好，通用导航策略难以兼顾多样的主观习惯；本课题面向单一智能体个性化方案的偏好表征难以迁移、难以在多用户多智能体间解耦与复用的问题展开研究。</p>
+
+        <div class="info-grid">
+          <article class="info">
+            <h3>项目背景</h3>
+            <p>在人机共居环境中，不同使用者、不同机器人智能体有着差异化的通行偏好，通用导航策略难以兼顾多样的主观习惯。面向单一智能体的具身导航个性化方案缺少可迁移的偏好表征，难以支持多用户、多智能体之间的偏好解耦与复用。</p>
+          </article>
+          <article class="info">
+            <h3>研究目标</h3>
+            <p>基于公开迭代视觉导航数据集 IR2R 开展离线回放验证，研究面向多具身智能体的个性化偏好建模方法，设计统一的偏好表征空间，区分用户长期稳定习惯、临时任务意图与场景约束；探索偏好表征的学习、检索与适配方式，支持不同智能体根据所属用户的偏好动态调整导航行为。</p>
+          </article>
+          <article class="info">
+            <h3>实验设置</h3>
+            <p>从离散版 IR2R 选约 6 个室内场景、60 段导航任务；用必经点表示任务要求，设置偏好短路线、少转弯等 3 类模拟用户与 2 种转向代价不同的智能体；每题比较至多 4 条候选路线，从成对示例学习用户偏好权重，检验能否跨智能体复用；按场景留出评估，对比统一策略、分智能体建模和共享偏好。</p>
+          </article>
+          <article class="info">
+            <h3>评估指标</h3>
+            <p>参考路线重合率、累计转向角、预算内到达率；使用公开路线与连通图，在笔记本 CPU 上拟合和评分，视觉特征可作扩展对照。</p>
+          </article>
+        </div>
+
+        <p class="meta">项目归属：港中深（香港中文大学（深圳））Capstone 项目 · 合作方：华为智能汽车解决方案 BU · 数据集：IR2R（公开迭代视觉导航数据集）</p>
+        <div class="doc-links">
+          <a href="docs/Capstone项目信息_华为汽车.pdf" target="_blank" rel="noopener">完整项目信息（PDF）</a>
+          <a href="docs/Capstone 项目指南（中文翻译）.pdf" target="_blank" rel="noopener">项目指南（中文翻译）</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="members">
+      <div class="sec-head"><h2>成员介绍</h2><span class="rule"></span></div>
+      <div class="team-grid">
+        <article class="member">
+          <img class="avatar" src="assets/team/yanfangyi.jpg" alt="燕方毅">
+          <h3>燕方毅</h3>
+          <p>MAIR 26 级硕士生</p>
+        </article>
+        <article class="member">
+          <img class="avatar" src="assets/team/liuyuxuan.jpg" alt="刘宇轩">
+          <h3>刘宇轩</h3>
+          <p>MAIR 26 级硕士生</p>
+        </article>
+        <article class="member">
+          <img class="avatar" src="assets/team/liuzexuan.jpg" alt="刘泽轩">
+          <h3>刘泽轩</h3>
+          <p>24 级 CSE 本科生</p>
+        </article>
+        <article class="member">
+          <img class="avatar" src="assets/team/lijiabao.jpg" alt="李家宝">
+          <h3>李家宝</h3>
+          <p>24 级 SDS 学院本科生</p>
+        </article>
+        <article class="member empty">
+          <div class="avatar" aria-hidden="true">+</div>
+          <h3>虚位以待</h3>
+          <p>即将到来的人</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="references">
+      <div class="sec-head"><h2>参考资料</h2><span class="rule"></span></div>
+      <div class="paper">
+        <ol class="ref-list">
+          <li>
+            <a class="ref-title" href="https://doi.org/10.1609/aaai.v40i9.37709" target="_blank" rel="noopener">Connecting the Dots: Training-Free Visual Grounding via Agentic Reasoning</a>
+            <div class="ref-meta">DOI：<a href="https://doi.org/10.1609/aaai.v40i9.37709" target="_blank" rel="noopener">10.1609/aaai.v40i9.37709</a></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>港中深（香港中文大学（深圳））Capstone 项目 · 华为汽车面向多具身智能体的个性化导航偏好建模研究</span>
+      <span><a href="../">nano-coding 首页</a> · <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a></span>
+    </footer>
+  </main>
+</div>
 </body>
 </html>

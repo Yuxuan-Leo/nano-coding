@@ -4,6 +4,16 @@
 
 **项目网页**：<https://yuxuan-leo.github.io/nano-coding/huawei-nav-preference/>
 
+## 团队
+
+| 成员 | 身份 |
+|---|---|
+| 燕方毅 | MAIR 26 级硕士生 |
+| 刘宇轩 | MAIR 26 级硕士生 |
+| 刘泽轩 | 24 级 CSE 本科生 |
+| 李家宝 | 24 级 SDS 学院本科生 |
+| 虚位以待 | 即将到来的人 |
+
 ## 参考资料
 
 - [Connecting the Dots: Training-Free Visual Grounding via Agentic Reasoning](https://doi.org/10.1609/aaai.v40i9.37709)
@@ -12,7 +22,8 @@
 
 | 文件 | 说明 |
 |---|---|
-| `index.html` | 项目网页（只保留「参考资料」章节） |
+| `index.html` | 项目网页（团队 + 参考资料） |
+| `assets/team/` | 团队成员头像（4 张） |
 | `Capstone项目信息_华为汽车.pdf` | 华为汽车 Capstone 项目信息（原始资料） |
 | `Capstone 项目指南（中文翻译）.pdf` | Capstone 项目指南中文翻译 |
 | `README.md` | 本说明 |

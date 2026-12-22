@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>华为汽车面向多具身智能体的个性化导航偏好建模研究 · 参考资料</title>
+<title>华为汽车面向多具身智能体的个性化导航偏好建模研究 · 团队与参考资料</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e11'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d6b25e'%3E%26%3C/text%3E%3C/svg%3E">
 <style>
   :root{--bg:#0d0e11;--cream:#f4efe4;--gold:#d6b25e;--gold-soft:#e9d6a4;--red:#b53a2d;--ink:#efe9dd;--muted:#a59d91;--line:rgba(233,214,164,.18);--serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;--sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif}
@@ -35,6 +35,15 @@
   .ref-title:hover{color:var(--red);border-bottom-color:var(--red)}
   .ref-meta{margin-top:8px;font-size:13px;color:#6f6657;word-break:break-all}
   .ref-meta a{color:#8a3026}
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+  .member{background:var(--cream);color:#2b2620;border-radius:16px;padding:22px 14px 20px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.24)}
+  .member .avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;border:3px solid rgba(214,178,94,.55);background:#e7e0d2}
+  .member h3{margin:0 0 4px;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.35}
+  .member p{margin:0;font-size:12.5px;line-height:1.55;color:#6f6657}
+  .member.empty{background:rgba(244,239,228,.06);border:1.5px dashed rgba(233,214,164,.4);box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .member.empty .avatar{display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:300;color:#b9ae98;border:1.5px dashed rgba(233,214,164,.5);border-style:dashed;background:rgba(244,239,228,.04)}
+  .member.empty h3{color:var(--ink);font-size:16px}
+  .member.empty p{color:var(--muted)}
   .foot{max-width:1120px;margin:0 auto;padding:22px clamp(16px,4vw,48px) 34px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
   .foot a{color:var(--muted)}
   .foot a:hover{color:var(--gold-soft)}
@@ -53,6 +62,7 @@
   <a class="brand" href="../">nano-coding<span>.</span></a>
   <span class="crumbs">港中深 · Capstone 项目</span>
   <nav class="nav" aria-label="页面导航">
+    <a href="#team">团队</a>
     <a href="#references">参考资料</a>
     <a href="../">项目首页</a>
     <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a>
@@ -64,6 +74,37 @@
     <p class="eyebrow">香港中文大学（深圳）· Capstone 项目</p>
     <h1>华为汽车面向多具身智能体的<br>个性化导航偏好建模研究</h1>
     <p class="sub">港中深（香港中文大学（深圳））Capstone 项目</p>
+  </section>
+
+  <section class="block" id="team">
+    <div class="sec-head"><h2>团队</h2><span class="rule"></span></div>
+    <div class="team-grid">
+      <article class="member">
+        <img class="avatar" src="assets/team/yanfangyi.jpg" alt="燕方毅">
+        <h3>燕方毅</h3>
+        <p>MAIR 26 级硕士生</p>
+      </article>
+      <article class="member">
+        <img class="avatar" src="assets/team/liuyuxuan.jpg" alt="刘宇轩">
+        <h3>刘宇轩</h3>
+        <p>MAIR 26 级硕士生</p>
+      </article>
+      <article class="member">
+        <img class="avatar" src="assets/team/liuzexuan.jpg" alt="刘泽轩">
+        <h3>刘泽轩</h3>
+        <p>24 级 CSE 本科生</p>
+      </article>
+      <article class="member">
+        <img class="avatar" src="assets/team/lijiabao.jpg" alt="李家宝">
+        <h3>李家宝</h3>
+        <p>24 级 SDS 学院本科生</p>
+      </article>
+      <article class="member empty">
+        <div class="avatar" aria-hidden="true">+</div>
+        <h3>虚位以待</h3>
+        <p>即将到来的人</p>
+      </article>
+    </div>
   </section>
 
   <section class="block" id="references">

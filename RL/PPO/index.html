@@ -1,38 +1,45 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PPO · nano-coding</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1216'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='38' fill='%23d2a957'%3En%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1216'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='38' fill='%23d2a957'%3EP%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.replace('no-js','js');</script>
 <style>
   :root{
     --bg:#0f1216; --ink:#f2ede2; --muted:#a9a395; --gold:#d2a957; --cream:#f6f1e6;
     --paper-ink:#1d232b; --line:rgba(242,237,226,.16);
   }
   *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;background:var(--bg)}
   body{
-    margin:0; background:radial-gradient(1100px 500px at 85% -10%,rgba(210,169,87,.13),transparent 60%),var(--bg);
-    color:var(--ink); font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
-    font-size:17px; line-height:1.75; -webkit-font-smoothing:antialiased;
+    margin:0; background:var(--bg); color:var(--ink); min-height:100vh; display:flex; flex-direction:column;
+    font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+    font-size:17px; line-height:1.75; -webkit-font-smoothing:antialiased; overflow-x:hidden;
   }
-  a{color:inherit}
-  h1,h2,.serif{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif}
-  .top{display:flex; align-items:center; gap:16px; padding:16px clamp(20px,4vw,56px); border-bottom:1px solid var(--line)}
-  .brand{font-weight:700; font-size:19px; letter-spacing:.02em; text-decoration:none}
+  a{color:inherit; text-decoration:none}
+  h1,p{margin:0}
+  .field{position:fixed; inset:0; z-index:0; pointer-events:none}
+  .field canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+  .top{position:relative; z-index:2; display:flex; align-items:center; gap:16px; padding:16px clamp(20px,4vw,56px); border-bottom:1px solid var(--line)}
+  .brand{font-weight:700; font-size:19px; letter-spacing:.02em}
   .brand span{color:var(--gold)}
   .top .tag{margin-left:auto; color:var(--muted); font-size:12.5px; letter-spacing:.1em; text-transform:uppercase}
-  .wrap{max-width:1060px; margin:0 auto; padding:0 clamp(20px,4vw,40px)}
-  .hero{padding:clamp(44px,7vw,84px) 0 30px}
-  .eyebrow{color:var(--gold); letter-spacing:.18em; font-size:12.5px; text-transform:uppercase; margin:0 0 12px}
-  .hero h1{font-size:clamp(32px,5.4vw,56px); line-height:1.2; margin:0 0 14px}
+  .wrap{position:relative; z-index:2; width:100%; max-width:1060px; margin:0 auto; padding:0 clamp(20px,4vw,40px); flex:1; display:flex; flex-direction:column}
+  .hero{margin:auto 0; padding:clamp(44px,7vw,84px) 0 30px}
+  .eyebrow{display:flex; align-items:center; gap:14px; color:var(--gold); letter-spacing:.18em; font-size:12.5px; text-transform:uppercase; margin:0 0 12px; font-family:"SFMono-Regular",Consolas,monospace}
+  .eyebrow::before{content:""; width:36px; height:1px; background:var(--gold)}
+  .hero h1{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif; font-weight:300; font-size:clamp(34px,5.4vw,60px); line-height:1.2; margin:0 0 14px; letter-spacing:.04em}
   .hero p{max-width:760px; color:#d9d2c4; font-size:clamp(16px,1.8vw,20px)}
-  .foot{margin-top:34px; border-top:1px solid var(--line); padding:20px 0 36px; color:var(--muted); font-size:13.5px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .foot{position:relative; z-index:2; border-top:1px solid var(--line); padding:20px clamp(20px,4vw,56px) 36px; color:var(--muted); font-size:13.5px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; width:100%; max-width:1060px; margin:34px auto 0}
   .foot a{color:var(--gold)}
   @media(max-width:640px){ .top .tag{display:none} }
+  @media(prefers-reduced-motion:reduce){ .eyebrow::before{display:none} }
 </style>
 </head>
 <body>
+<div class="field" aria-hidden="true"><canvas id="net"></canvas></div>
 <header class="top">
   <a class="brand" href="../../">nano-coding<span>.</span></a>
   <span class="tag">手搓小的基本原理</span>
@@ -43,10 +50,91 @@
     <h1>PPO</h1>
     <p>讲解内容待补充。</p>
   </section>
-  <footer class="foot">
-    <span>© 2026 nano-coding</span>
-    <span><a href="../../">首页</a> · <a href="https://github.com/Yuxuan-Leo/nano-coding/tree/main/RL/PPO">GitHub 目录</a></span>
-  </footer>
 </main>
+<footer class="foot">
+  <span>© 2026 nano-coding</span>
+  <span><a href="../../">首页</a> · <a href="https://github.com/Yuxuan-Leo/nano-coding/tree/main/RL/PPO">GitHub 目录</a></span>
+</footer>
+<script>
+(function(){
+  var canvas = document.getElementById('net');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var nodes = [], raf = 0, running = true, last = 0;
+
+  function init(){
+    var r = canvas.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var count = Math.round(Math.min(85, Math.max(26, (W * H) / 26000)));
+    nodes = [];
+    for (var i = 0; i < count; i++) {
+      nodes.push({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - .5) * .26, vy: (Math.random() - .5) * .26,
+        r: Math.random() < .2 ? 2 : 1.2
+      });
+    }
+  }
+
+  function draw(t){
+    ctx.clearRect(0, 0, W, H);
+    var rg = ctx.createRadialGradient(W * .5, H * .42, 0, W * .5, H * .42, Math.max(W, H) * .72);
+    rg.addColorStop(0, 'rgba(210,169,87,.07)');
+    rg.addColorStop(.5, 'rgba(0,0,0,0)');
+    rg.addColorStop(1, 'rgba(0,0,0,.42)');
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+
+    var link = Math.min(140, Math.max(90, W * .1));
+    for (var i = 0; i < nodes.length; i++) {
+      var a = nodes[i];
+      for (var j = i + 1; j < nodes.length; j++) {
+        var b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < link) {
+          ctx.strokeStyle = 'rgba(210,169,87,' + (0.11 * (1 - d / link)).toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+    }
+    for (var k = 0; k < nodes.length; k++) {
+      var n = nodes[k];
+      ctx.fillStyle = n.r > 1.8 ? 'rgba(230,211,163,.8)' : 'rgba(236,232,225,.4)';
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function step(now){
+    if (!running) return;
+    var dt = last ? Math.min(.05, (now - last) / 1000) : .016;
+    last = now;
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      n.x += n.vx * dt * 60; n.y += n.vy * dt * 60;
+      if (n.x < -20) n.x = W + 20; else if (n.x > W + 20) n.x = -20;
+      if (n.y < -20) n.y = H + 20; else if (n.y > H + 20) n.y = -20;
+    }
+    draw(now);
+    raf = requestAnimationFrame(step);
+  }
+
+  init();
+  draw(0);
+  window.addEventListener('resize', function(){ init(); draw(0); }, {passive:true});
+  if (reduce) {
+    draw(0);
+  } else {
+    document.addEventListener('visibilitychange', function(){
+      running = !document.hidden;
+      if (running) { last = 0; raf = requestAnimationFrame(step); }
+      else { cancelAnimationFrame(raf); }
+    });
+    raf = requestAnimationFrame(step);
+  }
+})();
+</script>
 </body>
 </html>

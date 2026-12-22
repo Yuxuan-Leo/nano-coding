@@ -45,54 +45,17 @@ a{color:inherit}
 .rail i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:var(--signal)}
 
 /* ---------- 首屏 ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,3.4vw,52px);align-items:center;padding:clamp(40px,5.4vw,76px) 0 clamp(44px,5vw,72px)}
+.hero{padding:clamp(40px,5.4vw,76px) 0 clamp(44px,5vw,72px)}
 .eyebrow{margin:0 0 20px;font:500 12px/1.4 var(--mono);letter-spacing:.1em;color:var(--signal)}
 .hero h1{margin:0 0 20px;font-family:var(--serif);font-weight:700;font-size:42px;line-height:1.26;letter-spacing:.01em;text-wrap:balance}
 .hero h1 .br{display:block}
 .sub{margin:0 0 16px;font-size:15.5px;color:var(--ink-2)}
-.thesis{margin:0 0 28px;max-width:30em;font-family:var(--serif);font-size:clamp(17px,1.5vw,19.5px);line-height:1.7}
 .docs{display:flex;flex-wrap:wrap;gap:10px}
 .doc{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--card);font-size:14.5px;text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s}
 .doc:hover{border-color:var(--signal);transform:translateY(-1px);box-shadow:0 10px 24px -14px rgba(18,24,27,.35)}
 .doc-k{padding:4px 6px;border:1px solid rgba(220,63,39,.35);border-radius:5px;font:600 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--signal)}
 .doc-a{font:500 13px/1 var(--mono);color:var(--ink-3);transition:transform .2s,color .2s}
 .doc:hover .doc-a{transform:translate(2px,-2px);color:var(--signal)}
-
-/* ---------- 示意图面板 ---------- */
-.panel{position:relative;margin:0;padding:clamp(16px,2vw,24px);border-radius:20px;background:var(--night);color:#E8ECEA;overflow:hidden;box-shadow:0 30px 70px -30px rgba(12,18,21,.55)}
-.panel::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 0%,rgba(220,63,39,.13),transparent 55%);pointer-events:none}
-.panel-head{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
-.panel-k{font:500 11px/1 var(--mono);letter-spacing:.18em;color:rgba(232,236,234,.55)}
-.ctrls{display:flex;flex-wrap:wrap;gap:8px 16px;margin-left:auto}
-.seg{display:flex;align-items:center;gap:6px}
-.seg-l{font-size:11.5px;color:rgba(232,236,234,.6)}
-.seg button{padding:7px 11px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.05);color:rgba(232,236,234,.82);font:500 12.5px/1 var(--sans);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.seg button:hover{background:rgba(255,255,255,.1)}
-.seg button[aria-pressed="true"]{background:var(--signal);border-color:var(--signal);color:#fff}
-.chart{display:block;width:100%;height:auto;border-radius:12px;background:var(--night-2)}
-.wall{fill:none;stroke:rgba(255,255,255,.46);stroke-width:3}
-.room-fill{fill:rgba(255,255,255,.035)}
-.room{fill:none;stroke:rgba(255,255,255,.34);stroke-width:2}
-.part{fill:none;stroke:rgba(255,255,255,.46);stroke-width:3}
-.rt{fill:none;stroke:rgba(255,255,255,.34);stroke-width:2.5;stroke-dasharray:2 8;stroke-linecap:round;stroke-linejoin:round}
-.rt.on{stroke:var(--hot);stroke-width:4.5;stroke-dasharray:none;filter:url(#glow)}
-.lbl-bg{fill:var(--night-2);stroke:rgba(255,255,255,.42);stroke-width:1.5}
-.lbl{font:600 11px/1 var(--mono);fill:rgba(232,236,234,.85);text-anchor:middle;dominant-baseline:central}
-.rt-tag.on .lbl-bg{fill:var(--hot);stroke:var(--hot)}
-.rt-tag.on .lbl{fill:#fff}
-.map-note{font:500 10.5px/1 var(--mono);letter-spacing:.08em;fill:rgba(232,236,234,.55)}
-.strip{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.card{padding:10px 12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03);transition:border-color .25s,background .25s}
-.card.on{border-color:var(--hot);background:rgba(255,91,61,.12)}
-.card-h{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(232,236,234,.9)}
-.card-h b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid rgba(255,255,255,.35);border-radius:50%;font:600 11px/1 var(--mono)}
-.card.on .card-h b{background:var(--hot);border-color:var(--hot);color:#fff}
-.card-m{display:grid;gap:2px;margin:8px 0 0;font:500 12px/1.5 var(--mono);font-variant-numeric:tabular-nums}
-.card-m div{display:flex;justify-content:space-between;gap:8px}
-.card-m dt{font:400 11.5px/1.6 var(--sans);color:rgba(232,236,234,.5)}
-.card-m dd{margin:0;color:rgba(232,236,234,.85)}
-.card.on .card-m div:last-child dd{font-weight:600;color:#FF8A70}
-.cap{position:relative;margin:12px 2px 0;font-size:12px;line-height:1.6;color:rgba(232,236,234,.55)}
 
 /* ---------- 章节 ---------- */
 .sec{padding:clamp(48px,6vw,84px) 0 0;scroll-margin-top:76px}
@@ -145,9 +108,7 @@ a{color:inherit}
 
 /* ---------- 响应式 ---------- */
 @media (max-width:1240px){
-  .hero{grid-template-columns:1fr}
   .hero h1{font-size:clamp(30px,5.2vw,48px)}
-  .panel{max-width:780px}
 }
 @media (max-width:900px){
   .crumb,.ext{display:none}
@@ -163,10 +124,6 @@ a{color:inherit}
   .hero h1 .br{display:inline}
   .grid4{grid-template-columns:1fr}
   .team{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ctrls{margin-left:0}
-  .map-note{font-size:15px}
-  .lbl{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -198,81 +155,12 @@ a{color:inherit}
       <p class="eyebrow">香港中文大学（深圳）· Capstone 项目</p>
       <h1>华为汽车面向多具身智能体的<span class="br">个性化导航偏好建模研究</span></h1>
       <p class="sub">合作方：华为智能汽车解决方案 BU</p>
-      <p class="thesis">同一张地图、同一组候选路线，换一个偏好、换一种智能体，选出的路就可能不同。</p>
       <div class="docs">
         <a class="doc" href="docs/Capstone项目信息_华为汽车.pdf" target="_blank" rel="noopener"><span class="doc-k">PDF</span><span>完整项目信息</span><span class="doc-a" aria-hidden="true">↗</span></a>
         <a class="doc" href="docs/Capstone 项目指南（中文翻译）.pdf" target="_blank" rel="noopener"><span class="doc-k">PDF</span><span>项目指南（中文翻译）</span><span class="doc-a" aria-hidden="true">↗</span></a>
       </div>
     </div>
 
-    <figure class="panel">
-      <div class="panel-head">
-        <span class="panel-k">示意图 · 4 条候选路线</span>
-        <div class="ctrls">
-          <div class="seg" role="group" aria-label="用户偏好">
-            <span class="seg-l">偏好</span>
-            <button type="button" data-pref="short" aria-pressed="true" title="长度权重 1，转弯权重 0">短路线</button>
-            <button type="button" data-pref="few" aria-pressed="false" title="长度权重 0.3，转弯权重 1">少转弯</button>
-          </div>
-          <div class="seg" role="group" aria-label="智能体">
-            <span class="seg-l">智能体</span>
-            <button type="button" data-agent="low" aria-pressed="true" title="转向代价 0.2 米/次">转向代价低</button>
-            <button type="button" data-agent="high" aria-pressed="false" title="转向代价 1.5 米/次">转向代价高</button>
-          </div>
-        </div>
-      </div>
-
-      <svg class="chart" viewBox="0 0 640 480" role="img" aria-labelledby="chart-title chart-desc">
-        <title id="chart-title">室内平面示意图：四条候选路线</title>
-        <desc id="chart-desc">从起点 S 到终点 G 的四条候选路线：A 穿行、B 外环、C 中门、D 绕行。切换偏好或智能体后，高亮的路线会变化。</desc>
-        <defs>
-          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/></pattern>
-          <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        </defs>
-        <rect width="640" height="480" fill="url(#grid)"/>
-        <rect class="wall" x="40" y="40" width="560" height="400"/>
-        <rect class="room-fill" x="100" y="100" width="150" height="120"/>
-        <rect class="room" x="100" y="100" width="150" height="120"/>
-        <rect class="room-fill" x="330" y="100" width="210" height="120"/>
-        <path class="room" d="M330 100H540V140M540 180V220H330V180M330 140V100"/>
-        <path class="part" d="M170 220V340M250 340V440M330 220V340M410 340V440M490 220V340"/>
-        <text class="map-note" x="175" y="164" text-anchor="middle">101</text>
-        <text class="map-note" x="435" y="128" text-anchor="middle">102</text>
-        <path d="M40 462H220M40 457V467M220 457V467" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
-        <text class="map-note" x="230" y="466">5 m</text>
-
-        <g id="routes">
-          <path id="rt-B" class="rt" d="M70 400 L70 84 Q70 70 84 70 L556 70 Q570 70 570 84 L570 400"/>
-          <path id="rt-D" class="rt" transform="translate(-6 -6)" d="M70 400 L70 84 Q70 70 84 70 L276 70 Q290 70 290 84 L290 386 Q290 400 304 400 L356 400 Q370 400 370 386 L370 314 Q370 300 384 300 L436 300 Q450 300 450 314 L450 386 Q450 400 464 400 L570 400"/>
-          <path id="rt-A" class="rt on" d="M70 400 L196 400 Q210 400 210 386 L210 314 Q210 300 224 300 L276 300 Q290 300 290 314 L290 386 Q290 400 304 400 L356 400 Q370 400 370 386 L370 314 Q370 300 384 300 L436 300 Q450 300 450 314 L450 386 Q450 400 464 400 L570 400"/>
-          <path id="rt-C" class="rt" transform="translate(6 6)" d="M70 400 L196 400 Q210 400 210 386 L210 314 Q210 300 224 300 L276 300 Q290 300 290 286 L290 174 Q290 160 304 160 L556 160 Q570 160 570 174 L570 400"/>
-        </g>
-
-        <g id="tags">
-          <g id="tag-A" class="rt-tag on" transform="translate(384 350)"><circle class="lbl-bg" r="11"/><text class="lbl">A</text></g>
-          <g id="tag-B" class="rt-tag" transform="translate(430 70)"><circle class="lbl-bg" r="11"/><text class="lbl">B</text></g>
-          <g id="tag-C" class="rt-tag" transform="translate(440 166)"><circle class="lbl-bg" r="11"/><text class="lbl">C</text></g>
-          <g id="tag-D" class="rt-tag" transform="translate(64 230)"><circle class="lbl-bg" r="11"/><text class="lbl">D</text></g>
-        </g>
-
-        <g id="marks">
-          <circle cx="70" cy="400" r="7.5" fill="#0A1013" stroke="#fff" stroke-width="2.5"/>
-          <text class="map-note" x="70" y="427" text-anchor="middle">起点 S</text>
-          <circle cx="570" cy="400" r="9" fill="#FF5B3D" stroke="#fff" stroke-width="2.5"/>
-          <text class="map-note" x="570" y="427" text-anchor="middle">终点 G</text>
-          <g id="agent" transform="translate(570 400)"><circle r="14" fill="rgba(59,130,246,.28)"/><circle r="6" fill="#fff" stroke="#3B82F6" stroke-width="3"/></g>
-        </g>
-      </svg>
-
-      <div class="strip">
-        <div class="card on" id="card-A"><div class="card-h"><b>A</b><span>穿行</span></div><dl class="card-m"><div><dt>长度</dt><dd>25.0 m</dd></div><div><dt>转弯</dt><dd>8 次</dd></div><div><dt>得分</dt><dd>26.6</dd></div></dl></div>
-        <div class="card" id="card-B"><div class="card-h"><b>B</b><span>外环</span></div><dl class="card-m"><div><dt>长度</dt><dd>32.2 m</dd></div><div><dt>转弯</dt><dd>2 次</dd></div><div><dt>得分</dt><dd>32.6</dd></div></dl></div>
-        <div class="card" id="card-C"><div class="card-h"><b>C</b><span>中门</span></div><dl class="card-m"><div><dt>长度</dt><dd>27.2 m</dd></div><div><dt>转弯</dt><dd>5 次</dd></div><div><dt>得分</dt><dd>28.2</dd></div></dl></div>
-        <div class="card" id="card-D"><div class="card-h"><b>D</b><span>绕行</span></div><dl class="card-m"><div><dt>长度</dt><dd>37.8 m</dd></div><div><dt>转弯</dt><dd>7 次</dd></div><div><dt>得分</dt><dd>39.2</dd></div></dl></div>
-      </div>
-      <figcaption class="cap">得分 = 长度 × 长度权重 + 转弯次数 ×（转弯权重 + 智能体转向代价），越低越好。示意图，数值为演示用，非实验结果。</figcaption>
-      <p class="sr" id="chart-live" aria-live="polite"></p>
-    </figure>
   </section>
 
   <section class="sec" id="overview">
@@ -411,107 +299,6 @@ a{color:inherit}
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* 示意图：同一组候选路线，不同偏好 / 智能体选出不同路线 */
-  var PX_PER_M = 36;
-  var ROUTES = [
-    { id: 'A', name: '穿行', len: 900, turns: 8, dx: 0, dy: 0 },
-    { id: 'B', name: '外环', len: 1160, turns: 2, dx: 0, dy: 0 },
-    { id: 'C', name: '中门', len: 980, turns: 5, dx: 6, dy: 6 },
-    { id: 'D', name: '绕行', len: 1360, turns: 7, dx: -6, dy: -6 }
-  ];
-  var PREFS = { short: { wLen: 1, wTurn: 0 }, few: { wLen: 0.3, wTurn: 1 } };
-  var AGENTS = { low: 0.2, high: 1.5 };
-  var state = { pref: 'short', agent: 'low' };
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var agent = doc.getElementById('agent');
-  var live = doc.getElementById('chart-live');
-  var raf = 0;
-
-  ROUTES.forEach(function (r) {
-    r.path = doc.getElementById('rt-' + r.id);
-    r.tag = doc.getElementById('tag-' + r.id);
-    r.card = doc.getElementById('card-' + r.id);
-    var dd = r.card.querySelectorAll('.card-m dd');
-    r.lenEl = dd[0];
-    r.turnEl = dd[1];
-    r.scoreEl = dd[2];
-  });
-
-  function score(r) {
-    var p = PREFS[state.pref];
-    return p.wLen * (r.len / PX_PER_M) + (p.wTurn + AGENTS[state.agent]) * r.turns;
-  }
-
-  function placeAgent(route, k) {
-    var L = route.path.getTotalLength();
-    var pt = route.path.getPointAtLength(L * k);
-    agent.setAttribute('transform', 'translate(' + (pt.x + route.dx).toFixed(1) + ' ' + (pt.y + route.dy).toFixed(1) + ')');
-  }
-
-  function moveAgent(route, animate) {
-    cancelAnimationFrame(raf);
-    if (!animate) { placeAgent(route, 1); return; }
-    var t0 = performance.now(), dur = 1800;
-    (function step(now) {
-      var k = Math.min(1, (now - t0) / dur);
-      placeAgent(route, 1 - Math.pow(1 - k, 3));
-      if (k < 1) raf = requestAnimationFrame(step);
-    })(t0);
-  }
-
-  function render(animate) {
-    var best = null, bestScore = Infinity;
-    ROUTES.forEach(function (r) {
-      r.score = score(r);
-      if (r.score < bestScore - 1e-9) { bestScore = r.score; best = r; }
-    });
-    ROUTES.forEach(function (r) {
-      var on = r === best;
-      r.path.classList.toggle('on', on);
-      r.path.style.transition = '';
-      r.path.style.strokeDasharray = '';
-      r.path.style.strokeDashoffset = '';
-      r.tag.classList.toggle('on', on);
-      r.card.classList.toggle('on', on);
-      r.lenEl.textContent = (r.len / PX_PER_M).toFixed(1) + ' m';
-      r.turnEl.textContent = r.turns + ' 次';
-      r.scoreEl.textContent = r.score.toFixed(1);
-    });
-
-    var sel = best.path;
-    sel.parentNode.appendChild(sel);
-    if (animate) {
-      var L = sel.getTotalLength();
-      sel.style.strokeDasharray = L;
-      sel.style.strokeDashoffset = L;
-      sel.getBoundingClientRect();
-      sel.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)';
-      sel.style.strokeDashoffset = 0;
-      window.setTimeout(function () {
-        sel.style.transition = '';
-        sel.style.strokeDasharray = '';
-        sel.style.strokeDashoffset = '';
-      }, 1200);
-    }
-    moveAgent(best, animate);
-    live.textContent = '当前选中路线：' + best.name + '，' + (best.len / PX_PER_M).toFixed(1) + ' 米，' + best.turns + ' 次转弯，得分 ' + best.score.toFixed(1);
-  }
-
-  function bind(attr, key) {
-    var buttons = Array.prototype.slice.call(doc.querySelectorAll('[' + attr + ']'));
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () {
-        state[key] = b.getAttribute(attr);
-        buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        render(!reduce);
-      });
-    });
-  }
-  bind('data-pref', 'pref');
-  bind('data-agent', 'agent');
-
-  render(false);
-  window.requestAnimationFrame(function () { render(!reduce); });
 })();
 </script>
 </body>

@@ -4,115 +4,515 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>华为汽车面向多具身智能体的个性化导航偏好建模研究</title>
+<meta name="description" content="港中深（香港中文大学（深圳））Capstone 项目 · 合作方：华为智能汽车解决方案 BU。面向多具身智能体的个性化导航偏好建模研究。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e11'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d6b25e'%3E%26%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css">
-<script src="assets/js/site.js" defer></script>
+<style>
+:root{
+  --paper:#F1F2EE; --paper-2:#E7E9E3; --card:#FBFBF8;
+  --ink:#12181B; --ink-2:#445058; --ink-3:#78848B;
+  --rule:#CDD3CF; --rule-soft:#DFE3DF;
+  --signal:#DC3F27; --signal-deep:#B52E1A;
+  --gold:#D2A957;
+  --night:#0C1215; --night-2:#0A1013; --hot:#FF5B3D;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC","Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono","SF Mono","Cascadia Mono",Consolas,"Liberation Mono","Courier New",monospace;
+  --max:1220px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- 顶栏：品牌 + 目录 + 路线进度 ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(241,242,238,.88);-webkit-backdrop-filter:saturate(1.2) blur(12px);backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:22px;height:60px}
+.brand{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--gold)}
+.crumb{padding-left:22px;border-left:1px solid var(--rule);font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--ink-3);white-space:nowrap}
+.toc{margin-left:auto;display:flex;gap:4px}
+.toc a{position:relative;padding:8px 12px;border-radius:999px;font-size:14px;color:var(--ink-2);text-decoration:none;transition:color .2s,background .2s}
+.toc a:hover{color:var(--ink);background:var(--paper-2)}
+.toc a.on{color:var(--ink);font-weight:600}
+.toc a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--signal)}
+.t-short{display:none}
+.ext{padding:8px 0 8px 18px;border-left:1px solid var(--rule);font:500 12.5px/1 var(--mono);color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.ext:hover{color:var(--signal)}
+.rail{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.rail i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:var(--signal)}
+
+/* ---------- 首屏 ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,3.4vw,52px);align-items:center;padding:clamp(40px,5.4vw,76px) 0 clamp(44px,5vw,72px)}
+.eyebrow{margin:0 0 20px;font:500 12px/1.4 var(--mono);letter-spacing:.1em;color:var(--signal)}
+.hero h1{margin:0 0 20px;font-family:var(--serif);font-weight:700;font-size:42px;line-height:1.26;letter-spacing:.01em;text-wrap:balance}
+.hero h1 .br{display:block}
+.sub{margin:0 0 16px;font-size:15.5px;color:var(--ink-2)}
+.thesis{margin:0 0 28px;max-width:30em;font-family:var(--serif);font-size:clamp(17px,1.5vw,19.5px);line-height:1.7}
+.docs{display:flex;flex-wrap:wrap;gap:10px}
+.doc{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--card);font-size:14.5px;text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s}
+.doc:hover{border-color:var(--signal);transform:translateY(-1px);box-shadow:0 10px 24px -14px rgba(18,24,27,.35)}
+.doc-k{padding:4px 6px;border:1px solid rgba(220,63,39,.35);border-radius:5px;font:600 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--signal)}
+.doc-a{font:500 13px/1 var(--mono);color:var(--ink-3);transition:transform .2s,color .2s}
+.doc:hover .doc-a{transform:translate(2px,-2px);color:var(--signal)}
+
+/* ---------- 示意图面板 ---------- */
+.panel{position:relative;margin:0;padding:clamp(16px,2vw,24px);border-radius:20px;background:var(--night);color:#E8ECEA;overflow:hidden;box-shadow:0 30px 70px -30px rgba(12,18,21,.55)}
+.panel::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 0%,rgba(220,63,39,.13),transparent 55%);pointer-events:none}
+.panel-head{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+.panel-k{font:500 11px/1 var(--mono);letter-spacing:.18em;color:rgba(232,236,234,.55)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 16px;margin-left:auto}
+.seg{display:flex;align-items:center;gap:6px}
+.seg-l{font-size:11.5px;color:rgba(232,236,234,.6)}
+.seg button{padding:7px 11px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.05);color:rgba(232,236,234,.82);font:500 12.5px/1 var(--sans);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.seg button:hover{background:rgba(255,255,255,.1)}
+.seg button[aria-pressed="true"]{background:var(--signal);border-color:var(--signal);color:#fff}
+.chart{display:block;width:100%;height:auto;border-radius:12px;background:var(--night-2)}
+.wall{fill:none;stroke:rgba(255,255,255,.46);stroke-width:3}
+.room-fill{fill:rgba(255,255,255,.035)}
+.room{fill:none;stroke:rgba(255,255,255,.34);stroke-width:2}
+.part{fill:none;stroke:rgba(255,255,255,.46);stroke-width:3}
+.rt{fill:none;stroke:rgba(255,255,255,.34);stroke-width:2.5;stroke-dasharray:2 8;stroke-linecap:round;stroke-linejoin:round}
+.rt.on{stroke:var(--hot);stroke-width:4.5;stroke-dasharray:none;filter:url(#glow)}
+.lbl-bg{fill:var(--night-2);stroke:rgba(255,255,255,.42);stroke-width:1.5}
+.lbl{font:600 11px/1 var(--mono);fill:rgba(232,236,234,.85);text-anchor:middle;dominant-baseline:central}
+.rt-tag.on .lbl-bg{fill:var(--hot);stroke:var(--hot)}
+.rt-tag.on .lbl{fill:#fff}
+.map-note{font:500 10.5px/1 var(--mono);letter-spacing:.08em;fill:rgba(232,236,234,.55)}
+.strip{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.card{padding:10px 12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03);transition:border-color .25s,background .25s}
+.card.on{border-color:var(--hot);background:rgba(255,91,61,.12)}
+.card-h{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(232,236,234,.9)}
+.card-h b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid rgba(255,255,255,.35);border-radius:50%;font:600 11px/1 var(--mono)}
+.card.on .card-h b{background:var(--hot);border-color:var(--hot);color:#fff}
+.card-m{display:grid;gap:2px;margin:8px 0 0;font:500 12px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.card-m div{display:flex;justify-content:space-between;gap:8px}
+.card-m dt{font:400 11.5px/1.6 var(--sans);color:rgba(232,236,234,.5)}
+.card-m dd{margin:0;color:rgba(232,236,234,.85)}
+.card.on .card-m div:last-child dd{font-weight:600;color:#FF8A70}
+.cap{position:relative;margin:12px 2px 0;font-size:12px;line-height:1.6;color:rgba(232,236,234,.55)}
+
+/* ---------- 章节 ---------- */
+.sec{padding:clamp(48px,6vw,84px) 0 0;scroll-margin-top:76px}
+.sec-head{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:10px 20px;margin-bottom:clamp(22px,2.6vw,34px)}
+.sec-k{font:500 12px/1 var(--mono);letter-spacing:.2em;color:var(--signal)}
+.sec-head h2{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(27px,3vw,38px);line-height:1.15}
+.rule{position:relative;grid-column:1/-1;height:1px;margin-top:8px;background:var(--rule)}
+.rule::before{content:"";position:absolute;left:0;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px var(--paper)}
+.lede{margin:0 0 clamp(26px,3vw,40px);max-width:44em;font-size:clamp(17px,1.5vw,19.5px);line-height:1.9}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.cell{padding:clamp(20px,2.4vw,30px);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.cell-k{display:block;margin-bottom:12px;font:500 11.5px/1 var(--mono);letter-spacing:.14em;color:var(--ink-3)}
+.cell-k b{margin-right:8px;font-weight:600;color:var(--signal)}
+.cell h3{margin:0 0 10px;font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.3}
+.cell p{margin:0;font-size:15px;line-height:1.85;color:var(--ink-2)}
+.tblock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(22px,2.6vw,32px);border-top:1px solid var(--rule)}
+.tblock div{padding:16px 20px 0 0}
+.tblock dt{margin-bottom:8px;font:500 11.5px/1 var(--mono);letter-spacing:.14em;color:var(--ink-3)}
+.tblock dd{margin:0;font-size:15px;line-height:1.6}
+
+/* ---------- 成员 ---------- */
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.member img,.member .ph{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--rule);border-radius:14px;background:var(--paper-2)}
+.member img{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.member:hover img{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(18,24,27,.5)}
+.member h3{margin:14px 0 2px;font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.3}
+.member p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.member.open .ph{display:flex;align-items:center;justify-content:center;border-style:dashed;background:transparent;color:var(--ink-3);font:300 40px/1 var(--sans)}
+.member.open h3{color:var(--ink-2)}
+
+/* ---------- 参考资料 ---------- */
+.refs{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.refs li{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.ref-n{font:500 12px/1.9 var(--mono);color:var(--signal)}
+.ref-title{padding-bottom:2px;font-family:var(--serif);font-weight:600;font-size:clamp(18px,1.9vw,22px);line-height:1.5;text-decoration:none;background:linear-gradient(var(--signal),var(--signal)) no-repeat 0 100%/100% 1px;transition:background-size .25s,color .2s}
+.ref-title:hover{color:var(--signal);background-size:100% 2px}
+.ref-meta{grid-column:2;font:500 13px/1.6 var(--mono);color:var(--ink-3)}
+.ref-meta a{color:var(--ink-2);text-underline-offset:3px}
+.ref-meta a:hover{color:var(--signal)}
+
+/* ---------- 页脚 ---------- */
+.foot{margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--rule)}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding:26px 0 40px;font-size:13px;color:var(--ink-3)}
+.foot a{color:var(--ink-2);text-underline-offset:3px}
+.foot a:hover{color:var(--signal)}
+
+/* ---------- 滚动出现 ---------- */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1240px){
+  .hero{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(30px,5.2vw,48px)}
+  .panel{max-width:780px}
+}
+@media (max-width:900px){
+  .crumb,.ext{display:none}
+  .team{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tblock{grid-template-columns:1fr}
+  .tblock div{padding:14px 0;border-bottom:1px solid var(--rule-soft)}
+}
+@media (max-width:640px){
+  .top-in{gap:8px}
+  .toc a{padding:8px 8px;font-size:13.5px}
+  .t-long{display:none}
+  .t-short{display:inline}
+  .hero h1 .br{display:inline}
+  .grid4{grid-template-columns:1fr}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ctrls{margin-left:0}
+  .map-note{font-size:15px}
+  .lbl{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .member img,.doc{transition:none}
+}
+</style>
 </head>
 <body>
-<div class="shell">
-  <aside class="side">
-    <div class="side-head">
-      <a class="brand" href="../">nano-coding<span>.</span></a>
-      <p class="side-kicker">港中深 · Capstone 项目</p>
-    </div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../">nano-coding<span>.</span></a>
+    <span class="crumb">港中深 · Capstone 项目</span>
     <nav class="toc" aria-label="页面目录">
-      <a class="on" href="#overview"><span class="num">1.</span>项目概述</a>
-      <a href="#members"><span class="num">2.</span>成员介绍</a>
-      <a href="#references"><span class="num">3.</span>参考资料</a>
+      <a class="on" href="#overview"><span class="t-long">项目概述</span><span class="t-short">概述</span></a>
+      <a href="#members"><span class="t-long">成员介绍</span><span class="t-short">成员</span></a>
+      <a href="#references"><span class="t-long">参考资料</span><span class="t-short">资料</span></a>
     </nav>
-    <div class="side-foot">
-      <a href="../">项目首页</a>
-      <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </aside>
+    <a class="ext" href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+  <div class="rail" aria-hidden="true"><i></i></div>
+</header>
 
-  <main>
-    <header class="hero">
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-text">
       <p class="eyebrow">香港中文大学（深圳）· Capstone 项目</p>
-      <h1>华为汽车面向多具身智能体的<br>个性化导航偏好建模研究</h1>
-      <p class="sub">港中深（香港中文大学（深圳））Capstone 项目 · 合作方：华为智能汽车解决方案 BU</p>
-    </header>
+      <h1>华为汽车面向多具身智能体的<span class="br">个性化导航偏好建模研究</span></h1>
+      <p class="sub">合作方：华为智能汽车解决方案 BU</p>
+      <p class="thesis">同一张地图、同一组候选路线，换一个偏好、换一种智能体，选出的路就可能不同。</p>
+      <div class="docs">
+        <a class="doc" href="docs/Capstone项目信息_华为汽车.pdf" target="_blank" rel="noopener"><span class="doc-k">PDF</span><span>完整项目信息</span><span class="doc-a" aria-hidden="true">↗</span></a>
+        <a class="doc" href="docs/Capstone 项目指南（中文翻译）.pdf" target="_blank" rel="noopener"><span class="doc-k">PDF</span><span>项目指南（中文翻译）</span><span class="doc-a" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
 
-    <section class="block" id="overview">
-      <div class="sec-head"><h2>项目概述</h2><span class="rule"></span></div>
-      <div class="paper">
-        <p class="lede">本项目为港中深（香港中文大学（深圳））Capstone 项目，课题为「面向多具身智能体的个性化导航偏好建模研究」。在人机共居环境中，不同使用者、不同机器人智能体有着差异化的通行偏好，通用导航策略难以兼顾多样的主观习惯；本课题面向单一智能体个性化方案的偏好表征难以迁移、难以在多用户多智能体间解耦与复用的问题展开研究。</p>
-
-        <div class="info-grid">
-          <article class="info">
-            <h3>项目背景</h3>
-            <p>在人机共居环境中，不同使用者、不同机器人智能体有着差异化的通行偏好，通用导航策略难以兼顾多样的主观习惯。面向单一智能体的具身导航个性化方案缺少可迁移的偏好表征，难以支持多用户、多智能体之间的偏好解耦与复用。</p>
-          </article>
-          <article class="info">
-            <h3>研究目标</h3>
-            <p>基于公开迭代视觉导航数据集 IR2R 开展离线回放验证，研究面向多具身智能体的个性化偏好建模方法，设计统一的偏好表征空间，区分用户长期稳定习惯、临时任务意图与场景约束；探索偏好表征的学习、检索与适配方式，支持不同智能体根据所属用户的偏好动态调整导航行为。</p>
-          </article>
-          <article class="info">
-            <h3>实验设置</h3>
-            <p>从离散版 IR2R 选约 6 个室内场景、60 段导航任务；用必经点表示任务要求，设置偏好短路线、少转弯等 3 类模拟用户与 2 种转向代价不同的智能体；每题比较至多 4 条候选路线，从成对示例学习用户偏好权重，检验能否跨智能体复用；按场景留出评估，对比统一策略、分智能体建模和共享偏好。</p>
-          </article>
-          <article class="info">
-            <h3>评估指标</h3>
-            <p>参考路线重合率、累计转向角、预算内到达率；使用公开路线与连通图，在笔记本 CPU 上拟合和评分，视觉特征可作扩展对照。</p>
-          </article>
-        </div>
-
-        <p class="meta">项目归属：港中深（香港中文大学（深圳））Capstone 项目 · 合作方：华为智能汽车解决方案 BU · 数据集：IR2R（公开迭代视觉导航数据集）</p>
-        <div class="doc-links">
-          <a href="docs/Capstone项目信息_华为汽车.pdf" target="_blank" rel="noopener">完整项目信息（PDF）</a>
-          <a href="docs/Capstone 项目指南（中文翻译）.pdf" target="_blank" rel="noopener">项目指南（中文翻译）</a>
+    <figure class="panel">
+      <div class="panel-head">
+        <span class="panel-k">示意图 · 4 条候选路线</span>
+        <div class="ctrls">
+          <div class="seg" role="group" aria-label="用户偏好">
+            <span class="seg-l">偏好</span>
+            <button type="button" data-pref="short" aria-pressed="true" title="长度权重 1，转弯权重 0">短路线</button>
+            <button type="button" data-pref="few" aria-pressed="false" title="长度权重 0.3，转弯权重 1">少转弯</button>
+          </div>
+          <div class="seg" role="group" aria-label="智能体">
+            <span class="seg-l">智能体</span>
+            <button type="button" data-agent="low" aria-pressed="true" title="转向代价 0.2 米/次">转向代价低</button>
+            <button type="button" data-agent="high" aria-pressed="false" title="转向代价 1.5 米/次">转向代价高</button>
+          </div>
         </div>
       </div>
-    </section>
 
-    <section class="block" id="members">
-      <div class="sec-head"><h2>成员介绍</h2><span class="rule"></span></div>
-      <div class="team-grid">
-        <article class="member">
-          <img class="avatar" src="assets/team/yanfangyi.jpg" alt="燕方毅">
-          <h3>燕方毅</h3>
-          <p>MAIR 26 级硕士生</p>
-        </article>
-        <article class="member">
-          <img class="avatar" src="assets/team/liuyuxuan.jpg" alt="刘宇轩">
-          <h3>刘宇轩</h3>
-          <p>MAIR 26 级硕士生</p>
-        </article>
-        <article class="member">
-          <img class="avatar" src="assets/team/liuzexuan.jpg" alt="刘泽轩">
-          <h3>刘泽轩</h3>
-          <p>24 级 CSE 本科生</p>
-        </article>
-        <article class="member">
-          <img class="avatar" src="assets/team/lijiabao.jpg" alt="李家宝">
-          <h3>李家宝</h3>
-          <p>24 级 SDS 学院本科生</p>
-        </article>
-        <article class="member empty">
-          <div class="avatar" aria-hidden="true">+</div>
-          <h3>虚位以待</h3>
-          <p>即将到来的人</p>
-        </article>
+      <svg class="chart" viewBox="0 0 640 480" role="img" aria-labelledby="chart-title chart-desc">
+        <title id="chart-title">室内平面示意图：四条候选路线</title>
+        <desc id="chart-desc">从起点 S 到终点 G 的四条候选路线：A 穿行、B 外环、C 中门、D 绕行。切换偏好或智能体后，高亮的路线会变化。</desc>
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/></pattern>
+          <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect width="640" height="480" fill="url(#grid)"/>
+        <rect class="wall" x="40" y="40" width="560" height="400"/>
+        <rect class="room-fill" x="100" y="100" width="150" height="120"/>
+        <rect class="room" x="100" y="100" width="150" height="120"/>
+        <rect class="room-fill" x="330" y="100" width="210" height="120"/>
+        <path class="room" d="M330 100H540V140M540 180V220H330V180M330 140V100"/>
+        <path class="part" d="M170 220V340M250 340V440M330 220V340M410 340V440M490 220V340"/>
+        <text class="map-note" x="175" y="164" text-anchor="middle">101</text>
+        <text class="map-note" x="435" y="128" text-anchor="middle">102</text>
+        <path d="M40 462H220M40 457V467M220 457V467" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+        <text class="map-note" x="230" y="466">5 m</text>
+
+        <g id="routes">
+          <path id="rt-B" class="rt" d="M70 400 L70 84 Q70 70 84 70 L556 70 Q570 70 570 84 L570 400"/>
+          <path id="rt-D" class="rt" transform="translate(-6 -6)" d="M70 400 L70 84 Q70 70 84 70 L276 70 Q290 70 290 84 L290 386 Q290 400 304 400 L356 400 Q370 400 370 386 L370 314 Q370 300 384 300 L436 300 Q450 300 450 314 L450 386 Q450 400 464 400 L570 400"/>
+          <path id="rt-A" class="rt on" d="M70 400 L196 400 Q210 400 210 386 L210 314 Q210 300 224 300 L276 300 Q290 300 290 314 L290 386 Q290 400 304 400 L356 400 Q370 400 370 386 L370 314 Q370 300 384 300 L436 300 Q450 300 450 314 L450 386 Q450 400 464 400 L570 400"/>
+          <path id="rt-C" class="rt" transform="translate(6 6)" d="M70 400 L196 400 Q210 400 210 386 L210 314 Q210 300 224 300 L276 300 Q290 300 290 286 L290 174 Q290 160 304 160 L556 160 Q570 160 570 174 L570 400"/>
+        </g>
+
+        <g id="tags">
+          <g id="tag-A" class="rt-tag on" transform="translate(384 350)"><circle class="lbl-bg" r="11"/><text class="lbl">A</text></g>
+          <g id="tag-B" class="rt-tag" transform="translate(430 70)"><circle class="lbl-bg" r="11"/><text class="lbl">B</text></g>
+          <g id="tag-C" class="rt-tag" transform="translate(440 166)"><circle class="lbl-bg" r="11"/><text class="lbl">C</text></g>
+          <g id="tag-D" class="rt-tag" transform="translate(64 230)"><circle class="lbl-bg" r="11"/><text class="lbl">D</text></g>
+        </g>
+
+        <g id="marks">
+          <circle cx="70" cy="400" r="7.5" fill="#0A1013" stroke="#fff" stroke-width="2.5"/>
+          <text class="map-note" x="70" y="427" text-anchor="middle">起点 S</text>
+          <circle cx="570" cy="400" r="9" fill="#FF5B3D" stroke="#fff" stroke-width="2.5"/>
+          <text class="map-note" x="570" y="427" text-anchor="middle">终点 G</text>
+          <g id="agent" transform="translate(570 400)"><circle r="14" fill="rgba(59,130,246,.28)"/><circle r="6" fill="#fff" stroke="#3B82F6" stroke-width="3"/></g>
+        </g>
+      </svg>
+
+      <div class="strip">
+        <div class="card on" id="card-A"><div class="card-h"><b>A</b><span>穿行</span></div><dl class="card-m"><div><dt>长度</dt><dd>25.0 m</dd></div><div><dt>转弯</dt><dd>8 次</dd></div><div><dt>得分</dt><dd>26.6</dd></div></dl></div>
+        <div class="card" id="card-B"><div class="card-h"><b>B</b><span>外环</span></div><dl class="card-m"><div><dt>长度</dt><dd>32.2 m</dd></div><div><dt>转弯</dt><dd>2 次</dd></div><div><dt>得分</dt><dd>32.6</dd></div></dl></div>
+        <div class="card" id="card-C"><div class="card-h"><b>C</b><span>中门</span></div><dl class="card-m"><div><dt>长度</dt><dd>27.2 m</dd></div><div><dt>转弯</dt><dd>5 次</dd></div><div><dt>得分</dt><dd>28.2</dd></div></dl></div>
+        <div class="card" id="card-D"><div class="card-h"><b>D</b><span>绕行</span></div><dl class="card-m"><div><dt>长度</dt><dd>37.8 m</dd></div><div><dt>转弯</dt><dd>7 次</dd></div><div><dt>得分</dt><dd>39.2</dd></div></dl></div>
       </div>
-    </section>
+      <figcaption class="cap">得分 = 长度 × 长度权重 + 转弯次数 ×（转弯权重 + 智能体转向代价），越低越好。示意图，数值为演示用，非实验结果。</figcaption>
+      <p class="sr" id="chart-live" aria-live="polite"></p>
+    </figure>
+  </section>
 
-    <section class="block" id="references">
-      <div class="sec-head"><h2>参考资料</h2><span class="rule"></span></div>
-      <div class="paper">
-        <ol class="ref-list">
-          <li>
-            <a class="ref-title" href="https://doi.org/10.1609/aaai.v40i9.37709" target="_blank" rel="noopener">Connecting the Dots: Training-Free Visual Grounding via Agentic Reasoning</a>
-            <div class="ref-meta">DOI：<a href="https://doi.org/10.1609/aaai.v40i9.37709" target="_blank" rel="noopener">10.1609/aaai.v40i9.37709</a></div>
-          </li>
-        </ol>
-      </div>
-    </section>
+  <section class="sec" id="overview">
+    <header class="sec-head reveal"><span class="sec-k">OVERVIEW</span><h2>项目概述</h2><span class="rule"></span></header>
+    <p class="lede reveal">本项目为港中深（香港中文大学（深圳））Capstone 项目，课题为「面向多具身智能体的个性化导航偏好建模研究」。在人机共居环境中，不同使用者、不同机器人智能体有着差异化的通行偏好，通用导航策略难以兼顾多样的主观习惯；本课题面向单一智能体个性化方案的偏好表征难以迁移、难以在多用户多智能体间解耦与复用的问题展开研究。</p>
 
-    <footer class="foot">
-      <span>港中深（香港中文大学（深圳））Capstone 项目 · 华为汽车面向多具身智能体的个性化导航偏好建模研究</span>
-      <span><a href="../">nano-coding 首页</a> · <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a></span>
-    </footer>
-  </main>
-</div>
+    <div class="grid4 reveal">
+      <article class="cell">
+        <span class="cell-k"><b>问题</b>PROBLEM</span>
+        <h3>项目背景</h3>
+        <p>在人机共居环境中，不同使用者、不同机器人智能体有着差异化的通行偏好，通用导航策略难以兼顾多样的主观习惯。面向单一智能体的具身导航个性化方案缺少可迁移的偏好表征，难以支持多用户、多智能体之间的偏好解耦与复用。</p>
+      </article>
+      <article class="cell">
+        <span class="cell-k"><b>目标</b>GOAL</span>
+        <h3>研究目标</h3>
+        <p>基于公开迭代视觉导航数据集 IR2R 开展离线回放验证，研究面向多具身智能体的个性化偏好建模方法，设计统一的偏好表征空间，区分用户长期稳定习惯、临时任务意图与场景约束；探索偏好表征的学习、检索与适配方式，支持不同智能体根据所属用户的偏好动态调整导航行为。</p>
+      </article>
+      <article class="cell">
+        <span class="cell-k"><b>方法</b>METHOD</span>
+        <h3>实验设置</h3>
+        <p>从离散版 IR2R 选约 6 个室内场景、60 段导航任务；用必经点表示任务要求，设置偏好短路线、少转弯等 3 类模拟用户与 2 种转向代价不同的智能体；每题比较至多 4 条候选路线，从成对示例学习用户偏好权重，检验能否跨智能体复用；按场景留出评估，对比统一策略、分智能体建模和共享偏好。</p>
+      </article>
+      <article class="cell">
+        <span class="cell-k"><b>指标</b>METRICS</span>
+        <h3>评估指标</h3>
+        <p>参考路线重合率、累计转向角、预算内到达率；使用公开路线与连通图，在笔记本 CPU 上拟合和评分，视觉特征可作扩展对照。</p>
+      </article>
+    </div>
+
+    <dl class="tblock reveal">
+      <div><dt>项目归属</dt><dd>港中深（香港中文大学（深圳））Capstone 项目</dd></div>
+      <div><dt>合作方</dt><dd>华为智能汽车解决方案 BU</dd></div>
+      <div><dt>数据集</dt><dd>IR2R（公开迭代视觉导航数据集）</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec" id="members">
+    <header class="sec-head reveal"><span class="sec-k">TEAM</span><h2>成员介绍</h2><span class="rule"></span></header>
+    <div class="team reveal">
+      <article class="member">
+        <img src="assets/team/yanfangyi.jpg" alt="燕方毅" width="360" height="360">
+        <h3>燕方毅</h3>
+        <p>MAIR 26 级硕士生</p>
+      </article>
+      <article class="member">
+        <img src="assets/team/liuyuxuan.jpg" alt="刘宇轩" width="360" height="360">
+        <h3>刘宇轩</h3>
+        <p>MAIR 26 级硕士生</p>
+      </article>
+      <article class="member">
+        <img src="assets/team/liuzexuan.jpg" alt="刘泽轩" width="360" height="360">
+        <h3>刘泽轩</h3>
+        <p>24 级 CSE 本科生</p>
+      </article>
+      <article class="member">
+        <img src="assets/team/lijiabao.jpg" alt="李家宝" width="360" height="360">
+        <h3>李家宝</h3>
+        <p>24 级 SDS 学院本科生</p>
+      </article>
+      <article class="member open">
+        <div class="ph" aria-hidden="true">+</div>
+        <h3>虚位以待</h3>
+        <p>即将到来的人</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="references">
+    <header class="sec-head reveal"><span class="sec-k">REFERENCES</span><h2>参考资料</h2><span class="rule"></span></header>
+    <ol class="refs reveal">
+      <li>
+        <span class="ref-n">[1]</span>
+        <a class="ref-title" href="https://doi.org/10.1609/aaai.v40i9.37709" target="_blank" rel="noopener">Connecting the Dots: Training-Free Visual Grounding via Agentic Reasoning</a>
+        <div class="ref-meta">DOI：<a href="https://doi.org/10.1609/aaai.v40i9.37709" target="_blank" rel="noopener">10.1609/aaai.v40i9.37709</a></div>
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>港中深（香港中文大学（深圳））Capstone 项目 · 华为汽车面向多具身智能体的个性化导航偏好建模研究</span>
+    <span><a href="../">nano-coding 首页</a> · <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement;
+
+  /* 顶栏路线进度 + 目录高亮 */
+  var toc = Array.prototype.slice.call(doc.querySelectorAll('.toc a[href^="#"]'));
+  var secs = toc.map(function (a) { return doc.getElementById(a.getAttribute('href').slice(1)); });
+  var lockUntil = 0;
+
+  function setActive(id) {
+    toc.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  function onScroll() {
+    var max = root.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    root.style.setProperty('--p', p.toFixed(4));
+    if (Date.now() < lockUntil) return;
+    var current = secs[0].id;
+    secs.forEach(function (s) { if (s && s.getBoundingClientRect().top <= 140) current = s.id; });
+    if (max > 0 && window.scrollY >= max - 2) current = secs[secs.length - 1].id;
+    setActive(current);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  toc.forEach(function (a) {
+    a.addEventListener('click', function () {
+      lockUntil = Date.now() + 1200;
+      setActive(a.getAttribute('href').slice(1));
+    });
+  });
+  onScroll();
+
+  /* 滚动出现 */
+  var reveals = Array.prototype.slice.call(doc.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* 示意图：同一组候选路线，不同偏好 / 智能体选出不同路线 */
+  var PX_PER_M = 36;
+  var ROUTES = [
+    { id: 'A', name: '穿行', len: 900, turns: 8, dx: 0, dy: 0 },
+    { id: 'B', name: '外环', len: 1160, turns: 2, dx: 0, dy: 0 },
+    { id: 'C', name: '中门', len: 980, turns: 5, dx: 6, dy: 6 },
+    { id: 'D', name: '绕行', len: 1360, turns: 7, dx: -6, dy: -6 }
+  ];
+  var PREFS = { short: { wLen: 1, wTurn: 0 }, few: { wLen: 0.3, wTurn: 1 } };
+  var AGENTS = { low: 0.2, high: 1.5 };
+  var state = { pref: 'short', agent: 'low' };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var agent = doc.getElementById('agent');
+  var live = doc.getElementById('chart-live');
+  var raf = 0;
+
+  ROUTES.forEach(function (r) {
+    r.path = doc.getElementById('rt-' + r.id);
+    r.tag = doc.getElementById('tag-' + r.id);
+    r.card = doc.getElementById('card-' + r.id);
+    var dd = r.card.querySelectorAll('.card-m dd');
+    r.lenEl = dd[0];
+    r.turnEl = dd[1];
+    r.scoreEl = dd[2];
+  });
+
+  function score(r) {
+    var p = PREFS[state.pref];
+    return p.wLen * (r.len / PX_PER_M) + (p.wTurn + AGENTS[state.agent]) * r.turns;
+  }
+
+  function placeAgent(route, k) {
+    var L = route.path.getTotalLength();
+    var pt = route.path.getPointAtLength(L * k);
+    agent.setAttribute('transform', 'translate(' + (pt.x + route.dx).toFixed(1) + ' ' + (pt.y + route.dy).toFixed(1) + ')');
+  }
+
+  function moveAgent(route, animate) {
+    cancelAnimationFrame(raf);
+    if (!animate) { placeAgent(route, 1); return; }
+    var t0 = performance.now(), dur = 1800;
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / dur);
+      placeAgent(route, 1 - Math.pow(1 - k, 3));
+      if (k < 1) raf = requestAnimationFrame(step);
+    })(t0);
+  }
+
+  function render(animate) {
+    var best = null, bestScore = Infinity;
+    ROUTES.forEach(function (r) {
+      r.score = score(r);
+      if (r.score < bestScore - 1e-9) { bestScore = r.score; best = r; }
+    });
+    ROUTES.forEach(function (r) {
+      var on = r === best;
+      r.path.classList.toggle('on', on);
+      r.path.style.transition = '';
+      r.path.style.strokeDasharray = '';
+      r.path.style.strokeDashoffset = '';
+      r.tag.classList.toggle('on', on);
+      r.card.classList.toggle('on', on);
+      r.lenEl.textContent = (r.len / PX_PER_M).toFixed(1) + ' m';
+      r.turnEl.textContent = r.turns + ' 次';
+      r.scoreEl.textContent = r.score.toFixed(1);
+    });
+
+    var sel = best.path;
+    sel.parentNode.appendChild(sel);
+    if (animate) {
+      var L = sel.getTotalLength();
+      sel.style.strokeDasharray = L;
+      sel.style.strokeDashoffset = L;
+      sel.getBoundingClientRect();
+      sel.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)';
+      sel.style.strokeDashoffset = 0;
+      window.setTimeout(function () {
+        sel.style.transition = '';
+        sel.style.strokeDasharray = '';
+        sel.style.strokeDashoffset = '';
+      }, 1200);
+    }
+    moveAgent(best, animate);
+    live.textContent = '当前选中路线：' + best.name + '，' + (best.len / PX_PER_M).toFixed(1) + ' 米，' + best.turns + ' 次转弯，得分 ' + best.score.toFixed(1);
+  }
+
+  function bind(attr, key) {
+    var buttons = Array.prototype.slice.call(doc.querySelectorAll('[' + attr + ']'));
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        state[key] = b.getAttribute(attr);
+        buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        render(!reduce);
+      });
+    });
+  }
+  bind('data-pref', 'pref');
+  bind('data-agent', 'agent');
+
+  render(false);
+  window.requestAnimationFrame(function () { render(!reduce); });
+})();
+</script>
 </body>
 </html>

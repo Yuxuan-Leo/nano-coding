@@ -88,7 +88,7 @@ h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(20px,2.5vw,
   .side-foot{display:none}
   main{padding:0 18px}
   .block{scroll-margin-top:86px}
-  .hero-title h1{white-space:normal;font-size:clamp(19px,5.4vw,26px)}
+  .hero-title h1,.hero h1{white-space:normal;font-size:clamp(19px,5.4vw,26px)}
   .hw-logo{height:clamp(26px,6.6vw,36px)}
   .info-grid{grid-template-columns:1fr}
 }

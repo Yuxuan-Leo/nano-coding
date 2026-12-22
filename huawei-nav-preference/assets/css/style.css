@@ -32,6 +32,11 @@ main{min-width:0;max-width:1060px;padding:0 clamp(20px,4vw,64px)}
 h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(20px,2.5vw,38px);line-height:1.28;letter-spacing:.01em;color:#f7f1e5;white-space:nowrap}
 .hw-logo{display:block;height:clamp(34px,3.2vw,46px);width:auto}
 .sub{margin:0;color:var(--gold-soft);font-size:clamp(13.5px,1.5vw,16px)}
+.fig-block{padding:0 0 clamp(30px,4vw,44px)}
+.fig-card{display:block;max-width:660px;margin:0 auto;padding:12px;border-radius:14px;background:rgba(18,19,23,.72);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s,transform .2s}
+.fig-card:hover{border-color:rgba(233,214,164,.45);background:rgba(30,32,37,.85);transform:translateY(-2px)}
+.fig-card img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
+.fig-cap{display:block;margin-top:10px;text-align:center;font-size:13px;color:var(--gold-soft)}
 .paper-link{margin:10px 0 0;font-size:clamp(12.5px,1.4vw,14.5px);word-break:break-word}
 .block{padding:0 0 clamp(44px,5vw,72px);scroll-margin-top:24px}
 .sec-head{display:flex;align-items:center;gap:14px;margin:0 0 18px}

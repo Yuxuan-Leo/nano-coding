@@ -26,7 +26,9 @@ a:hover{color:#fff4d2}
 main{min-width:0;max-width:1060px;padding:0 clamp(20px,4vw,64px)}
 .hero{padding:clamp(48px,6vw,84px) 0 clamp(30px,4vw,46px)}
 .eyebrow{margin:0 0 18px;font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:600}
-h1{margin:0 0 20px;font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.9vw,48px);line-height:1.28;letter-spacing:.01em;color:#f7f1e5}
+.hero-title{display:flex;align-items:center;gap:clamp(10px,1.6vw,20px);margin:0 0 20px}
+h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(17px,2vw,30px);line-height:1.28;letter-spacing:.01em;color:#f7f1e5;white-space:nowrap}
+.hw-logo{display:block;flex:none;height:clamp(22px,2.8vw,40px);width:auto}
 .sub{margin:0;color:var(--gold-soft);font-size:clamp(13.5px,1.5vw,16px)}
 .block{padding:0 0 clamp(44px,5vw,72px);scroll-margin-top:24px}
 .sec-head{display:flex;align-items:center;gap:14px;margin:0 0 18px}
@@ -40,9 +42,9 @@ h1{margin:0 0 20px;font-family:var(--serif);font-weight:700;font-size:clamp(30px
 .info h3{margin:0 0 6px;font-family:var(--serif);font-size:15.5px;color:#8a3026;font-weight:700}
 .info p{margin:0;font-size:13.5px;line-height:1.72;color:#4a4135}
 .meta{margin:12px 0 12px;font-size:12.5px;line-height:1.7;color:#6f6657}
-.doc-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.doc-links a{display:inline-block;font-size:12.5px;color:#8a3026;text-decoration:none;border:1px solid rgba(181,58,45,.25);padding:5px 11px;border-radius:999px}
-.doc-links a:hover{background:rgba(181,58,45,.08);color:#7a241b}
+.doc-links{display:flex;flex-wrap:wrap;gap:10px 30px;margin:2px 0 0;font-size:15.5px}
+.doc-links a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:4px}
+.doc-links a:hover{color:#fff4d2}
 
 .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
 .member{background:var(--cream);color:#2b2620;border-radius:16px;padding:22px 14px 20px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.24)}
@@ -78,7 +80,8 @@ h1{margin:0 0 20px;font-family:var(--serif);font-weight:700;font-size:clamp(30px
   .side-foot{display:none}
   main{padding:0 18px}
   .block{scroll-margin-top:86px}
-  h1 br{display:none}
+  .hero-title h1{white-space:normal;font-size:clamp(19px,5.4vw,26px)}
+  .hw-logo{height:clamp(20px,5vw,28px)}
   .info-grid{grid-template-columns:1fr}
 }
 @media(max-width:420px){

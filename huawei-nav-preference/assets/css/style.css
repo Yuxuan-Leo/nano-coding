@@ -39,7 +39,7 @@ h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(20px,2.5vw,
 .sec-head .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--gold),rgba(214,178,94,0))}
 .paper{background:var(--cream);color:#2b2620;border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 50px rgba(0,0,0,.28)}
 
-.lede{margin:0 0 18px;font-size:15.5px;line-height:1.8;color:#352e26}
+.lede{margin:0 0 18px;font-size:15.5px;line-height:1.8;color:#352e26;text-indent:2em}
 .info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px}
 .info{border:1px solid rgba(181,58,45,.16);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.45)}
 .info h3{margin:0 0 6px;font-family:var(--serif);font-size:15.5px;color:#8a3026;font-weight:700}

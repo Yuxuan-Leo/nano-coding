@@ -27,7 +27,7 @@ main{min-width:0;max-width:1060px;padding:0 clamp(20px,4vw,64px)}
 .hero{padding:clamp(48px,6vw,84px) 0 clamp(30px,4vw,46px)}
 .eyebrow{margin:0 0 18px;font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:600}
 .hero-title{display:flex;align-items:center;gap:clamp(10px,1.6vw,20px);margin:0 0 20px}
-h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(17px,2vw,30px);line-height:1.28;letter-spacing:.01em;color:#f7f1e5;white-space:nowrap}
+h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(20px,2.5vw,38px);line-height:1.28;letter-spacing:.01em;color:#f7f1e5;white-space:nowrap}
 .hw-logo{display:block;flex:none;height:clamp(22px,2.8vw,40px);width:auto}
 .sub{margin:0;color:var(--gold-soft);font-size:clamp(13.5px,1.5vw,16px)}
 .block{padding:0 0 clamp(44px,5vw,72px);scroll-margin-top:24px}

@@ -36,7 +36,8 @@ h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(20px,2.5vw,
 .fig-card{display:block;max-width:660px;margin:0 auto;padding:12px;border-radius:14px;background:rgba(18,19,23,.72);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s,transform .2s}
 .fig-card:hover{border-color:rgba(233,214,164,.45);background:rgba(30,32,37,.85);transform:translateY(-2px)}
 .fig-card img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
-.fig-cap{display:block;margin-top:10px;text-align:center;font-size:13px;color:var(--gold-soft)}
+.fig-img{display:block}
+.fig-cap{margin:10px 0 0;text-align:center;font-size:13px;color:var(--gold-soft)}
 .paper-link{margin:10px 0 0;font-size:clamp(12.5px,1.4vw,14.5px);word-break:break-word}
 .block{padding:0 0 clamp(44px,5vw,72px);scroll-margin-top:24px}
 .sec-head{display:flex;align-items:center;gap:14px;margin:0 0 18px}

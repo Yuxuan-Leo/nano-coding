@@ -1,106 +1,360 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nano-coding · 手搓小的基本原理</title>
 <meta name="description" content="nano-coding：不直接调用大框架，从零手搓小而完整的实现，把基本原理真正跑通、写出来、讲清楚。">
+<meta name="theme-color" content="#0b0d11">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1216'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='38' fill='%23d2a957'%3En%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.replace('no-js','js');</script>
 <style>
   :root{
-    --bg:#0f1216; --ink:#f2ede2; --muted:#a9a395; --gold:#d2a957; --cream:#f6f1e6;
-    --paper-ink:#1d232b; --paper-muted:#6d6558; --line:rgba(242,237,226,.16); --red:#b3362b;
+    --void:#0b0d11; --ink:#f2ede2; --bone:#ece8e1; --muted:#a9a395; --fog:#8a8477;
+    --gold:#d2a957; --gold-soft:#e6d3a3; --cream:#f6f1e6; --paper-ink:#1d232b; --paper-muted:#6d6558;
+    --line:rgba(242,237,226,.14); --line-2:rgba(242,237,226,.26); --red:#b3362b;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+    --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --pad:clamp(20px,4vw,56px);
   }
-  *{box-sizing:border-box}
-  body{
-    margin:0; background:radial-gradient(1100px 500px at 85% -10%,rgba(210,169,87,.13),transparent 60%),var(--bg);
-    color:var(--ink); font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
-    font-size:17px; line-height:1.75; -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit}
-  h1,h2,.serif{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif}
-  .top{display:flex; align-items:center; gap:16px; padding:16px clamp(20px,4vw,56px); border-bottom:1px solid var(--line)}
-  .brand{font-weight:700; font-size:19px; letter-spacing:.02em; text-decoration:none}
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--void)}
+  body{margin:0;background:var(--void);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--bone);color:var(--void)}
+  h1,h2,h3,h4,p,ul{margin:0;padding:0}
+  ul{list-style:none}
+  a{color:inherit;text-decoration:none}
+  button{cursor:pointer}
+  :focus-visible{outline:1px solid var(--gold);outline-offset:5px}
+
+  .skip{position:fixed;left:var(--pad);top:-120px;z-index:100;padding:10px 16px;background:var(--bone);color:var(--void);font-family:var(--mono);font-size:12px;letter-spacing:.2em;transition:top .3s}
+  .skip:focus{top:16px}
+
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+  .label{font-family:var(--mono);font-weight:400;font-size:11px;line-height:1.5;letter-spacing:.24em;text-transform:uppercase;color:var(--fog)}
+  .serif{font-family:var(--serif);font-weight:300;letter-spacing:.06em;line-height:1.25}
+
+  /* ---------- scroll reveal ---------- */
+  .js [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity 1.2s var(--ease),transform 1.5s var(--ease);transition-delay:var(--d,0ms)}
+  .js [data-reveal].is-in{opacity:1;transform:none}
+  .js [data-reveal="load"]{opacity:0;transform:translateY(18px);transition:opacity 1.4s var(--ease),transform 1.4s var(--ease);transition-delay:var(--d,0ms)}
+  .js.is-loaded [data-reveal="load"]{opacity:1;transform:none}
+
+  /* ---------- buttons ---------- */
+  .btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 32px;border:1px solid var(--line-2);font-family:var(--sans);font-size:13.5px;font-weight:400;letter-spacing:.28em;color:var(--bone);overflow:hidden;transition:border-color .6s var(--ease),color .6s var(--ease)}
+  .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bone);transform:scaleX(0);transform-origin:left center;transition:transform .7s var(--ease)}
+  .btn:hover{border-color:var(--bone);color:var(--void)}
+  .btn:hover::before{transform:scaleX(1)}
+  .btn--gold{background:var(--gold);border-color:var(--gold);color:#1a1408;font-weight:600}
+  .btn--gold::before{background:var(--bone)}
+  .btn--gold:hover{color:var(--void)}
+  .btn--text{height:auto;padding:8px 0;border:0;font-size:13.5px;font-weight:300;letter-spacing:.28em;color:var(--muted)}
+  .btn--text::before{display:none}
+  .btn--text:hover{color:var(--bone)}
+  .btn--text i{display:inline-block;width:26px;height:1px;background:currentColor;transition:transform .6s var(--ease)}
+  .btn--text:hover i{transform:scaleX(1.5);transform-origin:left center}
+
+  /* ---------- nav ---------- */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--pad);border-bottom:1px solid transparent;transition:background .6s var(--ease),border-color .6s var(--ease),padding .6s var(--ease)}
+  .nav.is-scrolled{background:rgba(11,13,17,.78);-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%);border-bottom-color:var(--line);padding-top:14px;padding-bottom:14px}
+  .brand{display:inline-flex;align-items:center;gap:12px;font-size:16px;font-weight:600;letter-spacing:.06em;white-space:nowrap}
   .brand span{color:var(--gold)}
-  .top .tag{margin-left:auto; color:var(--muted); font-size:12.5px; letter-spacing:.1em; text-transform:uppercase}
-  .wrap{max-width:1060px; margin:0 auto; padding:0 clamp(20px,4vw,40px)}
-  .hero{padding:clamp(44px,7vw,84px) 0 30px}
-  .eyebrow{color:var(--gold); letter-spacing:.18em; font-size:12.5px; text-transform:uppercase; margin:0 0 12px}
-  .hero h1{font-size:clamp(32px,5.4vw,56px); line-height:1.2; margin:0 0 14px}
-  .hero p{max-width:760px; color:#d9d2c4; font-size:clamp(16px,1.8vw,20px)}
-  .hero .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:22px}
-  .btn{
-    display:inline-block; text-decoration:none; padding:9px 16px; border-radius:999px; font-size:14.5px;
-    border:1px solid var(--line); color:var(--ink); background:rgba(255,255,255,.04);
+  .brand svg{width:22px;height:22px;flex:none}
+  .nav__links{display:flex;align-items:center;gap:38px}
+  .nav__links a{position:relative;font-size:13px;letter-spacing:.26em;color:var(--muted);transition:color .5s}
+  .nav__links a::after{content:"";position:absolute;left:0;right:.26em;bottom:-6px;height:1px;background:var(--bone);transform:scaleX(0);transform-origin:right center;transition:transform .6s var(--ease)}
+  .nav__links a:hover{color:var(--bone)}
+  .nav__links a:hover::after{transform:scaleX(1);transform-origin:left center}
+  .nav__cta{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:11px 18px;border:1px solid var(--line-2);transition:background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)}
+  .nav__cta:hover{background:var(--bone);color:var(--void);border-color:var(--bone)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#07080b}
+  .hero__canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .hero__veil{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,8,11,.55) 0%,rgba(7,8,11,.12) 34%,rgba(7,8,11,.28) 70%,rgba(7,8,11,.96) 100%)}
+  .hero__body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:1180px;margin:0 auto;padding:clamp(110px,14vh,170px) var(--pad) clamp(40px,7vh,72px)}
+  .hero__eyebrow{display:flex;align-items:center;gap:16px;margin-bottom:clamp(20px,3vh,34px)}
+  .hero__eyebrow::before{content:"";width:44px;height:1px;background:var(--gold);flex:none}
+  .hero__title{font-family:var(--serif);font-weight:300;font-size:clamp(40px,min(7.4vw,10vh),104px);line-height:1.22;letter-spacing:.06em;max-width:14em}
+  .hero__line{display:block;overflow:hidden;padding:.14em 0 .18em;margin:-.14em 0 -.18em}
+  .hero__line>span{display:block}
+  .ch{display:inline-block;transform:translateY(120%);transition:transform 1.5s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+  .is-loaded .ch{transform:none}
+  .hero__sub{margin-top:clamp(20px,3vh,34px);max-width:36em;font-size:clamp(15px,1.2vw,18.5px);line-height:2;color:rgba(236,232,225,.8)}
+  .hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;margin-top:clamp(26px,4vh,44px)}
+  .hero__principles{position:relative;z-index:2;border-top:1px solid var(--line);background:rgba(7,8,11,.5)}
+  .hero__principles .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding-top:0;padding-bottom:0}
+  .principle{padding:22px 0 24px 28px;border-left:1px solid var(--line)}
+  .principle:first-child{padding-left:0;border-left:0}
+  .principle .label{display:block;margin-bottom:8px;color:var(--gold)}
+  .principle b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(17px,1.6vw,21px);letter-spacing:.08em}
+  .principle p{margin-top:4px;font-size:13px;line-height:1.75;color:var(--muted)}
+
+  /* ---------- sections ---------- */
+  .sec{padding:clamp(80px,12vh,150px) 0 0}
+  .sec-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:24px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:clamp(36px,6vh,64px)}
+  .sec-head .label:nth-child(2){text-align:center;color:var(--fog)}
+  .sec-head .label:nth-child(3){text-align:right}
+  .sec-head b{font-weight:400;color:var(--gold)}
+  .sec-intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:end}
+  .sec-title{font-family:var(--serif);font-weight:300;font-size:clamp(28px,4.2vw,52px);line-height:1.32;letter-spacing:.04em}
+  .sec-lead{font-size:clamp(14.5px,1.15vw,17px);line-height:2.05;color:var(--muted)}
+  .sec-lead em{font-style:normal;color:var(--bone)}
+
+  /* ---------- project cards ---------- */
+  .cards{display:grid;gap:22px;margin-top:clamp(32px,5vh,54px)}
+  .p-card{position:relative;display:block;background:var(--cream);color:var(--paper-ink);border-radius:20px;padding:clamp(22px,3.2vw,38px);box-shadow:0 26px 70px rgba(0,0,0,.42);transition:transform .5s var(--ease),box-shadow .5s var(--ease);overflow:hidden}
+  .p-card:hover{transform:translateY(-4px);box-shadow:0 34px 90px rgba(0,0,0,.55)}
+  .p-card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);transform:scaleY(0);transform-origin:top;transition:transform .6s var(--ease)}
+  .p-card:hover::after{transform:scaleY(1)}
+  .p-card .k{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:700}
+  .p-card h3{font-family:var(--serif);font-size:clamp(21px,2.6vw,30px);line-height:1.4;margin:10px 0 10px;font-weight:600}
+  .p-card .sub{margin:0 0 16px;color:#534c40;font-size:15.5px;line-height:1.85;max-width:44em}
+  .p-card .go{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--red)}
+  .p-card .go i{display:inline-block;transition:transform .5s var(--ease)}
+  .p-card:hover .go i{transform:translateX(6px)}
+  .p-card .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .pill{font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(29,35,43,.07);color:#4f473a}
+
+  .pending{border:1px dashed var(--line-2);border-radius:20px;padding:clamp(22px,3vw,36px);color:var(--muted);font-size:15px;line-height:2;margin-top:clamp(10px,2vh,20px)}
+  .pending b{color:var(--bone);font-weight:400}
+
+  /* ---------- footer ---------- */
+  .foot{margin-top:clamp(70px,10vh,120px);border-top:1px solid var(--line);padding:24px 0 40px;color:var(--fog);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .foot a{color:var(--gold-soft)}
+  .foot a:hover{color:#fff4d2}
+
+  @media(max-width:860px){
+    .sec-intro{grid-template-columns:1fr;align-items:start}
+    .hero__principles .wrap{grid-template-columns:1fr}
+    .principle{padding:16px 0;border-left:0;border-top:1px solid var(--line)}
+    .principle:first-child{border-top:0;padding-top:0}
+    .hero__principles .wrap{padding-bottom:8px}
   }
-  .btn.gold{background:var(--gold); color:#1a1408; border-color:var(--gold); font-weight:600}
-  .btn:hover{transform:translateY(-1px)}
-  .section{padding:22px 0 10px}
-  .sec-head{display:flex; align-items:baseline; gap:12px; margin:0 0 16px}
-  .sec-head span{font-family:Georgia,serif; color:var(--gold); font-size:13px; letter-spacing:.14em}
-  .sec-head h2{font-size:clamp(21px,2.5vw,28px); margin:0}
-  .sec-head .rule{flex:1; height:1px; background:var(--line)}
-  .card{
-    display:block; text-decoration:none; background:var(--cream); color:var(--paper-ink); border-radius:20px;
-    padding:clamp(20px,3vw,32px); box-shadow:0 22px 60px rgba(0,0,0,.35); transition:transform .2s ease;
+  @media(max-width:640px){
+    .nav__links{display:none}
+    .sec-head{grid-template-columns:1fr;gap:6px}
+    .sec-head .label:nth-child(2),.sec-head .label:nth-child(3){text-align:left}
   }
-  .card:hover{transform:translateY(-3px)}
-  .k{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--red); font-weight:700}
-  .card h3{font-family:"Noto Serif SC","Songti SC",serif; font-size:clamp(21px,2.6vw,28px); line-height:1.35; margin:8px 0 10px}
-  .card .sub{color:#534c40; font-size:16px; margin:0 0 14px}
-  .card .go{display:inline-flex; align-items:center; gap:6px; font-size:14.5px; font-weight:600; color:var(--red)}
-  .card .meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
-  .pill{font-size:12px; padding:3px 9px; border-radius:999px; background:rgba(29,35,43,.07); color:#4f473a}
-  .pending{
-    border:1px dashed var(--line); border-radius:20px; padding:26px; color:var(--muted); font-size:15px;
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .js [data-reveal],.js [data-reveal="load"],.ch{opacity:1 !important;transform:none !important;transition:none !important}
+    .btn,.p-card,.nav{transition:none !important}
   }
-  .foot{margin-top:34px; border-top:1px solid var(--line); padding:20px 0 36px; color:var(--muted); font-size:13.5px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
-  .foot a{color:var(--gold)}
-  @media(max-width:640px){ .top .tag{display:none} }
 </style>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="./">nano-coding<span>.</span></a>
-  <span class="tag">手搓小的基本原理</span>
+<a class="skip" href="#main">跳到内容</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="./" aria-label="nano-coding 首页">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="3" r="2" fill="#d2a957"/></svg>
+    nano-coding<span>.</span>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="#projects">项目</a>
+    <a href="#rl">RL · PPO</a>
+    <a href="#more">更多</a>
+  </nav>
+  <a class="nav__cta" href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a>
 </header>
-<main class="wrap">
-  <section class="hero">
-    <p class="eyebrow">Build small · Understand deeply</p>
-    <h1>nano-coding</h1>
-    <p>不直接调用现成的大框架，从零手搓小而完整的实现：把数据、前向、损失/规则、更新与验证整条链路跑通，并把原理讲清楚。</p>
-    <div class="actions">
-      <a class="btn gold" href="#projects">查看项目</a>
-      <a class="btn" href="https://github.com/Yuxuan-Leo/nano-coding">GitHub 仓库</a>
-      <a class="btn" href="https://github.com/Yuxuan-Leo/nano-coding/blob/main/README.md">README</a>
+
+<main id="main">
+  <section class="hero" id="top">
+    <canvas class="hero__canvas" id="field" aria-hidden="true"></canvas>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__body wrap">
+      <p class="label hero__eyebrow" data-reveal="load" style="--d:80ms">Build small · Understand deeply</p>
+      <h1 class="hero__title" aria-label="手搓小的基本原理">
+        <span class="hero__line"><span data-split>手搓小的基本原理</span></span>
+      </h1>
+      <p class="hero__sub" data-reveal="load" style="--d:60ms">不直接调用现成的大框架，从零手搓小而完整的实现：把「数据 → 前向/目标 → 损失或规则 → 反向/更新 → 验证」整条链路跑通，并把原理讲清楚。</p>
+      <div class="hero__actions" data-reveal="load" style="--d:120ms">
+        <a class="btn btn--gold" href="#projects">查看项目</a>
+        <a class="btn btn--text" href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub 仓库 <i></i></a>
+        <a class="btn btn--text" href="https://github.com/Yuxuan-Leo/nano-coding/blob/main/README.md" target="_blank" rel="noopener">README <i></i></a>
+      </div>
+    </div>
+    <div class="hero__principles">
+      <div class="wrap">
+        <div class="principle" data-reveal style="--d:0ms"><span class="label">01</span><b>小而完整</b><p>每个主题只保留最小可运行版本，走完一条完整链路。</p></div>
+        <div class="principle" data-reveal style="--d:120ms"><span class="label">02</span><b>手搓优先</b><p>关键步骤自己写，而不是一行 import 黑盒。</p></div>
+        <div class="principle" data-reveal style="--d:240ms"><span class="label">03</span><b>一页看懂</b><p>每份实现配一段人话解释：为什么存在、不这样做会坏在哪。</p></div>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="projects">
-    <div class="sec-head"><span>01</span><h2>Capstone 项目</h2><span class="rule"></span></div>
-    <a class="card" href="huawei-nav-preference/">
-      <div class="k">CUHK-Shenzhen · Capstone</div>
-      <h3>华为汽车面向多具身智能体的个性化导航偏好建模研究</h3>
-      <p class="sub">港中深 Capstone 项目 —— 面向多具身智能体的个性化导航偏好建模。</p>
-      <span class="go">查看讲解网页 →</span>
-      <div class="meta">
-        <span class="pill">华为汽车</span>
-        <span class="pill">多具身智能体</span>
-        <span class="pill">个性化导航偏好</span>
-        <span class="pill">港中深 Capstone</span>
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="label">01 — 项目</span>
+        <span class="label">Projects</span>
+        <span class="label"><b>2</b> 个进行中</span>
       </div>
-    </a>
+      <div class="sec-intro">
+        <h2 class="sec-title" data-reveal>先跑通，<br>再谈原理。</h2>
+        <p class="sec-lead" data-reveal style="--d:140ms">这里放完整的项目与手搓系列：每个都有一份代码实现、一份 Readme 和一期<em>讲解网页</em>。代码能跑，每一步讲得清为什么。</p>
+      </div>
+
+      <div class="cards">
+        <a class="p-card" href="huawei-nav-preference/" data-reveal>
+          <span class="k">01 · CUHK-Shenzhen Capstone</span>
+          <h3>华为汽车面向多具身智能体的个性化导航偏好建模研究</h3>
+          <p class="sub">港中深 Capstone 项目 —— 面向多具身智能体的个性化导航偏好建模。</p>
+          <span class="go">查看讲解网页 <i>→</i></span>
+          <div class="meta">
+            <span class="pill">华为汽车</span>
+            <span class="pill">多具身智能体</span>
+            <span class="pill">个性化导航偏好</span>
+            <span class="pill">港中深 Capstone</span>
+          </div>
+        </a>
+
+        <a class="p-card" href="RL/PPO/" id="rl" data-reveal style="--d:140ms">
+          <span class="k">02 · RL · PPO</span>
+          <h3>PPO · 从零手搓</h3>
+          <p class="sub">Actor / Reference / Reward / Critic 四个模型，rollout 采样 → GAE 优势与回报 → clipped policy loss 与 value loss 更新。</p>
+          <span class="go">查看讲解网页 <i>→</i></span>
+          <div class="meta">
+            <span class="pill">PPO</span>
+            <span class="pill">RLHF</span>
+            <span class="pill">手搓</span>
+            <span class="pill">PyTorch</span>
+          </div>
+        </a>
+      </div>
+    </div>
   </section>
 
-  <section class="section" id="more">
-    <div class="sec-head"><span>02</span><h2>更多手搓系列</h2><span class="rule"></span></div>
-    <div class="pending">内容持续更新中：后续的手搓系列会陆续放进这个仓库，并在这里添加讲解网页入口。</div>
+  <section class="sec" id="more">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="label">02 — 更多</span>
+        <span class="label">More</span>
+        <span class="label">持续更新</span>
+      </div>
+      <div class="pending" data-reveal>更多手搓系列会陆续放进这个仓库，并在这里加上<strong>讲解网页</strong>入口。</div>
+    </div>
   </section>
 
-  <footer class="foot">
+  <footer class="foot wrap">
     <span>© 2026 nano-coding · 手搓小的基本原理</span>
-    <span><a href="https://github.com/Yuxuan-Leo/nano-coding">GitHub</a> · <a href="https://github.com/Yuxuan-Leo/nano-coding/blob/main/README.md">README</a></span>
+    <span><a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/Yuxuan-Leo/nano-coding/blob/main/README.md" target="_blank" rel="noopener">README</a></span>
   </footer>
 </main>
+
+<script>
+(function(){
+  var html = document.documentElement;
+
+  /* ---- split heading chars ---- */
+  document.querySelectorAll('[data-split]').forEach(function(el){
+    var text = el.textContent, out = '';
+    for (var i = 0; i < text.length; i++) {
+      out += '<span class="ch" style="--i:' + i + '">' + (text[i] === ' ' ? '&nbsp;' : text[i]) + '</span>';
+    }
+    el.innerHTML = out;
+  });
+
+  /* ---- nav scrolled state ---- */
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('is-scrolled', window.scrollY > 24); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---- load state ---- */
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ html.classList.add('is-loaded'); }); });
+
+  /* ---- scroll reveal ---- */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('[data-reveal]:not([data-reveal="load"])');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- hero particle field ---- */
+  var canvas = document.getElementById('field');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var nodes = [];
+  var running = true, rafId = 0;
+
+  function resize(){
+    var r = canvas.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width));
+    H = Math.max(1, Math.round(r.height));
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var count = Math.round(Math.min(90, Math.max(26, (W * H) / 24000)));
+    nodes = [];
+    for (var i = 0; i < count; i++) {
+      nodes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - .5) * .28,
+        vy: (Math.random() - .5) * .28,
+        r: Math.random() < .18 ? 2.1 : 1.2
+      });
+    }
+    draw(0);
+  }
+
+  function draw(t){
+    ctx.clearRect(0, 0, W, H);
+    var link = 132;
+    for (var i = 0; i < nodes.length; i++) {
+      var a = nodes[i];
+      for (var j = i + 1; j < nodes.length; j++) {
+        var b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < link) {
+          ctx.strokeStyle = 'rgba(210,169,87,' + (0.10 * (1 - d / link)).toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+    }
+    for (var k = 0; k < nodes.length; k++) {
+      var n = nodes[k];
+      ctx.fillStyle = n.r > 2 ? 'rgba(230,211,163,.8)' : 'rgba(236,232,225,.42)';
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function step(){
+    if (!running) return;
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < -20) n.x = W + 20; else if (n.x > W + 20) n.x = -20;
+      if (n.y < -20) n.y = H + 20; else if (n.y > H + 20) n.y = -20;
+    }
+    draw(performance.now());
+    rafId = requestAnimationFrame(step);
+  }
+
+  if (!reduce) {
+    resize();
+    window.addEventListener('resize', function(){ resize(); }, {passive:true});
+    document.addEventListener('visibilitychange', function(){
+      running = !document.hidden;
+      if (running) { rafId = requestAnimationFrame(step); } else { cancelAnimationFrame(rafId); }
+    });
+    rafId = requestAnimationFrame(step);
+  } else {
+    resize();
+  }
+})();
+</script>
 </body>
 </html>

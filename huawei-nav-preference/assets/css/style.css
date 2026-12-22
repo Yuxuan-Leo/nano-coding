@@ -32,6 +32,7 @@ main{min-width:0;max-width:1060px;padding:0 clamp(20px,4vw,64px)}
 h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(20px,2.5vw,38px);line-height:1.28;letter-spacing:.01em;color:#f7f1e5;white-space:nowrap}
 .hw-logo{display:block;height:clamp(34px,3.2vw,46px);width:auto}
 .sub{margin:0;color:var(--gold-soft);font-size:clamp(13.5px,1.5vw,16px)}
+.paper-link{margin:10px 0 0;font-size:clamp(12.5px,1.4vw,14.5px);word-break:break-word}
 .block{padding:0 0 clamp(44px,5vw,72px);scroll-margin-top:24px}
 .sec-head{display:flex;align-items:center;gap:14px;margin:0 0 18px}
 .sec-head h2{margin:0;font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);color:var(--gold-soft);font-weight:600;white-space:nowrap}

@@ -16,3 +16,12 @@
 ## 内容
 
 内容持续更新中，后续的手搓系列会陆续放进这个仓库。
+
+## 项目
+
+### 华为汽车面向多具身智能体的个性化导航偏好建模研究
+
+**港中深（CUHK-Shenzhen）Capstone 项目**
+
+- 讲解网页：<https://yuxuan-leo.github.io/nano-coding/huawei-nav-preference/>
+- 项目目录：[`huawei-nav-preference/`](huawei-nav-preference/)

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nano-coding · 手搓小的基本原理</title>
+<meta name="description" content="nano-coding：不直接调用大框架，从零手搓小而完整的实现，把基本原理真正跑通、写出来、讲清楚。">
+<style>
+  :root{
+    --bg:#0f1216; --ink:#f2ede2; --muted:#a9a395; --gold:#d2a957; --cream:#f6f1e6;
+    --paper-ink:#1d232b; --paper-muted:#6d6558; --line:rgba(242,237,226,.16); --red:#b3362b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:radial-gradient(1100px 500px at 85% -10%,rgba(210,169,87,.13),transparent 60%),var(--bg);
+    color:var(--ink); font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+    font-size:17px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  h1,h2,.serif{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif}
+  .top{display:flex; align-items:center; gap:16px; padding:16px clamp(20px,4vw,56px); border-bottom:1px solid var(--line)}
+  .brand{font-weight:700; font-size:19px; letter-spacing:.02em; text-decoration:none}
+  .brand span{color:var(--gold)}
+  .top .tag{margin-left:auto; color:var(--muted); font-size:12.5px; letter-spacing:.1em; text-transform:uppercase}
+  .wrap{max-width:1060px; margin:0 auto; padding:0 clamp(20px,4vw,40px)}
+  .hero{padding:clamp(44px,7vw,84px) 0 30px}
+  .eyebrow{color:var(--gold); letter-spacing:.18em; font-size:12.5px; text-transform:uppercase; margin:0 0 12px}
+  .hero h1{font-size:clamp(32px,5.4vw,56px); line-height:1.2; margin:0 0 14px}
+  .hero p{max-width:760px; color:#d9d2c4; font-size:clamp(16px,1.8vw,20px)}
+  .hero .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:22px}
+  .btn{
+    display:inline-block; text-decoration:none; padding:9px 16px; border-radius:999px; font-size:14.5px;
+    border:1px solid var(--line); color:var(--ink); background:rgba(255,255,255,.04);
+  }
+  .btn.gold{background:var(--gold); color:#1a1408; border-color:var(--gold); font-weight:600}
+  .btn:hover{transform:translateY(-1px)}
+  .section{padding:22px 0 10px}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin:0 0 16px}
+  .sec-head span{font-family:Georgia,serif; color:var(--gold); font-size:13px; letter-spacing:.14em}
+  .sec-head h2{font-size:clamp(21px,2.5vw,28px); margin:0}
+  .sec-head .rule{flex:1; height:1px; background:var(--line)}
+  .card{
+    display:block; text-decoration:none; background:var(--cream); color:var(--paper-ink); border-radius:20px;
+    padding:clamp(20px,3vw,32px); box-shadow:0 22px 60px rgba(0,0,0,.35); transition:transform .2s ease;
+  }
+  .card:hover{transform:translateY(-3px)}
+  .k{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--red); font-weight:700}
+  .card h3{font-family:"Noto Serif SC","Songti SC",serif; font-size:clamp(21px,2.6vw,28px); line-height:1.35; margin:8px 0 10px}
+  .card .sub{color:#534c40; font-size:16px; margin:0 0 14px}
+  .card .go{display:inline-flex; align-items:center; gap:6px; font-size:14.5px; font-weight:600; color:var(--red)}
+  .card .meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+  .pill{font-size:12px; padding:3px 9px; border-radius:999px; background:rgba(29,35,43,.07); color:#4f473a}
+  .pending{
+    border:1px dashed var(--line); border-radius:20px; padding:26px; color:var(--muted); font-size:15px;
+  }
+  .foot{margin-top:34px; border-top:1px solid var(--line); padding:20px 0 36px; color:var(--muted); font-size:13.5px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .foot a{color:var(--gold)}
+  @media(max-width:640px){ .top .tag{display:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./">nano-coding<span>.</span></a>
+  <span class="tag">手搓小的基本原理</span>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Build small · Understand deeply</p>
+    <h1>nano-coding</h1>
+    <p>不直接调用现成的大框架，从零手搓小而完整的实现：把数据、前向、损失/规则、更新与验证整条链路跑通，并把原理讲清楚。</p>
+    <div class="actions">
+      <a class="btn gold" href="#projects">查看项目</a>
+      <a class="btn" href="https://github.com/Yuxuan-Leo/nano-coding">GitHub 仓库</a>
+      <a class="btn" href="https://github.com/Yuxuan-Leo/nano-coding/blob/main/README.md">README</a>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="sec-head"><span>01</span><h2>Capstone 项目</h2><span class="rule"></span></div>
+    <a class="card" href="huawei-nav-preference/">
+      <div class="k">CUHK-Shenzhen · Capstone</div>
+      <h3>华为汽车面向多具身智能体的个性化导航偏好建模研究</h3>
+      <p class="sub">港中深 Capstone 项目 —— 面向多具身智能体的个性化导航偏好建模。</p>
+      <span class="go">查看讲解网页 →</span>
+      <div class="meta">
+        <span class="pill">华为汽车</span>
+        <span class="pill">多具身智能体</span>
+        <span class="pill">个性化导航偏好</span>
+        <span class="pill">港中深 Capstone</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="section" id="more">
+    <div class="sec-head"><span>02</span><h2>更多手搓系列</h2><span class="rule"></span></div>
+    <div class="pending">内容持续更新中：后续的手搓系列会陆续放进这个仓库，并在这里添加讲解网页入口。</div>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 nano-coding · 手搓小的基本原理</span>
+    <span><a href="https://github.com/Yuxuan-Leo/nano-coding">GitHub</a> · <a href="https://github.com/Yuxuan-Leo/nano-coding/blob/main/README.md">README</a></span>
+  </footer>
+</main>
+</body>
+</html>

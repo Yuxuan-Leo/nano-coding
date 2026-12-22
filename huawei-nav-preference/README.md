@@ -20,13 +20,15 @@
 
 ## 参考资料
 
-- [Connecting the Dots: Training-Free Visual Grounding via Agentic Reasoning](https://doi.org/10.1609/aaai.v40i9.37709)
+- [Connecting the Dots: Training-Free Visual Grounding via Agentic Reasoning](groundagent.html) · DOI：[10.1609/aaai.v40i9.37709](https://doi.org/10.1609/aaai.v40i9.37709)
+  - 3.1 GroundAgent 论文讲解：[groundagent.html](groundagent.html)
 
 ## 目录说明
 
 | 路径 | 说明 |
 |---|---|
 | `index.html` | 项目网页入口（项目概述 / 成员介绍 / 参考资料） |
+| `groundagent.html` | 3.1 GroundAgent 论文讲解页（摘要 / 关键信息 / 方法 / 实验结果 / 总结与思考） |
 | `assets/css/style.css` | 页面样式（深色底 + 米白卡片 + 金色章节标题，左侧可点击目录） |
 | `assets/js/site.js` | 左侧目录的当前章节高亮 |
 | `assets/team/` | 团队成员头像（4 张） |

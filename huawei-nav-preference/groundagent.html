@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 GroundAgent · 论文讲解</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e11'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d6b25e'%3E%26%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="side-head">
+      <a class="brand" href="../">nano-coding<span>.</span></a>
+      <p class="side-kicker">港中深 · Capstone 项目</p>
+    </div>
+    <nav class="toc" aria-label="页面目录">
+      <a class="on" href="#abstract"><span class="num">1.</span>摘要</a>
+      <a href="#highlights"><span class="num">2.</span>关键信息</a>
+      <a href="#method"><span class="num">3.</span>方法</a>
+      <a href="#results"><span class="num">4.</span>实验结果</a>
+      <a href="#summary"><span class="num">5.</span>总结与思考</a>
+    </nav>
+    <div class="side-foot">
+      <a href="index.html#references">← 返回 Capstone 页</a>
+      <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <p class="eyebrow">3. 参考资料 · 3.1 GroundAgent</p>
+      <h1>GroundAgent</h1>
+      <p class="sub">Connecting the Dots: Training-Free Visual Grounding via Agentic Reasoning · 论文讲解</p>
+    </header>
+
+    <section class="block" id="abstract">
+      <div class="sec-head"><h2>摘要</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="lede">视觉定位（Visual Grounding）是将文本查询与图像中的特定区域关联起来的任务，在视觉与语言融合中发挥着关键作用。现有方法通常依赖大量针对特定任务的标注和微调，这限制了它们在新场景或分布外场景中的有效泛化能力。</p>
+        <p class="lede">为解决这些局限，我们提出了 <strong>GroundingAgent</strong>，一种新颖的智能体式视觉定位框架，无需任何针对特定任务的微调即可运行。GroundingAgent 采用一种结构化的迭代推理机制，将预训练的开放词汇目标检测器、多模态大语言模型（MLLM）和大语言模型（LLM）相结合，通过联合的语义与空间分析，逐步细化候选区域。</p>
+        <p class="lede">值得注意的是，在完全不进行微调的情况下，GroundingAgent 在广泛使用的基准数据集 <strong>RefCOCO、RefCOCO+ 和 RefCOCOg</strong> 上，取得了 <strong>65.1% 的平均零样本定位准确率</strong>。</p>
+        <p class="lede">此外，通过将 MLLM 生成的图像描述替换为原始查询文本，仅候选选择阶段的准确率就能达到约 <strong>90%</strong>，接近监督学习方法的性能，这凸显了 LLM 推理能力的关键作用。GroundingAgent 还具有较强的可解释性，能够透明地展示每一个推理步骤，从而使人清晰地理解决策过程。</p>
+      </div>
+    </section>
+
+    <section class="block" id="highlights">
+      <div class="sec-head"><h2>关键信息</h2><span class="rule"></span></div>
+      <div class="paper">
+        <div class="info-grid">
+          <article class="info">
+            <h3>任务</h3>
+            <p>视觉定位（Visual Grounding）：将文本查询与图像中的特定区域关联起来。</p>
+          </article>
+          <article class="info">
+            <h3>方法</h3>
+            <p>GroundingAgent：智能体式视觉定位框架，无需针对特定任务的微调；结合开放词汇目标检测器、MLLM 与 LLM，通过结构化迭代推理逐步细化候选区域。</p>
+          </article>
+          <article class="info">
+            <h3>结果</h3>
+            <p>在 RefCOCO、RefCOCO+、RefCOCOg 上取得 <strong>65.1%</strong> 平均零样本定位准确率；将 MLLM 生成的图像描述替换为原始查询文本后，候选选择阶段准确率约 <strong>90%</strong>。</p>
+          </article>
+          <article class="info">
+            <h3>可解释性</h3>
+            <p>透明展示每一个推理步骤，可清晰理解其决策过程。</p>
+          </article>
+        </div>
+        <p class="meta">论文：Connecting the Dots: Training-Free Visual Grounding via Agentic Reasoning · DOI：<a href="https://doi.org/10.1609/aaai.v40i9.37709" target="_blank" rel="noopener">10.1609/aaai.v40i9.37709</a></p>
+      </div>
+    </section>
+
+    <section class="block" id="method">
+      <div class="sec-head"><h2>方法</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="todo">待补充：GroundingAgent 的整体流程与迭代推理机制（开放词汇检测器 → MLLM → LLM 的分工与交互）。</p>
+      </div>
+    </section>
+
+    <section class="block" id="results">
+      <div class="sec-head"><h2>实验结果</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="todo">待补充：RefCOCO / RefCOCO+ / RefCOCOg 上的对比实验与消融实验。</p>
+      </div>
+    </section>
+
+    <section class="block" id="summary">
+      <div class="sec-head"><h2>总结与思考</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="todo">待补充：论文结论、对我们项目的启发。</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>港中深（香港中文大学（深圳））Capstone 项目 · GroundAgent 论文讲解</span>
+      <span><a href="index.html#references">← 返回参考资料</a> · <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a></span>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

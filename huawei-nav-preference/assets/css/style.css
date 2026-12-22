@@ -42,6 +42,8 @@ h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(20px,2.5vw,
 .info h3{margin:0 0 6px;font-family:var(--serif);font-size:15.5px;color:#8a3026;font-weight:700}
 .info p{margin:0;font-size:13.5px;line-height:1.72;color:#4a4135}
 .meta{margin:12px 0 12px;font-size:12.5px;line-height:1.7;color:#6f6657}
+.lede:last-child,.meta:last-child{margin-bottom:0}
+.todo{margin:0;padding:14px 16px;border:1.5px dashed rgba(181,58,45,.28);border-radius:12px;color:#8a7f6c;font-size:13.5px;line-height:1.7;background:rgba(255,255,255,.35)}
 .doc-links{display:flex;flex-wrap:wrap;gap:10px 30px;margin:2px 0 0;font-size:15.5px}
 .doc-links a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:4px}
 .doc-links a:hover{color:#fff4d2}

@@ -1,27 +1,14 @@
 # nano-coding · 手搓小的基本原理
 
-不直接调用现成的大框架，**从零手搓小而完整的实现**，把模型与算法背后的基本原理真正跑通、写出来、讲清楚。
-
-## 这个仓库想做什么
-
-- **小而完整**：每个主题只保留最小可运行版本，走完「数据 → 前向/目标 → 损失或规则 → 反向/更新 → 验证」整条链路。
-- **手搓优先**：关键步骤自己写，而不是一行 `import` 黑盒；写不动的地方再对照框架源码。
-- **一页看懂**：每份实现配一段人话解释，说明这一步为什么存在、不这样做会坏在哪。
-- **先懂原理，再看工程**：不堆脚手架，不追求性能优化；目标是理解，而不是复刻生产实现。
-
-## 适合谁
-
-想真正理解原理、但不想一上来就读巨型框架源码的同学：先在这里把最小版本手搓一遍，再去读论文、读源码、做项目。
+**不直接调用大框架，从零手搓小而完整的实现**：把「数据 → 前向/目标 → 损失或规则 → 反向/更新 → 验证」整条链路跑通，并讲清楚每一步为什么存在。
 
 ## 内容
 
-内容持续更新中，后续的手搓系列会陆续放进这个仓库。
+- **Capstone**：华为汽车面向多具身智能体的个性化导航偏好建模研究（港中深 CUHK-Shenzhen）
+  - 讲解网页：<https://yuxuan-leo.github.io/nano-coding/huawei-nav-preference/>
+  - 目录：[`huawei-nav-preference/`](huawei-nav-preference/)
+- **RL · PPO**：从零手搓 LLM 的 PPO
+  - 讲解网页：<https://yuxuan-leo.github.io/nano-coding/RL/PPO/>
+  - 目录：[`RL/PPO/`](RL/PPO/)
 
-## 项目
-
-### 华为汽车面向多具身智能体的个性化导航偏好建模研究
-
-**港中深（CUHK-Shenzhen）Capstone 项目**
-
-- 讲解网页：<https://yuxuan-leo.github.io/nano-coding/huawei-nav-preference/>
-- 项目目录：[`huawei-nav-preference/`](huawei-nav-preference/)
+更多手搓系列陆续更新。

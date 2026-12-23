@@ -23,7 +23,9 @@
       <a href="#framework"><span class="num">3.</span>Harness VLA 框架</a>
       <a href="#experiments"><span class="num">4.</span>实验</a>
       <a href="#flash"><span class="num">5.</span>Flash Mode 与真实世界部署</a>
-      <a href="#appendix"><span class="num">6.</span>附录</a>
+      <a href="#related"><span class="num">6.</span>相关工作</a>
+      <a href="#conclusion"><span class="num">7.</span>结论与局限</a>
+      <a href="#appendix"><span class="num">8.</span>附录</a>
     </nav>
     <div class="side-foot">
       <a href="index.html#references">← 返回 Capstone 页</a>
@@ -298,6 +300,32 @@
           </figure>
         </div>
         <p class="lede">定性演示中，冻结 VLA 基线执行学习过的“抓取—交接—放入篮中”流程；在线 Harness VLA 则展示了将碗改放到箱中、按指定顺序转移盘子、根据可见脏污标记分类，以及抓取失误后的恢复。Flash 演示进一步完成了将钢珠倒入接碗、用海绵擦拭手持盘子并收纳物体，这些流程均由任务卡直接驱动，无需在线规划。</p>
+      </div>
+    </section>
+
+    <section class="block" id="related">
+      <div class="sec-head"><h2>相关工作</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="lede">Harness VLA 位于三类研究的交叉点：端到端机器人基础策略、多模态 LLM 智能体，以及程序化机器人控制。三者的核心区别在于学习策略与显式控制如何分工。本文不微调更强的 VLA，也不扩充基元库，而是利用记忆引导的智能体，将冻结 VLA 转化为可控的富接触基元，并与固定的解析控制器组合。</p>
+
+        <h3>VLA 模型</h3>
+        <p class="lede">VLA 通过在预训练视觉语言骨干上增加动作头，将自然语言指令和视觉观测直接映射为低层机器人动作。RT-1、Octo、RT-2 及 Open X-Embodiment 奠定了跨本体示范联合训练的路线；OpenVLA 推动其开源化，<i>π</i><sub>0</sub>、<i>π</i><sub>0.5</sub> 借助异构数据和分布外语言进一步提升性能，GR00T、Gemini Robotics 则扩展至人形及通用机器人。相关研究还包括 3D 感知 VLA、VLM 模仿学习和 CLIP 条件控制器。这些模型擅长不规则抓取、夹具操作等富接触视觉运动控制，但在指令遵循、长程任务组合和分布外场景中容易失效。因此，本文仅让 VLA 执行规划器选定的接触操作，将语言理解、目标定位、搬运、姿态调整、导航和释放交由高层控制器负责。</p>
+
+        <h3>LLM 驱动的多模态智能体</h3>
+        <p class="lede">前沿多模态模型在稠密感知、空间推理和长程工具使用方面快速进步。GPT-5.2、Gemini 3、Qwen3-VL、Claude 4 和 Llama 4 的物理场景接地能力明显强于上一代模型，Molmo 等开放权重模型则降低了使用门槛。空间推理基准和工具增强智能体也表明，闭环接口能够支持连续的多跳感知与决策。因此，本文不让 VLM 端到端直接驱动机器人，而是将其置于智能体 Harness 中：由它发出结构化基元调用、观察执行反馈并持续迭代，仅在规划器选定的富接触阶段直接预测动作。</p>
+
+        <h3>程序化与工具使用型机器人智能体</h3>
+        <p class="lede">Code as Policies、ProgPrompt 等方法将机器人控制转化为程序合成：模型编写程序来协调感知和运动 API，在利用 LLM 组合泛化能力的同时，保持底层控制的确定性。后续研究进一步扩展到多模态程序合成、3D 价值图、VLM 监督装配和长程智能体框架。Harness VLA 同样通过显式接口执行模型推理，但不生成代码或新的控制程序，而是在闭环 Harness 中输出 JSON 基元调用；每次执行后，再根据当前 RGB-D 观测和记忆重新绑定下一步参数。</p>
+        <p class="lede">ASPIRE 通过细粒度执行轨迹诊断失败、生成并验证修复方案，持续扩充可复用技能库；本文则刻意固定基元词表，研究如何通过记忆引导的组合扩展冻结 VLA，二者方向互补。SWE-agent、OpenHands 等软件工程智能体提供了结构化接口、持久状态、执行反馈和记忆等 Harness 原则，本文借鉴这些原则，但不要求动作必须表示为代码。</p>
+        <p class="lede">现有工作仍存在两个缺口：一是成功轨迹很少被整理为可跨空间布局复用的参数化记忆；二是失败经验很少被提炼为全局记忆，导致空抓、假成功和不稳定过渡反复发生。Voyager 虽证明了持久记忆在数字沙盒中的价值，但尚未将其与具备物理接触操作能力的 VLA 基元结合。本文因此同时引入任务特定记忆和全局记忆：前者保存成功基元序列，后者保存成功规则与失败模型，冻结 VLA 则通过统一接口担任接触操作专家。</p>
+      </div>
+    </section>
+
+    <section class="block" id="conclusion">
+      <div class="sec-head"><h2>结论与局限</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="lede">Harness VLA 是一种非对称分层框架：冻结 VLA 通过单一的富接触基元接口嵌入 LLM 智能体，搬运、姿态调整、导航和释放则由规划器负责。其意义在于，可靠操作不仅来自训练更强的策略，也可以来自围绕冻结策略建立的可审计执行循环、固定基元契约、记忆、反馈和任务级验证。标准及强扰动基准实验表明，该框架具有领先的鲁棒性。将语义与空间绑定从 VLA 中剥离，使其专注于富接触视觉运动控制，可以避免单体端到端部署中常见的灾难性失败。</p>
+        <p class="lede">本文仍存在以下局限。首先，高层规划器与低层 VLA 之间仍为开环反馈。其次，系统尚未利用环境奖励和人类偏好进行联合微调，未来需要研究 GRPO 等样本高效强化学习方法。最后，细粒度图像描述能力的缺乏，限制了系统在高度杂乱、长程任务中的结构推理。未来可将固定基元组合策略与 ASPIRE 等自动技能发现系统结合：当反复出现的基元组合暴露出缺失的抽象时，由智能体提出、验证并接纳新的可复用技能，同时保留可审计的基元接口和 VLA 的接触专业化分工。</p>
       </div>
     </section>
 

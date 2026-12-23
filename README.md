@@ -14,3 +14,7 @@
   - 目录：[`RL/PPO/`](RL/PPO/)
 
 更多手搓系列陆续更新。
+
+## 偏好
+
+- 论文图英译中偏好：[`docs/figure-zh-preferences.md`](docs/figure-zh-preferences.md)

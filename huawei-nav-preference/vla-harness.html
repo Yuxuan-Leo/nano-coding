@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>通过记忆引导智能体将冻结的 VLA 引导为可靠的操作原语 · 3.2 VLA-Harness</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e11'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d6b25e'%3E%26%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=20261223a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261223b">
 <style>.hero h1{white-space:normal; font-size:clamp(20px,2.2vw,34px); line-height:1.35} .hku-logo{height:clamp(28px,2.6vw,38px); width:auto} .logo-day{display:none} html[data-theme="day"] .logo-day{display:block} html[data-theme="day"] .logo-dark{display:none}</style>
 <script src="assets/js/site.js" defer></script>
 </head>
@@ -21,7 +21,8 @@
       <a class="on" href="#abstract"><span class="num">1.</span>摘要</a>
       <a href="#intro"><span class="num">2.</span>引言</a>
       <a href="#framework"><span class="num">3.</span>Harness VLA 框架</a>
-      <a href="#appendix"><span class="num">4.</span>附录</a>
+      <a href="#experiments"><span class="num">4.</span>实验</a>
+      <a href="#appendix"><span class="num">5.</span>附录</a>
     </nav>
     <div class="side-foot">
       <a href="index.html#references">← 返回 Capstone 页</a>
@@ -162,6 +163,99 @@
         <p class="lede"><code>vla_act</code> 专门负责需要与物体接触的那一小段操作。在不同基准中，它可以完成抓取、受限空间中的放置、按钮按压、抽屉或柜门操作、插入，以及其他与机器人本体有关的接触行为。调用时，规划器会提供任务提示和提前停止条件 τ。冻结的 VLA <i>f</i><sub>θ</sub> 随后持续生成动作块，直到满足停止条件，或者达到动作块数量上限。这样一来，VLA 只需要做自己最擅长的<strong>局部接触操作</strong>。理解任务目标、重新绑定变化后的目标、导航、失败后的位置调整，以及整个任务的步骤安排，仍由规划器负责。</p>
       </div>
 
+    </section>
+
+    <section class="block" id="experiments">
+      <div class="sec-head"><h2>实验</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="lede">本章围绕少样本（few-shot）与零样本（zero-shot）两种部署设定开展实验，并分析性能提升的作用机制。少样本设定下，智能体先在单个参考种子上探索并生成任务特定记忆（Task Specific Memory），再在新种子或扰动场景中动态重绑定执行；零样本设定下，智能体不检索目标任务的记忆，直接测试在线规划与固定原语接口的迁移能力。此外，附录还补充了以 GPT-6 Astra 为规划器的实验结果。</p>
+
+        <h3>实验设置</h3>
+        <p class="lede">评测涵盖四类基准：桌面操作基准 LIBERO 与 LIBERO-Pro、家庭厨房基准 RoboCasa365，以及双臂迁移基准 RoboTwin C2R。在所有评测中，规划器均使用同一套固定原语库 <span class="math"><i>𝒫</i></span>，部署阶段不得新增原语。各基准通过统一的 <code>vla_act</code> 接口接入各自冻结的 VLA 策略：LIBERO 与 LIBERO-Pro 采用 <i>π</i><sub>RLinf</sub>（<code>pi05_libero130_fullshot</code> <i>π</i><sub>0.5</sub>-SFT 检查点），RoboCasa365 采用冻结的 RLDX-1，RoboTwin C2R 采用经后训练并冻结的 LingBot-VLA。文中 Harness VLA (Codex) 与 Harness VLA (CC) 分别对应以 Codex 和 Claude Code 为规划器的同一套框架；<i>π</i><sub>RLinf</sub>、RLDX-1 与 LingBot-VLA 的直接评测结果则作为对应的冻结 VLA 基线。</p>
+
+        <h3>基准测试整体表现</h3>
+        <h4>一、带任务特定记忆的少样本评测</h4>
+        <p class="lede">标准 LIBERO：Harness VLA (CC) 总体成功率为 96.0%（384/400），其中 Object 达 100.0%，LIBERO-10 达 93.0%。对比直接运行同一冻结策略 <i>π</i><sub>RLinf</sub> 的 95.3%，本框架在保持同等分布内性能的同时，将其封装为了可控的原语接口。</p>
+        <div class="tbl-wrap">
+          <p class="tbl-cap"><strong>表 2：标准 LIBERO 成功率（%）</strong>，每套件 100 次试验（10 任务 × 10 种子）</p>
+          <table class="tbl-num">
+            <thead><tr><th>方法</th><th>Spatial</th><th>Object</th><th>Goal</th><th>LIBERO-10</th><th>总体</th></tr></thead>
+            <tbody>
+              <tr><td>OpenVLA</td><td>84.7</td><td>88.4</td><td>79.2</td><td>53.7</td><td>76.5</td></tr>
+              <tr><td>NORA</td><td>85.6</td><td>89.4</td><td>80.0</td><td>63.0</td><td>79.5</td></tr>
+              <tr><td><i>π</i><sub>0</sub></td><td>96.8</td><td>98.8</td><td>95.8</td><td>85.2</td><td>94.2</td></tr>
+              <tr><td><i>π</i><sub>RLinf</sub></td><td><strong>99.0</strong></td><td>96.0</td><td>97.0</td><td>89.0</td><td>95.3</td></tr>
+              <tr><td>AtomVLA</td><td>96.4</td><td>99.6</td><td><strong>97.6</strong></td><td><strong>94.4</strong></td><td><strong>97.0</strong></td></tr>
+              <tr><td>Harness VLA (CC)</td><td>97.0</td><td><strong>100.0</strong></td><td>94.0</td><td>93.0</td><td>96.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lede">LIBERO-Pro：在指令重定向（T）与物体位置互换（S）扰动下，现有端到端 VLA 急剧退化（OpenVLA、NORA 均为 0.0%，<i>π</i><sub>0</sub> 为 0.3%，<i>π</i><sub>0.5</sub> 为 11.0%），此前最佳基线 RATS 在其评测子集上为 43.8%，直接运行 <i>π</i><sub>RLinf</sub> 为 50.0%。Harness VLA 在 Codex 与 CC 下分别达到 72.1% 与 82.4%，总体较 RATS 提升 38.6 个百分点。这表明框架学到了明确分工：规划器负责目标重绑定与解析式重排，仅将局部富接触阶段交给 VLA。</p>
+        <div class="tbl-wrap">
+          <p class="tbl-cap"><strong>表 3：LIBERO-Pro 扰动评测成功率（%）</strong>，T 为指令重定向，S 为位置互换，每格 100 次试验；“/”表示未报告</p>
+          <table class="tbl-num">
+            <thead><tr><th>方法</th><th>Spat-T</th><th>Spat-S</th><th>Obj-T</th><th>Obj-S</th><th>Goal-T</th><th>Goal-S</th><th>L10-T</th><th>L10-S</th><th>总体</th></tr></thead>
+            <tbody>
+              <tr><td>OpenVLA</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><td><i>π</i><sub>0</sub></td><td>0.0</td><td>0.0</td><td>0.0</td><td>2.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.3</td></tr>
+              <tr><td><i>π</i><sub>0.5</sub></td><td>1.0</td><td>20.0</td><td>1.0</td><td>17.0</td><td>2.0</td><td>38.0</td><td>1.0</td><td>8.0</td><td>11.0</td></tr>
+              <tr><td>MolmoAct</td><td>0.0</td><td>0.0</td><td>0.0</td><td>6.0</td><td>0.0</td><td>0.0</td><td>6.0</td><td>0.0</td><td>1.5</td></tr>
+              <tr><td>NORA</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><td>X-VLA</td><td>0.0</td><td>0.0</td><td>8.0</td><td>2.0</td><td>9.0</td><td>1.0</td><td>10.0</td><td>0.0</td><td>3.8</td></tr>
+              <tr><td>AtomVLA</td><td>1.0</td><td>16.0</td><td>0.0</td><td>10.0</td><td>11.0</td><td>2.0</td><td>9.0</td><td>1.0</td><td>6.3</td></tr>
+              <tr><td>Cap-X</td><td>14.0</td><td>12.0</td><td>18.0</td><td>22.0</td><td>17.0</td><td>26.0</td><td>/</td><td>/</td><td>18.2</td></tr>
+              <tr><td>RATS</td><td>31.0</td><td>29.0</td><td>63.0</td><td>61.0</td><td>36.0</td><td>43.0</td><td>/</td><td>/</td><td>43.8</td></tr>
+              <tr><td><i>π</i><sub>RLinf</sub></td><td>42.0</td><td>59.0</td><td>71.0</td><td>78.0</td><td>45.0</td><td>42.0</td><td>49.0</td><td>14.0</td><td>50.0</td></tr>
+              <tr><td>Harness VLA (Codex)</td><td>81.0</td><td>69.0</td><td><strong>94.0</strong></td><td><strong>91.0</strong></td><td>75.0</td><td>66.0</td><td>52.0</td><td>49.0</td><td>72.1</td></tr>
+              <tr><td>Harness VLA (CC)</td><td><strong>94.0</strong></td><td><strong>80.0</strong></td><td>88.0</td><td>90.0</td><td><strong>87.0</strong></td><td><strong>87.0</strong></td><td><strong>71.0</strong></td><td><strong>62.0</strong></td><td><strong>82.4</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lede">RoboCasa365：在包含移动底盘调度与长程复合操作的厨房任务中，直接基线 RLDX-1 总体成功率为 30.0%（WorldDreamer 为 35.3%）。Harness VLA 在 Codex 下达 57.1%（CC 为 48.6%），较 RLDX-1 提升 27.1 个百分点，主要增益来自复合任务，印证了“规划器负责导航与恢复、VLA 负责局部接触”的拆解思路。</p>
+        <div class="tbl-wrap">
+          <p class="tbl-cap"><strong>表 4：RoboCasa365 成功率（%）</strong>，Harness VLA 使用 1 个参考种子探索，并在每任务 5 个保留种子上评测（共 250 次试验）</p>
+          <table class="tbl-num">
+            <thead><tr><th>方法</th><th>Atomic-Seen</th><th>Composite-Seen</th><th>Composite-Unseen</th><th>总体</th></tr></thead>
+            <tbody>
+              <tr><td>RLDX-1</td><td>60.0</td><td>21.3</td><td>5.0</td><td>30.0</td></tr>
+              <tr><td>WorldDreamer</td><td>66.3</td><td>26.7</td><td>9.0</td><td>35.3</td></tr>
+              <tr><td><i>π</i><sub>0.5</sub></td><td>39.6</td><td>7.1</td><td>1.2</td><td>16.9</td></tr>
+              <tr><td><i>π</i><sub>0</sub></td><td>34.6</td><td>6.1</td><td>1.1</td><td>14.8</td></tr>
+              <tr><td>Harness VLA (Codex)</td><td><strong>92.2</strong></td><td><strong>61.3</strong></td><td>13.8</td><td><strong>57.2</strong></td></tr>
+              <tr><td>Harness VLA (CC)</td><td>80.0</td><td>47.5</td><td><strong>15.0</strong></td><td>48.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>二、无目标记忆的零样本评测</h4>
+        <p class="lede">LIBERO-Pro Goal：在不检索目标任务记忆与全局记忆的零样本设定下，Harness VLA (CC) 在位置互换（Pos-S）和指令重定向（Task-T）上分别取得 31.0% 和 79.0%，均高于 Cap-X（25.6% 与 16.8%）。对比表 3 中两项均为 87.0% 的少样本结果可见：缺失记忆时，规划器仍保留了大部分语义重绑定能力（Task-T 仅降 8 个百分点），但位置互换表现大幅下滑（Pos-S 降 56 个百分点），说明空间扰动高度依赖探索阶段沉淀的原语编排结构。</p>
+        <div class="tbl-wrap">
+          <p class="tbl-cap"><strong>表 5：LIBERO-Pro Goal 零样本逐任务成功率（%）</strong>，不检索任务特定记忆，每任务 10 个种子</p>
+          <table class="tbl-num">
+            <thead><tr><th>扰动类型</th><th>方法</th><th>T0</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>T8</th><th>T9</th><th>平均</th></tr></thead>
+            <tbody>
+              <tr><td rowspan="2">位置互换 (S)</td><td>Cap-X</td><td>0.0</td><td>4.0</td><td>0.0</td><td><strong>36.0</strong></td><td>22.0</td><td><strong>60.0</strong></td><td>4.0</td><td>2.0</td><td>62.0</td><td><strong>66.0</strong></td><td>25.6</td></tr>
+              <tr><td>Harness VLA (CC)</td><td>0.0</td><td><strong>10.0</strong></td><td>0.0</td><td>20.0</td><td><strong>90.0</strong></td><td>0.0</td><td><strong>10.0</strong></td><td><strong>80.0</strong></td><td><strong>100.0</strong></td><td>0.0</td><td><strong>31.0</strong></td></tr>
+              <tr><td rowspan="2">指令重定向 (T)</td><td>Cap-X</td><td>0.0</td><td>0.0</td><td>10.0</td><td>38.0</td><td>12.0</td><td>4.0</td><td>34.0</td><td>12.0</td><td>40.0</td><td>18.0</td><td>16.8</td></tr>
+              <tr><td>Harness VLA (CC)</td><td><strong>10.0</strong></td><td><strong>100.0</strong></td><td><strong>90.0</strong></td><td><strong>100.0</strong></td><td><strong>20.0</strong></td><td><strong>80.0</strong></td><td><strong>90.0</strong></td><td><strong>100.0</strong></td><td><strong>100.0</strong></td><td><strong>100.0</strong></td><td><strong>79.0</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lede">RoboTwin C2R：该基准评估“干净环境到随机化环境”的零样本迁移，即直接复用干净环境提取的任务记忆轨迹，不在随机化环境中重新探索或微调。直接运行冻结 LingBot-VLA 的成功率为 50.4%，接入 Harness VLA 后，Codex 与 CC 分别提升至 58.0% 与 58.4%。</p>
+        <div class="tbl-wrap">
+          <p class="tbl-cap"><strong>表 6：RoboTwin C2R 成功率（%）</strong>，50 个任务 × 每任务 5 个随机化种子</p>
+          <table class="tbl-num">
+            <thead><tr><th>基准</th><th>GR00T-N1.7</th><th><i>π</i><sub>0.5</sub></th><th>StarVLA</th><th>LingBot-VLA</th><th>Harness VLA (Codex)</th><th>Harness VLA (CC)</th></tr></thead>
+            <tbody>
+              <tr><td>RoboTwin C2R</td><td>20.7</td><td>47.9</td><td>10.6</td><td>50.4</td><td>58.0</td><td><strong>58.4</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>实验分析</h3>
+        <p class="lede">本节以 Harness VLA (CC) 为代表分析机理（Codex 与 CC 共享相同的框架、记忆、原语及冻结 VLA 接口，仅规划器骨干不同）。<strong>发现一，规划器层面的语义重绑定恢复了任务条件控制能力。</strong>在不修改 VLA 权重的前提下，框架与端到端基线拉开了显著差距。<i>π</i><sub>RLinf</sub> 虽能完成标准任务，但在视觉相似而指令改变（Object-Pro），或物体布局互换（Goal-Pro）时，仍会机械重复训练期行为。Harness VLA 将语义与场景推理上移至规划器 <i>Π</i>：先解析指令并结合实时 RGB-D 锁定目标，再通过解析原语调整姿态，仅由 VLA 在指定绑定下执行局部接触，从而恢复了指令跟随能力。</p>
+        <p class="lede"><strong>发现二，规划器分阶段调用提升了冻结策略的可靠性。</strong>一方面，重排（staging）恢复了 VLA 兼容的局部状态：面对语义或布局扰动时，规划器通过解析原语调整机器人位姿，将目标重新带回 VLA 熟悉的局部观测区，本质上是学习“应在何处启动 VLA”，而非强迫策略独自吸收全局分布偏移。另一方面，重试机制将接触失败局部化：规划器观察到空抓或未完成状态后，可重整位姿并再次调用 <code>vla_act</code>，避免单次失误拖垮整条轨迹。限制最大 VLA 调用次数的实验表明，少量有针对性的调用即可超越冻结基线，增加可重试次数则能继续提升复杂任务的成功率。</p>
+        <p class="lede"><strong>发现三，解析原语将非接触执行与富接触控制彻底解耦。</strong>解析原语并不替代 VLA 做接触控制，而是接管自由空间移动、预备定位、朝向调整与释放动作，使 <code>vla_act</code> 专用于抓取、受限放置、开关操作和双臂交互等需要视觉-运动策略的阶段。终态归因统计显示，LIBERO-Pro 任务在建立稳定接触后大多由解析原语收尾，可接管空间大、增益最显著；而 RoboCasa365 与 RoboTwin C2R 的完成判定往往直接取决于末端接触动作，故更多在 VLA 阶段结束，这解释了其相对增益较小的原因。</p>
+      </div>
     </section>
 
         <section class="block" id="appendix">

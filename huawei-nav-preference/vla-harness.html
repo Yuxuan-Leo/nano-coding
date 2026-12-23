@@ -66,6 +66,7 @@
       <div class="anim-row">
         <figure class="anim-card">
           <iframe src="assets/animations/harness_vla_realistic_animation.html" title="Harness VLA 组合执行动图" loading="lazy" scrolling="no"></iframe>
+          <p class="anim-note"><strong>为什么有效：</strong>两种方案中 VLA 参数完全相同，区别只在调用方式。规划器负责语义理解与任务安排，运动控制程序负责精确的移动与姿态调整，VLA 只做抓取、放置等局部接触。规划器借助任务记忆（成功步骤）与全局记忆（成功规则、失败模式）决定何时调用 VLA，失败时调整位姿后局部重试，从而避开 VLA 不擅长的长时域与分布外任务、减少误差累积，显著提高成功率。</p>
           <figcaption>Harness VLA 组合执行：程序预设动作 + VLA 接触操作</figcaption>
         </figure>
         <figure class="anim-card">

@@ -22,7 +22,8 @@
       <a href="#intro"><span class="num">2.</span>引言</a>
       <a href="#framework"><span class="num">3.</span>Harness VLA 框架</a>
       <a href="#experiments"><span class="num">4.</span>实验</a>
-      <a href="#appendix"><span class="num">5.</span>附录</a>
+      <a href="#flash"><span class="num">5.</span>Flash Mode 与真实世界部署</a>
+      <a href="#appendix"><span class="num">6.</span>附录</a>
     </nav>
     <div class="side-foot">
       <a href="index.html#references">← 返回 Capstone 页</a>
@@ -261,6 +262,30 @@
         <p class="lede">本节以 Harness VLA (CC) 为代表分析机理（Codex 与 CC 共享相同的框架、记忆、原语及冻结 VLA 接口，仅规划器骨干不同）。<strong>发现一，规划器层面的语义重绑定恢复了任务条件控制能力。</strong>在不修改 VLA 权重的前提下，框架与端到端基线拉开了显著差距。<i>π</i><sub>RLinf</sub> 虽能完成标准任务，但在视觉相似而指令改变（Object-Pro），或物体布局互换（Goal-Pro）时，仍会机械重复训练期行为。Harness VLA 将语义与场景推理上移至规划器 <i>Π</i>：先解析指令并结合实时 RGB-D 锁定目标，再通过解析原语调整姿态，仅由 VLA 在指定绑定下执行局部接触，从而恢复了指令跟随能力。</p>
         <p class="lede"><strong>发现二，规划器分阶段调用提升了冻结策略的可靠性。</strong>一方面，重排（staging）恢复了 VLA 兼容的局部状态：面对语义或布局扰动时，规划器通过解析原语调整机器人位姿，将目标重新带回 VLA 熟悉的局部观测区，本质上是学习“应在何处启动 VLA”，而非强迫策略独自吸收全局分布偏移。另一方面，重试机制将接触失败局部化：规划器观察到空抓或未完成状态后，可重整位姿并再次调用 <code>vla_act</code>，避免单次失误拖垮整条轨迹。限制最大 VLA 调用次数的实验表明，少量有针对性的调用即可超越冻结基线，增加可重试次数则能继续提升复杂任务的成功率。</p>
         <p class="lede"><strong>发现三，解析原语将非接触执行与富接触控制彻底解耦。</strong>解析原语并不替代 VLA 做接触控制，而是接管自由空间移动、预备定位、朝向调整与释放动作，使 <code>vla_act</code> 专用于抓取、受限放置、开关操作和双臂交互等需要视觉-运动策略的阶段。终态归因统计显示，LIBERO-Pro 任务在建立稳定接触后大多由解析原语收尾，可接管空间大、增益最显著；而 RoboCasa365 与 RoboTwin C2R 的完成判定往往直接取决于末端接触动作，故更多在 VLA 阶段结束，这解释了其相对增益较小的原因。</p>
+      </div>
+    </section>
+
+    <section class="block" id="flash">
+      <div class="sec-head"><h2>Flash Mode 与真实世界部署</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="lede">Harness VLA 将记忆引导的原语接口扩展到两类部署：Flash Mode 直接复用预先整理好的执行流程，无需在线规划；真实机器人部署则沿用“冻结 VLA 负责局部接触、规划器负责全局协调”的分工。</p>
+
+        <h3>Flash Mode</h3>
+        <p class="lede">系统先把每个任务的成功运行整理成候选任务卡，提取原语序列，并标注各动作涉及的对象与目标位置。随后回放候选卡，保留观测成功率最高的一张，称为 Flash Mode (max)。同一任务的所有种子共用该卡，无可用任务卡则计为失败。Flash Mode 适用于子目标顺序固定、对象可直接定位的简单任务，也能回放较长的固定流程；但新增子目标、调整动作顺序或处理意外失败，仍需在线规划。</p>
+        <p class="lede">在 LIBERO-Pro 上，Flash Mode 的成功率为 72.63%（581/800），介于 Codex 的高推理与无推理配置之间。需要强调，Flash 的 56.17 秒统计的是所选源轨迹的工具执行时间，而 Codex 的时间统计的是规划器耗时，两者口径不同，不能据此证明端到端加速。</p>
+        <div class="tbl-wrap">
+          <p class="tbl-cap"><strong>表 7：LIBERO-Pro 成功率与执行时间。</strong>T 表示指令重定向，S 表示位置互换；每项包含 100 次试验。</p>
+          <table class="tbl-num">
+            <thead><tr><th>方法</th><th>Spat-T</th><th>Spat-S</th><th>Obj-T</th><th>Obj-S</th><th>Goal-T</th><th>Goal-S</th><th>L10-T</th><th>L10-S</th><th>总体（%）</th><th>时间（秒）</th></tr></thead>
+            <tbody>
+              <tr><td>Codex（高推理）</td><td>88.0</td><td>88.0</td><td>95.0</td><td>98.0</td><td>77.0</td><td>56.0</td><td>68.0</td><td>58.0</td><td>78.50</td><td>529.23</td></tr>
+              <tr><td>Codex（无推理）</td><td>86.0</td><td>67.0</td><td>94.0</td><td>92.0</td><td>15.0</td><td>64.0</td><td>43.0</td><td>39.0</td><td>62.50</td><td>344.17</td></tr>
+              <tr><td>Flash Mode (max)</td><td>79.0</td><td>70.0</td><td>86.0</td><td>93.0</td><td>74.0</td><td>65.0</td><td>60.0</td><td>54.0</td><td>72.63</td><td>56.17</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lede">真实世界实验在两套双 Franka 装置上展示在线执行与 Flash 执行。在线系统中，基座和腕部相机提供策略观测，经标定的 RealSense D455 提供度量定位；Codex 搭配 GPT-5.5，按阶段停止条件调用冻结的 <i>π</i><sub>0.5</sub> 桌面清理策略，完成抓取、交接和放置。解析原语负责接触前摆位、自由空间搬运和姿态调整，<code>vla_act</code> 只执行局部富接触操作，因此无需微调即可复用同一策略。真实场景的复位与成功判定需要人工参与。操作员负责恢复初始物体布局并确认新试验开始；单次试验中不重置物体。只有操作员检查现场并确认目标达成后，才记录任务成功，其余执行与记忆流程与 Harness VLA 框架一致。</p>
+        <p class="lede">定性演示中，冻结 VLA 基线执行学习过的“抓取—交接—放入篮中”流程；在线 Harness VLA 则展示了将碗改放到箱中、按指定顺序转移盘子、根据可见脏污标记分类，以及抓取失误后的恢复。Flash 演示进一步完成了将钢珠倒入接碗、用海绵擦拭手持盘子并收纳物体，这些流程均由任务卡直接驱动，无需在线规划。</p>
       </div>
     </section>
 

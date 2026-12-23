@@ -6,6 +6,7 @@
 <title>PPO · 输入形式 · nano-coding</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1216'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='38' fill='%23d2a957'%3EP%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.classList.replace('no-js','js');</script>
+<script>(function(){try{if(localStorage.getItem('capstone-theme')==='day')document.documentElement.setAttribute('data-theme','day');}catch(e){}})();</script>
 <style>
   :root{
     --bg:#0f1216; --panel:#12161c; --panel2:#161b22; --ink:#f2ede2; --muted:#a39c8d;
@@ -183,6 +184,68 @@
   }
   .statusbar span:last-child{margin-left:auto}
 
+
+  /* ---------- page background (earth) + day/night ---------- */
+  body{background:transparent}
+  .page-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg) url("../../huawei-nav-preference/assets/img/orbit-hero.webp") 50% 42%/cover no-repeat}
+  .page-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,18,22,.12) 0%,rgba(15,18,22,.26) 45%,rgba(15,18,22,.48) 100%)}
+  .topbar{background:rgba(12,15,19,.58); -webkit-backdrop-filter:blur(14px) saturate(120%); backdrop-filter:blur(14px) saturate(120%)}
+  .chapterbar{background:rgba(15,18,22,.40); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+  .timeline-panel{background:rgba(15,18,22,.22); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+  .runtime-panel{background:rgba(15,18,22,.26); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+  .source-panel{background:rgba(12,15,19,.42); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px)}
+  .source-tabs{background:rgba(18,22,28,.58)}
+  .statusbar{background:rgba(11,14,18,.58); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+  .theme-toggle{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; flex:none; border-radius:50%; border:1px solid var(--line-strong); color:var(--gold-hi); font-size:14px; line-height:1; transition:border-color .2s,color .2s,background .2s}
+  .theme-toggle:hover{border-color:var(--gold); color:#ffeec8}
+  .theme-toggle .moon{display:none}
+  html[data-theme="day"] .theme-toggle .sun{display:none}
+  html[data-theme="day"] .theme-toggle .moon{display:inline}
+  html[data-theme="day"] .theme-toggle{background:rgba(255,252,245,.8); color:#7a5d1c; border-color:rgba(120,95,40,.3)}
+
+  html[data-theme="day"]{
+    --bg:#f4eede; --panel:#fbf7ee; --panel2:#f3ecdc; --ink:#2b2519; --muted:#6f6655;
+    --gold:#a07c2c; --gold-hi:#7a5d1c; --line:rgba(90,70,30,.20); --line-strong:rgba(90,70,30,.34);
+    --cream:#fffdf7; --cream-ink:#2b2519; --cream-muted:#6f6655;
+  }
+  html[data-theme="day"] .page-bg::after{background:linear-gradient(180deg,rgba(248,244,236,.14) 0%,rgba(248,244,236,.28) 45%,rgba(248,244,236,.50) 100%)}
+  html[data-theme="day"] .topbar{background:rgba(251,247,238,.66)}
+  html[data-theme="day"] .chapterbar{background:rgba(251,247,238,.42)}
+  html[data-theme="day"] .timeline-panel{background:rgba(251,247,238,.28)}
+  html[data-theme="day"] .runtime-panel{background:rgba(251,247,238,.32)}
+  html[data-theme="day"] .source-panel{background:rgba(251,247,238,.46)}
+  html[data-theme="day"] .source-tabs{background:rgba(243,236,220,.62)}
+  html[data-theme="day"] .statusbar{background:rgba(243,236,220,.62); color:#7a715f}
+  html[data-theme="day"] .step-panel{box-shadow:0 10px 28px rgba(70,50,20,.16); border:1px solid rgba(120,95,40,.18)}
+  html[data-theme="day"] .node rect{fill:rgba(160,124,44,.06); stroke:rgba(160,124,44,.36)}
+  html[data-theme="day"] .node text{fill:#5a5240}
+  html[data-theme="day"] .node .sub{fill:#7a7264}
+  html[data-theme="day"] .node.active rect{fill:rgba(160,124,44,.16); stroke:#a07c2c}
+  html[data-theme="day"] .node.active text{fill:#2b2519}
+  html[data-theme="day"] .node.active .sub{fill:#6f5a1e}
+  html[data-theme="day"] .flow-line{stroke:rgba(160,124,44,.42)}
+  html[data-theme="day"] .flow-line.done{stroke:#a07c2c}
+  html[data-theme="day"] .code-line.active{background:rgba(160,124,44,.14)}
+  html[data-theme="day"] .src{color:#3a3428}
+  html[data-theme="day"] .src .k{color:#a03a2d}
+  html[data-theme="day"] .src .s{color:#4f7a3a}
+  html[data-theme="day"] .src .c{color:#8a8172}
+  html[data-theme="day"] .line-no{color:#9a8f7a}
+  html[data-theme="day"] .gap{color:#b3a992}
+  html[data-theme="day"] .source-note{color:#7a715f}
+  html[data-theme="day"] .diagram-tag{color:#8a8172}
+  html[data-theme="day"] .timeline-intro span, html[data-theme="day"] .sbtn .snum{color:#8a8172}
+  html[data-theme="day"] .tgroup-sum:hover .tt{color:#5a4410}
+  html[data-theme="day"] .tbtn:hover .tt, html[data-theme="day"] .timeline-item.current .tt{color:#7a5d1c}
+  html[data-theme="day"] .sbtn:hover{background:rgba(160,124,44,.08)}
+  html[data-theme="day"] .substep.current .sbtn{background:rgba(160,124,44,.14)}
+  html[data-theme="day"] .scroll::-webkit-scrollbar-thumb{background:#d5cbb4}
+  html[data-theme="day"] .code-scroll::-webkit-scrollbar-thumb{background:#d5cbb4}
+  html[data-theme="day"] .source-tabs button.selected{color:#5f4a14}
+  html[data-theme="day"] .source-note a{color:#7a5d1c}
+  html[data-theme="day"] .chapterbar .gh{color:#7a5d1c}
+  html[data-theme="day"] .top-right .dot{background:#a07c2c}
+
   /* ---------- responsive ---------- */
   @media(min-width:1001px){
     html,body{height:100%}
@@ -218,11 +281,12 @@
 </style>
 </head>
 <body>
+<div class="page-bg" aria-hidden="true"></div>
 <div class="app">
   <header class="topbar">
     <a class="brand" href="../../">nano-coding<span>.</span></a>
     <div class="breadcrumb"><span>RL</span><i>/</i><b>PPO</b><i>/</i><span>输入形式</span></div>
-    <div class="top-right"><span class="dot"></span>交互演示 · 模拟</div>
+    <div class="top-right"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切换白天/黑夜" title="切换白天/黑夜"><span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span></button><span class="dot"></span>交互演示 · 模拟</div>
   </header>
 
   <div class="chapterbar">
@@ -332,6 +396,7 @@
 </div>
 
 <script>
+(function(){var KEY='capstone-theme';var html=document.documentElement;var btn=document.getElementById('themeToggle');if(btn)btn.addEventListener('click',function(){var day=!html.hasAttribute('data-theme');if(day)html.setAttribute('data-theme','day');else html.removeAttribute('data-theme');try{localStorage.setItem(KEY,day?'day':'night');}catch(e){}});})();
 (function(){
   'use strict';
 

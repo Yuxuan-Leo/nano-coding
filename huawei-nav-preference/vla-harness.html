@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>通过记忆引导智能体将冻结的 VLA 引导为可靠的操作基元 · 3.2 VLA-Harness</title>
+<title>通过记忆引导智能体将冻结的 VLA 引导为可靠的操作原语 · 3.2 VLA-Harness</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e11'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d6b25e'%3E%26%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>.hero h1{white-space:normal; font-size:clamp(20px,2.2vw,34px); line-height:1.35} .hku-logo{height:clamp(28px,2.6vw,38px); width:auto} .logo-day{display:none} html[data-theme="day"] .logo-day{display:block} html[data-theme="day"] .logo-dark{display:none}</style>
@@ -30,14 +30,14 @@
   <main>
     <header class="hero">
       <p class="eyebrow">3. 参考资料 · 3.2 VLA-Harness</p>
-      <h1>通过记忆引导智能体将冻结的 VLA 引导为可靠的操作基元</h1>
+      <h1>通过记忆引导智能体将冻结的 VLA 引导为可靠的操作原语</h1>
       <p class="sub">Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents · 论文讲解</p>
     </header>
 
     <section class="fig-block">
       <div class="fig-card">
         <a class="fig-img" href="assets/img/vla-harness-figure-zh.jpg" target="_blank" rel="noopener" aria-label="查看 Harness VLA 流程图大图">
-          <img src="assets/img/vla-harness-figure-zh.jpg" alt="图 1：Harness VLA 系统概览（中文版）。给定任务描述、RGB-D 观测与机器人状态，智能体规划器从固定基元库中选择结构化调用；右侧为各基准成功率，底部为双 Franka 机械臂上的真实实验结果。" loading="lazy">
+          <img src="assets/img/vla-harness-figure-zh.jpg" alt="图 1：Harness VLA 系统概览（中文版）。给定任务描述、RGB-D 观测与机器人状态，智能体规划器从固定原语库中选择结构化调用；右侧为各基准成功率，底部为双 Franka 机械臂上的真实实验结果。" loading="lazy">
         </a>
         <p class="fig-cap"><a href="https://arxiv.org/abs/2607.08448" target="_blank" rel="noopener">🔗 论文链接：https://arxiv.org/abs/2607.08448</a></p>
       </div>
@@ -46,8 +46,8 @@
     <section class="block" id="abstract">
       <div class="sec-head"><h2>摘要</h2><span class="rule"></span></div>
       <div class="paper">
-        <p class="lede">语言条件操作（Language-conditioned manipulation）既需要精确的富接触控制，也需要在语言、场景和长时域上进行稳健的推理。端到端视觉-语言-动作（VLA）模型具备强大的局部视觉运动技能，但它们是在分布内任务轨迹上训练的，在面对语义重定向、目标重绑定、空间布局偏移以及局部接触不稳定等部署扰动时往往容易失效。大语言模型（LLM）编程智能体能够提供互补的语义推理与组合推理能力，但纯粹的解析式基元难以应对不规则抓取、受限放置以及铰接物体交互等任务。</p>
-        <p class="lede">为此，我们提出了 <strong>Harness VLA</strong>——一种记忆增强的智能体框架。该框架将参数冻结的 VLA 封装为可重试的富接触操作基元，并将其与一个小型固定的解析基元库相组合，以实现目标定位、位姿预置（staging）、搬运、导航与释放。该框架并不扩充技能库，而是从特定任务的执行轨迹、全局成功规则和失败模型中学习这些固定基元的工作范围。通过将语义重定位、非接触式执行以及 VLA 重置调整提升至规划器层面，同时将冻结的 VLA 专门保留用于局部富接触阶段，Harness VLA 无需微调即可将预训练 VLA 的能力拓展至其原始轨迹分布之外。</p>
+        <p class="lede">语言条件操作（Language-conditioned manipulation）既需要精确的富接触控制，也需要在语言、场景和长时域上进行稳健的推理。端到端视觉-语言-动作（VLA）模型具备强大的局部视觉运动技能，但它们是在分布内任务轨迹上训练的，在面对语义重定向、目标重绑定、空间布局偏移以及局部接触不稳定等部署扰动时往往容易失效。大语言模型（LLM）编程智能体能够提供互补的语义推理与组合推理能力，但纯粹的解析式原语难以应对不规则抓取、受限放置以及铰接物体交互等任务。</p>
+        <p class="lede">为此，我们提出了 <strong>Harness VLA</strong>——一种记忆增强的智能体框架。该框架将参数冻结的 VLA 封装为可重试的富接触操作原语，并将其与一个小型固定的解析原语库相组合，以实现目标定位、位姿预置（staging）、搬运、导航与释放。该框架并不扩充技能库，而是从特定任务的执行轨迹、全局成功规则和失败模型中学习这些固定原语的工作范围。通过将语义重定位、非接触式执行以及 VLA 重置调整提升至规划器层面，同时将冻结的 VLA 专门保留用于局部富接触阶段，Harness VLA 无需微调即可将预训练 VLA 的能力拓展至其原始轨迹分布之外。</p>
         <p class="lede">在受扰动的桌面操作、家庭厨房场景以及“洁净到随机化（clean-to-randomized）”的双臂操作任务中，Harness VLA 在 LIBERO-Pro 和 RoboCasa365 上分别比最强的相关基线方法高出 38.6 和 25.4 个百分点，并在 RoboTwin C2R 上取得了 58.4% 的表现。在双 Franka 机械臂上的真实世界实验进一步验证了利用同一个冻结的 VLA 实现目标重定向、抓取恢复以及新任务组合的能力。</p>
       </div>
     </section>

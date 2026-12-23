@@ -21,6 +21,7 @@
       <a class="on" href="#abstract"><span class="num">1.</span>摘要</a>
       <a href="#intro"><span class="num">2.</span>引言</a>
       <a href="#code"><span class="num">3.</span>开源代码</a>
+      <a href="#appendix"><span class="num">4.</span>附录</a>
     </nav>
     <div class="side-foot">
       <a href="index.html#references">← 返回 Capstone 页</a>
@@ -61,7 +62,6 @@
         <p class="lede">为此，本文提出 <strong>Harness VLA</strong>：保持原语库小型且固定，由规划器学习如何编排。解析原语负责目标定位、自由空间移动、姿态调整、导航、释放及失败后的重新预置；富接触阶段则通过统一接口 <code>vla_act</code> 调用冻结的 VLA。这样，VLA 从整体轨迹策略转变为可复用的“局部接触专家”，无需微调或在部署时增加新原语，即可处理超出原训练分布的任务。</p>
         <p class="lede">Harness VLA 的关键不仅是调用 VLA，更是学习<strong>何时以及如何调用</strong>。规划器可先调整机器人位姿，再执行 VLA、检查结果，并在失败后重新调整与重试。任务特定记忆保存成功的原语组合，用于少样本重定位；全局记忆保存可复用的成功规则和失败模式，帮助规划器明确各原语的适用范围，以及解析控制与 VLA 之间的分工。</p>
         <p class="lede">实验表明，小型固定原语库配合记忆与重试机制，足以支持长时域、受扰动的操作任务。Harness VLA 在标准 LIBERO 上保持有竞争力的表现，在 LIBERO-Pro 和 RoboCasa365 上分别较最强相关基线提高 <strong>38.6</strong> 和 <strong>27.1</strong> 个百分点，并在 RoboTwin C2R 上取得 <strong>58.4%</strong> 的成功率。双 Franka 机械臂实验进一步验证了其在真实场景中的目标重定向、抓取恢复和任务组合能力。</p>
-        <p class="term-note"><strong>术语说明：原语（primitive，也译作「基元」）</strong> 是机器人可调用的最小操作单元，是规划器编排任务的“积木”。本文分两类：<strong>解析原语</strong>（<code>MOVE_TO</code> / <code>ROTATE</code> / <code>SET_GRIPPER</code> 等，由控制器直接执行目标定位、自由空间移动、位姿调整、导航与释放）与 <strong>VLA 原语</strong>（<code>VLA_ACT</code>，调用冻结的 VLA 执行一段富接触操作）。规划器像写脚本一样按顺序组合这些原语，并在失败后调整位姿、重新调用。</p>
       </div>
     </section>
 
@@ -69,6 +69,14 @@
       <div class="sec-head"><h2>开源代码</h2><span class="rule"></span></div>
       <div class="paper">
         <p class="lede">项目代码开源地址：<a href="https://github.com/RLinf/RPent" target="_blank" rel="noopener">https://github.com/RLinf/RPent</a></p>
+      </div>
+    </section>
+
+    <section class="block" id="appendix">
+      <div class="sec-head"><h2>附录</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="lede"><strong>原语（primitive，也译作「基元」）</strong>是机器人可调用的最小操作单元，即规划器用来编排任务的“动作积木”，例如：移动到指定位置；旋转手腕、调整姿态；张开或闭合夹爪；松开物体。</p>
+        <p class="lede">本文分两类：<strong>解析原语</strong>（<code>MOVE_TO</code> / <code>ROTATE</code> / <code>SET_GRIPPER</code> 等，由控制器按固定程序直接执行）与 <strong>VLA 原语</strong>（<code>VLA_ACT</code>，调用冻结的 VLA 完成抓取、放置等富接触动作）。规划器按顺序组合这些原语，失败时调整位姿后重试。</p>
       </div>
     </section>
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>通过记忆引导智能体将冻结的 VLA 引导为可靠的操作原语 · 3.2 VLA-Harness</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e11'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d6b25e'%3E%26%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261223a">
 <style>.hero h1{white-space:normal; font-size:clamp(20px,2.2vw,34px); line-height:1.35} .hku-logo{height:clamp(28px,2.6vw,38px); width:auto} .logo-day{display:none} html[data-theme="day"] .logo-day{display:block} html[data-theme="day"] .logo-dark{display:none}</style>
 <script src="assets/js/site.js" defer></script>
 </head>
@@ -100,15 +100,13 @@
         </div>
       </section>
       <div class="paper">
-        <p class="lede">Harness VLA 的整体结构如图 1 所示。系统把任务说明、RGB-D 图像和机器人当前状态交给规划器，由规划器决定下一步做什么。规划器不会直接控制电机，而是从一组固定的基础动作中进行选择。这里的“基础动作”对应原文的 <strong>primitive（基元）</strong>，例如移动到某个位置、转动手腕或控制夹爪。</p>
-        <p class="lede">规划器还会参考两类记忆：<strong>任务记忆</strong>保存当前任务过去成功的执行过程，<strong>全局记忆</strong>保存可以跨任务复用的经验和失败教训。执行框架负责把规划器的决定转换成 JSON 指令、调用相应动作、更新观测并记录执行结果。下面分别介绍任务执行方式、系统架构和基础动作库。</p>
+        <p class="lede">Harness VLA 的整体结构如图 1 所示。系统把任务说明、RGB-D 图像和机器人当前状态交给规划器，由规划器决定下一步做什么。规划器不会直接控制电机，而是从一组固定的基础动作中进行选择。这里的“基础动作”对应原文的 <strong>primitive（基元）</strong>，例如移动到某个位置、转动手腕或控制夹爪。规划器还会参考两类记忆：<strong>任务记忆</strong>保存当前任务过去成功的执行过程，<strong>全局记忆</strong>保存可以跨任务复用的经验和失败教训。执行框架负责把规划器的决定转换成 JSON 指令、调用相应动作、更新观测并记录执行结果。下面分别介绍任务执行方式、系统架构和基础动作库。</p>
 
         <h3>任务定义与执行过程</h3>
         <p class="lede">本文考虑由刚体物理引擎驱动的机器人操作环境，例如通过 Robosuite 使用 MuJoCo。在每个时间步 <i>t</i>，机器人都会获得三类信息：一张智能体视角的 RGB 图像、一张与 RGB 图像对齐且带真实尺度的深度图，以及机器人自身的状态。机器人状态包括末端执行器的位姿和夹爪状态。三者合记为：</p>
         <div class="formula"><i>o</i><sub><i>t</i></sub> = (<i>I</i><sub><i>t</i></sub><sup>rgb</sup>, <i>I</i><sub><i>t</i></sub><sup>d</sup>, <i>q</i><sub><i>t</i></sub>)</div>
         <p class="lede">每项任务由一段自然语言说明 ℓ 和一个完成条件 <span class="math"><i class="math">𝒢</i></span> 定义。环境不会在每一步都告诉机器人做得好不好，只会在回合结束时给出是否成功的稀疏信号。</p>
-        <p class="lede">执行任务时，规划器与物理引擎轮流工作。无论是冻结的预训练 VLA <i>f</i><sub>θ</sub>，还是传统的确定性控制器，都被统一封装在预先定义好的动作库 <span class="math"><i class="math">𝒫</i></span> 中。这样，规划器面对的都是同一类接口，不需要关心每个动作内部具体如何实现。</p>
-        <p class="lede">每一轮，规划器读取当前观测、任务说明和两类记忆，从动作库中选择一个动作 <i>c</i><sub><i>t</i></sub> ∈ <span class="math"><i class="math">𝒫</i></span>，并生成相应的 JSON 调用。物理引擎执行该动作，直到达到这个动作预先设定的结束条件，再返回新的图像和机器人状态。这个过程不断重复，直到任务完成，或者用完规定的步数。</p>
+        <p class="lede">执行任务时，规划器与物理引擎轮流工作。无论是冻结的预训练 VLA <i>f</i><sub>θ</sub>，还是传统的确定性控制器，都被统一封装在预先定义好的动作库 <span class="math"><i class="math">𝒫</i></span> 中。这样，规划器面对的都是同一类接口，不需要关心每个动作内部具体如何实现。每一轮，规划器读取当前观测、任务说明和两类记忆，从动作库中选择一个动作 <i>c</i><sub><i>t</i></sub> ∈ <span class="math"><i class="math">𝒫</i></span>，并生成相应的 JSON 调用。物理引擎执行该动作，直到达到这个动作预先设定的结束条件，再返回新的图像和机器人状态。这个过程不断重复，直到任务完成，或者用完规定的步数。</p>
 
         <h3>Harness VLA 架构</h3>
         <div class="anim-row">
@@ -117,21 +115,14 @@
             <figcaption>Harness VLA 回合制执行循环与记忆沉淀（可单步）</figcaption>
           </figure>
         </div>
-        <p class="lede">这套设计借鉴了编程智能体的工作方式：模型先给出操作，系统执行后把结果反馈给模型，模型再决定是否继续或修正。Harness VLA 将这种“生成命令—执行—查看结果”的 REPL 式循环用于机器人操作。</p>
-        <p class="lede">执行框架相当于规划器与机器人环境之间的中间层。它负责提供动作接口、把规划器的决定序列化为 JSON、执行动作、更新图像和机器人状态、记录执行过程、读取两类记忆，并检查任务是否完成。在探索阶段，它还负责管理重置操作和时间预算。</p>
-        <p class="lede">有了这层执行框架，规划器不必处理底层控制细节，可以把精力放在任务拆解和动作安排上。RGB 图像主要帮助它理解场景，例如识别物体、判断杂物分布；深度图和机器人自身状态则提供准确的位置与距离信息。</p>
-        <p class="lede">整个使用过程分为两个阶段：<strong>先探索，后评估。</strong></p>
-        <p class="lede"><strong>探索阶段。</strong>智能体先在一个任务参考实例上尝试解决问题。这个阶段允许它重置环境，也给它较充足的探索时间。由于动作库已经固定，探索的重点不是发明新技能，而是找出现有动作应该怎样组合。例如，规划器会尝试不同的动作顺序、接触物体前的位姿、调用 <code>vla_act</code> 的时机，以及何时提前停止。它会观察每次调用的结果，失败后继续调整。</p>
-        <p class="lede">任务成功后，系统把这次探索经验整理成两类记忆。</p>
-        <p class="lede">第一类是<strong>任务记忆</strong>。系统把成功的动作调用过程保存为 JSONL 文件，并将其中的具体坐标替换成符号化的感知查询。这样，即使物体位置发生变化，也可以重新查询当前坐标，复用原来的动作顺序。这份记忆相当于后续执行的参考模板。</p>
-        <p class="lede">第二类是<strong>全局记忆</strong>。系统把探索中总结出的通用经验保存下来，包括哪些做法容易成功，以及哪些情况容易失败。例如，怎样写任务提示更有效、如何发现空抓取，以及如何避免把失败误判为成功。这些经验可以跨任务复用，减少重复犯错。</p>
+        <p class="lede">这套设计借鉴了编程智能体的工作方式：模型先给出操作，系统执行后把结果反馈给模型，模型再决定是否继续或修正。Harness VLA 将这种“生成命令—执行—查看结果”的 REPL 式循环用于机器人操作。执行框架相当于规划器与机器人环境之间的中间层。它负责提供动作接口、把规划器的决定序列化为 JSON、执行动作、更新图像和机器人状态、记录执行过程、读取两类记忆，并检查任务是否完成。在探索阶段，它还负责管理重置操作和时间预算。有了这层执行框架，规划器不必处理底层控制细节，可以把精力放在任务拆解和动作安排上。RGB 图像主要帮助它理解场景，例如识别物体、判断杂物分布；深度图和机器人自身状态则提供准确的位置与距离信息。</p>
+        <p class="lede">整个使用过程分为两个阶段：<strong>先探索，后评估。探索阶段</strong>，智能体先在一个任务参考实例上尝试解决问题。这个阶段允许它重置环境，也给它较充足的探索时间。由于动作库已经固定，探索的重点不是发明新技能，而是找出现有动作应该怎样组合。例如，规划器会尝试不同的动作顺序、接触物体前的位姿、调用 <code>vla_act</code> 的时机，以及何时提前停止。它会观察每次调用的结果，失败后继续调整。任务成功后，系统把这次探索经验整理成两类记忆。</p>
+        <p class="lede">第一类是<strong>任务记忆</strong>。系统把成功的动作调用过程保存为 JSONL 文件，并将其中的具体坐标替换成符号化的感知查询。这样，即使物体位置发生变化，也可以重新查询当前坐标，复用原来的动作顺序。这份记忆相当于后续执行的参考模板。第二类是<strong>全局记忆</strong>。系统把探索中总结出的通用经验保存下来，包括哪些做法容易成功，以及哪些情况容易失败。例如，怎样写任务提示更有效、如何发现空抓取，以及如何避免把失败误判为成功。这些经验可以跨任务复用，减少重复犯错。</p>
         <p class="lede"><strong>部署评估阶段。</strong>正式测试时，任务可能出现位置交换、指令目标改变或不同初始状态。此时，系统不再允许重置，可用步数也更少。规划器先读取任务记忆中的成功模板，再根据当前 RGB-D 观测重新确定目标和动作参数，同时参考全局记忆中的经验与失败教训，按既定步骤执行。论文报告的基准结果，都是在这种更严格的条件下得到的。</p>
 
         <h3>统一的动作接口</h3>
         <p class="lede">动作库 <span class="math"><i class="math">𝒫</i></span> 是规划器控制机器人的唯一途径。每个动作都通过一个 JSON 对象调用，执行到预设的结束条件后，返回新的观测。规划器不会直接输出电机力矩、关节目标或连续动作块，只需要选择合适的动作，并根据任务说明、图像、机器人状态和记忆填写参数。</p>
-        <p class="lede">这些动作大致分为两类。</p>
-        <p class="lede">第一类是<strong>解析动作</strong>，也就是由传统运动学或模型控制器完成的动作，不需要训练数据。其中，<strong>复合动作</strong>负责协调多个关节，使机器人到达某个空间目标；<strong>原子动作</strong>只调整一个控制量，例如手腕角度、夹爪状态或底盘速度。</p>
-        <p class="lede">第二类是 <strong>VLA 动作</strong> <code>vla_act</code>。它根据任务提示和实时相机图像生成动作块，完成局部的接触操作。探索阶段使用的重置功能只在探索时开放，不算作正式的操作动作。</p>
+        <p class="lede">这些动作大致分为两类。第一类是<strong>解析动作</strong>，也就是由传统运动学或模型控制器完成的动作，不需要训练数据。其中，<strong>复合动作</strong>负责协调多个关节，使机器人到达某个空间目标；<strong>原子动作</strong>只调整一个控制量，例如手腕角度、夹爪状态或底盘速度。第二类是 <strong>VLA 动作</strong> <code>vla_act</code>。它根据任务提示和实时相机图像生成动作块，完成局部的接触操作。探索阶段使用的重置功能只在探索时开放，不算作正式的操作动作。</p>
         <div class="tbl-wrap">
           <p class="tbl-cap"><strong>表 1：基础动作及其作用。</strong>全文使用相同的动作名称；RoboCasa365 额外提供两个底盘动作，用于厨房场景中的移动和位置调整。</p>
           <table>
@@ -162,9 +153,7 @@
 {"action": "vla_act", "prompt": &lt;str&gt;, "max_chunks": &lt;int&gt;, "stop": &lt;predicate&gt;}</pre>
 
         <h4>VLA 接触动作</h4>
-        <p class="lede"><code>vla_act</code> 专门负责需要与物体接触的那一小段操作。在不同基准中，它可以完成抓取、受限空间中的放置、按钮按压、抽屉或柜门操作、插入，以及其他与机器人本体有关的接触行为。</p>
-        <p class="lede">调用时，规划器会提供任务提示和提前停止条件 τ。冻结的 VLA <i>f</i><sub>θ</sub> 随后持续生成动作块，直到满足停止条件，或者达到动作块数量上限。</p>
-        <p class="lede">这样一来，VLA 只需要做自己最擅长的<strong>局部接触操作</strong>。理解任务目标、重新绑定变化后的目标、导航、失败后的位置调整，以及整个任务的步骤安排，仍由规划器负责。</p>
+        <p class="lede"><code>vla_act</code> 专门负责需要与物体接触的那一小段操作。在不同基准中，它可以完成抓取、受限空间中的放置、按钮按压、抽屉或柜门操作、插入，以及其他与机器人本体有关的接触行为。调用时，规划器会提供任务提示和提前停止条件 τ。冻结的 VLA <i>f</i><sub>θ</sub> 随后持续生成动作块，直到满足停止条件，或者达到动作块数量上限。这样一来，VLA 只需要做自己最擅长的<strong>局部接触操作</strong>。理解任务目标、重新绑定变化后的目标、导航、失败后的位置调整，以及整个任务的步骤安排，仍由规划器负责。</p>
       </div>
 
     </section>
@@ -172,8 +161,7 @@
         <section class="block" id="appendix">
       <div class="sec-head"><h2>附录</h2><span class="rule"></span></div>
       <div class="paper">
-        <p class="lede"><strong>原语（primitive，也译作「基元」）</strong>是机器人可调用的最小操作单元，即规划器用来编排任务的“动作积木”，例如：移动到指定位置；旋转手腕、调整姿态；张开或闭合夹爪；松开物体。</p>
-        <p class="lede">本文分两类：<strong>解析原语</strong>（<code>MOVE_TO</code> / <code>ROTATE</code> / <code>SET_GRIPPER</code> 等，由控制器按固定程序直接执行）与 <strong>VLA 原语</strong>（<code>VLA_ACT</code>，调用冻结的 VLA 完成抓取、放置等富接触动作）。规划器按顺序组合这些原语，失败时调整位姿后重试。</p>
+        <p class="lede"><strong>原语（primitive，也译作「基元」）</strong>是机器人可调用的最小操作单元，即规划器用来编排任务的“动作积木”，例如：移动到指定位置；旋转手腕、调整姿态；张开或闭合夹爪；松开物体。本文分两类：<strong>解析原语</strong>（<code>MOVE_TO</code> / <code>ROTATE</code> / <code>SET_GRIPPER</code> 等，由控制器按固定程序直接执行）与 <strong>VLA 原语</strong>（<code>VLA_ACT</code>，调用冻结的 VLA 完成抓取、放置等富接触动作）。规划器按顺序组合这些原语，失败时调整位姿后重试。</p>
       </div>
     </section>
 

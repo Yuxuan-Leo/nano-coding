@@ -107,6 +107,12 @@
         <div class="formula"><i>o</i><sub><i>t</i></sub> = (<i>I</i><sub><i>t</i></sub><sup>rgb</sup>, <i>I</i><sub><i>t</i></sub><sup>d</sup>, <i>q</i><sub><i>t</i></sub>)</div>
         <p class="lede">每项任务由一段自然语言说明 ℓ 和一个完成条件 <span class="math"><i class="math">𝒢</i></span> 定义。环境不会在每一步都告诉机器人做得好不好，只会在回合结束时给出是否成功的稀疏信号。</p>
         <p class="lede">执行任务时，规划器与物理引擎轮流工作。无论是冻结的预训练 VLA <i>f</i><sub>θ</sub>，还是传统的确定性控制器，都被统一封装在预先定义好的动作库 <span class="math"><i class="math">𝒫</i></span> 中。这样，规划器面对的都是同一类接口，不需要关心每个动作内部具体如何实现。每一轮，规划器读取当前观测、任务说明和两类记忆，从动作库中选择一个动作 <i>c</i><sub><i>t</i></sub> ∈ <span class="math"><i class="math">𝒫</i></span>，并生成相应的 JSON 调用。物理引擎执行该动作，直到达到这个动作预先设定的结束条件，再返回新的图像和机器人状态。这个过程不断重复，直到任务完成，或者用完规定的步数。</p>
+        <div class="anim-row">
+          <figure class="anim-card">
+            <iframe src="assets/animations/planner_robot_complete_handover_loop.html" title="规划器、记忆与动作库控制机器人（完整闭环）" loading="lazy" scrolling="no"></iframe>
+            <figcaption>规划器、记忆与动作库控制机器人（完整闭环，可单步）</figcaption>
+          </figure>
+        </div>
 
         <h3>Harness VLA 架构</h3>
         <div class="anim-row">

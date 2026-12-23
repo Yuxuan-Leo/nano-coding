@@ -84,6 +84,24 @@
   .tbtn:hover .tt{color:var(--gold-hi)}
   .timeline-item.current .tt{color:var(--gold-hi)}
   .tbtn .ts{display:block; font-size:11.5px; color:var(--muted); line-height:1.55; margin-top:3px}
+  .tgroup{min-width:0; padding-bottom:18px}
+  .tgroup-details summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px; padding:1px 0}
+  .tgroup-details summary::-webkit-details-marker{display:none}
+  .tgroup-sum .tt{display:block; font:600 15px var(--serif); letter-spacing:.04em; color:var(--gold-hi); line-height:1.45}
+  .tgroup-sum .chev{margin-left:auto; color:var(--muted); font-size:11px; transition:transform .2s; transform:rotate(0deg)}
+  .tgroup-details:not([open]) .tgroup-sum .chev{transform:rotate(-90deg)}
+  .tgroup-sum:hover .tt{color:#ffeec8}
+  .substeps{list-style:none; margin:8px 0 0; padding:0 0 0 2px; border-left:1px solid var(--line)}
+  .substep{margin:0}
+  .sbtn{display:flex; gap:8px; width:100%; text-align:left; padding:6px 6px 7px 10px; border-radius:6px}
+  .sbtn:hover{background:rgba(210,169,87,.07)}
+  .sbtn .snum{flex:none; width:16px; font:11px var(--mono); color:#746c5a; padding-top:3px}
+  .sbtn .st{display:block; min-width:0}
+  .sbtn .stt{display:block; font-size:12.8px; font-weight:600; color:var(--ink); line-height:1.45}
+  .sbtn .sts{display:block; font-size:11px; color:var(--muted); line-height:1.5; margin-top:2px}
+  .substep.current .sbtn{background:rgba(210,169,87,.12)}
+  .substep.current .stt{color:var(--gold-hi)}
+  .substep.current .snum{color:var(--gold-hi)}
 
   /* ---------- runtime ---------- */
   .runtime-panel{background:var(--bg)}
@@ -215,9 +233,9 @@
 
   <main class="workspace">
     <aside class="panel timeline-panel">
-      <div class="panel-heading"><span>TIMELINE</span><span>执行步骤</span></div>
+      <div class="panel-heading"><span>TIMELINE</span><span>章节大纲</span></div>
       <div class="scroll timeline-scroll">
-        <div class="timeline-intro">跟随数据流 <span>01 — 08</span></div>
+        <div class="timeline-intro">学习路线 <span>01</span></div>
         <ol class="timeline" id="timeline"></ol>
       </div>
     </aside>
@@ -542,14 +560,26 @@
   var resetBtn = document.getElementById('reset');
 
   // ---- build timeline ----
-  STEPS.forEach(function(s, i){
+  (function(){
     var li = document.createElement('li');
-    li.className = 'timeline-item';
-    li.innerHTML = '<div class="rail"><span class="num">' + (i + 1) + '</span></div>' +
-      '<div><button class="tbtn" type="button"><span class="tt">' + esc(s.title) + '</span><span class="ts">' + esc(s.short) + '</span></button></div>';
-    li.querySelector('.tbtn').addEventListener('click', function(){ stopPlay(); go(i); });
+    li.className = 'timeline-item current';
+    li.innerHTML = '<div class="rail"><span class="num">1</span></div>' +
+      '<div class="tgroup"><details class="tgroup-details" open>' +
+        '<summary class="tgroup-sum"><span class="tt">输入形式</span><span class="chev" aria-hidden="true">\u25BE</span></summary>' +
+        '<ol class="substeps" id="substeps"></ol>' +
+      '</details></div>';
     timelineEl.appendChild(li);
-  });
+    var sub = li.querySelector('#substeps');
+    STEPS.forEach(function(s, i){
+      var sli = document.createElement('li');
+      sli.className = 'substep';
+      sli.innerHTML = '<button class="sbtn" type="button" data-step="' + i + '">' +
+        '<span class="snum">' + (i + 1) + '</span>' +
+        '<span class="st"><span class="stt">' + esc(s.title) + '</span><span class="sts">' + esc(s.short) + '</span></span></button>';
+      sli.querySelector('.sbtn').addEventListener('click', function(){ stopPlay(); go(i); });
+      sub.appendChild(sli);
+    });
+  })();
 
   // ---- build source code lines ----
   function renderCode(tab){
@@ -609,10 +639,7 @@
   function go(i){
     cur = Math.max(0, Math.min(STEPS.length - 1, i));
     var s = STEPS[cur];
-    // timeline
-    Array.prototype.forEach.call(timelineEl.children, function(li, k){
-      li.classList.toggle('current', k === cur);
-    });
+    Array.prototype.forEach.call(document.querySelectorAll('.substep'), function(el, k){ el.classList.toggle('current', k === cur); });
     // runtime
     stepTitle.textContent = s.title;
     stepDesc.textContent = s.desc;

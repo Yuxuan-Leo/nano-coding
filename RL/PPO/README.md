@@ -14,4 +14,8 @@ python ppo_from_scratch.py
 
 默认模型：`Qwen/Qwen2.5-0.5B-Instruct`（Actor / Reference）、`OpenAssistant/reward-model-deberta-v3-large-v2`（Reward）。
 
-讲解网页内容待补充。
+## 讲解网页
+
+<https://yuxuan-leo.github.io/nano-coding/RL/PPO/>
+
+交互页面按「输入形式」一节逐步演示 prompt 数据流：`prompt_list` → `PromptDataset`（套 Qwen2.5 chat 模板，8 条）→ `DataLoader`（batch=8, shuffle）→ `generate_samples`（每条复制 2 份、切 8 个 micro-batch）→ tokenizer（左填充 `max_length=256`，`[2, 256]`）→ `generate`（`seqs [2, 306]`）→ `Samples`（`action_mask [2, 50]`）。

@@ -17,4 +17,4 @@
 
 ## 偏好
 
-- 论文图英译中偏好：[`docs/figure-zh-preferences.md`](docs/figure-zh-preferences.md)
+- 论文图英译中偏好：[`assets/docs/figure-zh-preferences.md`](assets/docs/figure-zh-preferences.md)

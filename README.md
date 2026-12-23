@@ -18,3 +18,4 @@
 ## 偏好
 
 - 论文图英译中偏好：[`assets/docs/figure-zh-preferences.md`](assets/docs/figure-zh-preferences.md)
+- 回答风格（言简意赅）偏好：[`assets/docs/answer-conciseness-preferences.md`](assets/docs/answer-conciseness-preferences.md)

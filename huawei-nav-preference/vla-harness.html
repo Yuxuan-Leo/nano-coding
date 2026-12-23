@@ -109,15 +109,14 @@
         <p class="lede">每项任务由一段自然语言说明 ℓ 和一个完成条件 <span class="math"><i class="math">𝒢</i></span> 定义。环境不会在每一步都告诉机器人做得好不好，只会在回合结束时给出是否成功的稀疏信号。</p>
         <p class="lede">执行任务时，规划器与物理引擎轮流工作。无论是冻结的预训练 VLA <i>f</i><sub>θ</sub>，还是传统的确定性控制器，都被统一封装在预先定义好的动作库 <span class="math"><i class="math">𝒫</i></span> 中。这样，规划器面对的都是同一类接口，不需要关心每个动作内部具体如何实现。</p>
         <p class="lede">每一轮，规划器读取当前观测、任务说明和两类记忆，从动作库中选择一个动作 <i>c</i><sub><i>t</i></sub> ∈ <span class="math"><i class="math">𝒫</i></span>，并生成相应的 JSON 调用。物理引擎执行该动作，直到达到这个动作预先设定的结束条件，再返回新的图像和机器人状态。这个过程不断重复，直到任务完成，或者用完规定的步数。</p>
-      </div>
-      <div class="anim-row">
-        <figure class="anim-card">
-          <iframe src="assets/animations/harness_vla_loop_animation_v3.html" title="Harness VLA 回合制执行循环与记忆沉淀" loading="lazy" scrolling="no"></iframe>
-          <figcaption>Harness VLA 回合制执行循环与记忆沉淀（可单步）</figcaption>
-        </figure>
-      </div>
-      <div class="paper">
+
         <h3>Harness VLA 架构</h3>
+        <div class="anim-row">
+          <figure class="anim-card">
+            <iframe src="assets/animations/harness_vla_loop_animation_v3.html" title="Harness VLA 回合制执行循环与记忆沉淀" loading="lazy" scrolling="no"></iframe>
+            <figcaption>Harness VLA 回合制执行循环与记忆沉淀（可单步）</figcaption>
+          </figure>
+        </div>
         <p class="lede">这套设计借鉴了编程智能体的工作方式：模型先给出操作，系统执行后把结果反馈给模型，模型再决定是否继续或修正。Harness VLA 将这种“生成命令—执行—查看结果”的 REPL 式循环用于机器人操作。</p>
         <p class="lede">执行框架相当于规划器与机器人环境之间的中间层。它负责提供动作接口、把规划器的决定序列化为 JSON、执行动作、更新图像和机器人状态、记录执行过程、读取两类记忆，并检查任务是否完成。在探索阶段，它还负责管理重置操作和时间预算。</p>
         <p class="lede">有了这层执行框架，规划器不必处理底层控制细节，可以把精力放在任务拆解和动作安排上。RGB 图像主要帮助它理解场景，例如识别物体、判断杂物分布；深度图和机器人自身状态则提供准确的位置与距离信息。</p>

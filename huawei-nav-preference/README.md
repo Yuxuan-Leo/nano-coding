@@ -22,6 +22,8 @@
 
 - [Connecting the Dots: Training-Free Visual Grounding via Agentic Reasoning](groundagent.html) · DOI：[10.1609/aaai.v40i9.37709](https://doi.org/10.1609/aaai.v40i9.37709)
   - 3.1 GroundAgent 论文讲解：[groundagent.html](groundagent.html)
+- [Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents](vla-harness.html) · 代码：[RLinf/RPent](https://github.com/RLinf/RPent)
+  - 3.2 VLA-Harness 论文讲解：[vla-harness.html](vla-harness.html)
 
 ## 目录说明
 
@@ -29,6 +31,7 @@
 |---|---|
 | `index.html` | 项目网页入口（项目概述 / 成员介绍 / 参考资料） |
 | `groundagent.html` | 3.1 GroundAgent 论文讲解页（摘要） |
+| `vla-harness.html` | 3.2 VLA-Harness 论文讲解页（摘要 + 开源代码） |
 | `assets/css/style.css` | 页面样式（深色底 + 米白卡片 + 金色章节标题，左侧可点击目录） |
 | `assets/js/site.js` | 左侧目录的当前章节高亮 |
 | `assets/team/` | 团队成员头像（4 张） |

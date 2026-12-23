@@ -60,6 +60,21 @@
         <p class="lede">机器人操作的长期目标，是在物体、场景和机器人本体不断变化时，仍能可靠执行自由形式的自然语言指令。现有方法主要有两类：端到端视觉—语言—动作（VLA）模型直接从机器人轨迹学习富接触控制；大语言模型（LLM）编程智能体则通过推理组合感知与控制 API。前者需在单一策略中同时处理语言理解、长时域规划和底层控制，后者则依赖 API 完成精细物理交互，均有明显局限。</p>
         <p class="lede">VLA 擅长抓取不规则物体、精确放置和操作铰接装置等局部接触任务，但容易受训练轨迹分布限制。当目标语义、任务绑定或物体布局变化，或需要组合多个技能时，模型可能重复训练中的固有行为，甚至因一次接触失败导致整个任务失败。编程智能体虽具备较强的语义与组合推理能力，并能借助工具、记忆和反馈修正执行，但纯解析原语仍难处理复杂接触，简单扩大技能库也会增加系统复杂度。</p>
         <p class="lede">为此，本文提出 <strong>Harness VLA</strong>：保持原语库小型且固定，由规划器学习如何编排。解析原语负责目标定位、自由空间移动、姿态调整、导航、释放及失败后的重新预置；富接触阶段则通过统一接口 <code>vla_act</code> 调用冻结的 VLA。这样，VLA 从整体轨迹策略转变为可复用的“局部接触专家”，无需微调或在部署时增加新原语，即可处理超出原训练分布的任务。</p>
+      </div>
+      <div class="intro-figs">
+        <div class="fig-card">
+          <a class="fig-img" href="assets/img/vla-intro-p1.png" target="_blank" rel="noopener" aria-label="查看原语库与 VLA_ACT 工作方式大图">
+            <img src="assets/img/vla-intro-p1.png" alt="基础动作库与 VLA_ACT 内部工作方式：规划器可调用 VLA_ACT、MOVE_TO、ROTATE、SET_GRIPPER；VLA_ACT 接收当前相机图像与简短指令，由 VLA 模型输出一小段连续机器人动作后停止。" loading="lazy">
+          </a>
+        </div>
+        <div class="fig-card">
+          <a class="fig-img" href="assets/img/vla-intro-p2.png" target="_blank" rel="noopener" aria-label="查看完整任务中原语调用顺序大图">
+            <img src="assets/img/vla-intro-p2.png" alt="完整任务中规划器按顺序调用原语：MOVE_TO 移到锅上方，VLA_ACT 抓住锅，MOVE_TO 移到新水槽上方，VLA_ACT 把锅放进水槽。" loading="lazy">
+          </a>
+        </div>
+      </div>
+      <div class="paper">
+        <p class="lede"><strong>原语库</strong>：在 Harness VLA 这个框架里可以这样理解：规划器让机器人执行的每一种操作，都必须通过原语库完成。</p>
         <p class="lede">Harness VLA 的关键不仅是调用 VLA，更是学习<strong>何时以及如何调用</strong>。规划器可先调整机器人位姿，再执行 VLA、检查结果，并在失败后重新调整与重试。任务特定记忆保存成功的原语组合，用于少样本重定位；全局记忆保存可复用的成功规则和失败模式，帮助规划器明确各原语的适用范围，以及解析控制与 VLA 之间的分工。</p>
         <p class="lede">实验表明，小型固定原语库配合记忆与重试机制，足以支持长时域、受扰动的操作任务。Harness VLA 在标准 LIBERO 上保持有竞争力的表现，在 LIBERO-Pro 和 RoboCasa365 上分别较最强相关基线提高 <strong>38.6</strong> 和 <strong>27.1</strong> 个百分点，并在 RoboTwin C2R 上取得 <strong>58.4%</strong> 的成功率。双 Franka 机械臂实验进一步验证了其在真实场景中的目标重定向、抓取恢复和任务组合能力。</p>
       </div>

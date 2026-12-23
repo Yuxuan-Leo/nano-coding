@@ -271,6 +271,12 @@
         <p class="lede">Harness VLA 将记忆引导的原语接口扩展到两类部署：Flash Mode 直接复用预先整理好的执行流程，无需在线规划；真实机器人部署则沿用“冻结 VLA 负责局部接触、规划器负责全局协调”的分工。</p>
 
         <h3>Flash Mode</h3>
+        <div class="anim-row">
+          <figure class="anim-card">
+            <iframe src="assets/animations/flash_mode_task_card_flow.html" title="Flash Mode 任务卡工作流程" loading="lazy" scrolling="no"></iframe>
+            <figcaption>Flash Mode 任务卡工作流程（可单步）</figcaption>
+          </figure>
+        </div>
         <p class="lede">系统先把每个任务的成功运行整理成候选任务卡，提取原语序列，并标注各动作涉及的对象与目标位置。随后回放候选卡，保留观测成功率最高的一张，称为 Flash Mode (max)。同一任务的所有种子共用该卡，无可用任务卡则计为失败。Flash Mode 适用于子目标顺序固定、对象可直接定位的简单任务，也能回放较长的固定流程；但新增子目标、调整动作顺序或处理意外失败，仍需在线规划。</p>
         <p class="lede">在 LIBERO-Pro 上，Flash Mode 的成功率为 72.63%（581/800），介于 Codex 的高推理与无推理配置之间。需要强调，Flash 的 56.17 秒统计的是所选源轨迹的工具执行时间，而 Codex 的时间统计的是规划器耗时，两者口径不同，不能据此证明端到端加速。</p>
         <div class="tbl-wrap">
@@ -285,6 +291,12 @@
           </table>
         </div>
         <p class="lede">真实世界实验在两套双 Franka 装置上展示在线执行与 Flash 执行。在线系统中，基座和腕部相机提供策略观测，经标定的 RealSense D455 提供度量定位；Codex 搭配 GPT-5.5，按阶段停止条件调用冻结的 <i>π</i><sub>0.5</sub> 桌面清理策略，完成抓取、交接和放置。解析原语负责接触前摆位、自由空间搬运和姿态调整，<code>vla_act</code> 只执行局部富接触操作，因此无需微调即可复用同一策略。真实场景的复位与成功判定需要人工参与。操作员负责恢复初始物体布局并确认新试验开始；单次试验中不重置物体。只有操作员检查现场并确认目标达成后，才记录任务成功，其余执行与记忆流程与 Harness VLA 框架一致。</p>
+        <div class="anim-row">
+          <figure class="anim-card">
+            <iframe src="assets/animations/real_world_online_flash_storyboard.html" title="在线规划与 Flash Mode 的真实世界任务示意" loading="lazy" scrolling="no"></iframe>
+            <figcaption>真实世界：在线规划与 Flash Mode 任务示意（可单步切换）</figcaption>
+          </figure>
+        </div>
         <p class="lede">定性演示中，冻结 VLA 基线执行学习过的“抓取—交接—放入篮中”流程；在线 Harness VLA 则展示了将碗改放到箱中、按指定顺序转移盘子、根据可见脏污标记分类，以及抓取失误后的恢复。Flash 演示进一步完成了将钢珠倒入接碗、用海绵擦拭手持盘子并收纳物体，这些流程均由任务卡直接驱动，无需在线规划。</p>
       </div>
     </section>

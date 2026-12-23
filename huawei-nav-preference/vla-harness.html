@@ -63,6 +63,16 @@
         <p class="lede">Harness VLA 的关键不仅是调用 VLA，更是学习<strong>何时以及如何调用</strong>。规划器可先调整机器人位姿，再执行 VLA、检查结果，并在失败后重新调整与重试。任务特定记忆保存成功的原语组合，用于少样本重定位；全局记忆保存可复用的成功规则和失败模式，帮助规划器明确各原语的适用范围，以及解析控制与 VLA 之间的分工。</p>
         <p class="lede">实验表明，小型固定原语库配合记忆与重试机制，足以支持长时域、受扰动的操作任务。Harness VLA 在标准 LIBERO 上保持有竞争力的表现，在 LIBERO-Pro 和 RoboCasa365 上分别较最强相关基线提高 <strong>38.6</strong> 和 <strong>27.1</strong> 个百分点，并在 RoboTwin C2R 上取得 <strong>58.4%</strong> 的成功率。双 Franka 机械臂实验进一步验证了其在真实场景中的目标重定向、抓取恢复和任务组合能力。</p>
       </div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/harness_vla_realistic_animation.html" title="Harness VLA 组合执行动图" loading="lazy" scrolling="no"></iframe>
+          <figcaption>Harness VLA 组合执行：程序预设动作 + VLA 接触操作</figcaption>
+        </figure>
+        <figure class="anim-card">
+          <iframe src="assets/animations/harness_vla_final_consistent_titles.html" title="VLA 直接执行与 Harness VLA 四步执行对比" loading="lazy" scrolling="no"></iframe>
+          <figcaption>VLA 直接执行 vs Harness VLA 四步执行（可单步）</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="block" id="code">
@@ -86,5 +96,40 @@
     </footer>
   </main>
 </div>
+<script>
+(function () {
+  var frames = Array.prototype.slice.call(document.querySelectorAll('.anim-row iframe'));
+  if (!frames.length) return;
+  function syncTheme() {
+    var day = document.documentElement.hasAttribute('data-theme');
+    frames.forEach(function (f) {
+      try {
+        var d = f.contentDocument;
+        if (d && d.documentElement) d.documentElement.setAttribute('data-theme', day ? 'light' : 'dark');
+      } catch (e) {}
+    });
+  }
+  function fit(f) {
+    try {
+      var d = f.contentDocument;
+      if (!d) return;
+      var root = d.getElementById('widget-root') || d.body;
+      var h = Math.ceil(root.getBoundingClientRect().height + 8);
+      if (h > 60) f.style.height = h + 'px';
+    } catch (e) {}
+  }
+  function report() { frames.forEach(fit); }
+  frames.forEach(function (f) {
+    f.addEventListener('load', function () {
+      setTimeout(function () { syncTheme(); report(); }, 60);
+      setTimeout(function () { syncTheme(); report(); }, 500);
+    });
+  });
+  window.addEventListener('resize', report);
+  new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  setTimeout(function () { syncTheme(); report(); }, 400);
+  setInterval(report, 1000);
+})();
+</script>
 </body>
 </html>

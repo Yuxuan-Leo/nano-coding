@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>无模型方法：Model-free Prediction · 1.1</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e11'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d6b25e'%3E%26%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=20261224d">
+<link rel="stylesheet" href="assets/css/style.css?v=20261224e">
 <script src="assets/js/site.js" defer></script>
 </head>
 <body>
@@ -58,10 +58,16 @@
 
       <div class="anim-row anim-row--stack">
         <figure class="anim-card">
+          <a class="fig-img" href="assets/img/rl-sarsa-formula.png" target="_blank" rel="noopener" aria-label="查看 SARSA 更新公式大图">
+            <img class="formula-img" src="assets/img/rl-sarsa-formula.png" alt="SARSA 更新公式：Q(s_t, a_t) ← Q(s_t, a_t) + α [ r_{t+1} + γ Q(s_{t+1}, a_{t+1}) − Q(s_t, a_t) ]；中括号内为 TD Target，整体加权的误差为 TD Error；下方注明 ε-Greedy 策略以 1−ε 概率选最优动作、ε 概率随机动作" loading="lazy">
+          </a>
           <iframe src="assets/animations/sarsa_two_rounds_rolling_animation.html" title="SARSA 两轮更新动图" loading="lazy" scrolling="no"></iframe>
           <figcaption>图 2：SARSA（on-policy）两轮更新——用当前策略实际选出的 a′ 作为更新目标（可单步）</figcaption>
         </figure>
         <figure class="anim-card">
+          <a class="fig-img" href="assets/img/rl-qlearning-formula.png" target="_blank" rel="noopener" aria-label="查看 Q-Learning 更新公式大图">
+            <img class="formula-img" src="assets/img/rl-qlearning-formula.png" alt="Q-Learning 更新公式：Q(s₀, a₀) ← Q(s₀, a₀) + α [ r₁ + γ max_a′ Q(s₁, a′) − Q(s₀, a₀) ]，同理 Q(s₁, a₁)；采样策略为 ε-Greedy，更新策略为贪婪策略" loading="lazy">
+          </a>
           <iframe src="assets/animations/q_learning_off_policy_animation.html" title="Q-Learning 两轮更新动图" loading="lazy" scrolling="no"></iframe>
           <figcaption>图 3：Q-Learning（off-policy）两轮更新——行为策略探索，目标取 max<sub>a</sub> Q(s′, a)（可单步）</figcaption>
         </figure>

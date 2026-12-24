@@ -52,30 +52,19 @@
       </div>
     </section>
 
-    <section class="block" id="intro">
-      <div class="sec-head"><h2>引言</h2><span class="rule"></span></div>
-      <div class="anim-row">
+    <div class="anim-row">
         <figure class="anim-card">
           <iframe src="assets/animations/visual_grounding_match_combined.html" title="视觉定位任务示意动图" loading="lazy" scrolling="no"></iframe>
           <figcaption>图 1：视觉定位任务示意——文本查询「壁炉旁的白色椅子」被拆解为类别、属性与空间关系，在三维场景中匹配到正确目标（可拖动旋转查看）</figcaption>
         </figure>
       </div>
+
+    <section class="block" id="intro">
+      <div class="sec-head"><h2>引言</h2><span class="rule"></span></div>
       <div class="paper">
         <p class="lede">视觉定位（Visual Grounding，VG）是将自然语言描述与图像中的特定区域关联起来的任务，对于连接视觉感知与语言理解至关重要。这一能力支撑着许多下游任务，例如视觉问答、人机交互和交互式图像检索。</p>
         <p class="lede">传统的视觉定位基准，包括指代表达理解（Referring Expression Comprehension，REC）和指代表达分割（Referring Expression Segmentation，RES），通常依赖于精细标注的数据集，这些数据集包含数万个图像—物体对。相比之下，当代目标检测数据集通常能够提供数百万个标注实例，二者在数据规模上形成了鲜明反差。因此，在传统视觉定位数据集上训练的模型，往往难以泛化到开放世界场景，尤其是在涉及新概念或分布外概念的零样本条件下。要应对这些挑战，模型需要具备复杂的语义理解能力、全面的场景理解能力以及精确的空间定位能力。</p>
         <p class="lede">近年来，以 Grounding DINO 为代表的、基于 Transformer 的检测器，在视觉定位基准上取得了很好的性能，尤其是在 RefCOCO 和 RefCOCO+ 上。相比之下，多模态大语言模型（MLLM）虽然借助大规模图文预训练，在图像描述和视觉问答方面表现出色，但如果未经过专门的视觉定位训练，其定位性能仍然较差。例如，如图 2 所示，GPT-4o 难以准确预测边界框；Kosmos-2 等以语言为中心的模型，与基于检测的模型相比也存在明显差距。通过收集更多视觉定位专用标注来弥补这一差距，成本又过于高昂，因为精确的边界框或分割标注，远比 MLLM 预训练通常使用的图像级文本描述更耗费资源。</p>
-      </div>
-
-      <section class="fig-block fig-block--inline">
-        <div class="fig-card">
-          <a class="fig-img" href="assets/img/groundagent-figure-zh.jpg" target="_blank" rel="noopener" aria-label="查看 GroundAgent 流程示意图大图">
-            <img src="assets/img/groundagent-figure-zh.jpg" alt="图 2：视觉定位任务的定性比较与推理过程——GPT-4o 对查询“后方场地里的那名球员”给出边界框，检测器给出候选 0（投手）/ 候选 1（后方球员）及描述，推理后选择候选 1" loading="lazy">
-          </a>
-          <p class="fig-cap">图 2：视觉定位任务的定性比较与推理过程。给定相同的图像和查询，基线模型 GPT-4o 的预测结果（红框）错误地选择了左侧的投手。我们的方法则通过视觉推理，进行多轮迭代式的实例候选生成，最终找到正确目标。</p>
-        </div>
-      </section>
-
-      <div class="paper">
         <p class="lede">为应对这些挑战，我们提出了 <strong>GroundingAgent</strong>，一种由智能体式推理驱动的新型免训练视觉定位框架。与严重依赖高成本、任务特定微调的传统方法不同，GroundingAgent 充分利用了预训练开放词汇目标检测器、多模态大语言模型和大语言模型之间的协同作用。</p>
         <p class="lede">具体而言，GroundingAgent 首先利用 LLM，根据给定的文本查询推断语义上相关的候选概念。随后，这些概念引导开放词汇目标检测器，在输入图像中生成候选边界框。接着，通过联合多模态分析，为每个候选区域补充详细的视觉语义描述。最后，这些经过信息增强的候选区域进入智能体式推理过程：LLM 综合考虑图像的全局上下文、候选区域的语义信息以及此前累积的推理结果，逐步修正预测。</p>
         <p class="lede">我们在广泛使用的基准数据集 <strong>RefCOCO、RefCOCO+ 和 RefCOCOg</strong> 上对 GroundingAgent 进行了全面评估，结果表明，该方法在零样本视觉定位场景中取得了优异性能。GroundingAgent 具有以下几个显著优势：</p>
@@ -91,6 +80,15 @@
           <li>GroundingAgent 在标准基准数据集 RefCOCO、RefCOCO+ 和 RefCOCOg 上取得了最先进的零样本性能，以显著优势超越以往的零样本方法，为免训练视觉定位建立了一个稳健的新基线。</li>
           <li>我们的框架具有出色的可解释性和灵活性，能够有效处理包含细粒度属性、空间关系和模糊指代的复杂语言指令。其模块化设计也使得集成或升级预训练视觉模型和语言模型变得更加容易。</li>
         </ol>
+      </div>
+    </section>
+
+    <section class="fig-block">
+      <div class="fig-card">
+        <a class="fig-img" href="assets/img/groundagent-figure-zh.jpg" target="_blank" rel="noopener" aria-label="查看 GroundAgent 流程示意图大图">
+          <img src="assets/img/groundagent-figure-zh.jpg" alt="图 2：视觉定位任务的定性比较与推理过程——GPT-4o 对查询“后方场地里的那名球员”给出边界框，检测器给出候选 0（投手）/ 候选 1（后方球员）及描述，推理后选择候选 1" loading="lazy">
+        </a>
+        <p class="fig-cap">图 2：视觉定位任务的定性比较与推理过程。给定相同的图像和查询，基线模型 GPT-4o 的预测结果（红框）错误地选择了左侧的投手。我们的方法则通过视觉推理，进行多轮迭代式的实例候选生成，最终找到正确目标。</p>
       </div>
     </section>
 

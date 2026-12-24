@@ -9,9 +9,6 @@
 - **Capstone**：华为汽车面向多具身智能体的个性化导航偏好建模研究（港中深 CUHK-Shenzhen）
   - 讲解网页：<https://yuxuan-leo.github.io/nano-coding/huawei-nav-preference/>
   - 目录：[`huawei-nav-preference/`](huawei-nav-preference/)
-- **RL · PPO**：从零手搓 LLM 的 PPO
-  - 讲解网页：<https://yuxuan-leo.github.io/nano-coding/RL/PPO/>
-  - 目录：[`RL/PPO/`](RL/PPO/)
 
 更多手搓系列陆续更新。
 

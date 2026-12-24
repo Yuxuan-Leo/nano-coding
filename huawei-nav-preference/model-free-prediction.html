@@ -36,9 +36,9 @@
     <section class="fig-block" id="overview">
       <div class="fig-card">
         <a class="fig-img" href="assets/img/rl-model-free-tree.png" target="_blank" rel="noopener" aria-label="查看 Model-free Prediction 分类图大图">
-          <img src="assets/img/rl-model-free-tree.png" alt="图 1：Model-free Prediction 在强化学习中的位置。传统 RL（Tabular）→ 1. Model-free Prediction → a. Monte Carlo Learning / b. Temporal Difference Learning / c. TD(λ) · 重点标注。" loading="lazy">
+          <img src="assets/img/rl-model-free-tree.png" alt="图 1：Model-free Prediction 在强化学习中的位置。传统 RL（Tabular）→ 1. Model-free Prediction → a. Monte Carlo Learning / b. Temporal Difference Learning / c. TD(λ) · 重点标注 / d. SARSA / e. Q-Learning。" loading="lazy">
         </a>
-        <p class="fig-cap">图 1：Model-free Prediction 在强化学习中的位置（a. Monte Carlo Learning / b. Temporal Difference Learning / c. TD(λ)）</p>
+        <p class="fig-cap">图 1：Model-free Prediction 在强化学习中的位置（a. Monte Carlo Learning / b. Temporal Difference Learning / c. TD(λ) / d. SARSA / e. Q-Learning）</p>
       </div>
     </section>
 
@@ -54,23 +54,15 @@
 
     <section class="block" id="td-control">
       <div class="sec-head"><h2>SARSA 与 Q-Learning</h2><span class="rule"></span></div>
-      <section class="fig-block fig-block--inline">
-        <div class="fig-card">
-          <a class="fig-img" href="assets/img/rl-sarsa-qlearning.png" target="_blank" rel="noopener" aria-label="查看 SARSA 与 Q-Learning 对比图大图">
-            <img src="assets/img/rl-sarsa-qlearning.png" alt="图 2：SARSA（on-policy）与 Q-Learning（off-policy）的更新目标对比，以及 Cliff Walking 网格世界中 SARSA 沿安全路径、Q-Learning 贴着悬崖走最优路径。" loading="lazy">
-          </a>
-          <p class="fig-cap">图 2：SARSA（on-policy）与 Q-Learning（off-policy）：更新目标分别用 Q(s′, a′) 与 max<sub>a</sub> Q(s′, a)；Cliff Walking 中 SARSA 保守绕开悬崖，Q-Learning 贴着悬崖走最优路径</p>
-        </div>
-      </section>
 
       <div class="anim-row">
         <figure class="anim-card">
           <iframe src="assets/animations/sarsa_two_rounds_rolling_animation.html" title="SARSA 两轮更新动图" loading="lazy" scrolling="no"></iframe>
-          <figcaption>图 3：SARSA（on-policy）两轮更新——用当前策略实际选出的 a′ 作为更新目标（可单步）</figcaption>
+          <figcaption>图 2：SARSA（on-policy）两轮更新——用当前策略实际选出的 a′ 作为更新目标（可单步）</figcaption>
         </figure>
         <figure class="anim-card">
           <iframe src="assets/animations/q_learning_off_policy_animation.html" title="Q-Learning 两轮更新动图" loading="lazy" scrolling="no"></iframe>
-          <figcaption>图 4：Q-Learning（off-policy）两轮更新——行为策略探索，目标取 max<sub>a</sub> Q(s′, a)（可单步）</figcaption>
+          <figcaption>图 3：Q-Learning（off-policy）两轮更新——行为策略探索，目标取 max<sub>a</sub> Q(s′, a)（可单步）</figcaption>
         </figure>
       </div>
 

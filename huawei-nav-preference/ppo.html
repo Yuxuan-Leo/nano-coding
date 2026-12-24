@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPO：Proximal Policy Optimization · 1.3 PPO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e11'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d6b25e'%3E%26%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css?v=20261224d">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<div class="page-bg" aria-hidden="true"></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="切换白天/黑夜" title="切换白天/黑夜"><span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span></button>
+<div class="shell">
+  <aside class="side">
+    <div class="side-head">
+      <a class="brand" href="../" aria-label="nano-coding"><img class="hw-logo" src="assets/img/huawei-logo.svg" alt="Huawei" width="64" height="41"></a>
+    </div>
+    <nav class="toc" aria-label="页面目录">
+      <a href="index.html#rl"><span class="num">1.</span>强化学习</a>
+      <a href="model-free-prediction.html"><span class="num">1.1</span>无模型方法</a>
+      <a href="model-free-prediction.html#td-control"><span class="num">1.2</span>SARSA 与 Q-Learning</a>
+      <a class="on" href="#top"><span class="num">1.3</span>PPO</a>
+    </nav>
+    <div class="side-foot">
+      <a href="index.html#rl">← 返回强化学习</a>
+      <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </aside>
+
+  <main>
+    <header class="hero" id="top">
+      <p class="eyebrow">1. 强化学习 · 1.3 PPO</p>
+      <h1>PPO：近端策略优化</h1>
+      <p class="sub">Proximal Policy Optimization · CartPole-v1 从零实现</p>
+    </header>
+
+    <section class="block" id="notes">
+      <div class="sec-head"><h2>讲解</h2><span class="rule"></span></div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/ppo_unified_debugger.html" title="PPO 合并版分块交互式调试器" loading="lazy" scrolling="no"></iframe>
+          <figcaption>PPO 合并版分块交互式调试器：网络架构、模块交互、Rollout 采样、GAE 倒推与 PPO-Clip 梯度流（可逐块切换、单步播放）</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="code">
+      <div class="sec-head"><h2>代码</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="lede">完整可运行示例：Gymnasium CartPole-v1 上的 PPO-Clip 实现。Actor 与 Critic 使用独立网络，每批数据按回合计算 GAE，再经优势标准化后做多轮小批量更新；下面代码块与脚本逐行对应，可直接复制运行。</p>
+        <pre class="code-scroll"><code>import gymnasium as gym
+import numpy as np
+import torch
+import torch.nn as nn
+from torch.distributions import Categorical
+
+
+# =========================
+# 1. 超参数
+# =========================
+SEED = 42
+
+TOTAL_TIMESTEPS = 200_000
+ROLLOUT_STEPS = 2048       # 每次至少收集这么多步，再更新网络
+UPDATE_EPOCHS = 10         # 每批数据重复训练几轮
+MINIBATCH_SIZE = 256
+
+GAMMA = 0.99               # 奖励折扣
+GAE_LAMBDA = 0.95          # GAE 参数
+CLIP_EPS = 0.2             # PPO 概率比裁剪范围
+
+LR = 3e-4
+VALUE_COEF = 0.5           # 价值损失权重
+ENTROPY_COEF = 0.01        # 熵奖励权重，鼓励探索
+MAX_GRAD_NORM = 0.5
+
+
+# =========================
+# 2. Actor-Critic 网络
+# =========================
+class ActorCritic(nn.Module):
+    def __init__(self, obs_dim, action_dim):
+        super().__init__()
+
+        # Actor 和 Critic 使用独立网络，避免 Critic 梯度主导策略特征
+        self.actor = nn.Sequential(
+            nn.Linear(obs_dim, 64),
+            nn.Tanh(),
+            nn.Linear(64, 64),
+            nn.Tanh(),
+            nn.Linear(64, action_dim),
+        )
+
+        self.critic = nn.Sequential(
+            nn.Linear(obs_dim, 64),
+            nn.Tanh(),
+            nn.Linear(64, 64),
+            nn.Tanh(),
+            nn.Linear(64, 1),
+        )
+
+        self._init_weights()
+
+    def _init_weights(self):
+        # 正交初始化有助于提升 PPO 训练稳定性
+        for module in self.actor:
+            if isinstance(module, nn.Linear):
+                nn.init.orthogonal_(module.weight, gain=np.sqrt(2))
+                nn.init.constant_(module.bias, 0.0)
+        for module in self.critic:
+            if isinstance(module, nn.Linear):
+                nn.init.orthogonal_(module.weight, gain=np.sqrt(2))
+                nn.init.constant_(module.bias, 0.0)
+
+        # 输出层使用常规缩放：Actor 初始接近均匀分布，Critic 正常输出尺度
+        nn.init.orthogonal_(self.actor[-1].weight, gain=0.01)
+        nn.init.orthogonal_(self.critic[-1].weight, gain=1.0)
+
+    def forward(self, obs):
+        logits = self.actor(obs)
+        values = self.critic(obs).squeeze(-1)
+        return logits, values
+
+
+@torch.no_grad()
+def evaluate(model, device, episodes=5):
+    """训练结束后，用贪心策略测试。"""
+    eval_env = gym.make("CartPole-v1")
+    scores = []
+
+    for episode in range(episodes):
+        obs, _ = eval_env.reset(seed=SEED + 100 + episode)
+        episode_return = 0.0
+
+        while True:
+            obs_tensor = torch.as_tensor(
+                obs, dtype=torch.float32, device=device
+            ).unsqueeze(0)
+
+            logits, _ = model(obs_tensor)
+            action = logits.argmax(dim=-1).item()
+
+            obs, reward, terminated, truncated, _ = eval_env.step(action)
+            episode_return += reward
+
+            if terminated or truncated:
+                break
+
+        scores.append(episode_return)
+
+    eval_env.close()
+    return scores
+
+
+def main():
+    np.random.seed(SEED)
+    torch.manual_seed(SEED)
+
+    # CartPole 很小，使用 CPU 即可
+    device = torch.device("cpu")
+
+    env = gym.make("CartPole-v1")
+    obs_dim = env.observation_space.shape[0]
+    action_dim = env.action_space.n
+
+    model = ActorCritic(obs_dim, action_dim).to(device)
+    optimizer = torch.optim.Adam(model.parameters(), lr=LR)
+
+    obs, _ = env.reset(seed=SEED)
+    global_step = 0
+    update = 0
+
+    # 用实际收集的总步数控制训练终止，避免按固定更新次数导致步数大幅超出
+    while global_step &lt; TOTAL_TIMESTEPS:
+        update += 1
+
+        # =========================
+        # 3. 用当前策略收集一批完整回合
+        # =========================
+        batch_obs = []
+        batch_actions = []
+        batch_old_log_probs = []
+        batch_advantages = []
+        batch_returns = []
+
+        collected_steps = 0
+        episode_returns = []
+
+        while collected_steps &lt; ROLLOUT_STEPS:
+            ep_obs = []
+            ep_actions = []
+            ep_log_probs = []
+            ep_rewards = []
+            ep_values = []
+
+            episode_return = 0.0
+
+            while True:
+                obs_tensor = torch.as_tensor(
+                    obs, dtype=torch.float32, device=device
+                ).unsqueeze(0)
+
+                # 采样阶段不计算梯度
+                with torch.no_grad():
+                    logits, value = model(obs_tensor)
+                    distribution = Categorical(logits=logits)
+
+                    action = distribution.sample()
+                    log_prob = distribution.log_prob(action)
+
+                next_obs, reward, terminated, truncated, _ = env.step(
+                    action.item()
+                )
+
+                ep_obs.append(obs)
+                ep_actions.append(action.item())
+                ep_log_probs.append(log_prob.item())
+                ep_rewards.append(float(reward))
+                ep_values.append(value.item())
+
+                episode_return += reward
+                global_step += 1
+                obs = next_obs
+
+                if terminated or truncated:
+                    # 真正终止：终局之后没有价值
+                    if terminated:
+                        bootstrap_value = 0.0
+                    else:
+                        # 时间上限截断：用 V(最后状态) 估计后续价值
+                        final_obs_tensor = torch.as_tensor(
+                            next_obs, dtype=torch.float32, device=device
+                        ).unsqueeze(0)
+
+                        with torch.no_grad():
+                            _, final_value = model(final_obs_tensor)
+
+                        bootstrap_value = final_value.item()
+                    break
+
+            # =========================
+            # 4. 为当前回合计算 GAE
+            # =========================
+            episode_length = len(ep_rewards)
+            ep_advantages = np.zeros(episode_length, dtype=np.float32)
+            gae = 0.0
+
+            for t in reversed(range(episode_length)):
+                if t == episode_length - 1:
+                    next_value = bootstrap_value
+                else:
+                    next_value = ep_values[t + 1]
+
+                # TD 误差：δ = r + γV(s') - V(s)
+                delta = (
+                    ep_rewards[t]
+                    + GAMMA * next_value
+                    - ep_values[t]
+                )
+
+                # GAE：把多步 TD 误差按 (γλ) 衰减累加
+                gae = delta + GAMMA * GAE_LAMBDA * gae
+                ep_advantages[t] = gae
+
+            # Critic 的训练目标：A(s,a) + V(s)
+            ep_values_array = np.asarray(ep_values, dtype=np.float32)
+            ep_returns = ep_advantages + ep_values_array
+
+            batch_obs.extend(ep_obs)
+            batch_actions.extend(ep_actions)
+            batch_old_log_probs.extend(ep_log_probs)
+            batch_advantages.extend(ep_advantages.tolist())
+            batch_returns.extend(ep_returns.tolist())
+
+            collected_steps += episode_length
+            episode_returns.append(episode_return)
+
+            # 开始下一回合
+            obs, _ = env.reset()
+
+        # =========================
+        # 5. 转成张量
+        # =========================
+        obs_tensor = torch.as_tensor(
+            np.asarray(batch_obs), dtype=torch.float32, device=device
+        )
+        actions_tensor = torch.as_tensor(
+            batch_actions, dtype=torch.long, device=device
+        )
+
+        # 采样时的 log π_old(a|s)，训练期间保持不变
+        old_log_probs_tensor = torch.as_tensor(
+            batch_old_log_probs, dtype=torch.float32, device=device
+        )
+
+        advantages_tensor = torch.as_tensor(
+            batch_advantages, dtype=torch.float32, device=device
+        )
+        returns_tensor = torch.as_tensor(
+            batch_returns, dtype=torch.float32, device=device
+        )
+
+        # 优势标准化，降低训练波动
+        advantages_tensor = (
+            advantages_tensor - advantages_tensor.mean()
+        ) / (advantages_tensor.std() + 1e-8)
+
+        # =========================
+        # 6. PPO 多轮小批量更新
+        # =========================
+        batch_size = len(batch_obs)
+        indices = np.arange(batch_size)
+
+        for _ in range(UPDATE_EPOCHS):
+            np.random.shuffle(indices)
+
+            for start in range(0, batch_size, MINIBATCH_SIZE):
+                mb_indices = indices[start:start + MINIBATCH_SIZE]
+                mb_indices = torch.as_tensor(
+                    mb_indices, dtype=torch.long, device=device
+                )
+
+                logits, values = model(obs_tensor[mb_indices])
+                distribution = Categorical(logits=logits)
+
+                new_log_probs = distribution.log_prob(
+                    actions_tensor[mb_indices]
+                )
+
+                # r(θ) = π_new(a|s) / π_old(a|s)
+                ratio = torch.exp(
+                    new_log_probs - old_log_probs_tensor[mb_indices]
+                )
+
+                mb_advantages = advantages_tensor[mb_indices]
+
+                # PPO-Clip 的两个候选目标
+                surrogate_unclipped = ratio * mb_advantages
+                surrogate_clipped = (
+                    torch.clamp(
+                        ratio,
+                        1.0 - CLIP_EPS,
+                        1.0 + CLIP_EPS,
+                    )
+                    * mb_advantages
+                )
+
+                # 取较小值，避免策略一次更新过大
+                actor_loss = -torch.min(
+                    surrogate_unclipped,
+                    surrogate_clipped,
+                ).mean()
+
+                # Critic：拟合 GAE 得到的回报目标（乘 0.5 对齐常规 MSE 缩放）
+                value_loss = 0.5 * (
+                    returns_tensor[mb_indices] - values
+                ).pow(2).mean()
+
+                # 熵越大，动作分布越随机；减去熵即鼓励探索
+                entropy = distribution.entropy().mean()
+
+                loss = (
+                    actor_loss
+                    + VALUE_COEF * value_loss
+                    - ENTROPY_COEF * entropy
+                )
+
+                optimizer.zero_grad()
+                loss.backward()
+
+                # 防止梯度过大
+                nn.utils.clip_grad_norm_(
+                    model.parameters(), MAX_GRAD_NORM
+                )
+                optimizer.step()
+
+        print(
+            f"更新 {update:03d} | "
+            f"总步数 {global_step:7d}/{TOTAL_TIMESTEPS} | "
+            f"回合数 {len(episode_returns):2d} | "
+            f"平均回报 {np.mean(episode_returns):6.1f}"
+        )
+
+        # PPO 是 on-policy：旧数据用完即丢弃，下次重新采样
+
+    env.close()
+
+    test_scores = evaluate(model, device)
+    print("贪心策略测试回报：", [round(score, 1) for score in test_scores])
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>港中深（香港中文大学（深圳））Capstone 项目 · 强化学习笔记</span>
+      <span><a href="index.html#rl">← 返回强化学习</a> · <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a></span>
+    </footer>
+  </main>
+</div>
+<script>
+(function () {
+  var frames = Array.prototype.slice.call(document.querySelectorAll('.anim-row iframe'));
+  if (!frames.length) return;
+  function syncTheme() {
+    var day = document.documentElement.hasAttribute('data-theme');
+    frames.forEach(function (f) {
+      try {
+        var d = f.contentDocument;
+        if (d && d.documentElement) d.documentElement.setAttribute('data-theme', day ? 'light' : 'dark');
+      } catch (e) {}
+    });
+  }
+  function fit(f) {
+    try {
+      var d = f.contentDocument;
+      if (!d) return;
+      var root = d.getElementById('widget-root') || d.body;
+      var h = Math.ceil(root.getBoundingClientRect().height + 8);
+      if (h > 60) f.style.height = h + 'px';
+    } catch (e) {}
+  }
+  function report() { frames.forEach(fit); }
+  frames.forEach(function (f) {
+    f.addEventListener('load', function () {
+      setTimeout(function () { syncTheme(); report(); }, 60);
+      setTimeout(function () { syncTheme(); report(); }, 500);
+    });
+  });
+  window.addEventListener('resize', report);
+  new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  setTimeout(function () { syncTheme(); report(); }, 400);
+  setInterval(report, 1000);
+})();
+</script>
+</body>
+</html>

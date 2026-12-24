@@ -7,6 +7,8 @@
 ## 强化学习
 
 - 1.1 无模型方法：Model-free Prediction 与 Monte Carlo Learning（含 SARSA / Q-Learning 对比图与说明）— 讲解：[model-free-prediction.html](model-free-prediction.html)
+- 1.2 SARSA 与 Q-Learning（on-policy / off-policy 的 TD 控制，1.1 页内小节）— 跳转：[model-free-prediction.html#td-control](model-free-prediction.html#td-control)
+- 1.3 PPO：Proximal Policy Optimization（CartPole-v1 从零实现，PPO 统一调试器动图 + 完整代码块）— 讲解：[ppo.html](ppo.html)
 
 ## π系列
 
@@ -42,12 +44,13 @@
 |---|---|
 | `index.html` | 项目网页入口（强化学习 / π系列 / Capstone / 其他论文） |
 | `model-free-prediction.html` | 1.1 无模型方法页（Model-free Prediction 分类图 + 讲解 + SARSA/Q-Learning 对比） |
+| `ppo.html` | 1.3 PPO 页（PPO 统一调试器动图 + CartPole-v1 PPO-Clip 完整代码块） |
 | `pi-star-0.6.html` | 2.1 π*0.6 论文页（中文题名 + 论文链接） |
 | `groundagent.html` | 4.1 GroundAgent 论文讲解页（摘要） |
 | `vla-harness.html` | 4.2 VLA-Harness 论文讲解页（摘要 / 引言 / 开源代码 / 附录） |
 | `assets/css/style.css` | 页面样式（深色底 + 米白卡片 + 金色章节标题，左侧可点击目录） |
 | `assets/js/site.js` | 左侧目录的当前章节高亮 |
-| `assets/animations/` | 内嵌讲解 HTML（`model_free_prediction_uncertain_terms.html` 等） |
+| `assets/animations/` | 内嵌讲解 HTML（`model_free_prediction_uncertain_terms.html`、`ppo_unified_debugger.html` 等） |
 | `assets/img/` | 配图（`rl-model-free-tree.png` 等） |
 | `assets/team/` | 团队成员头像（4 张） |
 | `assets/docs/` | 两份 PDF 的首页预览缩略图（页面项目概述里的预览块） |

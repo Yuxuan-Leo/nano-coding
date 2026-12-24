@@ -54,17 +54,16 @@
 
     <section class="block" id="intro">
       <div class="sec-head"><h2>引言</h2><span class="rule"></span></div>
-      <div class="paper">
-        <p class="lede">视觉定位（Visual Grounding，VG）是将自然语言描述与图像中的特定区域关联起来的任务，对于连接视觉感知与语言理解至关重要。这一能力支撑着许多下游任务，例如视觉问答、人机交互和交互式图像检索。</p>
-        <p class="lede">传统的视觉定位基准，包括指代表达理解（Referring Expression Comprehension，REC）和指代表达分割（Referring Expression Segmentation，RES），通常依赖于精细标注的数据集，这些数据集包含数万个图像—物体对。相比之下，当代目标检测数据集通常能够提供数百万个标注实例，二者在数据规模上形成了鲜明反差。因此，在传统视觉定位数据集上训练的模型，往往难以泛化到开放世界场景，尤其是在涉及新概念或分布外概念的零样本条件下。要应对这些挑战，模型需要具备复杂的语义理解能力、全面的场景理解能力以及精确的空间定位能力。</p>
-        <p class="lede">近年来，以 Grounding DINO 为代表的、基于 Transformer 的检测器，在视觉定位基准上取得了很好的性能，尤其是在 RefCOCO 和 RefCOCO+ 上。相比之下，多模态大语言模型（MLLM）虽然借助大规模图文预训练，在图像描述和视觉问答方面表现出色，但如果未经过专门的视觉定位训练，其定位性能仍然较差。例如，如图 2 所示，GPT-4o 难以准确预测边界框；Kosmos-2 等以语言为中心的模型，与基于检测的模型相比也存在明显差距。通过收集更多视觉定位专用标注来弥补这一差距，成本又过于高昂，因为精确的边界框或分割标注，远比 MLLM 预训练通常使用的图像级文本描述更耗费资源。</p>
-      </div>
-
       <div class="anim-row">
         <figure class="anim-card">
           <iframe src="assets/animations/visual_grounding_match_combined.html" title="视觉定位任务示意动图" loading="lazy" scrolling="no"></iframe>
           <figcaption>图 1：视觉定位任务示意——文本查询「壁炉旁的白色椅子」被拆解为类别、属性与空间关系，在三维场景中匹配到正确目标（可拖动旋转查看）</figcaption>
         </figure>
+      </div>
+      <div class="paper">
+        <p class="lede">视觉定位（Visual Grounding，VG）是将自然语言描述与图像中的特定区域关联起来的任务，对于连接视觉感知与语言理解至关重要。这一能力支撑着许多下游任务，例如视觉问答、人机交互和交互式图像检索。</p>
+        <p class="lede">传统的视觉定位基准，包括指代表达理解（Referring Expression Comprehension，REC）和指代表达分割（Referring Expression Segmentation，RES），通常依赖于精细标注的数据集，这些数据集包含数万个图像—物体对。相比之下，当代目标检测数据集通常能够提供数百万个标注实例，二者在数据规模上形成了鲜明反差。因此，在传统视觉定位数据集上训练的模型，往往难以泛化到开放世界场景，尤其是在涉及新概念或分布外概念的零样本条件下。要应对这些挑战，模型需要具备复杂的语义理解能力、全面的场景理解能力以及精确的空间定位能力。</p>
+        <p class="lede">近年来，以 Grounding DINO 为代表的、基于 Transformer 的检测器，在视觉定位基准上取得了很好的性能，尤其是在 RefCOCO 和 RefCOCO+ 上。相比之下，多模态大语言模型（MLLM）虽然借助大规模图文预训练，在图像描述和视觉问答方面表现出色，但如果未经过专门的视觉定位训练，其定位性能仍然较差。例如，如图 2 所示，GPT-4o 难以准确预测边界框；Kosmos-2 等以语言为中心的模型，与基于检测的模型相比也存在明显差距。通过收集更多视觉定位专用标注来弥补这一差距，成本又过于高昂，因为精确的边界框或分割标注，远比 MLLM 预训练通常使用的图像级文本描述更耗费资源。</p>
       </div>
 
       <section class="fig-block fig-block--inline">

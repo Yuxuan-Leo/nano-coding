@@ -17,7 +17,8 @@
       <a class="brand" href="../" aria-label="nano-coding"><img class="hw-logo" src="assets/img/huawei-logo.svg" alt="Huawei" width="64" height="41"></a>
     </div>
     <nav class="toc" aria-label="页面目录">
-      <a class="on" href="#paper"><span class="num">3.1</span>π*0.6</a>
+      <a class="on" href="#abstract"><span class="num">1.</span>摘要</a>
+      <a href="#paper"><span class="num">3.1</span>π*0.6</a>
     </nav>
     <div class="side-foot">
       <a href="index.html#pi-series">← 返回 Capstone 页</a>
@@ -39,6 +40,16 @@
           <img src="assets/img/pi-star-0.6-figure-zh.png" alt="图 1：π*0.6 与 RECAP 方法完整中文重绘图。左侧为三类训练数据：多样化机器人数据、子任务指令、多模态网络数据；中间为 π*0.6 视觉—语言—动作模型（高层、低层、动作专家、语言、优势）与价值函数（视觉语言模型、价值头）；右侧为三类机器人任务：组装纸箱、制作浓缩咖啡饮品、折叠多种衣物；RECAP 圆环以顺时针箭头表示迭代，外部流程为轨迹采集、强化学习训练、人工干预与标注。" loading="lazy">
         </a>
         <p class="fig-cap">图 1：π*0.6 与 RECAP 方法完整中文重绘图</p>
+      </div>
+    </section>
+
+    <section class="block" id="abstract">
+      <div class="sec-head"><h2>摘要</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="lede">我们研究视觉—语言—动作（VLA）模型如何通过强化学习（RL），在真实世界的部署过程中不断改进。我们提出了一种通用方法——<strong>基于优势条件化策略、利用经验与纠正进行强化学习（RL with Experience and Corrections via Advantage-conditioned Policies，简称 RECAP）</strong>，通过优势条件化实现 VLA 的强化学习训练。</p>
+        <p class="lede">我们的方法将多种异构数据纳入模型的自我改进过程，包括示范数据、通过在线策略采集的数据，以及模型自主执行期间由专家通过遥操作提供的干预数据。</p>
+        <p class="lede">RECAP 首先使用离线强化学习预训练一个通用型 VLA，我们将其称为 π*<sub>0.6</sub>；随后，可以通过在机器人上采集数据，使该模型针对下游任务进行专门化，从而获得较高的任务性能。</p>
+        <p class="lede">实验表明，使用完整 RECAP 方法训练的 π*<sub>0.6</sub> 模型能够在真实家庭环境中折叠衣物、可靠地组装纸箱，并使用专业意式咖啡机制作浓缩咖啡饮品。在一些最具挑战性的任务上，RECAP 将任务吞吐量提升至原来的两倍以上，并将任务失败率大约降低了一半。</p>
       </div>
     </section>
 

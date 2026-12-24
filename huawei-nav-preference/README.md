@@ -23,7 +23,7 @@
 - [π*0.6: a VLA That Learns From Experience](https://arxiv.org/pdf/2511.14759) · 中文题名「π*0.6：从经验中学习的 VLA」
   - 3.1 π*0.6 论文讲解：[pi-star-0.6.html](pi-star-0.6.html)
 
-## 参考资料
+## 其他论文
 
 - [Connecting the Dots: Training-Free Visual Grounding via Agentic Reasoning](groundagent.html) · DOI：[10.1609/aaai.v40i9.37709](https://doi.org/10.1609/aaai.v40i9.37709)
   - 4.1 GroundAgent 论文讲解：[groundagent.html](groundagent.html)
@@ -34,7 +34,7 @@
 
 | 路径 | 说明 |
 |---|---|
-| `index.html` | 项目网页入口（项目概述 / 成员介绍 / π系列 / 参考资料） |
+| `index.html` | 项目网页入口（项目概述 / 成员介绍 / π系列 / 其他论文） |
 | `pi-star-0.6.html` | 3.1 π*0.6 论文页（中文题名 + 论文链接） |
 | `groundagent.html` | 4.1 GroundAgent 论文讲解页（摘要） |
 | `vla-harness.html` | 4.2 VLA-Harness 论文讲解页（摘要 / 引言 / 开源代码 / 附录） |
@@ -49,5 +49,5 @@
 ## 如何更新网页
 
 1. 直接编辑 `index.html`（正文内容）或 `assets/css/style.css`（样式）。
-2. 参考资料在 `<ol class="ref-list">` 里复制一个 `<li>` 填入标题与链接。
+2. 其他论文在 `<ol class="ref-list">` 里复制一个 `<li>` 填入标题与链接。
 3. 提交并推送到 `main` 分支后，GitHub Pages 会自动发布。

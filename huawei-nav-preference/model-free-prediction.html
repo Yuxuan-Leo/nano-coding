@@ -30,7 +30,7 @@
     <header class="hero" id="top">
       <p class="eyebrow">1. 强化学习 · 1.1 无模型方法</p>
       <h1>无模型方法</h1>
-      <p class="sub">Model-free Prediction 与 Monte Carlo Learning</p>
+      <p class="sub">Model-free Prediction 与 Monte Carlo Learning · 含 SARSA / Q-Learning 对比</p>
     </header>
 
     <section class="fig-block" id="overview">
@@ -49,6 +49,43 @@
           <iframe src="assets/animations/model_free_prediction_uncertain_terms.html" title="Model-free Prediction 与 Monte Carlo Learning 讲解" loading="lazy" scrolling="no"></iframe>
           <figcaption>Model-free Prediction 与 Monte Carlo Learning 讲解：规划公式中不确定的条件转移概率与奖励已标红并备注</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="block" id="td-control">
+      <div class="sec-head"><h2>SARSA 与 Q-Learning</h2><span class="rule"></span></div>
+      <section class="fig-block fig-block--inline">
+        <div class="fig-card">
+          <a class="fig-img" href="assets/img/rl-sarsa-qlearning.png" target="_blank" rel="noopener" aria-label="查看 SARSA 与 Q-Learning 对比图大图">
+            <img src="assets/img/rl-sarsa-qlearning.png" alt="图 2：SARSA（on-policy）与 Q-Learning（off-policy）的更新目标对比，以及 Cliff Walking 网格世界中 SARSA 沿安全路径、Q-Learning 贴着悬崖走最优路径。" loading="lazy">
+          </a>
+          <p class="fig-cap">图 2：SARSA（on-policy）与 Q-Learning（off-policy）：更新目标分别用 Q(s′, a′) 与 max<sub>a</sub> Q(s′, a)；Cliff Walking 中 SARSA 保守绕开悬崖，Q-Learning 贴着悬崖走最优路径</p>
+        </div>
+      </section>
+
+      <div class="paper">
+        <p class="lede">前面讲的是「预测」——估计给定策略的状态价值 V(s)。SARSA 与 Q-Learning 把 TD 思想用到 <strong>控制</strong> 上：直接学习动作价值 Q(s, a)，再用它改进策略。两者都是 model-free 的增量更新，差别只在「下一步的价值」如何估计。</p>
+
+        <h3>SARSA（on-policy）</h3>
+        <p class="lede">在 s 处按当前策略选出动作 a，执行后得到 (r, s′)，再按<strong>同一个策略</strong>选出下一步动作 a′，用 Q(s′, a′) 作为目标。实际执行的动作参与了更新，因此它学到的是「当前 ε-greedy 策略」的价值，会把探索踩坑的代价也算进去。</p>
+        <div class="formula">Q(s, a) ← Q(s, a) + α [ r + γ Q(s′, a′) − Q(s, a) ]</div>
+        <p class="lede">名字正来自更新用到的五元组 (s, a, r, s′, a′)。在 Cliff Walking 中，ε-greedy 偶尔会随机走到悬崖边，SARSA 因此学会离悬崖远一点，实际运行得分更高。</p>
+
+        <h3>Q-Learning（off-policy）</h3>
+        <p class="lede">Q-Learning 仍用 ε-greedy 行为策略探索数据，但更新目标不看实际选的 a′，而是取下一步的<strong>最大值</strong> max<sub>a</sub> Q(s′, a)。目标策略是贪心的，行为策略可以任意探索——这就是 off-policy：用一条策略采数据，学另一条策略的价值。</p>
+        <div class="formula">Q(s, a) ← Q(s, a) + α [ r + γ max<sub>a</sub> Q(s′, a) − Q(s, a) ]</div>
+        <p class="lede">在 Cliff Walking 中，Q-Learning 学到贴着悬崖的最优路径（最短），但在 ε 探索时更容易真的掉下去。</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>对比项</th><th>SARSA</th><th>Q-Learning</th></tr>
+            <tr><td>类型</td><td>on-policy</td><td>off-policy</td></tr>
+            <tr><td>更新目标</td><td>Q(s′, a′)，a′ 为同一策略实际选出</td><td>max<sub>a</sub> Q(s′, a)，贪心目标</td></tr>
+            <tr><td>行为策略</td><td>与目标策略相同（ε-greedy）</td><td>可与目标策略不同（如 ε-greedy 探索）</td></tr>
+            <tr><td>学到什么</td><td>当前执行策略的价值</td><td>贪心最优策略的价值</td></tr>
+            <tr><td>Cliff Walking</td><td>绕开悬崖、更安全</td><td>贴着悬崖走最优路径</td></tr>
+          </table>
+        </div>
       </div>
     </section>
 

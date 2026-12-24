@@ -6,7 +6,7 @@
 
 ## 强化学习
 
-- 1.1 无模型方法：Model-free Prediction 与 Monte Carlo Learning — 讲解：[model-free-prediction.html](model-free-prediction.html)
+- 1.1 无模型方法：Model-free Prediction 与 Monte Carlo Learning（含 SARSA / Q-Learning 对比图与说明）— 讲解：[model-free-prediction.html](model-free-prediction.html)
 
 ## π系列
 
@@ -41,7 +41,7 @@
 | 路径 | 说明 |
 |---|---|
 | `index.html` | 项目网页入口（强化学习 / π系列 / Capstone / 其他论文） |
-| `model-free-prediction.html` | 1.1 无模型方法页（Model-free Prediction 分类图 + 讲解） |
+| `model-free-prediction.html` | 1.1 无模型方法页（Model-free Prediction 分类图 + 讲解 + SARSA/Q-Learning 对比） |
 | `pi-star-0.6.html` | 2.1 π*0.6 论文页（中文题名 + 论文链接） |
 | `groundagent.html` | 4.1 GroundAgent 论文讲解页（摘要） |
 | `vla-harness.html` | 4.2 VLA-Harness 论文讲解页（摘要 / 引言 / 开源代码 / 附录） |

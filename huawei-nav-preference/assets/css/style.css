@@ -51,6 +51,9 @@ h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(20px,2.5vw,
 .sec-head .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--gold),rgba(214,178,94,0))}
 .paper{background:rgba(24,19,14,.72);color:var(--ink);border:1px solid rgba(232,220,196,.22);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 50px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px) saturate(120%);backdrop-filter:blur(10px) saturate(120%)}
 
+.paper ul,.paper ol{margin:0 0 18px;padding-left:1.6em;font-size:15.5px;line-height:1.8;color:var(--cream-2)}
+.paper li{margin:0 0 8px}
+.paper li::marker{color:var(--gold)}
 .lede{margin:0 0 18px;font-size:15.5px;line-height:1.8;color:var(--cream-2);text-indent:2em}
 .intro-figs{display:grid;gap:14px;margin:16px 0}
 .anim-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(10px,1.5vw,18px);align-items:stretch;margin:clamp(16px,2.2vw,24px) 0}

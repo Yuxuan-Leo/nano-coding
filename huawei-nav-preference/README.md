@@ -6,8 +6,8 @@
 
 ## 强化学习
 
-- 1.1 无模型方法：Model-free Prediction 与 Monte Carlo Learning（含 SARSA / Q-Learning 对比图与说明）— 讲解：[model-free-prediction.html](model-free-prediction.html)
-- 1.2 SARSA 与 Q-Learning（on-policy / off-policy 的 TD 控制，1.1 页内小节）— 跳转：[model-free-prediction.html#td-control](model-free-prediction.html#td-control)
+- 1.1 无模型方法：Model-free Prediction 与 Monte Carlo Learning（含 SARSA / Q-Learning 对比图与说明，页内小节 [model-free-prediction.html#td-control](model-free-prediction.html#td-control)）— 讲解：[model-free-prediction.html](model-free-prediction.html)
+- 1.2 （预留）
 - 1.3 PPO：Proximal Policy Optimization（CartPole-v1 从零实现，PPO 统一调试器动图 + 完整代码块）— 讲解：[ppo.html](ppo.html)
 
 ## π系列

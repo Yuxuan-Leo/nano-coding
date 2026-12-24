@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无模型方法：Model-free Prediction · 1.1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e11'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d6b25e'%3E%26%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css?v=20261224b">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<div class="page-bg" aria-hidden="true"></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="切换白天/黑夜" title="切换白天/黑夜"><span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span></button>
+<div class="shell">
+  <aside class="side">
+    <div class="side-head">
+      <a class="brand" href="../" aria-label="nano-coding"><img class="hw-logo" src="assets/img/huawei-logo.svg" alt="Huawei" width="64" height="41"></a>
+    </div>
+    <nav class="toc" aria-label="页面目录">
+      <a href="index.html#rl"><span class="num">1.</span>强化学习</a>
+      <a class="on" href="#top"><span class="num">1.1</span>无模型方法</a>
+    </nav>
+    <div class="side-foot">
+      <a href="index.html#rl">← 返回 Capstone 页</a>
+      <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </aside>
+
+  <main>
+    <header class="hero" id="top">
+      <p class="eyebrow">1. 强化学习 · 1.1 无模型方法</p>
+      <h1>无模型方法</h1>
+      <p class="sub">Model-free Prediction 与 Monte Carlo Learning</p>
+    </header>
+
+    <section class="fig-block" id="overview">
+      <div class="fig-card">
+        <a class="fig-img" href="assets/img/rl-model-free-tree.png" target="_blank" rel="noopener" aria-label="查看 Model-free Prediction 分类图大图">
+          <img src="assets/img/rl-model-free-tree.png" alt="图 1：Model-free Prediction 在强化学习中的位置。传统 RL（Tabular）→ 1. Model-free Prediction → a. Monte Carlo Learning / b. Temporal Difference Learning / c. TD(λ) · 重点标注。" loading="lazy">
+        </a>
+        <p class="fig-cap">图 1：Model-free Prediction 在强化学习中的位置（a. Monte Carlo Learning / b. Temporal Difference Learning / c. TD(λ)）</p>
+      </div>
+    </section>
+
+    <section class="block" id="notes">
+      <div class="sec-head"><h2>讲解</h2><span class="rule"></span></div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/model_free_prediction_uncertain_terms.html" title="Model-free Prediction 与 Monte Carlo Learning 讲解" loading="lazy" scrolling="no"></iframe>
+          <figcaption>Model-free Prediction 与 Monte Carlo Learning 讲解：规划公式中不确定的条件转移概率与奖励已标红并备注</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>港中深（香港中文大学（深圳））Capstone 项目 · 强化学习笔记</span>
+      <span><a href="index.html#rl">← 返回强化学习</a> · <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a></span>
+    </footer>
+  </main>
+</div>
+<script>
+(function () {
+  var frames = Array.prototype.slice.call(document.querySelectorAll('.anim-row iframe'));
+  if (!frames.length) return;
+  function syncTheme() {
+    var day = document.documentElement.hasAttribute('data-theme');
+    frames.forEach(function (f) {
+      try {
+        var d = f.contentDocument;
+        if (d && d.documentElement) d.documentElement.setAttribute('data-theme', day ? 'light' : 'dark');
+      } catch (e) {}
+    });
+  }
+  function fit(f) {
+    try {
+      var d = f.contentDocument;
+      if (!d) return;
+      var root = d.getElementById('widget-root') || d.body;
+      var h = Math.ceil(root.getBoundingClientRect().height + 8);
+      if (h > 60) f.style.height = h + 'px';
+    } catch (e) {}
+  }
+  function report() { frames.forEach(fit); }
+  frames.forEach(function (f) {
+    f.addEventListener('load', function () {
+      setTimeout(function () { syncTheme(); report(); }, 60);
+      setTimeout(function () { syncTheme(); report(); }, 500);
+    });
+  });
+  window.addEventListener('resize', report);
+  new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  setTimeout(function () { syncTheme(); report(); }, 400);
+  setInterval(report, 1000);
+})();
+</script>
+</body>
+</html>

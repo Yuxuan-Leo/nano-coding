@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>model_free_prediction_uncertain_terms</title><style>:root{
+--surface-0:hsl(0 0% 100%);--surface-1:hsl(0 0% 100%);--surface-2:hsl(0 0% 96%);
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 40%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+</head>
+<body><div id="widget-root">
+<h2 class="sr-only">Model-free Prediction 与 Monte Carlo Learning 笔记，规划公式中的条件转移概率和奖励标红并备注不确定</h2>
+<style>
+.note{color:var(--c-blue-text);font-family:var(--font-sans);max-width:720px;margin:auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:2px 4px 14px}
+.title{font-size:24px;font-weight:500;font-style:italic}
+.section{padding:14px 0 4px;border-top:1px solid var(--border)}
+.section-title{font-size:18px;font-weight:500;margin-bottom:12px}
+.online{color:var(--c-coral-text);font-size:17px;font-weight:400;margin-left:12px}
+.label{font-size:15px;font-style:italic;margin:10px 0 4px;color:var(--c-coral-text)}
+.mathline{padding:5px 8px;overflow:hidden}
+math{font-size:16px}
+.continuation{padding-left:34px}
+.final{padding:12px 14px;border:1.5px solid var(--c-blue);border-radius:var(--radius);background:var(--surface-1);flex:1 1 360px}
+.bottom{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:12px}
+.pseudo{font-family:var(--font-mono);font-size:12px;line-height:1.75;color:var(--c-coral-text);margin:0;flex:0 1 210px}
+.highlight{color:var(--c-coral-text);text-decoration:underline;text-underline-offset:5px}
+</style>
+
+<div class="note">
+  <div class="top">
+    <div class="title">Model-free Prediction</div>
+    <svg width="250" height="82" viewBox="0 0 250 82" role="img">
+      <title>Agent and Environment interaction</title>
+      <desc>Agent sends action a to Environment and receives the next state and reward.</desc>
+      <path class="arr" d="M77 25 Q125 -2 173 25" marker-end="url(#arrow)"/>
+      <path class="arr" d="M173 52 Q125 82 77 52" marker-end="url(#arrow)"/>
+      <g class="c-blue">
+        <ellipse cx="52" cy="39" rx="38" ry="20" fill="var(--surface-1)"/>
+        <ellipse cx="198" cy="39" rx="34" ry="20" fill="var(--surface-1)"/>
+        <text class="th" x="52" y="40" text-anchor="middle" dominant-baseline="central">Agent</text>
+        <text class="th" x="198" y="40" text-anchor="middle" dominant-baseline="central">Env</text>
+        <text class="t" x="125" y="12" text-anchor="middle">a</text>
+        <text class="t" x="125" y="72" text-anchor="middle">s′, r</text>
+      </g>
+    </svg>
+  </div>
+
+  <section class="section">
+    <div class="section-title">1. <span class="highlight">Why Model-free?</span></div>
+    <div class="label">Planning</div>
+    <div class="mathline">
+      <math display="block">
+        <mrow>
+          <mi>V</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo>
+          <munder><mo>∑</mo><mi>a</mi></munder>
+          <mi>π</mi><mo>(</mo><mi>a</mi><mo>∣</mo><mi>s</mi><mo>)</mo>
+          <munder><mo>∑</mo><mrow><msup><mi>s</mi><mo>′</mo></msup><mo>,</mo><mi>r</mi></mrow></munder>
+          <mrow style="color:var(--c-coral-text)">
+            <mi>P</mi><mo>(</mo><msup><mi>s</mi><mo>′</mo></msup><mo>∣</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo>)</mo>
+          </mrow>
+          <mrow><mo>(</mo><mi r="r" style="color:var(--c-coral-text)">r</mi><mo>+</mo><mi>γ</mi><mi>V</mi><mo>(</mo><msup><mi>s</mi><mo>′</mo></msup><mo>)</mo><mo>)</mo></mrow>
+        </mrow>
+      </math>
+      <div style="color:var(--c-coral-text);font-size:12px;text-align:right;margin-top:3px">注：标红两项不确定</div>
+    </div>
+    <div class="label">Learning</div>
+    <div class="mathline">
+      <math display="block"><mrow><mi>V</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mi>?</mi></mrow></math>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">2. Monte Carlo Learning <span class="online">Online-Learning</span></div>
+    <div class="label">Episode</div>
+    <div class="mathline">
+      <math display="block">
+        <mtable rowspacing="0.55em" columnalign="left">
+          <mtr><mtd><mrow>
+            <mi>V</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo>
+            <mfrac><mn>1</mn><mi>n</mi></mfrac>
+            <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover>
+            <msub><mi>G</mi><mi>i</mi></msub><mo>=</mo>
+            <mfrac><mn>1</mn><mi>n</mi></mfrac>
+            <mrow><mo class="fixed-big">(</mo><msub><mi>G</mi><mi>n</mi></msub><mo>+</mo>
+              <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover>
+              <msub><mi>G</mi><mi>i</mi></msub><mo class="fixed-big">)</mo></mrow>
+          </mrow></mtd></mtr>
+          <mtr><mtd><mrow>
+            <mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac>
+            <mrow><mo>(</mo><msub><mi>G</mi><mi>n</mi></msub><mo>+</mo>
+              <mrow><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow>
+              <msup><mi>V</mi><mo>′</mo></msup><mo>(</mo><mi>s</mi><mo>)</mo><mo>)</mo></mrow>
+          </mrow></mtd></mtr>
+        </mtable>
+      </math>
+    </div>
+
+    <div class="mathline continuation">
+      <math display="block">
+        <mrow><mo>⇒</mo><mi>V</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo>
+          <msup><mi>V</mi><mo>′</mo></msup><mo>(</mo><mi>s</mi><mo>)</mo><mo>+</mo>
+          <mfrac><mn>1</mn><mi>n</mi></mfrac>
+          <mrow><mo>(</mo><msub><mi>G</mi><mi>n</mi></msub><mo>−</mo>
+            <msup><mi>V</mi><mo>′</mo></msup><mo>(</mo><mi>s</mi><mo>)</mo><mo>)</mo></mrow>
+        </mrow>
+      </math>
+    </div>
+
+    <div class="bottom">
+      <div class="final">
+        <math display="block">
+          <mrow><mo>⇒</mo><mi>V</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>←</mo>
+            <mi>V</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>+</mo><mi>α</mi>
+            <mrow><mo>(</mo><msub><mi>G</mi><msub><mi>t</mi><mi>i</mi></msub></msub>
+              <mo>−</mo><mi>V</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>)</mo></mrow>
+          </mrow>
+        </math>
+      </div>
+      <pre class="pseudo">for episode ← episodes {
+    for s in episode {
+
+    }
+}</pre>
+    </div>
+  </section>
+</div>
+
+<script>
+document.querySelectorAll("math mo").forEach(function (op) {
+  var symbol = op.textContent;
+  if (symbol === "(" || symbol === ")") {
+    op.setAttribute("stretchy", "false");
+    if (op.classList.contains("fixed-big")) {
+      op.style.fontSize = "1.22em";
+    }
+  }
+  if (symbol === "∣") {
+    op.setAttribute("stretchy", "false");
+  }
+});
+</script>
+</div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M2 1L8 5L2 9"/></marker><marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M8 1L2 5L8 9"/></marker></defs></svg></body></html>

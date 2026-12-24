@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>多具身Agent个性化导航研究</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e11'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d6b25e'%3E%26%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=20261223b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261224b">
 <script src="assets/js/site.js" defer></script>
 </head>
 <body>
@@ -17,10 +17,13 @@
       <a class="brand" href="../" aria-label="nano-coding"><img class="hw-logo" src="assets/img/huawei-logo.svg" alt="Huawei" width="64" height="41"></a>
     </div>
     <nav class="toc" aria-label="页面目录">
-      <a class="on" href="#overview"><span class="num">1.</span>项目概述</a>
-      <a href="#members"><span class="num">2.</span>成员介绍</a>
-      <a href="#pi-series"><span class="num">3.</span>π系列</a>
-      <a class="sub" href="pi-star-0.6.html"><span class="num">3.1</span>π*0.6</a>
+      <a class="on" href="#rl"><span class="num">1.</span>强化学习</a>
+      <a class="sub" href="model-free-prediction.html"><span class="num">1.1</span>无模型方法</a>
+      <a href="#pi-series"><span class="num">2.</span>π系列</a>
+      <a class="sub" href="pi-star-0.6.html"><span class="num">2.1</span>π*0.6</a>
+      <a href="#capstone"><span class="num">3.</span>Capstone</a>
+      <a class="sub" href="#overview"><span class="num">3.1</span>项目概述</a>
+      <a class="sub" href="#members"><span class="num">3.2</span>成员</a>
       <a href="#references"><span class="num">4.</span>其他论文</a>
       <a class="sub" href="groundagent.html"><span class="num">4.1</span>GroundAgent</a>
       <a class="sub" href="vla-harness.html"><span class="num">4.2</span>VLA-Harness</a>
@@ -40,8 +43,33 @@
       </div>
     </header>
 
-    <section class="block" id="overview">
-      <div class="sec-head"><h2>项目概述</h2><span class="rule"></span></div>
+    <section class="block" id="rl">
+      <div class="sec-head"><h2>强化学习</h2><span class="rule"></span></div>
+      <div class="paper">
+        <ol class="ref-list">
+          <li>
+            <a class="ref-title" href="model-free-prediction.html">无模型方法：Model-free Prediction 与 Monte Carlo Learning</a>
+            <div class="ref-meta">1.1 无模型方法 · <a href="model-free-prediction.html">讲解</a></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="pi-series">
+      <div class="sec-head"><h2>π系列</h2><span class="rule"></span></div>
+      <div class="paper">
+        <ol class="ref-list">
+          <li>
+            <a class="ref-title" href="pi-star-0.6.html">π*0.6：从经验中学习的 VLA</a>
+            <div class="ref-meta">2.1 π*0.6 · <a href="pi-star-0.6.html">论文讲解</a> · 论文链接：<a href="https://arxiv.org/pdf/2511.14759" target="_blank" rel="noopener">https://arxiv.org/pdf/2511.14759</a></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="capstone">
+      <div class="sec-head"><h2>Capstone</h2><span class="rule"></span></div>
+      <div class="sec-head sec-head--sub" id="overview"><h3>3.1 项目概述</h3><span class="rule"></span></div>
       <div class="doc-grid">
         <a class="doc-card" href="docs/Capstone项目信息_华为汽车.pdf" target="_blank" rel="noopener">
           <span class="doc-thumb"><img src="assets/docs/capstone-info.png" alt="完整项目信息 PDF 首页预览"></span>
@@ -52,10 +80,7 @@
           <span class="doc-name">项目指南（中文翻译）</span>
         </a>
       </div>
-    </section>
-
-    <section class="block" id="members">
-      <div class="sec-head"><h2>成员介绍</h2><span class="rule"></span></div>
+      <div class="sec-head sec-head--sub" id="members"><h3>3.2 成员</h3><span class="rule"></span></div>
       <div class="team-grid">
         <article class="member">
           <img class="avatar" src="assets/team/yanfangyi.jpg" alt="燕方毅">
@@ -82,18 +107,6 @@
           <h3>虚位以待</h3>
           <p>即将到来的人</p>
         </article>
-      </div>
-    </section>
-
-    <section class="block" id="pi-series">
-      <div class="sec-head"><h2>π系列</h2><span class="rule"></span></div>
-      <div class="paper">
-        <ol class="ref-list">
-          <li>
-            <a class="ref-title" href="pi-star-0.6.html">π*0.6：从经验中学习的 VLA</a>
-            <div class="ref-meta">3.1 π*0.6 · <a href="pi-star-0.6.html">论文讲解</a> · 论文链接：<a href="https://arxiv.org/pdf/2511.14759" target="_blank" rel="noopener">https://arxiv.org/pdf/2511.14759</a></div>
-          </li>
-        </ol>
       </div>
     </section>
 

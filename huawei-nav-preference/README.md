@@ -4,11 +4,22 @@
 
 **项目网页**：<https://yuxuan-leo.github.io/nano-coding/huawei-nav-preference/>
 
-## 项目概述
+## 强化学习
+
+- 1.1 无模型方法：Model-free Prediction 与 Monte Carlo Learning — 讲解：[model-free-prediction.html](model-free-prediction.html)
+
+## π系列
+
+- [π*0.6: a VLA That Learns From Experience](https://arxiv.org/pdf/2511.14759) · 中文题名「π*0.6：从经验中学习的 VLA」
+  - 2.1 π*0.6 论文讲解：[pi-star-0.6.html](pi-star-0.6.html)
+
+## Capstone
+
+### 3.1 项目概述
 
 在机共居环境中，不同使用者、不同机器人智能体有着差异化的通行偏好，通用导航策略难以兼顾多样的主观习惯。本课题基于公开迭代视觉导航数据集 IR2R 开展离线回放验证，设计统一的偏好表征空间，区分用户长期稳定习惯、临时任务意图与场景约束，支持不同智能体根据所属用户偏好动态调整导航行为。
 
-## 成员介绍
+### 3.2 成员介绍
 
 | 成员 | 身份 |
 |---|---|
@@ -17,11 +28,6 @@
 | 刘泽轩 | 24 级 CSE 本科生 |
 | 李家宝 | 24 级 SDS 学院本科生 |
 | 虚位以待 | 即将到来的人 |
-
-## π系列
-
-- [π*0.6: a VLA That Learns From Experience](https://arxiv.org/pdf/2511.14759) · 中文题名「π*0.6：从经验中学习的 VLA」
-  - 3.1 π*0.6 论文讲解：[pi-star-0.6.html](pi-star-0.6.html)
 
 ## 其他论文
 
@@ -34,12 +40,15 @@
 
 | 路径 | 说明 |
 |---|---|
-| `index.html` | 项目网页入口（项目概述 / 成员介绍 / π系列 / 其他论文） |
-| `pi-star-0.6.html` | 3.1 π*0.6 论文页（中文题名 + 论文链接） |
+| `index.html` | 项目网页入口（强化学习 / π系列 / Capstone / 其他论文） |
+| `model-free-prediction.html` | 1.1 无模型方法页（Model-free Prediction 分类图 + 讲解） |
+| `pi-star-0.6.html` | 2.1 π*0.6 论文页（中文题名 + 论文链接） |
 | `groundagent.html` | 4.1 GroundAgent 论文讲解页（摘要） |
 | `vla-harness.html` | 4.2 VLA-Harness 论文讲解页（摘要 / 引言 / 开源代码 / 附录） |
 | `assets/css/style.css` | 页面样式（深色底 + 米白卡片 + 金色章节标题，左侧可点击目录） |
 | `assets/js/site.js` | 左侧目录的当前章节高亮 |
+| `assets/animations/` | 内嵌讲解 HTML（`model_free_prediction_uncertain_terms.html` 等） |
+| `assets/img/` | 配图（`rl-model-free-tree.png` 等） |
 | `assets/team/` | 团队成员头像（4 张） |
 | `assets/docs/` | 两份 PDF 的首页预览缩略图（页面项目概述里的预览块） |
 | `docs/Capstone项目信息_华为汽车.pdf` | 华为汽车 Capstone 项目信息（原始资料） |

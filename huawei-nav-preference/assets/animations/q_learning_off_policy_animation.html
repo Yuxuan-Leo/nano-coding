@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>q_learning_off_policy_animation</title><style>:root{
+--surface-0:hsl(0 0% 100%);--surface-1:hsl(0 0% 100%);--surface-2:hsl(0 0% 96%);
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 40%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+</head>
+<body><div id="widget-root">
+<h2 class="sr-only">Q-Learning 异策略（Off-Policy）两轮完整数值演示动图</h2>
+<style>
+.wrap{max-width:720px;margin:auto;display:flex;flex-direction:column;gap:10px}
+.problem{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.prob-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.prob-title{font-size:15px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.prob-desc{font-size:12px;color:var(--text-secondary);line-height:1.5}
+.snap-note{font-size:12px;padding:6px 9px;border-radius:6px;background:var(--c-amber-fill);color:var(--c-amber-text);border:1px solid var(--c-amber-stroke)}
+.split-banner{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pol-box{border-radius:6px;padding:6px 10px;font-size:12px;border:1px solid var(--border)}
+.pol-beh{background:var(--c-coral-fill);border-color:var(--c-coral-stroke);color:var(--c-coral-text)}
+.pol-tgt{background:var(--c-teal-fill);border-color:var(--c-teal-stroke);color:var(--c-teal-text)}
+.main-grid{display:grid;grid-template-columns:1.08fr 0.92fr;gap:10px}
+.panel{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.panel-hd{font-size:12px;font-weight:500;color:var(--text-secondary);display:flex;justify-content:space-between;align-items:center}
+.dice{background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:7px 9px}
+.dice-hd{font-size:12px;display:flex;justify-content:space-between;margin-bottom:5px}
+.bar{height:8px;border-radius:4px;border:1px solid var(--border);display:flex;overflow:hidden;background:var(--surface-1)}
+.bar-exp{width:20%;background:var(--c-coral-fill);border-right:1.5px solid var(--c-coral)}
+.bar-grd{width:80%;background:var(--c-teal-fill)}
+.scale{position:relative;height:14px;font-size:11px;margin-top:2px}
+.mark{position:absolute;transform:translateX(-50%);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:5px 4px;border-bottom:1px solid var(--border);text-align:center}
+th{color:var(--text-secondary);font-weight:500}
+td:first-child,th:first-child{text-align:left}
+td.hl-read{background:var(--c-purple-fill);color:var(--c-purple-text);font-weight:500}
+td.hl-max{background:var(--c-amber-fill);color:var(--c-amber-text);font-weight:500}
+td.hl-pick{background:var(--c-coral-fill);color:var(--c-coral-text);font-weight:500}
+td.hl-upd{background:var(--c-teal-fill);color:var(--c-teal-text);font-weight:500}
+.q-foot{font-size:11px;color:var(--text-muted);line-height:1.45}
+.tuple-wrap{display:flex;flex-direction:column;gap:4px}
+.tuple-hd{font-size:11px;color:var(--text-secondary);display:flex;justify-content:space-between;align-items:center}
+.tuple-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.slot{background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:5px 4px;text-align:center}
+.slot.on{border-color:var(--c-purple);background:var(--c-purple-fill)}
+.slot.warn{border-color:var(--c-coral);background:var(--c-coral-fill)}
+.slot.max{border-color:var(--c-amber);background:var(--c-amber-fill)}
+.slot-k{font-size:11px;color:var(--text-muted)}
+.slot-v{font-size:13px;font-weight:500;margin-top:1px}
+.calc{background:var(--surface-1);border:1.5px solid var(--border-strong);border-radius:var(--radius);padding:10px 12px}
+.step-lbl{font-size:12px;font-weight:500;color:var(--c-purple-text);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.f-line{font-family:var(--font-mono);font-size:13px;line-height:1.5;margin-bottom:4px}
+.f-note{font-size:12px;color:var(--text-secondary);line-height:1.5}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.nav-groups{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.grp-lbl{font-size:11px;color:var(--text-muted)}
+.nav{display:flex;gap:3px;flex-wrap:wrap}
+.sbtn{min-width:24px;height:25px;padding:0 5px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface-1);color:var(--text-primary);font-size:12px;cursor:pointer}
+.sbtn.on{background:var(--c-purple-fill);border-color:var(--c-purple);color:var(--c-purple-text);font-weight:500}
+.sbtn.r2.on{background:var(--c-teal-fill);border-color:var(--c-teal);color:var(--c-teal-text)}
+.btns{display:flex;gap:6px}
+@media(max-width:600px){.main-grid,.split-banner{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){#agent{transition:transform .6s ease}#arr-a0,#arr-max1,#arr-a1,#arr-max4,#arr-a2,#r-badge{transition:opacity .3s ease}}
+</style>
+
+<div class="wrap">
+  <div class="problem">
+    <div class="prob-hd">
+      <div class="prob-title">2×3 寻宝避坑迷宫：Q-Learning（异策略 Off-Policy）两轮演示</div>
+      <div class="chips">
+        <span class="chip c-amber">训练中途快照</span>
+        <span class="chip c-purple">α = 0.5</span>
+        <span class="chip c-teal">γ = 0.9</span>
+        <span class="chip c-coral">ε = 0.2</span>
+      </div>
+    </div>
+    <div class="prob-desc">
+      与刚才完全相同的迷宫和起点快照！对比看 <b>Q-Learning</b>：即使人物等下在 <b>s₁</b> 会随机探索踩坑 <b>s₄</b>，更新 <b>Q(s₀, 右)</b> 时仍然只看 <b>s₁</b> 的<b>最大贪心估值 max</b>（宝箱方向 8.0）。
+    </div>
+    <div class="split-banner">
+      <div class="pol-box pol-beh"><b>交互（采样）策略：</b>ε-Greedy（决定人物真走哪）</div>
+      <div class="pol-box pol-tgt"><b>更新（目标）策略：</b>贪婪策略 max（只用于更新 Q）</div>
+    </div>
+    <div class="snap-note">
+      注：真实训练从 <b>Q 表全 0</b> 启动；本动图截取自<b>已运行十几个回合后的快照</b>，与上面 SARSA 动图起点完全一致，方便直接对比结果。
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div class="panel">
+      <div class="panel-hd"><span>迷宫地图：实际行动 vs 贪婪估测</span><span id="maze-pos">人物在 s₀</span></div>
+      <svg width="100%" viewBox="0 0 330 206" role="img">
+        <title>Q-Learning 2行3列迷宫人物移动与贪婪最大值估测</title>
+        <desc>展示人物在迷宫中按 ε-Greedy 探索移动，而更新公式始终取下一状态最大 Q 值。</desc>
+
+        <g class="c-purple">
+          <rect x="21" y="14" width="88" height="82" rx="8"/>
+          <text class="ts" x="65" y="28" text-anchor="middle" dominant-baseline="central">s₀ 起点</text>
+        </g>
+
+        <g class="c-gray">
+          <rect x="121" y="14" width="88" height="82" rx="8"/>
+          <text class="ts" x="165" y="28" text-anchor="middle" dominant-baseline="central">s₁ 路口</text>
+        </g>
+
+        <g class="c-amber">
+          <rect x="221" y="14" width="88" height="82" rx="8"/>
+          <text class="ts" x="265" y="28" text-anchor="middle" dominant-baseline="central">s₂ 宝箱 +10</text>
+          <rect x="251" y="56" width="28" height="19" rx="3" fill="var(--c-amber-fill)" stroke="var(--c-amber)"/>
+          <line x1="251" y1="63" x2="279" y2="63" stroke="var(--c-amber)" stroke-width="1.2"/>
+          <circle cx="265" cy="66" r="2" fill="var(--c-amber)"/>
+        </g>
+
+        <g class="c-gray">
+          <rect x="21" y="108" width="88" height="82" rx="8"/>
+          <text class="ts" x="65" y="122" text-anchor="middle" dominant-baseline="central">s₃ 通道</text>
+          <text class="ts" x="65" y="174" text-anchor="middle" dominant-baseline="central">普通步 -1</text>
+        </g>
+
+        <g class="c-red">
+          <rect x="121" y="108" width="88" height="82" rx="8"/>
+          <text class="ts" x="165" y="122" text-anchor="middle" dominant-baseline="central">s₄ 陷阱 -10</text>
+          <polygon points="149,178 157,164 165,178 173,164 181,178" fill="var(--c-red-fill)" stroke="var(--c-red)" stroke-width="1.2"/>
+        </g>
+
+        <g class="c-gray">
+          <rect x="221" y="108" width="88" height="82" rx="8"/>
+          <text class="ts" x="265" y="122" text-anchor="middle" dominant-baseline="central">s₅ 通道</text>
+          <text class="ts" x="265" y="174" text-anchor="middle" dominant-baseline="central">普通步 -1</text>
+        </g>
+
+        <g id="arr-a0" class="c-purple" style="opacity:0">
+          <line x1="94" y1="66" x2="136" y2="66" stroke="var(--c-purple)" stroke-width="2" marker-end="url(#arrow)"/>
+          <rect x="97" y="42" width="38" height="16" rx="4" fill="var(--surface-1)" stroke="var(--c-purple)" stroke-width="1"/>
+          <text class="ts" x="116" y="50" text-anchor="middle" dominant-baseline="central">a₀=右</text>
+        </g>
+
+        <g id="arr-max1" class="c-amber" style="opacity:0">
+          <line x1="194" y1="66" x2="238" y2="66" stroke="var(--c-amber)" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrow)"/>
+          <rect x="188" y="41" width="56" height="17" rx="4" fill="var(--surface-1)" stroke="var(--c-amber)" stroke-width="1"/>
+          <text class="ts" x="216" y="49.5" text-anchor="middle" dominant-baseline="central">max=8.0</text>
+        </g>
+
+        <g id="arr-a1" class="c-coral" style="opacity:0">
+          <line x1="165" y1="84" x2="165" y2="128" stroke="var(--c-coral)" stroke-width="2" marker-end="url(#arrow)"/>
+          <rect x="171" y="94" width="40" height="16" rx="4" fill="var(--surface-1)" stroke="var(--c-coral)" stroke-width="1"/>
+          <text class="ts" x="191" y="102" text-anchor="middle" dominant-baseline="central">a₁=下</text>
+        </g>
+
+        <g id="arr-max4" class="c-amber" style="opacity:0">
+          <line x1="194" y1="148" x2="236" y2="148" stroke="var(--c-amber)" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrow)"/>
+          <rect x="188" y="123" width="56" height="17" rx="4" fill="var(--surface-1)" stroke="var(--c-amber)" stroke-width="1"/>
+          <text class="ts" x="216" y="131.5" text-anchor="middle" dominant-baseline="central">max=6.0</text>
+        </g>
+
+        <g id="arr-a2" class="c-teal" style="opacity:0">
+          <line x1="194" y1="148" x2="236" y2="148" stroke="var(--c-teal)" stroke-width="2" marker-end="url(#arrow)"/>
+          <rect x="197" y="124" width="38" height="16" rx="4" fill="var(--surface-1)" stroke="var(--c-teal)" stroke-width="1"/>
+          <text class="ts" x="216" y="132" text-anchor="middle" dominant-baseline="central">a₂=右</text>
+        </g>
+
+        <g id="r-badge" class="c-teal" style="opacity:0">
+          <rect id="r-badge-box" x="90" y="76" width="52" height="17" rx="4"/>
+          <text class="ts" id="r-badge-txt" x="116" y="84.5" text-anchor="middle" dominant-baseline="central">r₁ = -1</text>
+        </g>
+
+        <g id="agent" transform="translate(65, 66)">
+          <circle cx="0" cy="-11" r="7.5" fill="var(--c-purple)" stroke="var(--surface-1)" stroke-width="1.5"/>
+          <circle cx="-2.4" cy="-12" r="1.1" fill="var(--surface-1)"/>
+          <circle cx="2.4" cy="-12" r="1.1" fill="var(--surface-1)"/>
+          <rect x="-9" y="-2.5" width="18" height="15" rx="6" fill="var(--c-purple)" stroke="var(--surface-1)" stroke-width="1.5"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="panel">
+      <div class="panel-hd"><span>Q 表（绑定贪婪 max 更新）</span><span id="q-tag">第 N 轮快照</span></div>
+      <table>
+        <thead><tr><th>状态</th><th>上 / 左</th><th>右 (→)</th><th>下 (↓)</th></tr></thead>
+        <tbody>
+          <tr><td>s₀ (起点)</td><td>—</td><td id="q-0r">2.0</td><td id="q-0d">0.5</td></tr>
+          <tr><td>s₁ (路口)</td><td id="q-1l">0.0 (左)</td><td id="q-1r">8.0 (宝箱)</td><td id="q-1d">-4.0 (陷阱)</td></tr>
+          <tr><td>s₃ (通道)</td><td>1.0 (上)</td><td>-2.0</td><td>—</td></tr>
+          <tr><td>s₄ (陷阱)</td><td id="q-4u">-2.0 (上)</td><td id="q-4r">6.0 (去s₅)</td><td>—</td></tr>
+          <tr><td>s₅ (通道)</td><td>9.0 (上)</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div class="q-foot" id="q-foot">对比：SARSA 在同样轨迹下把 Q(s₀, 右) 降为 -1.3；看 Q-Learning 会改成多少。</div>
+
+      <div class="dice">
+        <div class="dice-hd">
+          <span id="dice-lbl">采样策略 ε-Greedy 判定 u ∈ [0, 1)</span>
+          <span id="dice-res" style="font-weight:500">待抽样</span>
+        </div>
+        <div class="bar"><div class="bar-exp"></div><div class="bar-grd"></div></div>
+        <div class="scale">
+          <span class="mark" style="left:10%;color:var(--c-coral-text)">探索 &lt;0.2</span>
+          <span class="mark" style="left:60%;color:var(--c-teal-text)">贪心 ≥0.2</span>
+          <span class="mark" id="dice-pin" style="left:50%;display:none;color:var(--text-primary);top:-1px">▲</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tuple-wrap">
+    <div class="tuple-hd">
+      <span>Q-Learning 四元组经验 + 贪婪估测项（无需提前采样 a′）</span>
+      <span id="tuple-note" style="color:var(--c-purple-text)">第 1 轮交互中</span>
+    </div>
+    <div class="tuple-row">
+      <div class="slot on" id="sl-0"><div class="slot-k">状态 s</div><div class="slot-v" id="sv-0">s₀</div></div>
+      <div class="slot" id="sl-1"><div class="slot-k">实际动作 a</div><div class="slot-v" id="sv-1">?</div></div>
+      <div class="slot" id="sl-2"><div class="slot-k">环境奖励 r</div><div class="slot-v" id="sv-2">?</div></div>
+      <div class="slot" id="sl-3"><div class="slot-k" id="sk-3">下态 s′ &amp; max</div><div class="slot-v" id="sv-3">?</div></div>
+    </div>
+  </div>
+
+  <div class="calc">
+    <div class="step-lbl">
+      <span id="step-lbl">步骤 1 / 11 · 读取当前快照中 s₀ 的 Q 值</span>
+      <span class="chip c-purple" id="round-chip">第 1 轮 (更新 s₀)</span>
+    </div>
+    <div class="f-line" id="f-line">Q(s₀, 右) = 2.0，  Q(s₀, 下) = 0.5</div>
+    <div class="f-note" id="f-note">人物站在起点 s₀，先读取 s₀ 这一行的估值，交给 ε-Greedy 采样策略选动作。</div>
+  </div>
+
+  <div class="ctrl">
+    <div class="nav-groups">
+      <span class="grp-lbl">第1轮:</span>
+      <div class="nav" id="nav1">
+        <button class="sbtn on" data-i="0">1</button>
+        <button class="sbtn" data-i="1">2</button>
+        <button class="sbtn" data-i="2">3</button>
+        <button class="sbtn" data-i="3">4</button>
+        <button class="sbtn" data-i="4">5</button>
+        <button class="sbtn" data-i="5">6</button>
+      </div>
+      <span class="grp-lbl">第2轮(看异策略):</span>
+      <div class="nav" id="nav2">
+        <button class="sbtn r2" data-i="6">7</button>
+        <button class="sbtn r2" data-i="7">8</button>
+        <button class="sbtn r2" data-i="8">9</button>
+        <button class="sbtn r2" data-i="9">10</button>
+        <button class="sbtn r2" data-i="10">11</button>
+      </div>
+    </div>
+    <div class="btns">
+      <button id="prev">上一步</button>
+      <button id="play" class="primary">暂停</button>
+      <button id="next">下一步</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var steps = [
+  {
+    round: "第 1 轮 (更新 s₀)", rCls: "c-purple",
+    lbl: "步骤 1 / 11 · 读取当前快照中 s₀ 的 Q 值",
+    line: "Q(s₀, 右) = 2.0，  Q(s₀, 下) = 0.5",
+    note: "人物站在起点 s₀，先从 Q 表读取 s₀ 这一行的数值，交给交互策略（ε-Greedy）决定动作 a₀。",
+    pos: "人物在 s₀（起点）", xy: [65, 66], a0: 0, max1: 0, a1: 0, max4: 0, a2: 0, badge: null,
+    q0r: "2.0", q1d: "-4.0 (陷阱)", qTag: "读取 s₀ 行", hl: { q0r: "hl-read", q0d: "hl-read" },
+    diceLbl: "交互策略：为 s₀ 采样 a₀", diceRes: "待抽样", pin: null,
+    tNote: "第 1 轮：选择起点动作", sv: ["s₀", "?", "?", "?"], sl: ["on","","",""]
+  },
+  {
+    round: "第 1 轮 (更新 s₀)", rCls: "c-purple",
+    lbl: "步骤 2 / 11 · ε-Greedy 采样动作 a₀ = 右",
+    line: "u = 0.72 ≥ 0.2 ⇒ 贪心选择：a₀ = 右（当前 Q = 2.0）",
+    note: "掷骰子 u = 0.72 ≥ 0.2，交互策略选择向右前往 s₁。",
+    pos: "人物在 s₀ → 准备向右", xy: [65, 66], a0: 1, max1: 0, a1: 0, max4: 0, a2: 0, badge: null,
+    q0r: "2.0", q1d: "-4.0 (陷阱)", qTag: "选定 a₀ = 右", hl: { q0r: "hl-read" },
+    diceLbl: "交互策略：为 s₀ 采样 a₀", diceRes: "u = 0.72（贪心）", pin: 72,
+    tNote: "第 1 轮：确定 a₀ = 右", sv: ["s₀", "右", "?", "?"], sl: ["on","on","",""]
+  },
+  {
+    round: "第 1 轮 (更新 s₀)", rCls: "c-purple",
+    lbl: "步骤 3 / 11 · 环境执行 a₀，到达 s₁ 并返回 r₁ = -1",
+    line: "Env(s₀, 右) ──▶ 奖励 r₁ = -1，新状态 s₁（路口）",
+    note: "人物走到路口 s₁，拿到步数惩罚 r₁ = -1。注意看下一步：Q-Learning 不急着采样人物接下来真走哪！",
+    pos: "人物走到 s₁（路口）", xy: [165, 66], a0: 1, max1: 0, a1: 0, max4: 0, a2: 0,
+    badge: { x: 89, y: 78, txt: "r₁ = -1", cls: "c-teal" },
+    q0r: "2.0", q1d: "-4.0 (陷阱)", qTag: "到达 s₁，查 s₁ 行", hl: { q1l: "hl-read", q1r: "hl-read", q1d: "hl-read" },
+    diceLbl: "环境返回 r₁, s₁", diceRes: "r₁ = -1", pin: null,
+    tNote: "四元组已集齐 (s₀, 右, -1, s₁)！", sv: ["s₀", "右", "-1", "s₁"], sl: ["","","on","on"]
+  },
+  {
+    round: "第 1 轮 (更新 s₀)", rCls: "c-purple",
+    lbl: "步骤 4 / 11 · 更新策略直接取 max Q(s₁, a′)（不用选 a₁！）",
+    line: "贪婪策略：max_{a′} Q(s₁, a′) = max(0.0, 8.0, -4.0) = 8.0（向右）",
+    note: "核心区别！Q 表更新绑定的是“贪婪策略”：它假设在 s₁ 未来一定会走最好的那步（右=8.0，黄线），完全不管 ε-Greedy 接下来会不会手滑探索。",
+    pos: "人物在 s₁（更新瞄准 max=8.0）", xy: [165, 66], a0: 0, max1: 1, a1: 0, max4: 0, a2: 0, badge: null,
+    q0r: "2.0", q1d: "-4.0 (陷阱)", qTag: "取 s₁ 最大值 = 8.0", hl: { q1r: "hl-max" },
+    diceLbl: "更新策略 = 贪婪 max（不用掷骰子）", diceRes: "max = 8.0", pin: null,
+    tNote: "直接用 s₁ 的最大值 8.0 更新！", sv: ["s₀", "右", "-1", "s₁ (max=8.0)"], sl: ["","","","max"]
+  },
+  {
+    round: "第 1 轮 (更新 s₀)", rCls: "c-purple",
+    lbl: "步骤 5 / 11 · 计算 TD Target 与 TD Error",
+    line: "TD Target = -1 + 0.9×8.0 = 6.2；   TD Error = 6.2 - 2.0 = +4.2",
+    note: "因为用的是 max=8.0，算出的 TD Target 高达 6.2，远高于原来的 2.0，误差是正的 +4.2。",
+    pos: "人物在 s₁（计算第1轮更新）", xy: [165, 66], a0: 0, max1: 1, a1: 0, max4: 0, a2: 0, badge: null,
+    q0r: "2.0", q1d: "-4.0 (陷阱)", qTag: "TD Error = +4.2", hl: { q0r: "hl-read", q1r: "hl-max" },
+    diceLbl: "计算第 1 轮 TD Target", diceRes: "目标 = +6.2", pin: null,
+    tNote: "TD Target = 6.2, Error = +4.2", sv: ["s₀", "右", "-1", "s₁ (max=8.0)"], sl: ["on","on","on","max"]
+  },
+  {
+    round: "第 1 轮 (更新 s₀)", rCls: "c-purple",
+    lbl: "步骤 6 / 11 · 写回更新 Q(s₀, 右) → 对比 SARSA",
+    line: "Q_new(s₀, 右) ← 2.0 + 0.5 × (+4.2) = 4.1",
+    note: "Q(s₀, 右) 从 2.0 涨到了 4.1！（同样路线 SARSA 降成了 -1.3）。因为 Q-Learning 只认最优理论路线，认为 s₀→s₁→宝箱非常值得走。",
+    pos: "人物在 s₁（Q(s₀,右) 已涨至 4.1）", xy: [165, 66], a0: 0, max1: 1, a1: 0, max4: 0, a2: 0, badge: null,
+    q0r: "2.0 → 4.1", q1d: "-4.0 (陷阱)", qTag: "Q(s₀, 右) 涨到 4.1", hl: { q0r: "hl-upd" },
+    diceLbl: "第 1 轮写回完成", diceRes: "2.0 → 4.1", pin: null,
+    tNote: "第 1 轮更新完毕！", sv: ["s₀", "右", "-1", "s₁ (max=8.0)"], sl: ["on","on","",""]
+  },
+  {
+    round: "第 2 轮 (展现 Off-Policy)", rCls: "c-teal",
+    lbl: "步骤 7 / 11 · 异策略精髓：交互策略在 s₁ 居然选了“探索向下”！",
+    line: "u = 0.12 < 0.2（触发探索！）⇒ 人物实际选 a₁ = 下（去陷阱 s₄）",
+    note: "最关键的一步！刚才更新 Q(s₀,右) 用的是“右(8.0)”，但人物真正和环境交互用的是 ε-Greedy，u=0.12 居然走去了“下”！更新用的策略 ≠ 交互用的策略，这就是 Off-Policy！",
+    pos: "人物在 s₁ → 探索选了向下！", xy: [165, 66], a0: 0, max1: 1, a1: 1, max4: 0, a2: 0, badge: null,
+    q0r: "4.1", q1d: "-4.0 (陷阱)", qTag: "实际走 a₁=下，但刚才更新用右", hl: { q1r: "hl-max", q1d: "hl-pick" },
+    diceLbl: "交互策略：为 s₁ 采样 a₁", diceRes: "u = 0.12（探索！）", pin: 12,
+    tNote: "第 2 轮：交互选 a₁ = 下", sv: ["s₁", "下", "?", "?"], sl: ["on","warn","",""]
+  },
+  {
+    round: "第 2 轮 (更新 s₁)", rCls: "c-teal",
+    lbl: "步骤 8 / 11 · 人物掉入陷阱 s₄，环境返回 r₂ = -10",
+    line: "Env(s₁, 下) ──▶ 奖励 r₂ = -10，新状态 s₄（陷阱）",
+    note: "人物因为探索真的踩进陷阱 s₄，获得惩罚 r₂ = -10。此时第 2 轮经验 (s₁, 下, -10, s₄) 集齐。",
+    pos: "人物掉入 s₄（陷阱！）", xy: [165, 148], a0: 0, max1: 0, a1: 1, max4: 0, a2: 0,
+    badge: { x: 104, y: 94, txt: "r₂ = -10", cls: "c-red" },
+    q0r: "4.1", q1d: "-4.0 (陷阱)", qTag: "掉进 s₄，查 s₄ 行", hl: { q4u: "hl-read", q4r: "hl-read" },
+    diceLbl: "环境返回 r₂, s₄", diceRes: "r₂ = -10", pin: null,
+    tNote: "第 2 轮：拿到 r₂=-10, s₄", sv: ["s₁", "下", "-10", "s₄"], sl: ["","","warn","on"]
+  },
+  {
+    round: "第 2 轮 (更新 s₁)", rCls: "c-teal",
+    lbl: "步骤 9 / 11 · 再次用贪婪策略取 max Q(s₄, a′)",
+    line: "max_{a′} Q(s₄, a′) = max(-2.0, 6.0) = 6.0（向右去 s₅）",
+    note: "不采样 a₂，直接查 s₄ 一行的最大值：向上 -2.0，向右 6.0，所以取 max = 6.0。",
+    pos: "人物在 s₄（更新瞄准 max=6.0）", xy: [165, 148], a0: 0, max1: 0, a1: 0, max4: 1, a2: 0, badge: null,
+    q0r: "4.1", q1d: "-4.0 (陷阱)", qTag: "取 s₄ 最大值 = 6.0", hl: { q4r: "hl-max" },
+    diceLbl: "更新策略 = 贪婪 max", diceRes: "max = 6.0", pin: null,
+    tNote: "直接用 s₄ 最大值 6.0 更新", sv: ["s₁", "下", "-10", "s₄ (max=6.0)"], sl: ["","","","max"]
+  },
+  {
+    round: "第 2 轮 (更新 s₁)", rCls: "c-teal",
+    lbl: "步骤 10 / 11 · 计算并写回 Q(s₁, 下)",
+    line: "Target = -10 + 0.9×6.0 = -4.6； Q(s₁, 下) ← -4.0 + 0.5×(-4.6 - (-4.0)) = -4.3",
+    note: "将 Q(s₁, 下) 更新为 -4.3。即使自己这次因探索踩坑，也顺便更新了“在 s₁ 往下走有多亏”的经验。",
+    pos: "人物在 s₄（Q(s₁,下) 已改 -4.3）", xy: [165, 148], a0: 0, max1: 0, a1: 0, max4: 1, a2: 0, badge: null,
+    q0r: "4.1", q1d: "-4.0 → -4.3", qTag: "Q(s₁, 下) 已改为 -4.3", hl: { q1d: "hl-upd" },
+    diceLbl: "第 2 轮写回完成", diceRes: "-4.0 → -4.3", pin: null,
+    tNote: "第 2 轮更新完毕！", sv: ["s₁", "下", "-10", "s₄ (max=6.0)"], sl: ["on","warn","",""]
+  },
+  {
+    round: "继续与终点收尾", rCls: "c-amber",
+    lbl: "步骤 11 / 11 · 继续交互采样 a₂ 爬向 s₅（以及到达终点收尾）",
+    line: "交互策略在 s₄ 采样 u=0.84 ≥ 0.2 ⇒ 选 a₂=右，走进 s₅ (r₃=-1)…",
+    note: "最后人物在 s₄ 用 ε-Greedy 选出 a₂=右，真正爬向 s₅。走到终点宝箱 s₂(+10) 时，不再有后续状态，令 max Q(s₂,a′)=0，更新最后一步后回到 s₀ 开启新回合！",
+    pos: "人物爬向 s₅（继续走向宝箱）", xy: [265, 148], a0: 0, max1: 0, a1: 0, max4: 0, a2: 1,
+    badge: { x: 190, y: 162, txt: "r₃ = -1", cls: "c-teal" },
+    q0r: "4.1", q1d: "-4.3", qTag: "继续向终点 s₂ 移动", hl: { q0r: "hl-upd", q1d: "hl-upd" },
+    diceLbl: "交互策略：为 s₄ 采样 a₂", diceRes: "u = 0.84（贪心：右）", pin: 84,
+    tNote: "进入下一轮 (s₄, 右, -1, s₅)", sv: ["s₄", "右", "-1", "s₅"], sl: ["on","on","on","on"]
+  }
+];
+
+var idx = 0;
+var playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var rafId = null;
+var lastTick = performance.now();
+var $ = function(id){ return document.getElementById(id); };
+
+function render() {
+  var st = steps[idx];
+  $("step-lbl").textContent = st.lbl;
+  $("round-chip").textContent = st.round;
+  $("round-chip").className = "chip " + st.rCls;
+  $("f-line").textContent = st.line;
+  $("f-note").textContent = st.note;
+  $("maze-pos").textContent = st.pos;
+  $("agent").setAttribute("transform", "translate(" + st.xy[0] + ", " + st.xy[1] + ")");
+  $("agent").style.transform = "translate(" + st.xy[0] + "px, " + st.xy[1] + "px)";
+  $("arr-a0").style.opacity = st.a0;
+  $("arr-max1").style.opacity = st.max1;
+  $("arr-a1").style.opacity = st.a1;
+  $("arr-max4").style.opacity = st.max4;
+  $("arr-a2").style.opacity = st.a2;
+
+  if (st.badge) {
+    $("r-badge").style.opacity = "1";
+    $("r-badge").setAttribute("class", st.badge.cls);
+    $("r-badge-box").setAttribute("x", st.badge.x);
+    $("r-badge-box").setAttribute("y", st.badge.y);
+    $("r-badge-txt").setAttribute("x", st.badge.x + 26);
+    $("r-badge-txt").setAttribute("y", st.badge.y + 8.5);
+    $("r-badge-txt").textContent = st.badge.txt;
+  } else {
+    $("r-badge").style.opacity = "0";
+  }
+
+  $("q-0r").textContent = st.q0r;
+  $("q-1d").textContent = st.q1d;
+  $("q-tag").textContent = st.qTag;
+  ["q-0r","q-0d","q-1l","q-1r","q-1d","q-4u","q-4r"].forEach(function(id){ $(id).className = ""; });
+  var map = { q0r:"q-0r", q0d:"q-0d", q1l:"q-1l", q1r:"q-1r", q1d:"q-1d", q4u:"q-4u", q4r:"q-4r" };
+  Object.keys(st.hl).forEach(function(k){
+    if (map[k]) $(map[k]).className = st.hl[k];
+  });
+
+  $("dice-lbl").textContent = st.diceLbl;
+  $("dice-res").textContent = st.diceRes;
+  if (st.pin === null) {
+    $("dice-pin").style.display = "none";
+  } else {
+    $("dice-pin").style.display = "inline";
+    $("dice-pin").style.left = st.pin + "%";
+  }
+
+  $("tuple-note").textContent = st.tNote;
+  for (var i = 0; i < 4; i++) {
+    $("sv-" + i).textContent = st.sv[i];
+    $("sl-" + i).className = "slot" + (st.sl[i] ? " " + st.sl[i] : "");
+  }
+
+  document.querySelectorAll(".sbtn").forEach(function(b){
+    b.classList.toggle("on", Number(b.dataset.i) === idx);
+  });
+}
+
+function tick(now) {
+  if (!playing) { rafId = null; return; }
+  if (now - lastTick >= 3600) {
+    lastTick = now;
+    idx = (idx + 1) % steps.length;
+    render();
+  }
+  rafId = requestAnimationFrame(tick);
+}
+
+function syncPlay() {
+  $("play").textContent = playing ? "暂停" : "播放";
+  if (playing && !rafId) {
+    lastTick = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+}
+
+function pause() {
+  playing = false;
+  syncPlay();
+}
+
+$("next").onclick = function(){ pause(); idx = (idx + 1) % steps.length; render(); };
+$("prev").onclick = function(){ pause(); idx = (idx + steps.length - 1) % steps.length; render(); };
+$("play").onclick = function(){ playing = !playing; syncPlay(); };
+document.querySelector(".nav-groups").onclick = function(e){
+  if (e.target.dataset && e.target.dataset.i !== undefined) {
+    pause();
+    idx = Number(e.target.dataset.i);
+    render();
+  }
+};
+
+render();
+syncPlay();
+</script>
+</div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M2 1L8 5L2 9"/></marker><marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M8 1L2 5L8 9"/></marker></defs></svg></body></html>

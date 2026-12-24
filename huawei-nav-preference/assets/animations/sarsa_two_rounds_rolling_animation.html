@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>sarsa_two_rounds_rolling_animation</title><style>:root{
+--surface-0:hsl(0 0% 100%);--surface-1:hsl(0 0% 100%);--surface-2:hsl(0 0% 96%);
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 40%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+</head>
+<body><div id="widget-root">
+<h2 class="sr-only">SARSA 滚动进入下一轮的完整两轮数值演示动图</h2>
+<style>
+.wrap{max-width:720px;margin:auto;display:flex;flex-direction:column;gap:10px}
+.problem{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.prob-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.prob-title{font-size:15px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.prob-desc{font-size:12px;color:var(--text-secondary);line-height:1.5}
+.snap-note{font-size:12px;padding:6px 9px;border-radius:6px;background:var(--c-amber-fill);color:var(--c-amber-text);border:1px solid var(--c-amber-stroke)}
+.main-grid{display:grid;grid-template-columns:1.08fr 0.92fr;gap:10px}
+.panel{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.panel-hd{font-size:12px;font-weight:500;color:var(--text-secondary);display:flex;justify-content:space-between;align-items:center}
+.dice{background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:7px 9px}
+.dice-hd{font-size:12px;display:flex;justify-content:space-between;margin-bottom:5px}
+.bar{height:8px;border-radius:4px;border:1px solid var(--border);display:flex;overflow:hidden;background:var(--surface-1)}
+.bar-exp{width:20%;background:var(--c-coral-fill);border-right:1.5px solid var(--c-coral)}
+.bar-grd{width:80%;background:var(--c-teal-fill)}
+.scale{position:relative;height:14px;font-size:11px;margin-top:2px}
+.mark{position:absolute;transform:translateX(-50%);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:5px 4px;border-bottom:1px solid var(--border);text-align:center}
+th{color:var(--text-secondary);font-weight:500}
+td:first-child,th:first-child{text-align:left}
+td.hl-read{background:var(--c-purple-fill);color:var(--c-purple-text);font-weight:500}
+td.hl-pick{background:var(--c-coral-fill);color:var(--c-coral-text);font-weight:500}
+td.hl-upd{background:var(--c-teal-fill);color:var(--c-teal-text);font-weight:500}
+.q-foot{font-size:11px;color:var(--text-muted);line-height:1.45}
+.tuple-wrap{display:flex;flex-direction:column;gap:4px}
+.tuple-hd{font-size:11px;color:var(--text-secondary);display:flex;justify-content:space-between;align-items:center}
+.tuple-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.slot{background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:5px 4px;text-align:center}
+.slot.on{border-color:var(--c-purple);background:var(--c-purple-fill)}
+.slot.warn{border-color:var(--c-coral);background:var(--c-coral-fill)}
+.slot.shift{border-color:var(--c-teal);background:var(--c-teal-fill)}
+.slot-k{font-size:11px;color:var(--text-muted)}
+.slot-v{font-size:13px;font-weight:500;margin-top:1px}
+.calc{background:var(--surface-1);border:1.5px solid var(--border-strong);border-radius:var(--radius);padding:10px 12px}
+.step-lbl{font-size:12px;font-weight:500;color:var(--c-purple-text);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.f-line{font-family:var(--font-mono);font-size:13px;line-height:1.5;margin-bottom:4px}
+.f-note{font-size:12px;color:var(--text-secondary);line-height:1.5}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.nav-groups{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.grp-lbl{font-size:11px;color:var(--text-muted)}
+.nav{display:flex;gap:3px;flex-wrap:wrap}
+.sbtn{min-width:24px;height:25px;padding:0 5px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface-1);color:var(--text-primary);font-size:12px;cursor:pointer}
+.sbtn.on{background:var(--c-purple-fill);border-color:var(--c-purple);color:var(--c-purple-text);font-weight:500}
+.sbtn.r2.on{background:var(--c-teal-fill);border-color:var(--c-teal);color:var(--c-teal-text)}
+.btns{display:flex;gap:6px}
+@media(max-width:600px){.main-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){#agent{transition:transform .6s ease}#arr-a0,#arr-a1,#arr-a2,#r-badge{transition:opacity .3s ease}}
+</style>
+
+<div class="wrap">
+  <div class="problem">
+    <div class="prob-hd">
+      <div class="prob-title">2×3 寻宝避坑迷宫：第 1 轮更新 + 滚动进入第 2 轮</div>
+      <div class="chips">
+        <span class="chip c-amber">训练中途快照</span>
+        <span class="chip c-purple">α = 0.5</span>
+        <span class="chip c-teal">γ = 0.9</span>
+        <span class="chip c-coral">ε = 0.2</span>
+      </div>
+    </div>
+    <div class="prob-desc">
+      人物从 <b>s₀</b> 出发找宝箱 <b>s₂ (+10)</b>。普通移动 <b>-1</b>；踩进荆棘陷阱 <b>s₄</b> 会重罚 <b>-10</b>（但可继续向右爬往 s₅ 绕去宝箱，非即死）。重点看第 7 步如何通过 <b>S←S′、A←A′</b> 无缝滚入下一轮。
+    </div>
+    <div class="snap-note">
+      注：真实训练从 <b>Q 表全 0</b> 启动；本动图截取自<b>已运行十几个回合后的快照</b>，表中已有数值均为前序回合学出的中间结果。
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div class="panel">
+      <div class="panel-hd"><span>迷宫地图与人物移动</span><span id="maze-pos">人物在 s₀</span></div>
+      <svg width="100%" viewBox="0 0 330 206" role="img">
+        <title>2行3列寻宝避坑迷宫与两轮连续移动轨迹</title>
+        <desc>展示人物从 s0 到 s1、踩入 s4 陷阱再向右爬往 s5 的连续 SARSA 过程。</desc>
+
+        <g class="c-purple">
+          <rect x="21" y="14" width="88" height="82" rx="8"/>
+          <text class="ts" x="65" y="28" text-anchor="middle" dominant-baseline="central">s₀ 起点</text>
+        </g>
+
+        <g class="c-gray">
+          <rect x="121" y="14" width="88" height="82" rx="8"/>
+          <text class="ts" x="165" y="28" text-anchor="middle" dominant-baseline="central">s₁ 路口</text>
+        </g>
+
+        <g class="c-amber">
+          <rect x="221" y="14" width="88" height="82" rx="8"/>
+          <text class="ts" x="265" y="28" text-anchor="middle" dominant-baseline="central">s₂ 宝箱 +10</text>
+          <rect x="251" y="54" width="28" height="19" rx="3" fill="var(--c-amber-fill)" stroke="var(--c-amber)"/>
+          <line x1="251" y1="61" x2="279" y2="61" stroke="var(--c-amber)" stroke-width="1.2"/>
+          <circle cx="265" cy="64" r="2" fill="var(--c-amber)"/>
+        </g>
+
+        <g class="c-gray">
+          <rect x="21" y="108" width="88" height="82" rx="8"/>
+          <text class="ts" x="65" y="122" text-anchor="middle" dominant-baseline="central">s₃ 通道</text>
+          <text class="ts" x="65" y="174" text-anchor="middle" dominant-baseline="central">普通步 -1</text>
+        </g>
+
+        <g class="c-red">
+          <rect x="121" y="108" width="88" height="82" rx="8"/>
+          <text class="ts" x="165" y="122" text-anchor="middle" dominant-baseline="central">s₄ 陷阱 -10</text>
+          <polygon points="149,178 157,164 165,178 173,164 181,178" fill="var(--c-red-fill)" stroke="var(--c-red)" stroke-width="1.2"/>
+        </g>
+
+        <g class="c-gray">
+          <rect x="221" y="108" width="88" height="82" rx="8"/>
+          <text class="ts" x="265" y="122" text-anchor="middle" dominant-baseline="central">s₅ 通道</text>
+          <text class="ts" x="265" y="174" text-anchor="middle" dominant-baseline="central">普通步 -1</text>
+        </g>
+
+        <g id="arr-a0" class="c-purple" style="opacity:0">
+          <line x1="94" y1="62" x2="132" y2="62" stroke="var(--c-purple)" stroke-width="2" marker-end="url(#arrow)"/>
+          <rect x="97" y="40" width="36" height="16" rx="4" fill="var(--surface-1)" stroke="var(--c-purple)" stroke-width="1"/>
+          <text class="ts" x="115" y="48" text-anchor="middle" dominant-baseline="central">a₀=右</text>
+        </g>
+
+        <g id="arr-a1" class="c-coral" style="opacity:0">
+          <line x1="165" y1="84" x2="165" y2="128" stroke="var(--c-coral)" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrow)"/>
+          <rect x="171" y="94" width="38" height="16" rx="4" fill="var(--surface-1)" stroke="var(--c-coral)" stroke-width="1"/>
+          <text class="ts" id="arr-a1-txt" x="190" y="102" text-anchor="middle" dominant-baseline="central">a₁=下</text>
+        </g>
+
+        <g id="arr-a2" class="c-teal" style="opacity:0">
+          <line x1="194" y1="152" x2="232" y2="152" stroke="var(--c-teal)" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrow)"/>
+          <rect x="197" y="130" width="38" height="16" rx="4" fill="var(--surface-1)" stroke="var(--c-teal)" stroke-width="1"/>
+          <text class="ts" id="arr-a2-txt" x="216" y="138" text-anchor="middle" dominant-baseline="central">a₂=右</text>
+        </g>
+
+        <g id="r-badge" class="c-teal" style="opacity:0">
+          <rect id="r-badge-box" x="139" y="40" width="52" height="17" rx="4"/>
+          <text class="ts" id="r-badge-txt" x="165" y="48.5" text-anchor="middle" dominant-baseline="central">r₁ = -1</text>
+        </g>
+
+        <g id="agent" transform="translate(65, 66)">
+          <circle cx="0" cy="-11" r="7.5" fill="var(--c-purple)" stroke="var(--surface-1)" stroke-width="1.5"/>
+          <circle cx="-2.4" cy="-12" r="1.1" fill="var(--surface-1)"/>
+          <circle cx="2.4" cy="-12" r="1.1" fill="var(--surface-1)"/>
+          <rect x="-9" y="-2.5" width="18" height="15" rx="6" fill="var(--c-purple)" stroke="var(--surface-1)" stroke-width="1.5"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="panel">
+      <div class="panel-hd"><span>Q 表（实时更新）</span><span id="q-tag">第 N 轮快照</span></div>
+      <table>
+        <thead><tr><th>状态</th><th>上 / 左</th><th>右 (→)</th><th>下 (↓)</th></tr></thead>
+        <tbody>
+          <tr><td>s₀ (起点)</td><td>—</td><td id="q-0r">2.0</td><td id="q-0d">0.5</td></tr>
+          <tr><td>s₁ (路口)</td><td id="q-1l">0.0 (左)</td><td id="q-1r">8.0 (宝箱)</td><td id="q-1d">-4.0 (陷阱)</td></tr>
+          <tr><td>s₃ (通道)</td><td>1.0 (上)</td><td>-2.0</td><td>—</td></tr>
+          <tr><td>s₄ (陷阱)</td><td id="q-4u">-2.0 (上)</td><td id="q-4r">6.0 (去s₅)</td><td>—</td></tr>
+          <tr><td>s₅ (通道)</td><td>9.0 (上)</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div class="q-foot" id="q-foot">s₄ 向右到 s₅ 后再向上就是宝箱 s₂，所以前面学出 Q(s₄, 右)=6.0。</div>
+
+      <div class="dice">
+        <div class="dice-hd">
+          <span id="dice-lbl">ε-Greedy 随机数 u ∈ [0, 1)</span>
+          <span id="dice-res" style="font-weight:500">待抽样</span>
+        </div>
+        <div class="bar"><div class="bar-exp"></div><div class="bar-grd"></div></div>
+        <div class="scale">
+          <span class="mark" style="left:10%;color:var(--c-coral-text)">探索 &lt;0.2</span>
+          <span class="mark" style="left:60%;color:var(--c-teal-text)">贪心 ≥0.2</span>
+          <span class="mark" id="dice-pin" style="left:50%;display:none;color:var(--text-primary);top:-1px">▲</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tuple-wrap">
+    <div class="tuple-hd">
+      <span>当前五元组缓存 (S, A, R, S′, A′)</span>
+      <span id="tuple-note" style="color:var(--c-purple-text)">第 1 轮采样中</span>
+    </div>
+    <div class="tuple-row">
+      <div class="slot on" id="sl-0"><div class="slot-k" id="sk-0">当前 S</div><div class="slot-v" id="sv-0">s₀</div></div>
+      <div class="slot" id="sl-1"><div class="slot-k" id="sk-1">当前 A</div><div class="slot-v" id="sv-1">?</div></div>
+      <div class="slot" id="sl-2"><div class="slot-k" id="sk-2">奖励 R</div><div class="slot-v" id="sv-2">?</div></div>
+      <div class="slot" id="sl-3"><div class="slot-k" id="sk-3">下态 S′</div><div class="slot-v" id="sv-3">?</div></div>
+      <div class="slot" id="sl-4"><div class="slot-k" id="sk-4">下动 A′</div><div class="slot-v" id="sv-4">?</div></div>
+    </div>
+  </div>
+
+  <div class="calc">
+    <div class="step-lbl">
+      <span id="step-lbl">第 1 轮 · 1/12 · 读取 s₀ 的 Q 值</span>
+      <span class="chip c-purple" id="round-chip">第 1 轮 (更新 s₀)</span>
+    </div>
+    <div class="f-line" id="f-line">Q(s₀, 右) = 2.0，  Q(s₀, 下) = 0.5</div>
+    <div class="f-note" id="f-note">人物在起点 s₀，先读取 s₀ 这一行的 Q 值。</div>
+  </div>
+
+  <div class="ctrl">
+    <div class="nav-groups">
+      <span class="grp-lbl">第1轮:</span>
+      <div class="nav" id="nav1">
+        <button class="sbtn on" data-i="0">1</button>
+        <button class="sbtn" data-i="1">2</button>
+        <button class="sbtn" data-i="2">3</button>
+        <button class="sbtn" data-i="3">4</button>
+        <button class="sbtn" data-i="4">5</button>
+        <button class="sbtn" data-i="5">6</button>
+      </div>
+      <span class="grp-lbl">滚动→第2轮:</span>
+      <div class="nav" id="nav2">
+        <button class="sbtn r2" data-i="6">7</button>
+        <button class="sbtn r2" data-i="7">8</button>
+        <button class="sbtn r2" data-i="8">9</button>
+        <button class="sbtn r2" data-i="9">10</button>
+        <button class="sbtn r2" data-i="10">11</button>
+        <button class="sbtn r2" data-i="11">12</button>
+      </div>
+    </div>
+    <div class="btns">
+      <button id="prev">上一步</button>
+      <button id="play" class="primary">暂停</button>
+      <button id="next">下一步</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var steps = [
+  {
+    round: "第 1 轮 (更新 s₀)", rCls: "c-purple",
+    lbl: "步骤 1 / 12 · 读取当前快照中 s₀ 的 Q 值",
+    line: "Q(s₀, 右) = 2.0，  Q(s₀, 下) = 0.5",
+    note: "经过前十几回合学习，表里已积累出当前估值。人物站在起点 s₀，先读取 s₀ 这一行准备决策。",
+    pos: "人物在 s₀（起点）", xy: [65, 66], a0: 0, a1: 0, a1txt: "a₁=下", a2: 0, a2txt: "a₂=右", badge: null,
+    q0r: "2.0", q1d: "-4.0 (陷阱)", qTag: "读取 s₀ 行", hl: { q0r: "hl-read", q0d: "hl-read" },
+    diceLbl: "等待为 s₀ 采样 A", diceRes: "待抽样", pin: null,
+    tNote: "第 1 轮：选择起点动作", sv: ["s₀", "?", "?", "?", "?"], sl: ["on","","","",""]
+  },
+  {
+    round: "第 1 轮 (更新 s₀)", rCls: "c-purple",
+    lbl: "步骤 2 / 12 · ε-Greedy 为 s₀ 选择动作 a₀",
+    line: "随机数 u = 0.72 ≥ 0.2 ⇒ 贪心选择：a₀ = 右（Q = 2.0）",
+    note: "掷骰子 u = 0.72 落在贪心区间，选估值更高的“向右”，准备前往 s₁。",
+    pos: "人物在 s₀ → 准备向右", xy: [65, 66], a0: 1, a1: 0, a1txt: "a₁=下", a2: 0, a2txt: "a₂=右", badge: null,
+    q0r: "2.0", q1d: "-4.0 (陷阱)", qTag: "选定 a₀ = 右", hl: { q0r: "hl-read" },
+    diceLbl: "为 s₀ 采样 a₀", diceRes: "u = 0.72（贪心）", pin: 72,
+    tNote: "第 1 轮：确定 A = 右", sv: ["s₀", "右", "?", "?", "?"], sl: ["on","on","","",""]
+  },
+  {
+    round: "第 1 轮 (更新 s₀)", rCls: "c-purple",
+    lbl: "步骤 3 / 12 · 走到 s₁，环境返回奖励 r₁ = -1",
+    line: "Env(s₀, 右) ──▶ 新状态 s₁（路口），即时奖励 r₁ = -1",
+    note: "人物向右移动进入路口 s₁，环境给出普通步数扣分 r₁ = -1。",
+    pos: "人物走到 s₁（路口）", xy: [165, 66], a0: 1, a1: 0, a1txt: "a₁=下", a2: 0, a2txt: "a₂=右",
+    badge: { x: 139, y: 38, txt: "r₁ = -1", cls: "c-teal" },
+    q0r: "2.0", q1d: "-4.0 (陷阱)", qTag: "进入 s₁，读 s₁ 行", hl: { q1l: "hl-read", q1r: "hl-read", q1d: "hl-read" },
+    diceLbl: "到达 s₁，准备采样 A′", diceRes: "r₁ = -1", pin: null,
+    tNote: "第 1 轮：拿到 R 和 S′", sv: ["s₀", "右", "-1", "s₁", "?"], sl: ["","","on","on",""]
+  },
+  {
+    round: "第 1 轮 (更新 s₀)", rCls: "c-purple",
+    lbl: "步骤 4 / 12 · 在 s₁ 用同一策略采样 A′ = a₁",
+    line: "u = 0.12 < 0.2（触发探索！）⇒ 选中 a₁ = 下，Q(s₁, 下) = -4.0",
+    note: "虽向右是宝箱(8.0)，但 ε=0.2 随机抽中了“向下”(Q=-4.0)。注意：这个 a₁=下 既用来算当前更新，也会在下一轮真正执行！",
+    pos: "人物在 s₁ → 选定下一步 下", xy: [165, 66], a0: 0, a1: 1, a1txt: "a₁=下", a2: 0, a2txt: "a₂=右", badge: null,
+    q0r: "2.0", q1d: "-4.0 (陷阱)", qTag: "选中 a₁ = 下 (-4.0)", hl: { q1d: "hl-pick" },
+    diceLbl: "为 s₁ 采样 a₁", diceRes: "u = 0.12（探索！）", pin: 12,
+    tNote: "第 1 轮：集齐五元组", sv: ["s₀", "右", "-1", "s₁", "下"], sl: ["","","","","warn"]
+  },
+  {
+    round: "第 1 轮 (更新 s₀)", rCls: "c-purple",
+    lbl: "步骤 5 / 12 · 计算第 1 轮的 TD 目标与误差",
+    line: "TD目标 = -1 + 0.9×(-4.0) = -4.6；   δ = -4.6 - 2.0 = -6.6",
+    note: "用实际选到的 a₁=下 (-4.0) 计算目标，得到误差 δ = -6.6。",
+    pos: "人物在 s₁（计算第1轮误差）", xy: [165, 66], a0: 0, a1: 1, a1txt: "a₁=下", a2: 0, a2txt: "a₂=右", badge: null,
+    q0r: "2.0", q1d: "-4.0 (陷阱)", qTag: "计算 δ = -6.6", hl: { q0r: "hl-read", q1d: "hl-pick" },
+    diceLbl: "计算第 1 轮更新量", diceRes: "目标 = -4.6", pin: null,
+    tNote: "第 1 轮：计算更新", sv: ["s₀", "右", "-1", "s₁", "下"], sl: ["on","on","on","on","warn"]
+  },
+  {
+    round: "第 1 轮 (更新 s₀)", rCls: "c-purple",
+    lbl: "步骤 6 / 12 · 写回更新 Q(s₀, 右)",
+    line: "Q_new(s₀, 右) ← 2.0 + 0.5 × (-6.6) = -1.3",
+    note: "第 1 轮计算结束，Q(s₀, 右) 从 2.0 降为 -1.3。接下来重点看算法怎么“滚”到第 2 轮！",
+    pos: "人物仍在 s₁（刚改完 s₀）", xy: [165, 66], a0: 0, a1: 1, a1txt: "a₁=下", a2: 0, a2txt: "a₂=右", badge: null,
+    q0r: "2.0 → -1.3", q1d: "-4.0 (陷阱)", qTag: "Q(s₀, 右) 已改为 -1.3", hl: { q0r: "hl-upd" },
+    diceLbl: "第 1 轮写回完成", diceRes: "2.0 → -1.3", pin: null,
+    tNote: "第 1 轮更新完毕，准备滚动", sv: ["s₀", "右", "-1", "s₁", "下"], sl: ["on","on","","",""]
+  },
+  {
+    round: "滚动交接 → 第 2 轮", rCls: "c-teal",
+    lbl: "步骤 7 / 12 · 关键滚动：S ← S′，A ← A′（不重选动作！）",
+    line: "新起点 S ← s₁，新动作 A ← 下（直接沿用第 4 步选好的 a₁）",
+    note: "看五元组槽位：右侧的 (s₁, 下) 直接向左“滑”成新一轮的当前 (S, A)，中间清空等新奖励。因此下一轮开头不需要再掷骰子选 A！",
+    pos: "人物在 s₁ → 准备执行 A=下", xy: [165, 66], a0: 0, a1: 1, a1txt: "A=下", a2: 0, a2txt: "a₂=右", badge: null,
+    q0r: "-1.3", q1d: "-4.0 (陷阱)", qTag: "变量滚动：S←s₁, A←下", hl: { q1d: "hl-read" },
+    diceLbl: "直接沿用上轮选好的 a₁=下", diceRes: "无需重新掷骰子", pin: null,
+    tNote: "向右边的 (s₁, 下) 滚动到左边！", sv: ["s₁", "下", "?", "?", "?"], sl: ["shift","shift","","",""]
+  },
+  {
+    round: "第 2 轮 (更新 s₁)", rCls: "c-teal",
+    lbl: "步骤 8 / 12 · 真正执行 A=下 掉入 s₄，环境返回 r₂ = -10",
+    line: "Env(s₁, 下) ──▶ 新状态 S′ = s₄（陷阱），奖励 R = r₂ = -10",
+    note: "人物真的向下踏进陷阱 s₄，重罚 r₂ = -10。因为设定 s₄ 是非即死荆棘坑，人物还能继续爬出去，所以可以继续采样下一步。",
+    pos: "人物掉入 s₄（陷阱！）", xy: [165, 148], a0: 0, a1: 1, a1txt: "A=下", a2: 0, a2txt: "a₂=右",
+    badge: { x: 96, y: 94, txt: "r₂ = -10", cls: "c-red" },
+    q0r: "-1.3", q1d: "-4.0 (陷阱)", qTag: "掉进 s₄，读 s₄ 行", hl: { q4u: "hl-read", q4r: "hl-read" },
+    diceLbl: "到达 s₄，准备采样新 A′", diceRes: "r₂ = -10", pin: null,
+    tNote: "第 2 轮：拿到 R=-10 和 S′=s₄", sv: ["s₁", "下", "-10", "s₄", "?"], sl: ["","","warn","on",""]
+  },
+  {
+    round: "第 2 轮 (更新 s₁)", rCls: "c-teal",
+    lbl: "步骤 9 / 12 · 在 s₄ 用 ε-Greedy 采样新的 A′ = a₂",
+    line: "u = 0.84 ≥ 0.2 ⇒ 贪心选择：a₂ = 右（去 s₅），Q(s₄, 右) = 6.0",
+    note: "在陷阱 s₄ 查表：向上回 s₁ 是 -2.0，向右爬往通道 s₅ 是 +6.0。这次 u = 0.84 ≥ 0.2 贪心选“向右”脱困！",
+    pos: "人物在 s₄ → 选定下一步 右", xy: [165, 148], a0: 0, a1: 0, a1txt: "A=下", a2: 1, a2txt: "A′=右", badge: null,
+    q0r: "-1.3", q1d: "-4.0 (陷阱)", qTag: "选中 A′ = 右 (+6.0)", hl: { q4r: "hl-pick" },
+    diceLbl: "为 s₄ 采样新动作 a₂", diceRes: "u = 0.84（贪心）", pin: 84,
+    tNote: "第 2 轮：集齐新五元组", sv: ["s₁", "下", "-10", "s₄", "右"], sl: ["","","","","on"]
+  },
+  {
+    round: "第 2 轮 (更新 s₁)", rCls: "c-teal",
+    lbl: "步骤 10 / 12 · 计算第 2 轮的 TD 目标与误差",
+    line: "TD目标 = -10 + 0.9×6.0 = -4.6；   δ = -4.6 - (-4.0) = -0.6",
+    note: "虽然踩陷阱扣了 -10，但后续往右爬还能拿回来 0.9×6.0 = +5.4 的期望回报，综合目标为 -4.6，比原来估计的 -4.0 略差一点 (δ=-0.6)。",
+    pos: "人物在 s₄（计算第2轮误差）", xy: [165, 148], a0: 0, a1: 0, a1txt: "A=下", a2: 1, a2txt: "A′=右", badge: null,
+    q0r: "-1.3", q1d: "-4.0 (陷阱)", qTag: "计算 δ = -0.6", hl: { q1d: "hl-read", q4r: "hl-pick" },
+    diceLbl: "计算第 2 轮更新量", diceRes: "目标 = -4.6", pin: null,
+    tNote: "第 2 轮：代入公式计算", sv: ["s₁", "下", "-10", "s₄", "右"], sl: ["on","on","warn","on","on"]
+  },
+  {
+    round: "第 2 轮 (更新 s₁)", rCls: "c-teal",
+    lbl: "步骤 11 / 12 · 写回更新 Q(s₁, 下)",
+    line: "Q_new(s₁, 下) ← -4.0 + 0.5 × (-0.6) = -4.3",
+    note: "把 Q(s₁, 下) 从 -4.0 更新为 -4.3，写回 Q 表。这下在第 1 轮改过 Q(s₀, 右)，第 2 轮改过 Q(s₁, 下)，价值就是这样一步步往回修正的。",
+    pos: "人物在 s₄（Q(s₁,下) 已更新）", xy: [165, 148], a0: 0, a1: 0, a1txt: "A=下", a2: 1, a2txt: "A′=右", badge: null,
+    q0r: "-1.3", q1d: "-4.0 → -4.3", qTag: "Q(s₁, 下) 已改为 -4.3", hl: { q1d: "hl-upd" },
+    diceLbl: "第 2 轮写回完成", diceRes: "-4.0 → -4.3", pin: null,
+    tNote: "第 2 轮更新完毕！", sv: ["s₁", "下", "-10", "s₄", "右"], sl: ["on","on","","",""]
+  },
+  {
+    round: "继续滚动 + 终点特例", rCls: "c-amber",
+    lbl: "步骤 12 / 12 · 再次滚动去 s₅（以及到达终点时怎么收尾）",
+    line: "S←s₄, A←右 ⇒ 爬进 s₅ (r₃=-1) … 若走到宝箱 s₂(终点) 则未来价值=0",
+    note: "接着继续 S←s₄, A←右 走进 s₅。特例说明：一旦下一步真正走进终点宝箱 s₂(+10)（或设成即死陷阱结束回合），就不再采样 A′，直接令 γQ(S′,A′)=0，更新完最后一步后回合结束，人物重回 s₀ 开启新回合！",
+    pos: "人物爬向 s₅（继续滚向终点）", xy: [265, 148], a0: 0, a1: 0, a1txt: "A=下", a2: 1, a2txt: "A=右",
+    badge: { x: 190, y: 162, txt: "r₃ = -1", cls: "c-teal" },
+    q0r: "-1.3", q1d: "-4.3", qTag: "循环直到走进终点 s₂", hl: { q0r: "hl-upd", q1d: "hl-upd" },
+    diceLbl: "持续循环直到回合结束", diceRes: "走进 s₅ → 冲向 s₂", pin: null,
+    tNote: "再次滚动：S←s₄, A←右", sv: ["s₄", "右", "-1", "s₅", "?"], sl: ["shift","shift","on","on",""]
+  }
+];
+
+var idx = 0;
+var playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var timer = null;
+var $ = function(id){ return document.getElementById(id); };
+
+function render() {
+  var st = steps[idx];
+  $("step-lbl").textContent = st.lbl;
+  $("round-chip").textContent = st.round;
+  $("round-chip").className = "chip " + st.rCls;
+  $("f-line").textContent = st.line;
+  $("f-note").textContent = st.note;
+  $("maze-pos").textContent = st.pos;
+  $("agent").setAttribute("transform", "translate(" + st.xy[0] + ", " + st.xy[1] + ")");
+  $("agent").style.transform = "translate(" + st.xy[0] + "px, " + st.xy[1] + "px)";
+  $("arr-a0").style.opacity = st.a0;
+  $("arr-a1").style.opacity = st.a1;
+  $("arr-a1-txt").textContent = st.a1txt;
+  $("arr-a2").style.opacity = st.a2;
+  $("arr-a2-txt").textContent = st.a2txt;
+
+  if (st.badge) {
+    $("r-badge").style.opacity = "1";
+    $("r-badge").setAttribute("class", st.badge.cls);
+    $("r-badge-box").setAttribute("x", st.badge.x);
+    $("r-badge-box").setAttribute("y", st.badge.y);
+    $("r-badge-txt").setAttribute("x", st.badge.x + 26);
+    $("r-badge-txt").setAttribute("y", st.badge.y + 8.5);
+    $("r-badge-txt").textContent = st.badge.txt;
+  } else {
+    $("r-badge").style.opacity = "0";
+  }
+
+  $("q-0r").textContent = st.q0r;
+  $("q-1d").textContent = st.q1d;
+  $("q-tag").textContent = st.qTag;
+  ["q-0r","q-0d","q-1l","q-1r","q-1d","q-4u","q-4r"].forEach(function(id){ $(id).className = ""; });
+  Object.keys(st.hl).forEach(function(k){
+    var map = { q0r:"q-0r", q0d:"q-0d", q1l:"q-1l", q1r:"q-1r", q1d:"q-1d", q4u:"q-4u", q4r:"q-4r" };
+    if (map[k]) $(map[k]).className = st.hl[k];
+  });
+
+  $("dice-lbl").textContent = st.diceLbl;
+  $("dice-res").textContent = st.diceRes;
+  if (st.pin === null) {
+    $("dice-pin").style.display = "none";
+  } else {
+    $("dice-pin").style.display = "inline";
+    $("dice-pin").style.left = st.pin + "%";
+  }
+
+  $("tuple-note").textContent = st.tNote;
+  for (var i = 0; i < 5; i++) {
+    $("sv-" + i).textContent = st.sv[i];
+    $("sl-" + i).className = "slot" + (st.sl[i] ? " " + st.sl[i] : "");
+  }
+
+  document.querySelectorAll(".sbtn").forEach(function(b){
+    b.classList.toggle("on", Number(b.dataset.i) === idx);
+  });
+}
+
+function startTimer() {
+  clearInterval(timer);
+  if (playing) {
+    timer = setInterval(function(){ idx = (idx + 1) % steps.length; render(); }, 3600);
+  }
+}
+
+function pause() {
+  playing = false;
+  $("play").textContent = "播放";
+  startTimer();
+}
+
+$("next").onclick = function(){ pause(); idx = (idx + 1) % steps.length; render(); };
+$("prev").onclick = function(){ pause(); idx = (idx + steps.length - 1) % steps.length; render(); };
+$("play").onclick = function(){
+  playing = !playing;
+  $("play").textContent = playing ? "暂停" : "播放";
+  startTimer();
+};
+document.querySelector(".nav-groups").onclick = function(e){
+  if (e.target.dataset && e.target.dataset.i !== undefined) {
+    pause();
+    idx = Number(e.target.dataset.i);
+    render();
+  }
+};
+
+$("play").textContent = playing ? "暂停" : "播放";
+render();
+startTimer();
+</script>
+</div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M2 1L8 5L2 9"/></marker><marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M8 1L2 5L8 9"/></marker></defs></svg></body></html>

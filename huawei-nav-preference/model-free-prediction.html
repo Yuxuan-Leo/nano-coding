@@ -63,6 +63,17 @@
         </div>
       </section>
 
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/sarsa_two_rounds_rolling_animation.html" title="SARSA 两轮更新动图" loading="lazy" scrolling="no"></iframe>
+          <figcaption>图 3：SARSA（on-policy）两轮更新——用当前策略实际选出的 a′ 作为更新目标（可单步）</figcaption>
+        </figure>
+        <figure class="anim-card">
+          <iframe src="assets/animations/q_learning_off_policy_animation.html" title="Q-Learning 两轮更新动图" loading="lazy" scrolling="no"></iframe>
+          <figcaption>图 4：Q-Learning（off-policy）两轮更新——行为策略探索，目标取 max<sub>a</sub> Q(s′, a)（可单步）</figcaption>
+        </figure>
+      </div>
+
       <div class="paper">
         <p class="lede">前面讲的是「预测」——估计给定策略的状态价值 V(s)。SARSA 与 Q-Learning 把 TD 思想用到 <strong>控制</strong> 上：直接学习动作价值 Q(s, a)，再用它改进策略。两者都是 model-free 的增量更新，差别只在「下一步的价值」如何估计。</p>
 

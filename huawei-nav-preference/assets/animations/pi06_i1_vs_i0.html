@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I = 1 与 I = 0 对比说明</title><style>:root{
+--surface-0:hsl(40 10% 93%);--surface-1:hsl(40 9% 96%);--surface-2:#fff;
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 45%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:1180px;margin:0 auto;padding:16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+<style>
+  svg.im{overflow:visible}
+</style>
+</head>
+<body>
+<div id="widget-root">
+<h2 style="font-size:18px;font-weight:500;margin:2px 0 10px">I = 1 与 I = 0 对比说明</h2>
+<style>
+  .i10-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 6px}
+  .i10-note{display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.3;padding:3px 10px;border-radius:999px;border:1px dashed var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+  .i10-note:hover{background:var(--bg-accent)}
+  .i10-note-k{font-size:10px;padding:1px 4px;border-radius:4px;background:var(--bg-accent);letter-spacing:.02em}
+  .i10-title{font-size:14px;font-weight:500}
+</style>
+<style>
+  .v-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding-right:76px}
+  .v-tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .v-tab{font-size:12px;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-secondary);cursor:pointer}
+  .v-tab.on{background:var(--bg-accent);border-color:var(--accent);color:var(--text-primary);font-weight:500}
+  .v-cap{font-size:13px;color:var(--text-primary);margin:0 0 8px}
+</style>
+
+<div class="v-bar">
+  <div class="v-tabs">
+    <button type="button" class="v-tab on" data-m="0">真机同屏对比 (I=1 vs I=0)</button>
+    <button type="button" class="v-tab" data-m="1">为什么训练还要留着 I=0？</button>
+  </div>
+  <div style="display:flex;gap:6px;align-items:center">
+    <button id="v-play" type="button" class="primary">暂停</button>
+    <button id="v-replay" type="button">重播</button>
+  </div>
+</div>
+
+<p id="v-cap" class="v-cap">同一个 π*₀.₆ 模型面对完全一样的现场：拨到 I=1 走“高分学霸路线”，拨到 I=0 走“错题本磨蹭/翻车路线”。</p>
+
+<svg width="100%" viewBox="0 0 680 486" role="img">
+  <title>I=1 与 I=0 推理与训练对比演示</title>
+  <desc>上方展示同一输入进入 π*0.6 大脑后，Advantage positive (I=1) 与 Advantage negative (I=0) 如何引导小脑动作专家生成截然不同的 50Hz 轨迹；下方同屏对比真机跑 I=1 的稳快成功与跑 I=0 的磨蹭碰倒，以及训练阶段 I=0 作为对照组剥离脏数据的作用。</desc>
+
+  <rect x="16" y="8" width="648" height="196" rx="12" fill="var(--surface-1)" stroke="var(--border)"/>
+  <text class="th" x="30" y="28">同一个 <tspan font-style="italic">π</tspan><tspan baseline-shift="super" font-size="10">*</tspan><tspan baseline-shift="sub" font-size="10">0.6</tspan> 模型：同一画面，开关决定输出哪套套路</text>
+
+  <g class="c-gray">
+    <rect x="28" y="44" width="104" height="144" rx="8"/>
+    <text class="th" x="80" y="64" text-anchor="middle" dominant-baseline="central">同一现场 <tspan font-style="italic">o</tspan><tspan baseline-shift="sub" font-size="10">t</tspan></text>
+    <text class="ts" x="80" y="90" text-anchor="middle" dominant-baseline="central">3路相机画面</text>
+    <text class="ts" x="80" y="110" text-anchor="middle" dominant-baseline="central">(杯子略歪)</text>
+    <text class="ts" x="80" y="134" text-anchor="middle" dominant-baseline="central">关节状态 <tspan font-style="italic">q</tspan><tspan baseline-shift="sub" font-size="10">t</tspan></text>
+    <text class="ts" x="80" y="156" text-anchor="middle" dominant-baseline="central">指令 <tspan font-style="italic">ℓ</tspan>: 送杯</text>
+  </g>
+
+  <line x1="132" y1="116" x2="146" y2="116" class="arr" marker-end="url(#arrow)"/>
+
+  <g class="c-teal">
+    <rect x="150" y="44" width="110" height="144" rx="8"/>
+    <text class="th" x="205" y="64" text-anchor="middle" dominant-baseline="central">大脑 VLM</text>
+    <text class="ts" x="205" y="88" text-anchor="middle" dominant-baseline="central">Gemma 3 (4B)</text>
+    <text class="ts" x="205" y="114" text-anchor="middle" dominant-baseline="central">看懂现场一致</text>
+    <text class="ts" x="205" y="138" text-anchor="middle" dominant-baseline="central">子任务 <tspan font-style="italic">ℓ̂</tspan> 相同</text>
+    <text class="ts" x="205" y="160" text-anchor="middle" dominant-baseline="central">准备传给小脑</text>
+  </g>
+
+  <path d="M260 100 L274 78 L284 78" class="arr" marker-end="url(#arrow)"/>
+  <path d="M260 132 L274 154 L284 154" class="arr" marker-end="url(#arrow)"/>
+
+  <g class="c-green">
+    <rect x="288" y="46" width="136" height="62" rx="8"/>
+    <text class="th" x="356" y="66" text-anchor="middle" dominant-baseline="central">开关 <tspan font-style="italic">I</tspan> = 1</text>
+    <text class="ts" x="356" y="83" text-anchor="middle" dominant-baseline="central">Advantage: positive</text>
+    <text class="ts" x="356" y="98" text-anchor="middle" dominant-baseline="central">实际部署永远开它</text>
+  </g>
+
+  <g class="c-red">
+    <rect x="288" y="124" width="136" height="62" rx="8"/>
+    <text class="th" x="356" y="144" text-anchor="middle" dominant-baseline="central">开关 <tspan font-style="italic">I</tspan> = 0</text>
+    <text class="ts" x="356" y="161" text-anchor="middle" dominant-baseline="central">Advantage: negative</text>
+    <text class="ts" x="356" y="176" text-anchor="middle" dominant-baseline="central">仅作对照 / 垃圾桶</text>
+  </g>
+
+  <line x1="424" y1="77" x2="442" y2="77" stroke="var(--c-green)" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="424" y1="155" x2="442" y2="155" stroke="var(--c-red)" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g class="c-coral">
+    <rect x="446" y="44" width="204" height="144" rx="8"/>
+    <text class="th" x="548" y="62" text-anchor="middle" dominant-baseline="central">小脑 860M 两套动作</text>
+  </g>
+
+  <rect x="456" y="74" width="184" height="44" rx="6" fill="var(--surface-0)" stroke="var(--c-green)"/>
+  <path d="M466 94 Q502 79 548 92 T630 88" fill="none" stroke="var(--c-green)" stroke-width="2.4" stroke-linecap="round"/>
+  <text class="ts" x="548" y="109" text-anchor="middle" dominant-baseline="central" fill="var(--c-green-text)">果断顺滑 · 扶正避坑</text>
+
+  <text class="ts" x="548" y="128" text-anchor="middle" fill="var(--text-muted)">↑ CFG 引导远离 <tspan font-style="italic">I</tspan>=0</text>
+
+  <rect x="456" y="138" width="184" height="42" rx="6" fill="var(--surface-0)" stroke="var(--c-red)"/>
+  <path d="M466 154 L484 143 L502 162 L520 144 L538 161 L558 145 L578 160 L602 146 L630 155" fill="none" stroke="var(--c-red)" stroke-width="2.2" stroke-linecap="round"/>
+  <text class="ts" x="548" y="171" text-anchor="middle" dominant-baseline="central" fill="var(--c-red-text)">原地犹豫磨蹭 / 重现失误</text>
+
+  <circle id="dot-top-1" cx="0" cy="0" r="4" fill="var(--c-green)" pointer-events="none" transform="translate(260,100)"/>
+  <circle id="dot-top-0" cx="0" cy="0" r="4" fill="var(--c-red)" pointer-events="none" transform="translate(260,132)"/>
+
+  <g id="view-compare">
+    <rect x="16" y="216" width="316" height="258" rx="12" fill="var(--surface-1)" stroke="var(--c-green)"/>
+    <g class="c-green">
+      <rect x="28" y="226" width="166" height="24" rx="6"/>
+      <text class="th" x="111" y="238" text-anchor="middle" dominant-baseline="central">用 <tspan font-style="italic">I</tspan> = 1 跑（正常干活）</text>
+    </g>
+    <text id="cnt-good" class="ts" x="318" y="238" text-anchor="end" fill="var(--c-green-text)">连贯完成: 1 杯</text>
+
+    <line x1="28" y1="422" x2="318" y2="422" stroke="var(--border-strong)" stroke-width="2"/>
+    <rect x="130" y="414" width="38" height="8" rx="2" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+    <text class="ts" x="149" y="436" text-anchor="middle">取杯处</text>
+    <rect x="256" y="360" width="48" height="62" rx="6" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+    <rect x="263" y="384" width="34" height="30" rx="3" fill="var(--surface-0)" stroke="var(--border)" stroke-dasharray="3 3"/>
+    <text class="ts" x="280" y="373" text-anchor="middle">目标</text>
+
+    <path d="M149 398 Q214 334 280 400" fill="none" stroke="var(--c-green)" stroke-width="2.8"/>
+    <circle cx="280" cy="340" r="9" fill="var(--c-green-fill)" stroke="var(--c-green)" stroke-width="1.5"/>
+    <path d="M275 340 L279 344 L286 336" fill="none" stroke="var(--c-green)" stroke-width="1.8"/>
+
+    <rect x="64" y="410" width="40" height="12" rx="4" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+    <line id="g-a" x1="84" y1="410" x2="116" y2="338" stroke="var(--text-primary)" stroke-width="6.5" stroke-linecap="round"/>
+    <line id="g-b" x1="116" y1="338" x2="149" y2="398" stroke="var(--text-secondary)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="84" cy="410" r="5.5" fill="var(--c-green)"/>
+    <circle id="g-j" cx="116" cy="338" r="4.5" fill="var(--surface-0)" stroke="var(--text-primary)" stroke-width="2"/>
+    <g id="g-cup" transform="translate(149,398)">
+      <rect x="-8" y="-7" width="16" height="18" rx="3" fill="var(--c-green-fill)" stroke="var(--c-green)" stroke-width="1.8"/>
+    </g>
+    <text class="ts" x="174" y="458" text-anchor="middle" fill="var(--c-green-text)">果断避开失误，吞吐翻倍</text>
+
+    <rect x="348" y="216" width="316" height="258" rx="12" fill="var(--surface-1)" stroke="var(--c-red)"/>
+    <g class="c-red">
+      <rect x="360" y="226" width="174" height="24" rx="6"/>
+      <text class="th" x="447" y="238" text-anchor="middle" dominant-baseline="central">用 <tspan font-style="italic">I</tspan> = 0 跑（对照实验）</text>
+    </g>
+    <text id="bad-stat" class="ts" x="650" y="238" text-anchor="end" fill="var(--c-red-text)">原地磨蹭中…</text>
+
+    <line x1="360" y1="422" x2="650" y2="422" stroke="var(--border-strong)" stroke-width="2"/>
+    <rect x="462" y="414" width="38" height="8" rx="2" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+    <text class="ts" x="481" y="436" text-anchor="middle">取杯处</text>
+    <rect x="588" y="360" width="48" height="62" rx="6" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+    <rect x="595" y="384" width="34" height="30" rx="3" fill="var(--surface-0)" stroke="var(--border)" stroke-dasharray="3 3"/>
+    <text class="ts" x="612" y="373" text-anchor="middle">目标</text>
+
+    <path d="M481 398 Q494 384 504 396 Q514 408 528 402 Q546 410 562 414" fill="none" stroke="var(--c-red)" stroke-width="2.4" stroke-dasharray="4 3"/>
+    <g id="bad-fail-mark" opacity="0.3">
+      <circle cx="562" cy="414" r="9" fill="var(--c-red-fill)" stroke="var(--c-red)" stroke-width="1.5"/>
+      <path d="M558 410 L566 418 M566 410 L558 418" stroke="var(--c-red)" stroke-width="1.8"/>
+      <text class="ts" x="562" y="396" text-anchor="middle" fill="var(--c-red-text)">碰歪失败</text>
+    </g>
+
+    <rect x="396" y="410" width="40" height="12" rx="4" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+    <line id="b-a" x1="416" y1="410" x2="448" y2="338" stroke="var(--text-primary)" stroke-width="6.5" stroke-linecap="round"/>
+    <line id="b-b" x1="448" y1="338" x2="481" y2="398" stroke="var(--text-secondary)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="416" cy="410" r="5.5" fill="var(--c-red)"/>
+    <circle id="b-j" cx="448" cy="338" r="4.5" fill="var(--surface-0)" stroke="var(--text-primary)" stroke-width="2"/>
+    <g id="b-cup" transform="translate(481,398)">
+      <rect x="-8" y="-7" width="16" height="18" rx="3" fill="var(--c-red-fill)" stroke="var(--c-red)" stroke-width="1.8"/>
+    </g>
+    <text class="ts" x="506" y="458" text-anchor="middle" fill="var(--c-red-text)">反复微调拖时间，容易失误</text>
+  </g>
+
+  <g id="view-why" display="none">
+    <rect x="16" y="216" width="316" height="258" rx="12" fill="var(--surface-1)" stroke="var(--border)"/>
+    <text class="th" x="32" y="240">如果不设 I=0（普通模仿）</text>
+
+    <rect x="32" y="256" width="134" height="44" rx="8" fill="var(--c-green-fill)" stroke="var(--c-green)"/>
+    <text class="ts" x="99" y="278" text-anchor="middle" dominant-baseline="central" fill="var(--c-green-text)">好动作轨迹</text>
+
+    <rect x="182" y="256" width="134" height="44" rx="8" fill="var(--c-red-fill)" stroke="var(--c-red)"/>
+    <text class="ts" x="249" y="278" text-anchor="middle" dominant-baseline="central" fill="var(--c-red-text)">磨蹭 / 碰歪轨迹</text>
+
+    <path d="M99 300 L156 334" class="arr" marker-end="url(#arrow)"/>
+    <path d="M249 300 L192 334" class="arr" marker-end="url(#arrow)"/>
+
+    <rect x="32" y="338" width="284" height="58" rx="8" fill="var(--c-amber-fill)" stroke="var(--c-amber)"/>
+    <text class="th" x="174" y="358" text-anchor="middle" dominant-baseline="central" fill="var(--c-amber-text)">混进一个桶，拉成“平均值”</text>
+    <text class="ts" x="174" y="380" text-anchor="middle" dominant-baseline="central">策略不快不稳，依然会犯错</text>
+
+    <rect x="32" y="408" width="284" height="50" rx="8" fill="var(--surface-0)" stroke="var(--border)"/>
+    <text class="ts" x="174" y="426" text-anchor="middle" dominant-baseline="central">要是直接删掉坏数据呢？</text>
+    <text class="ts" x="174" y="444" text-anchor="middle" dominant-baseline="central" fill="var(--text-muted)">模型没见过“错在哪”，真机一歪还是撞</text>
+
+    <rect x="348" y="216" width="316" height="258" rx="12" fill="var(--surface-1)" stroke="var(--c-green)"/>
+    <text class="th" x="364" y="240">RECAP：用 <tspan font-style="italic">I</tspan>=0 当回收桶</text>
+
+    <rect x="364" y="256" width="134" height="58" rx="8" fill="var(--c-green-fill)" stroke="var(--c-green)"/>
+    <text class="th" x="431" y="276" text-anchor="middle" dominant-baseline="central" fill="var(--c-green-text)"><tspan font-style="italic">I</tspan> = 1 纯净栏</text>
+    <text class="ts" x="431" y="297" text-anchor="middle" dominant-baseline="central">只收快稳推进+救场</text>
+
+    <rect x="514" y="256" width="134" height="58" rx="8" fill="var(--c-red-fill)" stroke="var(--c-red)"/>
+    <text class="th" x="581" y="276" text-anchor="middle" dominant-baseline="central" fill="var(--c-red-text)"><tspan font-style="italic">I</tspan> = 0 回收桶</text>
+    <text class="ts" x="581" y="297" text-anchor="middle" dominant-baseline="central">专门收容磨蹭与翻车</text>
+
+    <line x1="431" y1="314" x2="431" y2="344" stroke="var(--c-green)" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="581" y1="314" x2="581" y2="344" stroke="var(--c-red)" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+    <rect x="364" y="348" width="284" height="54" rx="8" fill="var(--surface-0)" stroke="var(--c-green)"/>
+    <text class="th" x="506" y="367" text-anchor="middle" dominant-baseline="central">上机只开 <tspan font-style="italic">I</tspan>=1（屏蔽 <tspan font-style="italic">I</tspan>=0）</text>
+    <text class="ts" x="506" y="387" text-anchor="middle" dominant-baseline="central">留住错题长记性，又不污染高分输出！</text>
+
+    <rect x="364" y="412" width="284" height="46" rx="8" fill="var(--c-blue-fill)" stroke="var(--c-blue)"/>
+    <text class="ts" x="506" y="435" text-anchor="middle" dominant-baseline="central">平时没人用 <tspan font-style="italic">I</tspan>=0 干活，只在对照实验切过去测</text>
+  </g>
+</svg>
+
+
+</div>
+
+<script>
+(function () {
+  try {
+    if (window.parent === window) return;
+    var p = window.parent.document.documentElement;
+    var root = document.documentElement;
+    function want() { return p.hasAttribute('data-theme') ? 'light' : 'dark'; }
+    function sync() {
+      var w = want();
+      if (root.getAttribute('data-theme') !== w) root.setAttribute('data-theme', w);
+      window.dispatchEvent(new CustomEvent('themechange'));
+    }
+    sync();
+    new MutationObserver(sync).observe(p, { attributes: true, attributeFilter: ['data-theme'] });
+    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

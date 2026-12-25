@@ -346,6 +346,11 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
           <msub><mi>p</mi><mi>φ</mi></msub><mo>(</mo><mi>V</mi><mo>=</mo><mn id="m3Mb1">144</mn><mo>∣</mo><msub><mi class="m3-vec">o</mi><mi>k</mi></msub><mo>,</mo><mi>ℓ</mi><mo>)</mo>
           <mo>=</mo>
           <mfrac>
+            <msup><mi>e</mi><msub><mi>z</mi><mn id="m3Mb1z">144</mn></msub></msup>
+            <mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>200</mn></munderover><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup></mrow>
+          </mfrac>
+          <mo>=</mo>
+          <mfrac>
             <msup><mi>e</mi><mn id="m3Mz1">6.00</mn></msup>
             <mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>200</mn></munderover><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup></mrow>
           </mfrac>
@@ -499,6 +504,7 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
     var vVal=inspectB/200-1;
     id("m3Mb0").textContent=inspectB;
     id("m3Mb1").textContent=inspectB;
+    id("m3Mb1z").textContent=inspectB;
     id("m3Mb2").textContent=inspectB;
     id("m3Mb3").textContent=inspectB;
     id("m3Mz1").textContent=(curZ[inspectB]>=0?"":"−")+Math.abs(curZ[inspectB]).toFixed(2);

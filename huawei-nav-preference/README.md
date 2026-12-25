@@ -14,6 +14,7 @@
 
 - [π*0.6: a VLA That Learns From Experience](https://arxiv.org/pdf/2511.14759) · 中文题名「π*0.6：从经验中学习的 VLA」
   - 2.1 π*0.6 论文讲解：[pi-star-0.6.html](pi-star-0.6.html)
+  - 2.1 裁判模型 V 训练过程详解：[recap-judge-v.html](recap-judge-v.html)
 
 ## Capstone
 
@@ -46,6 +47,7 @@
 | `model-free-prediction.html` | 1.1 无模型方法页（Model-free Prediction 分类图 + 讲解 + SARSA/Q-Learning 对比） |
 | `ppo.html` | 1.3 PPO 页（PPO 统一调试器动图 + CartPole-v1 PPO-Clip 完整代码块） |
 | `pi-star-0.6.html` | 2.1 π*0.6 论文页（中文题名 + 论文链接） |
+| `recap-judge-v.html` | 裁判模型 V 训练过程详解页（四步文字 + 第 1 步可交互动图） |
 | `groundagent.html` | 4.1 GroundAgent 论文讲解页（摘要） |
 | `vla-harness.html` | 4.2 VLA-Harness 论文讲解页（摘要 / 引言 / 开源代码 / 附录） |
 | `assets/css/style.css` | 页面样式（深色底 + 米白卡片 + 金色章节标题，左侧可点击目录） |

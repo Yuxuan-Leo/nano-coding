@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>裁判模型 V：倒推标准答案与 201 档监督训练 · 2.1 π*0.6</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e11'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d6b25e'%3E%26%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css?v=20261224e">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<div class="page-bg" aria-hidden="true"></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="切换白天/黑夜" title="切换白天/黑夜"><span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span></button>
+<div class="shell">
+  <aside class="side">
+    <div class="side-head">
+      <a class="brand" href="../" aria-label="nano-coding"><img class="hw-logo" src="assets/img/huawei-logo.svg" alt="Huawei" width="64" height="41"></a>
+    </div>
+    <nav class="toc" aria-label="页面目录">
+      <a href="index.html#pi-series"><span class="num">2.</span>π系列</a>
+      <a class="sub" href="pi-star-0.6.html"><span class="num">2.1</span>π*0.6</a>
+      <a class="sub on" href="#step1"><span class="num">①</span>倒推标准答案</a>
+      <a class="sub" href="#step2"><span class="num">②</span>信息隔离抽考</a>
+      <a class="sub" href="#step3"><span class="num">③</span>201 档分布</a>
+      <a class="sub" href="#step4"><span class="num">④</span>交叉熵损失</a>
+    </nav>
+    <div class="side-foot">
+      <a href="pi-star-0.6.html">← 返回 π*0.6</a>
+      <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </aside>
+
+  <main>
+    <header class="hero" id="top">
+      <p class="eyebrow">2. π系列 · 2.1 π*0.6 · 裁判模型 V</p>
+      <h1>裁判模型 V 是怎么训出来的</h1>
+      <p class="sub">六步流程第 3 步「倒推教裁判 V」的详细过程 · 670M Gemma 3 · 201 档监督训练</p>
+    </header>
+
+    <section class="block" id="step1">
+      <div class="paper">
+        <h3>第 1 步：老师（训练程序）开上帝视角倒推标准答案</h3>
+        <p class="lede">第 2 步真机跑完存好完整轨迹 <span class="math">τ</span> = (<span class="math">o</span><sub>0</sub>, <span class="math">a</span><sub>0</sub>, …, <span class="math">o<sub>T</sub></span>) 后，程序已经知道第 <span class="math">k</span> 步之后的每一步发生了什么以及最终成败，因此可以直接从第 <span class="math">k</span> 步往后累加到终点 <span class="math">T</span>，算出这一步的真实经验回报：</p>
+        <div class="formula">R<sub>k</sub>(τ) = ∑<sub>t = k</sub><sup>T</sup> r<sub>t</sub>，&nbsp;&nbsp; r<sub>t</sub> = { 0，t = T 且成功；&nbsp; −C<sub>fail</sub>，t = T 且失败；&nbsp; −1，未结束的时间步 }</div>
+        <p class="lede">随后按该任务的最大允许步长 <span class="math">T</span><sub>max</sub> 归一化到 (−1, 0)，并把 (−1, 0) 切分成 <span class="math">B</span> = 201 个离散分数档位，找到 <span class="math">R<sub>k</sub></span>(<span class="math">τ</span>) 落入的那个标准答案格，记作 <span class="math">R</span><sup>B</sup><sub>k</sub>(<span class="math">τ</span>)（动图中亮起的橙色格子）：</p>
+        <ul>
+          <li><strong>成功录像（r<sub>T</sub> = 0）</strong>：例如共 1000 步成功，取 k = 722 步，后续还剩 278 步，所以 R<sub>722</sub>(τ) = −278，归一化后为 −0.28，落在第 145 格。</li>
+          <li><strong>失败录像（r<sub>T</sub> = −C<sub>fail</sub>）</strong>：哪怕眼前第 k 步杯子还没掉，只要后面触发了失败惩罚，累加出的标准答案也会被压低到接近 −1。</li>
+        </ul>
+      </div>
+
+      <div class="anim-row anim-row--stack">
+        <figure class="anim-card">
+          <iframe src="assets/animations/rk_step3_interactive_latex_cleanbar.html" title="裁判模型 V 第 1 步：倒推标准答案 R_k(τ) 并映射到 201 档" loading="lazy" scrolling="no"></iframe>
+          <figcaption>图 1：倒推第 k 步的标准答案——从第 k 步累加到终点 T 得 R<sub>k</sub>(τ)，按最大步长 T<sub>max</sub> 归一化到 (−1, 0)，再离散映射到 201 档刻度；亮起的橙色格子即标准答案 R<sub>k</sub><sup>B</sup>(τ)（可暂停、切换成功/失败、拖动起点 k）</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="step2">
+      <div class="paper">
+        <h3>第 2 步：信息隔离抽考——把未来和步数 k 都遮住</h3>
+        <p class="lede">程序把标准答案 <span class="math">R<sub>k</sub></span><sup>B</sup>(<span class="math">τ</span>) 藏在后台，只从录像里抽取第 <span class="math">k</span> 步那一瞬间的单步观测快照 <span class="math">o<sub>k</sub></span> 和任务指令 <span class="math">ℓ</span> 喂给裁判模型 V：</p>
+        <div class="formula">输入 = (o<sub>k</sub>, ℓ)，&nbsp;&nbsp; o<sub>k</sub> = [ X<sub>k</sub><sup>1</sup>, X<sub>k</sub><sup>2</sup>, X<sub>k</sub><sup>3</sup>, q<sub>k</sub> ]</div>
+        <p class="lede">其中 X<sub>k</sub><sup>1</sup>～<sup>3</sup> 是 3 路相机照片，<span class="math">q<sub>k</sub></span> 是当前关节与夹爪状态。注意两个关键遮蔽：</p>
+        <ol>
+          <li><strong>不给看后续步</strong>：不能偷看第 k + 1 到 T 步的结果；</li>
+          <li><strong>不告诉它步数 k</strong>：逼着模型必须看懂画面本身的物理进度（比如咖啡粉压好了没有、杯子歪没歪），而不能靠「看时间到了」猜分数。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="step3">
+      <div class="paper">
+        <h3>第 3 步：670M 裁判输出 201 档概率分布</h3>
+        <p class="lede">裁判模型 V（一个独立的 670M 参数 Gemma 3 视觉语言模型）看完 (<span class="math">o<sub>k</sub></span>, <span class="math">ℓ</span>) 后，不直接回归单个小数，而是通过 201 路分类头输出在 201 个档位上的概率分布：</p>
+        <div class="formula">p<sub>φ</sub>(V | o<sub>k</sub>, ℓ) ∈ Δ<sub>201</sub></div>
+        <p class="lede">（注：为了防止这 670M 小模型在小数据集上过拟合，论文还会顺带混合少量网页多模态图文数据一起协同训练，论文 V-C。）</p>
+      </div>
+    </section>
+
+    <section class="block" id="step4">
+      <div class="paper">
+        <h3>第 4 步：算交叉熵损失，把概率分布推向标准答案</h3>
+        <p class="lede">把 V 猜出的分布 p<sub>φ</sub> 和第 1 步算好的标准答案档位 R<sup>B</sup><sub>k</sub>(τ) 放在一起算交叉熵损失 H，通过反向传播更新裁判自己的参数 φ（注意：全程不动策略模型的权重，论文 IV-A）：</p>
+        <div class="formula">min<sub>φ</sub> E<sub>τ∈D</sub> [ ∑<sub>o<sub>k</sub>∈τ</sub> H( R<sub>k</sub><sup>B</sup>(τ), p<sub>φ</sub>(V | o<sub>k</sub>, ℓ) ) ]</div>
+        <p class="lede">直觉上看：概率分布原本猜偏了（比如猜成 −0.54），交叉熵梯度就会惩罚猜错的概率峰，把它一步步往橙色标准答案 −0.28 拽过去；若是失败录像，则会把分布往左端 −1 附近拽，教会 V 一看到危险苗头就主动压低得分。</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>港中深（香港中文大学（深圳））Capstone 项目 · π*0.6 论文讲解</span>
+      <span><a href="pi-star-0.6.html">← 返回 π*0.6</a> · <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a></span>
+    </footer>
+  </main>
+</div>
+<script>
+(function () {
+  var frames = Array.prototype.slice.call(document.querySelectorAll('.anim-row iframe'));
+  if (!frames.length) return;
+  function syncTheme() {
+    var day = document.documentElement.hasAttribute('data-theme');
+    frames.forEach(function (f) {
+      try {
+        var d = f.contentDocument;
+        if (d && d.documentElement) d.documentElement.setAttribute('data-theme', day ? 'light' : 'dark');
+      } catch (e) {}
+    });
+  }
+  function fit(f) {
+    try {
+      var d = f.contentDocument;
+      if (!d) return;
+      var root = d.getElementById('widget-root') || d.body;
+      var h = Math.ceil(root.getBoundingClientRect().height + 8);
+      if (h > 60) f.style.height = h + 'px';
+    } catch (e) {}
+  }
+  function report() { frames.forEach(fit); }
+  frames.forEach(function (f) {
+    f.addEventListener('load', function () {
+      setTimeout(function () { syncTheme(); report(); }, 60);
+      setTimeout(function () { syncTheme(); report(); }, 500);
+    });
+  });
+  window.addEventListener('resize', report);
+  new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  setTimeout(function () { syncTheme(); report(); }, 400);
+  setInterval(report, 1000);
+})();
+</script>
+</body>
+</html>

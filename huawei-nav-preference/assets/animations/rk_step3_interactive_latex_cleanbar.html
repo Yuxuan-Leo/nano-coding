@@ -83,12 +83,12 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{p
 input[type=range]{width:100%;accent-color:var(--text-primary)}
 input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
-.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:18px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:13px;background:var(--surface-1)}
 :is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:1040px;margin:0 auto;padding:24px 20px}</style><script>
 (function () {
   var root = document.documentElement;
   var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
@@ -110,17 +110,17 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
 <h2 class="sr-only">交互动图：经验回报 Rk(τ) 累加求和、Tmax 归一化与 201 档离散映射（精简控制栏版）</h2>
 <style>
   .lx-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
-  .lx-slider{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px;font-size:13px}
+  .lx-slider{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px;font-size:15px}
   .lx-slider input{flex:1;min-width:160px}
-  .lx-sum-line{font-size:13px;color:var(--text-secondary);margin-bottom:10px;line-height:1.6}
-  .lx-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:12px;align-items:stretch}
-  @media (max-width:620px){.lx-grid{grid-template-columns:1fr}}
+  .lx-sum-line{font-size:15px;color:var(--text-secondary);margin-bottom:10px;line-height:1.65}
+  .lx-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:16px;align-items:stretch}
+  @media (max-width:820px){.lx-grid{grid-template-columns:1fr}}
   .lx-col{display:flex;flex-direction:column;gap:10px;min-width:0}
   .lx-flow{display:flex;flex-direction:column;justify-content:space-between;gap:8px;height:100%;min-width:0}
-  .lx-box{box-sizing:border-box;max-width:100%;border:1px solid var(--border-strong);border-radius:var(--radius);padding:10px;background:var(--surface-1)}
+  .lx-box{box-sizing:border-box;max-width:100%;border:1px solid var(--border-strong);border-radius:var(--radius);padding:12px;background:var(--surface-1)}
   .lx-box-amb{border-color:var(--c-amber);background:var(--c-amber-fill)}
-  .lx-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:500;margin-bottom:8px}
-  .lx-tl{display:flex;align-items:stretch;height:36px;border:1px solid var(--border-strong);border-radius:6px;overflow:hidden;font-size:11px;margin-bottom:8px;background:var(--surface-2)}
+  .lx-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:14px;font-weight:500;margin-bottom:8px}
+  .lx-tl{display:flex;align-items:stretch;height:42px;border:1px solid var(--border-strong);border-radius:6px;overflow:hidden;font-size:13px;margin-bottom:8px;background:var(--surface-2)}
   .lx-past{display:flex;align-items:center;justify-content:center;background:var(--c-gray-fill);color:var(--text-secondary);white-space:nowrap;overflow:hidden;border-right:2px solid var(--c-blue);padding:0 2px;box-sizing:border-box}
   .lx-fut{position:relative;display:flex;align-items:center;justify-content:center;padding-bottom:6px;box-sizing:border-box;background:var(--c-amber-fill);color:var(--c-amber-text);white-space:nowrap;overflow:hidden}
   .lx-rail{position:absolute;left:4px;right:4px;bottom:4px;height:2px;background:var(--c-amber);opacity:0.3;border-radius:2px}
@@ -129,29 +129,29 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
   .lx-end-ok{background:var(--c-teal-fill);color:var(--c-teal-text)}
   .lx-end-no{background:var(--c-red-fill);color:var(--c-red-text)}
   .lx-mid{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.12fr);gap:4px;align-items:center}
-  .lx-arr-v{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--text-secondary)}
-  .lx-pill{border:1px solid var(--border);border-radius:99px;padding:2px 10px;background:var(--surface-2);font-size:11px}
+  .lx-arr-v{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:var(--text-secondary)}
+  .lx-pill{border:1px solid var(--border);border-radius:99px;padding:3px 12px;background:var(--surface-2);font-size:13px}
   .lx-ruler-wrap{position:relative;padding-top:26px;padding-bottom:4px}
-  .lx-tip{position:absolute;top:0;transform:translateX(-50%);padding:2px 8px;border-radius:5px;border:1px solid var(--c-amber);background:var(--c-amber-fill);color:var(--c-amber-text);font-size:11px;white-space:nowrap}
+  .lx-tip{position:absolute;top:0;transform:translateX(-50%);padding:2px 9px;border-radius:5px;border:1px solid var(--c-amber);background:var(--c-amber-fill);color:var(--c-amber-text);font-size:13px;white-space:nowrap}
   .lx-track{position:relative;height:26px;border:1px solid var(--border-strong);border-radius:5px;background:var(--surface-2);overflow:hidden}
   .lx-bin-hi{position:absolute;top:0;bottom:0;width:6px;background:var(--c-amber);transform:translateX(-50%)}
-  .lx-ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-top:4px}
-  .lx-math-box{box-sizing:border-box;max-width:100%;border:1px solid var(--border);border-radius:6px;background:var(--surface-2);padding:8px 10px;margin:8px 0;text-align:center;font-size:13px;overflow-x:auto}
-  .lx-live{border-left:3px solid var(--c-amber);background:var(--surface-2);padding:6px 10px;border-radius:0 6px 6px 0;font-size:12px;line-height:1.7}
-  .lx-cfail-note{font-size:11px;color:var(--c-red-text);margin-top:4px;text-align:center}
+  .lx-ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--text-muted);margin-top:4px}
+  .lx-math-box{box-sizing:border-box;max-width:100%;border:1px solid var(--border);border-radius:6px;background:var(--surface-2);padding:10px 12px;margin:8px 0;text-align:center;font-size:15px;overflow-x:auto}
+  .lx-live{border-left:3px solid var(--c-amber);background:var(--surface-2);padding:7px 12px;border-radius:0 6px 6px 0;font-size:14px;line-height:1.75}
+  .lx-cfail-note{font-size:13px;color:var(--c-red-text);margin-top:4px;text-align:center}
   .m,.m *{font-family:"Times New Roman",Georgia,serif}
   .mi{font-style:italic}
   .mn{font-style:normal}
   .mtilde{position:relative;display:inline-block}
   .mtilde svg{position:absolute;left:54%;top:-2px;transform:translateX(-50%);width:10px;height:4px;pointer-events:none}
-  .mfrac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15;font-size:12px}
+  .mfrac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15;font-size:14px}
   .mfrac>span:first-child{border-bottom:1px solid currentColor;padding:0 4px 2px}
   .mfrac>span:last-child{padding:2px 4px 0}
   .msum{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:0.95;margin:0 3px}
-  .msum-top,.msum-bot{font-size:11px}
-  .msum-sym{font-size:17px;line-height:1.05}
+  .msum-top,.msum-bot{font-size:13px}
+  .msum-sym{font-size:20px;line-height:1.05}
   .mcases{display:inline-flex;align-items:center;vertical-align:middle;text-align:left}
-  .mcases-rows{display:grid;grid-template-columns:auto auto;column-gap:10px;row-gap:2px;font-size:12px;padding-left:3px}
+  .mcases-rows{display:grid;grid-template-columns:auto auto;column-gap:10px;row-gap:2px;font-size:14px;padding-left:3px}
 </style>
 
 <div class="lx-top">
@@ -195,8 +195,8 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
 
     <div class="lx-mid">
       <div class="lx-box" style="text-align:center">
-        <div style="font-size:12px;font-weight:500;margin-bottom:4px">2. 归一化并截断到 <span class="m">[&minus;1, 0]</span></div>
-        <div id="lf-eq2" style="font-size:12px;line-height:1.5"></div>
+        <div style="font-size:14px;font-weight:500;margin-bottom:6px">2. 归一化并截断到 <span class="m">[&minus;1, 0]</span></div>
+        <div id="lf-eq2" style="font-size:14px;line-height:1.5"></div>
       </div>
       <svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true">
         <line x1="0" y1="10" x2="15" y2="10" stroke="var(--text-secondary)" stroke-width="1.6"/>
@@ -204,8 +204,8 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
         <circle id="pulse-2" cx="4" cy="10" r="2.5" fill="var(--c-amber)"/>
       </svg>
       <div class="lx-box lx-box-amb" style="text-align:center">
-        <div style="font-size:12px;font-weight:500;margin-bottom:4px;white-space:nowrap">3. 离散映射到 201 档</div>
-        <div id="lf-eq3" style="font-size:12px;line-height:1.5"></div>
+        <div style="font-size:14px;font-weight:500;margin-bottom:6px;white-space:nowrap">3. 离散映射到 201 档</div>
+        <div id="lf-eq3" style="font-size:14px;line-height:1.5"></div>
       </div>
     </div>
 
@@ -232,7 +232,7 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
           <span>0 (-1.00 失败)</span><span>50 (-0.75)</span><span>100 (-0.50)</span><span>150 (-0.25)</span><span>200 (0.00 成功)</span>
         </div>
       </div>
-      <div style="font-size:11px;color:var(--text-secondary);text-align:center;margin-top:6px">
+      <div style="font-size:13px;color:var(--text-secondary);text-align:center;margin-top:6px">
         亮起的橙色格子即标准答案 <span id="lf-rkb"></span>，用于给裁判 <span class="m mi">V</span> 计算交叉熵损失
       </div>
     </div>
@@ -241,10 +241,10 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
   <div class="lx-col">
     <div class="card">
       <div class="lx-hd" style="margin-bottom:4px">
-        <span style="font-size:13px">1. 从第 <span class="m mi">k</span> 步往后累加到终点 <span class="m mi">T</span></span>
+        <span style="font-size:15px">1. 从第 <span class="m mi">k</span> 步往后累加到终点 <span class="m mi">T</span></span>
         <span class="chip c-amber">只算未来剩余耗时</span>
       </div>
-      <div style="font-size:12px;color:var(--text-secondary);line-height:1.5">
+      <div style="font-size:14px;color:var(--text-secondary);line-height:1.6">
         只累加第 <span class="m mi">k</span> 步到终点 <span class="m mi">T</span>（橙色区）的奖励，已走过的 <span class="m">0 ~ <span class="mi">k</span>&minus;1</span> 步不计入：
       </div>
       <div id="rc-f1" class="lx-math-box"></div>
@@ -253,10 +253,10 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
 
     <div class="card">
       <div class="lx-hd" style="margin-bottom:4px">
-        <span style="font-size:13px">2. 按最大步长 <span class="m"><span class="mi">T</span><sub>max</sub></span> 归一化到 <span class="m">(&minus;1, 0)</span></span>
+        <span style="font-size:15px">2. 按最大步长 <span class="m"><span class="mi">T</span><sub>max</sub></span> 归一化到 <span class="m">(&minus;1, 0)</span></span>
         <span class="chip c-blue">跨任务统一标尺</span>
       </div>
-      <div style="font-size:12px;color:var(--text-secondary);line-height:1.5">
+      <div style="font-size:14px;color:var(--text-secondary);line-height:1.6">
         不同任务耗时不同（如叠衣服 vs 做咖啡），除以 <span class="m"><span class="mi">T</span><sub>max</sub>=1000</span>；若罚金超 <span class="m">&minus;1</span> 则截断到 <span class="m">&minus;1.000</span>：
       </div>
       <div id="rc-f2" class="lx-math-box"></div>
@@ -265,10 +265,10 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
 
     <div class="card">
       <div class="lx-hd" style="margin-bottom:4px">
-        <span style="font-size:13px">3. 离散映射到 <span class="m"><span class="mi">B</span> = 201</span> 档刻度尺</span>
+        <span style="font-size:15px">3. 离散映射到 <span class="m"><span class="mi">B</span> = 201</span> 档刻度尺</span>
         <span id="rc-b3" class="chip c-amber"></span>
       </div>
-      <div style="font-size:12px;color:var(--text-secondary);line-height:1.5">
+      <div style="font-size:14px;color:var(--text-secondary);line-height:1.6">
         <span class="m">[&minus;1, 0]</span> 等分为 201 格（每格宽 0.005），命中格概率为 1、其余为 0，供裁判 <span class="m mi">V</span> 算交叉熵：
       </div>
       <div id="rc-f3" class="lx-math-box"></div>
@@ -324,9 +324,9 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
 
   document.getElementById("rc-f2").innerHTML =
     '<span class="m">' + mRTilde('<span class="mi">k</span>') + ' = clip' +
-    '<span style="font-size:20px;vertical-align:middle">(</span>' +
+    '<span style="font-size:24px;vertical-align:middle">(</span>' +
     mFrac(mR('<span class="mi">k</span>'), '<span class="mi">T</span><sub>max</sub>') +
-    ', &minus;1, 0<span style="font-size:20px;vertical-align:middle">)</span></span>';
+    ', &minus;1, 0<span style="font-size:24px;vertical-align:middle">)</span></span>';
 
   document.getElementById("rc-f3").innerHTML =
     '<span class="m"><span class="mi">b</span><sub><span class="mi">k</span></sub> = round((' + mRTilde('<span class="mi">k</span>') + ' + 1) &times; 200)</span>';
@@ -391,7 +391,7 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
     }
 
     document.getElementById("rc-l1").innerHTML = '当前：<span class="m">' + sumExpr + '</span>' +
-      (mode === "fail" ? '<br><span style="color:var(--c-red-text);font-size:11px">其中 <span class="m"><span class="mi">C</span><sub><span class="mn">fail</span></sub> = 700</span>，终点 <span class="m"><span class="mi">r</span><sub><span class="mi">T</span></sub> = &minus;<span class="mi">C</span><sub><span class="mn">fail</span></sub> = &minus;700</span></span>' : '');
+      (mode === "fail" ? '<br><span style="color:var(--c-red-text);font-size:13px">其中 <span class="m"><span class="mi">C</span><sub><span class="mn">fail</span></sub> = 700</span>，终点 <span class="m"><span class="mi">r</span><sub><span class="mi">T</span></sub> = &minus;<span class="mi">C</span><sub><span class="mn">fail</span></sub> = &minus;700</span></span>' : '');
 
     document.getElementById("lf-eq2").innerHTML =
       '<span class="m">clip(' + mFrac(rk, Tmax) + ', &minus;1, 0)<br>= <strong>' + norm.toFixed(3) + '</strong></span>';

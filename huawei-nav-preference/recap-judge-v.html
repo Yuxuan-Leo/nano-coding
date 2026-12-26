@@ -97,9 +97,24 @@
     <section class="block" id="step4">
       <div class="paper">
         <h3>第 4 步：算交叉熵损失，把概率分布推向标准答案</h3>
+
+        <div class="anim-row anim-row--stack">
+          <figure class="anim-card">
+            <iframe src="assets/animations/pi06_full_1234_latex_clean.html" title="π*0.6 第一到第四步完整联动图" loading="lazy" scrolling="no"></iframe>
+            <figcaption>图 4：π*0.6 第一到第四步完整联动图——同一条录像贯穿第 1 → 4 步（① 倒推标准答案 → ② 信息隔离 → ③ 201 档 logits 与分布 → ④ 交叉熵推动分布），可切换成功/失败、拖动抽考帧 k 与梯度轮数、暂停轮播</figcaption>
+          </figure>
+        </div>
+
         <p class="lede">把 V 猜出的分布 p<sub>φ</sub> 和第 1 步算好的标准答案档位 R<sup>B</sup><sub>k</sub>(τ) 放在一起算交叉熵损失 H，通过反向传播更新裁判自己的参数 φ（注意：全程不动策略模型的权重，论文 IV-A）：</p>
         <div class="formula" data-tex="\min_{\varphi}\ \mathbb{E}_{\tau \in D}\left[\ \sum_{o_k \in \tau} H\!\left(R_k^{B}(\tau),\ p_\varphi(V \mid o_k, \ell)\right)\right]"></div>
         <p class="lede">直觉上看：概率分布原本猜偏了（比如猜成 −0.54），交叉熵梯度就会惩罚猜错的概率峰，把它一步步往橙色标准答案 −0.28 拽过去；若是失败录像，则会把分布往左端 −1 附近拽，教会 V 一看到危险苗头就主动压低得分。</p>
+      </div>
+
+      <div class="anim-row anim-row--stack">
+        <figure class="anim-card">
+          <iframe src="assets/animations/pi06_cross_entropy_explainer_latex.html" title="π*0.6 交叉熵损失数学排版图解" loading="lazy" scrolling="no"></iframe>
+          <figcaption>图 5：交叉熵损失数学排版图解——① 独热标签如何把 201 项求和化简为负对数单项，② 负对数惩罚曲线，③ Softmax 分母拔河机制（可切换「刚猜偏 / 拔河中 / 快猜准」、拖动梯度优化轮数）</figcaption>
+        </figure>
       </div>
     </section>
 

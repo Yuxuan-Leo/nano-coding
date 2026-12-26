@@ -110,7 +110,7 @@
         <p class="lede">直觉上看：概率分布原本猜偏了（比如猜成 −0.54），交叉熵梯度就会惩罚猜错的概率峰，把它一步步往橙色标准答案 −0.28 拽过去；若是失败录像，则会把分布往左端 −1 附近拽，教会 V 一看到危险苗头就主动压低得分。</p>
       </div>
 
-      <div class="anim-row anim-row--stack">
+      <div class="anim-row anim-row--grid2">
         <figure class="anim-card">
           <iframe src="assets/animations/pi06_cross_entropy_explainer_latex.html" title="π*0.6 交叉熵损失数学排版图解" loading="lazy" scrolling="no"></iframe>
           <figcaption>图 5：交叉熵损失数学排版图解——① 独热标签如何把 201 项求和化简为负对数单项，② 负对数惩罚曲线，③ Softmax 分母拔河机制（可切换「刚猜偏 / 拔河中 / 快猜准」、拖动梯度优化轮数）</figcaption>

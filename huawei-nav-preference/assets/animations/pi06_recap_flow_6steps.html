@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>π*0.6 六步训练流程动画</title><style>:root{
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'self'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>π*0.6 六步训练流程动画</title><style>:root{
 --surface-0:hsl(40 10% 93%);--surface-1:hsl(40 9% 96%);--surface-2:#fff;
 --text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 45%);
 --border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
@@ -128,6 +128,9 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
   .m-cap{font-size:13px;color:var(--text-primary);margin:0 0 8px}
   .m-cap-i{display:none}
   svg.im{overflow:visible}
+  .s4-detail{margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)}
+  .s4-detail-title{font-size:14px;font-weight:600;color:var(--text-primary);margin:0 0 8px}
+  .s4-detail iframe{display:block;width:100%;border:0;background:transparent;height:0}
 </style>
 
 <div class="m-bar">
@@ -523,6 +526,10 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
     <text class="ts" x="528" y="532" text-anchor="middle" fill="var(--text-muted)">实测：连续 13h 做咖啡 · 2h 折叠新衣物</text>
   </g>
 </svg>
+<div id="s4-detail" class="s4-detail" style="display:none">
+  <h3 class="s4-detail-title">第4步具体过程动图：咖啡机接杯 · A = ∑r + V后 − V前 逐步对账</h3>
+  <iframe id="s4-detail-frame" title="第4步具体过程动图：咖啡机接杯场景 6 步对账动画" loading="lazy" scrolling="no"></iframe>
+</div>
 <script>
 (function () {
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -699,6 +706,43 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
   var stBadge = document.getElementById("st-badge");
   var rtTitle = document.getElementById("rt-title");
   var stageFoot = document.getElementById("stage-foot");
+  var s4Detail = document.getElementById("s4-detail");
+  var s4Frame = document.getElementById("s4-detail-frame");
+  var s4ShownStep = -1;
+
+  function fitS4Detail() {
+    if (!s4Frame) return;
+    try {
+      var d = s4Frame.contentDocument;
+      if (!d || !d.documentElement) return;
+      var theme = document.documentElement.getAttribute("data-theme");
+      if (theme && d.documentElement.getAttribute("data-theme") !== theme) {
+        d.documentElement.setAttribute("data-theme", theme);
+      }
+      var root = d.getElementById("widget-root") || d.body;
+      if (!root) return;
+      var h = Math.ceil(root.getBoundingClientRect().height + 6);
+      if (h > 60) s4Frame.style.height = h + "px";
+    } catch (e) {}
+  }
+
+  function syncStep4Detail() {
+    if (!s4Detail) return;
+    var show = (step === 3);
+    s4Detail.style.display = show ? "" : "none";
+    if (!show) return;
+    if (s4Frame && !s4Frame.getAttribute("data-loaded")) {
+      s4Frame.setAttribute("data-loaded", "1");
+      s4Frame.src = "pi06_coffee_vivid_fixed_flow.html?v=1";
+      s4Frame.addEventListener("load", function () {
+        fitS4Detail();
+        setTimeout(fitS4Detail, 300);
+        setTimeout(fitS4Detail, 1200);
+      });
+    }
+    fitS4Detail();
+  }
+  setInterval(function () { if (step === 3) fitS4Detail(); }, 800);
 
   var blkVlm = document.getElementById("blk-vlm");
   var blkAdv = document.getElementById("blk-adv");
@@ -924,6 +968,10 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
     stBadge.textContent = badges[step];
     rtTitle.textContent = rTitles[step];
     btnPlay.textContent = playing ? "暂停" : "播放";
+    if (step !== s4ShownStep) {
+      s4ShownStep = step;
+      syncStep4Detail();
+    }
 
     var inCritic = (step === 2 || step === 3);
     blkVlm.style.opacity = inCritic ? "0.35" : "1";

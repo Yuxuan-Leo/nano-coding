@@ -74,6 +74,26 @@
       </div>
     </section>
 
+    <section class="block" id="policy-gradient">
+      <div class="sec-head"><h2 style="white-space:normal">3. 策略梯度：让高回报的动作更常出现</h2><span class="rule"></span></div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/pg_compact_derivation_layout.html" title="策略梯度推导精简图" loading="lazy" scrolling="no"></iframe>
+          <figcaption>策略梯度推导：从期望到 log 梯度的化简（可切换步骤）</figcaption>
+        </figure>
+      </div>
+      <div class="paper">
+        <p class="lede">怎么让这个期望尽可能大？可以用梯度上升。我们先计算梯度。能改变的只有神经网络的参数（环境给的 reward 我们改不了），所以对 $\theta$ 求梯度。接下来做一个数学变换：乘以 $p_\theta(\tau)$ 再除以 $p_\theta(\tau)$，把 $\nabla_\theta p_\theta(\tau)$ 凑成 $p_\theta(\tau)\cdot\nabla_\theta \log p_\theta(\tau)$。这样就出现了数学期望的形式。于是可以把期望写成约等于采样 $N$ 条轨迹求平均的形式，从而去掉概率值的部分；再用 log 函数的求导公式，可以化简为：</p>
+        <div class="formula" data-tex="\nabla_\theta J(\theta) = \mathbb{E}_{\tau\sim \pi_\theta}\left[ R(\tau)\cdot \sum_t \nabla_\theta \log \pi_\theta(a_t\mid s_t) \right]"></div>
+        <p class="lede">为什么轨迹的概率能这样写？这里假设下一个状态完全由当前状态和当前动作决定（状态转移与 $\theta$ 无关），那么一条 trajectory 的概率，就是这条轨迹里所有状态下给出对应 action 的概率的连乘：</p>
+        <div class="formula" data-tex="p_\theta(\tau) = \prod_t \pi_\theta(a_t\mid s_t)"></div>
+        <p class="lede">log 内的连乘等于 log 的连加，于是 $\nabla_\theta \log p_\theta(\tau) = \sum_t \nabla_\theta \log \pi_\theta(a_t\mid s_t)$。整理后的最终表达式，就是用这个梯度乘以学习率，去更新神经网络里的参数——这就是 <strong>policy gradient</strong>（策略梯度算法）。</p>
+        <p class="lede">去掉对 $\theta$ 的求导，看看整理后的目标表达式：</p>
+        <div class="formula" data-tex="J(\theta)\ \text{的目标项} \approx \mathbb{E}_{\tau\sim \pi_\theta}\left[ R(\tau)\cdot \sum_t \log \pi_\theta(a_t\mid s_t) \right]"></div>
+        <p class="lede">它的意义很直观，由两部分构成：第一部分是一条 trajectory 得到的 return；第二部分是每一步根据当前 state 做出 action 的概率，然后取对数。因为 log 的底数大于 1，它是单调递增的，所以这个表达式的直观意义是：如果一条 trajectory 得到的 return 大于 0，就增大这条 trajectory 里所有状态下采取当前 action 的概率；如果 return 小于 0，就减小这些状态下采取当前 action 的概率。</p>
+      </div>
+    </section>
+
     <section class="block" id="notes">
       <div class="sec-head"><h2>讲解</h2><span class="rule"></span></div>
       <div class="anim-row">

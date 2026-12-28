@@ -35,7 +35,6 @@
     </header>
 
     <section class="block" id="basics">
-      <div class="sec-head"><h2 style="white-space:normal">1. 强化学习的基础概念：以超级玛丽为例</h2><span class="rule"></span></div>
       <div class="paper">
         <p class="lede"><strong>环境（Environment）</strong>：运行中的超级玛丽，既包括你看到的游戏画面，也包括你看不到的游戏后台程序。它负责产生画面、根据你的动作切换画面、生成敌人和奖励、决定游戏是否结束等等。我们不了解 Environment 的实现细节，只能通过它设计的规则与它交互。</p>
         <p class="lede"><strong>智能体（Agent）</strong>：它观察环境，并根据自己的策略做出动作，争取尽可能多的游戏得分。人玩的时候，这个策略由你给出；强化学习就是让程序自己学出一个策略，尽可能多地获得环境给的奖励。</p>
@@ -46,6 +45,7 @@
         <p class="lede"><strong>轨迹（Trajectory）</strong>：一般记作 τ，表示一连串状态和动作的序列，也被叫作 episode 或 rollout。游戏初始状态是 s₀，Agent 做出动作 a₀，状态切换到 s₁，然后做出 a₁，依此类推，直到游戏结束。下一个状态 s_{t+1} 与上一个状态 s_t 和动作 a_t 有关。状态转移有两种：一种是确定性的，给定 s_t 和 a_t 就唯一得到 s_{t+1}——比如大语言模型生成时，状态是已生成的 token 序列，当前动作是生成下一个 token，生成后序列加上新 token，就成为下一个状态；另一种是不确定的，比如开宝箱，宝箱里的宝物是随机的。</p>
         <p class="lede"><strong>回报（Return）</strong>：从当前时刻到游戏结束的 reward 累积和。Return 很重要：在每一个状态 s_t，Agent 不应追求当前这一步的 reward 最大，而应追求 Return 最大，也就是要有长远考虑。</p>
       </div>
+      <div class="sec-head" style="margin-top:26px"><h2 style="white-space:normal">1. 强化学习的基础概念：以超级玛丽为例</h2><span class="rule"></span></div>
       <div class="anim-row">
         <figure class="anim-card">
           <iframe src="assets/animations/rl_mario_diagram_math_fixed.html" title="强化学习基础概念：以超级玛丽为例" loading="lazy" scrolling="no"></iframe>

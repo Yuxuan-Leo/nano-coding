@@ -101,6 +101,19 @@
       </div>
     </section>
 
+    <section class="block" id="training-loop">
+      <div class="sec-head"><h2 style="white-space:normal">4. 实际训练循环与 on-policy 的问题</h2><span class="rule"></span></div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/on_policy_grad_formula_eta.html" title="On-policy 策略网络训练动图" loading="lazy" scrolling="no"></iframe>
+          <figcaption>On-policy 策略网络训练动图：采样 3 场轨迹 → 用 Softmax 计算动作概率与单场 Loss → 汇总 Batch 平均 Loss、按公式求梯度并以学习率 $\eta=0.006$ 更新 → 丢弃旧 Batch、用新策略重采（on-policy）</figcaption>
+        </figure>
+      </div>
+      <div class="paper">
+        <p class="lede">实际怎么训练一个 policy network？首先定义 loss 函数——在需要最大化的目标函数前加负号，让优化器去最小化它。</p>
+      </div>
+    </section>
+
     <section class="block" id="notes" hidden>
       <div class="sec-head"><h2>讲解</h2><span class="rule"></span></div>
       <div class="anim-row">

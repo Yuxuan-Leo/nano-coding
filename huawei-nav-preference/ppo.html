@@ -78,8 +78,8 @@
       <div class="sec-head"><h2 style="white-space:normal">3. 策略梯度：让高回报的动作更常出现</h2><span class="rule"></span></div>
       <div class="anim-row">
         <figure class="anim-card">
-          <iframe src="assets/animations/pg_compact_derivation_layout.html" title="策略梯度推导精简图" loading="lazy" scrolling="no"></iframe>
-          <figcaption>策略梯度推导精简图：从期望定义出发，把 $\nabla_\theta E[R(\tau)]$ 化简为 $\sum_\tau p_\theta(\tau) R(\tau)\nabla_\theta \log p_\theta(\tau)$，再写成采样 $N$ 条轨迹的平均估计</figcaption>
+          <iframe src="assets/animations/policy_gradient_merged_compact.html" title="策略梯度完整推导（合并精简版）" loading="lazy" scrolling="no"></iframe>
+          <figcaption>策略梯度完整推导（合并精简版）：从期望定义出发，把 $\nabla_\theta E[R(\tau)]$ 化简为 $\sum_\tau p_\theta(\tau) R(\tau)\nabla_\theta \log p_\theta(\tau)$，再写成采样 $N$ 条轨迹的平均估计；右侧附 $y=\log x$ 单调递增图解</figcaption>
         </figure>
       </div>
       <div class="paper">

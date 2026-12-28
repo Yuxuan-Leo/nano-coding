@@ -6,6 +6,7 @@
 <title>PPO：Proximal Policy Optimization · 1.3 PPO</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e11'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d6b25e'%3E%26%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css?v=20261225a">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 <script src="assets/js/site.js" defer></script>
 </head>
 <body>
@@ -51,6 +52,25 @@
         <p class="lede"><strong>策略（Policy）</strong>：策略函数 π 的输入是 State，输出是 Action 的概率分布。比如给定状态 s_t，策略给出向左的概率 0.1、跳跃 0.2、向右 0.7。在强化学习训练和推理时，一般并不直接执行概率最大的动作，而是按概率分布采样动作。原因有两点：第一，训练时要让模型探索各种动作的可能性，才能学到更好的策略；第二，推理时保持输出多样性也很有价值——玩剪刀石头布不能每次都出同一种拳，大模型聊天时同一个问题每次回答得一模一样也有些无趣。（不过，下棋、解数学题这类追求最优解的任务，推理时通常取概率最大的动作。）</p>
         <p class="lede"><strong>轨迹（Trajectory）</strong>：一般记作 τ，表示一连串状态和动作的序列，也被叫作 episode 或 rollout。游戏初始状态是 s₀，Agent 做出动作 a₀，状态切换到 s₁，然后做出 a₁，依此类推，直到游戏结束。下一个状态 s_{t+1} 与上一个状态 s_t 和动作 a_t 有关。状态转移有两种：一种是确定性的，给定 s_t 和 a_t 就唯一得到 s_{t+1}——比如大语言模型生成时，状态是已生成的 token 序列，当前动作是生成下一个 token，生成后序列加上新 token，就成为下一个状态；另一种是不确定的，比如开宝箱，宝箱里的宝物是随机的。</p>
         <p class="lede"><strong>回报（Return）</strong>：从当前时刻到游戏结束的 reward 累积和。Return 很重要：在每一个状态 s_t，Agent 不应追求当前这一步的 reward 最大，而应追求 Return 最大，也就是要有长远考虑。</p>
+      </div>
+    </section>
+
+    <section class="block" id="objective">
+      <div class="sec-head"><h2 style="white-space:normal">2. 期望复习与强化学习的目标</h2><span class="rule"></span></div>
+      <section class="fig-block fig-block--inline">
+        <div class="fig-card">
+          <a class="fig-img" href="assets/img/rl-expected-return-objective.png" target="_blank" rel="noopener" aria-label="查看期望与强化学习目标公式大图">
+            <img src="assets/img/rl-expected-return-objective.png" alt="期望：每个可能结果的概率与其结果值的乘积之和；E(X) 的求和与采样估计；目标：训练一个 Policy 神经网络 π，在所有状态 S 下给出 Action，得到 Return 的期望最大。" loading="lazy">
+          </a>
+          <p class="fig-cap">期望的定义与强化学习的目标</p>
+        </div>
+      </section>
+      <div class="paper">
+        <p class="lede">先复习统计学里期望的定义。老师告诉你，小明考试有 20% 的概率考 80 分、80% 的概率考 90 分，那么期望是 $0.2\times 80 + 0.8\times 90 = 88$ 分。另一种办法是让小明考 $N$ 次，然后统计平均成绩。准确地说，期望是每个可能结果的概率与其结果值乘积之和：$E[X] = \sum_x x\cdot P(x)$。它约等于从分布 $P$ 中采样 $X$，采样 $N$ 次后求平均；这里是约等于，因为只有当 $N$ 趋于无穷大时才真正相等。</p>
+        <p class="lede">那么强化学习的目的是什么？就是训练一个策略神经网络 $\pi_\theta$，在所有状态 $s$ 下给出相应的 action，让得到的 return 的期望最大。换一种说法：训练一个策略神经网络 $\pi_\theta$，在所有可能的 trajectory 中，让得到的 return 的期望最大。</p>
+        <p class="lede">用数学写出来：trajectory $\tau$ 服从分布 $p_\theta$，$\theta$ 是我们要训练的策略网络参数；游戏的 trajectory 由我们的决策网络决定。我们希望神经网络在参数 $\theta$ 的作用下，$\tau$ 获得的 return 的期望尽可能大。按照期望的定义：</p>
+        <div class="formula" data-tex="J(\theta) = \mathbb{E}_{\tau\sim p_\theta}[R(\tau)] = \sum_\tau R(\tau)\cdot p_\theta(\tau)"></div>
+        <p class="lede">其中 $R(\tau)$ 是整条轨迹的 return。</p>
       </div>
     </section>
 
@@ -453,6 +473,28 @@ if __name__ == "__main__":
   new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   setTimeout(function () { syncTheme(); report(); }, 400);
   setInterval(report, 1000);
+})();
+</script>
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/auto-render.min.js"></script>
+<script>
+(function () {
+  if (!window.katex) return;
+  var nodes = document.querySelectorAll('.formula[data-tex]');
+  for (var i = 0; i < nodes.length; i++) {
+    var el = nodes[i], tex = el.getAttribute('data-tex');
+    try { katex.render(tex, el, { displayMode: true, throwOnError: false, strict: 'ignore' }); }
+    catch (e) { el.textContent = tex; }
+  }
+  if (window.renderMathInElement) {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{ left: '$', right: '$', display: false }],
+        throwOnError: false, strict: 'ignore',
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      });
+    } catch (e) {}
+  }
 })();
 </script>
 </body>

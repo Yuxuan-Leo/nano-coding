@@ -34,6 +34,26 @@
       <p class="sub">Proximal Policy Optimization · CartPole-v1 从零实现</p>
     </header>
 
+    <section class="block" id="basics">
+      <div class="sec-head"><h2 style="white-space:normal">1. 强化学习的基础概念：以超级玛丽为例</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="lede"><strong>环境（Environment）</strong>：运行中的超级玛丽，既包括你看到的游戏画面，也包括你看不到的游戏后台程序。它负责产生画面、根据你的动作切换画面、生成敌人和奖励、决定游戏是否结束等等。我们不了解 Environment 的实现细节，只能通过它设计的规则与它交互。</p>
+        <p class="lede"><strong>智能体（Agent）</strong>：它观察环境，并根据自己的策略做出动作，争取尽可能多的游戏得分。人玩的时候，这个策略由你给出；强化学习就是让程序自己学出一个策略，尽可能多地获得环境给的奖励。</p>
+        <p class="lede"><strong>状态（State）与观测（Observation）</strong>：State 是游戏当前的状态，Agent 根据当前状态做决策。Observation 是 State 的一部分：有的游戏里 Agent 的视野不是全视野，只能看到整个状态的一部分。在超级玛丽里，可以近似认为 State 等于 Observation，后面统一用 State。</p>
+        <p class="lede"><strong>动作（Action）与动作空间（Action Space）</strong>：Action 就是 Agent 做出的动作。在超级玛丽里，Agent 根据当前 State 和策略决定做什么动作；动作有向左、向右、跳跃（对应按键 up），所以动作空间是 <code>{left, right, up}</code>。</p>
+        <p class="lede"><strong>奖励（Reward）</strong>：Agent 做出动作后，环境给它奖励或惩罚。例如吃到金币给 10 分，吃到蘑菇给 20 分，被怪物打死得 −100 分，通关得 100 分。reward 的值可以参考游戏里的实际计分，也可以完全由你自己定义。最终 Agent 会尽可能让得到的 reward 之和最大。reward 定义的好坏，很大程度上会影响模型训练。</p>
+        <p class="lede"><strong>策略（Policy）</strong>：策略函数 π 的输入是 State，输出是 Action 的概率分布。比如给定状态 s_t，策略给出向左的概率 0.1、跳跃 0.2、向右 0.7。在强化学习训练和推理时，一般并不直接执行概率最大的动作，而是按概率分布采样动作。原因有两点：第一，训练时要让模型探索各种动作的可能性，才能学到更好的策略；第二，推理时保持输出多样性也很有价值——玩剪刀石头布不能每次都出同一种拳，大模型聊天时同一个问题每次回答得一模一样也有些无趣。（不过，下棋、解数学题这类追求最优解的任务，推理时通常取概率最大的动作。）</p>
+        <p class="lede"><strong>轨迹（Trajectory）</strong>：一般记作 τ，表示一连串状态和动作的序列，也被叫作 episode 或 rollout。游戏初始状态是 s₀，Agent 做出动作 a₀，状态切换到 s₁，然后做出 a₁，依此类推，直到游戏结束。下一个状态 s_{t+1} 与上一个状态 s_t 和动作 a_t 有关。状态转移有两种：一种是确定性的，给定 s_t 和 a_t 就唯一得到 s_{t+1}——比如大语言模型生成时，状态是已生成的 token 序列，当前动作是生成下一个 token，生成后序列加上新 token，就成为下一个状态；另一种是不确定的，比如开宝箱，宝箱里的宝物是随机的。</p>
+        <p class="lede"><strong>回报（Return）</strong>：从当前时刻到游戏结束的 reward 累积和。Return 很重要：在每一个状态 s_t，Agent 不应追求当前这一步的 reward 最大，而应追求 Return 最大，也就是要有长远考虑。</p>
+      </div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/rl_mario_diagram_math_fixed.html" title="强化学习基础概念：以超级玛丽为例" loading="lazy" scrolling="no"></iframe>
+          <figcaption>强化学习基础概念：以超级马里奥为例——Agent 与 Environment 的交互闭环，以及轨迹、回报与优化目标的数学表达</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="block" id="notes">
       <div class="sec-head"><h2>讲解</h2><span class="rule"></span></div>
       <div class="anim-row">

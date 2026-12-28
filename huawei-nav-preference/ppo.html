@@ -92,6 +92,13 @@
         <div class="formula" data-tex="J(\theta)\ \text{的目标项} \approx \mathbb{E}_{\tau\sim \pi_\theta}\left[ R(\tau)\cdot \sum_t \log \pi_\theta(a_t\mid s_t) \right]"></div>
         <p class="lede">它的意义很直观，由两部分构成：第一部分是一条 trajectory 得到的 return；第二部分是每一步根据当前 state 做出 action 的概率，然后取对数。因为 log 的底数大于 1，它是单调递增的，所以这个表达式的直观意义是：如果一条 trajectory 得到的 return 大于 0，就增大这条 trajectory 里所有状态下采取当前 action 的概率；如果 return 小于 0，就减小这些状态下采取当前 action 的概率。</p>
       </div>
+    
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/trajectory_prob_merged_guide.html" title="轨迹概率分解图解与四步公式推导" loading="lazy" scrolling="no"></iframe>
+          <figcaption>轨迹概率分解图解与四步公式推导：把 $p_\theta(\tau)=\prod_t \pi_\theta(a_t\mid s_t)$ 拆成状态与动作交替的生成链，并用四步公式推导说明 log 的连加</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="block" id="notes" hidden>

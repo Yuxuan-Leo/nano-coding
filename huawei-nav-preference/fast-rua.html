@@ -194,7 +194,7 @@
 <h3>4.4. 真机零样本部署 (Zero-Shot Real-World Deployment)</h3>
 <p class="lede">我们将纯仿真训练的 Fast-RUA（该真机评估检查点在 SFT 阶段额外加入了与真机同样采用 DROID 配置的 RoboLab 仿真轨迹）直接零样本部署到真实 <strong>Franka Panda / Franka Research 3</strong> 机械臂上。</p>
 <p class="lede">我们在 5 项未见真机任务上各测试 10 次（共 50 次试验，见 <strong>图 6C–G</strong> 与 <strong>表 2</strong>），结果显示 Fast-RUA 取得 <strong>70%（35/50）</strong> 的总成功率，领先使用同一工具链的基座模型 Qwen3.8-27B（18%，9/50）达 <strong>52 个百分点</strong>，且保持亚秒级单轮决策延迟。</p>
-<div class="anim-row">
+<div class="anim-row anim-row--stack">
 <figure class="anim-card">
 <iframe src="assets/animations/fast_rua_f6_ordered.html" title="Fast-RUA 真机七项零样本任务连续帧（静态全览）" loading="lazy" scrolling="no"></iframe>
 <figcaption>图 6：Fast-RUA 在 Franka Research 3 真机上的七项零样本任务执行展示（A→G，静态全览）</figcaption>

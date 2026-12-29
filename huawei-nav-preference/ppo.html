@@ -197,8 +197,8 @@
         <p class="lede">先看一个例子。老师针对小明的表现表扬或批评小明：如果老师表扬小明，小明就加强被表扬的行为；如果批评小明，小明就减少被批评的行为。这就是 on-policy 训练过程，因为老师表扬/批评的是小明，小明调整的也是小明自己言行的 policy。那对于其他同学呢？他们能根据老师对小明的表扬或批评，调整自己言行的 policy 吗？当然可以：同学们可以参考老师对小明的批评或表扬，调整自己的 policy，这就是 <strong>off-policy</strong>。如果老师批评小明上课玩手机，你上课玩手机的概率比小明还多，那你调整自己玩手机行为的幅度就应该比小明更大；如果你玩手机的概率比小明少，调整幅度就比小明小一些。</p>
         <div class="anim-row">
           <figure class="anim-card">
-            <iframe src="assets/animations/ppo_classroom_vivid_v3.html" title="课堂漫画：On-policy 与 Off-policy 重要性采样" loading="lazy" scrolling="no"></iframe>
-            <figcaption>课堂场景动图：老师对小明的批评/表扬直接改小明自己（on-policy，1× 权重）；旁听同学按自己与小明做该动作的概率之比放大或缩小调整幅度（off-policy，r(θ) = π_θ / π_θ′）</figcaption>
+            <iframe src="assets/animations/importance_sampling_flowchart_v2.html" title="重要性采样推导与前提条件标准流程图" loading="lazy" scrolling="no"></iframe>
+            <figcaption>重要性采样推导与前提条件标准流程图</figcaption>
           </figure>
         </div>
         <p class="lede"><strong>重要性采样</strong>。我们想求 $f(x)$ 的期望，其中 $x$ 服从分布 $p$：</p>
@@ -209,6 +209,12 @@
         <p class="lede"><strong>用旧策略的数据更新新策略</strong>。用重要性采样来更新目标函数的梯度公式，就可以把 on-policy 训练替换成 off-policy 训练。用一个参考策略（旧策略，记作 $\theta'$）来采样，计算参考策略 $\theta'$ 的优势函数，然后用它来更新训练策略 $\theta$；只需要在公式里加上重要性采样系数：</p>
         <div class="formula" data-tex="r_t(\theta) = \frac{\pi_\theta(a_t\mid s_t)}{\pi_{\theta'}(a_t\mid s_t)}"></div>
         <p class="lede">这个公式也很符合直觉。用老师教育学生的例子：$\theta'$ 是小明的策略，$\theta$ 是你的策略，$\theta'$ 的优势函数就是老师对小明的批评或表扬。你不能直接拿老师对小明言行的批评或表扬来更新你自己的言行准则——比如小明上课玩手机被老师批评，小明玩手机的概率是 $10\%$，你玩手机的概率是 $20\%$，那么你在更新自己玩手机这个行为时，强度应该是小明的二倍才对。</p>
+        <div class="anim-row">
+          <figure class="anim-card">
+            <iframe src="assets/animations/importance_sampling_compact_horizontal.html" title="重要性采样五步推导紧凑横向流程图" loading="lazy" scrolling="no"></iframe>
+            <figcaption>重要性采样五步推导紧凑横向流程图</figcaption>
+          </figure>
+        </div>
         <p class="lede">接着根据 log 函数的求导公式，把表达式整理后就是带重要性权重的梯度：</p>
         <div class="formula" data-tex="\begin{aligned} \nabla_\theta J(\theta) &= \mathbb{E}_{\tau\sim \pi_{\theta'}}\Big[ \\ &\quad \sum_t r_t(\theta)\,A^{\pi_{\theta'}}(s_t,a_t) \\ &\quad \cdot \nabla_\theta\log \pi_\theta(a_t\mid s_t)\Big] \end{aligned}"></div>
         <p class="lede">这个公式是梯度公式；去掉求梯度并在前面加上负号，就变成 PPO 算法的 loss 函数（原始形式）：</p>

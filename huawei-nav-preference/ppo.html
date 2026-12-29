@@ -211,8 +211,8 @@
         <p class="lede">这个公式也很符合直觉。用老师教育学生的例子：$\theta'$ 是小明的策略，$\theta$ 是你的策略，$\theta'$ 的优势函数就是老师对小明的批评或表扬。你不能直接拿老师对小明言行的批评或表扬来更新你自己的言行准则——比如小明上课玩手机被老师批评，小明玩手机的概率是 $10\%$，你玩手机的概率是 $20\%$，那么你在更新自己玩手机这个行为时，强度应该是小明的二倍才对。</p>
         <div class="anim-row">
           <figure class="anim-card">
-            <iframe src="assets/animations/importance_sampling_to_ppo_pg.html" title="重要性采样推导流程图及其向 PPO 策略梯度改写的过渡" loading="lazy" scrolling="no"></iframe>
-            <figcaption>重要性采样推导流程图及其向 PPO 策略梯度改写的过渡</figcaption>
+            <iframe src="assets/animations/importance_sampling_to_ppo_loss.html" title="重要性采样推导与 PPO 策略梯度 Loss 完整推导图" loading="lazy" scrolling="no"></iframe>
+            <figcaption>重要性采样推导与 PPO 策略梯度 Loss 完整推导图</figcaption>
           </figure>
         </div>
         <p class="lede">接着根据 log 函数的求导公式，把表达式整理后就是带重要性权重的梯度：</p>

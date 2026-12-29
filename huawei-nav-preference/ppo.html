@@ -114,6 +114,21 @@
       </div>
     </section>
 
+    <section class="block" id="variance-reduction">
+      <div class="sec-head"><h2 style="white-space:normal">5. 降低方差：return-to-go、折扣与 baseline</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="lede">刚才的直观意义还有改进空间。</p>
+        <p class="lede"><strong>第一点</strong>：是否增大或减小在状态 $s$ 下做动作 $a$ 的概率，应该看做了这个动作<strong>之后</strong>到游戏结束累积的 reward，而不是整条 trajectory 累积的 reward。因为一个动作只能影响它后面的 reward，不能影响它之前的。</p>
+        <p class="lede"><strong>第二点</strong>：这是对第一点的一点修正——一个动作可以对接下来 reward 产生影响，但可能只影响接下来几步，而且影响会逐步衰竭；后面的 reward 更多是由它当时的动作影响的。</p>
+        <p class="lede">针对这两点修改公式：第一，对 reward 求和不是对整个 trajectory 求和，而是从当前步 $t$ 到 trajectory 结束求和；第二，引入衰减因子 $\gamma$（$\gamma&lt;1$），距离当前步 $t$ 越远，当前动作对 reward 的影响越小，于是下一步 reward 乘 $\gamma$，下下步乘 $\gamma^2$，依此类推。修改后的 return 记作 $R_t$：</p>
+        <div class="formula" data-tex="R_t = r_t + \gamma\, r_{t+1} + \gamma^2\, r_{t+2} + \cdots"></div>
+        <p class="lede">总的思想是让 $R_t$ 尽可能表现当前动作对整个 trajectory return 的影响，去掉其他因素的影响。</p>
+        <p class="lede">还有一种情况会影响算法稳定性，那就是“好的局势”和“坏的局势”。比如在好的局势下，不论你做什么动作都能得到正的 reward；反过来在坏的局势下，不论做什么动作都会得到负 reward。以好的局势为例，所有动作都能得到正的 reward，算法就会增加所有动作的概率——reward 大的动作概率增加得多一些，但这样训练很慢。最好是让相对好的动作概率增加、相对差的动作概率减小，训练就会快很多。办法是给所有动作的 return 都减去一个 baseline，这样就能反映动作相对其他动作的价值了。对于坏的局势也一样：只要 baseline 选得合适，即使在好的局势和坏的局势下，动作得到的 return 也会变成有正有负。于是我们在公式里再减去一个 baseline：</p>
+        <div class="formula" data-tex="A \approx R_t - \text{baseline}"></div>
+        <p class="lede">这个 baseline 怎么确定？后面会讲，它也需要用神经网络来估算。这就是 <strong>actor-critic</strong> 算法：用来做动作的神经网络是 actor，负责做动作，就像体操运动员；给体操运动员的动作打分裁判是 critic 网络，用来评估 actor 动作的好坏。</p>
+      </div>
+    </section>
+
     <section class="block" id="notes" hidden>
       <div class="sec-head"><h2>讲解</h2><span class="rule"></span></div>
       <div class="anim-row">

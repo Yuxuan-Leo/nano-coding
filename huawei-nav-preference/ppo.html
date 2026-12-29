@@ -262,6 +262,12 @@
 
     <section class="block" id="reward-model">
       <div class="sec-head"><h2 style="white-space:normal">1. 为什么用“偏好数据”训练 Reward 模型？</h2><span class="rule"></span></div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/rlhf_four_stage_pipeline.html" title="大语言模型 RLHF 四阶段训练流水线：PreTrain、SFT、Reward、PPO" loading="lazy" scrolling="no"></iframe>
+          <figcaption>大语言模型 RLHF 四阶段训练流水线：PreTrain 预训练基座模型 → SFT 监督微调 → Reward 奖励模型训练 → PPO 强化学习微调（蓝色为 RLHF 阶段）</figcaption>
+        </figure>
+      </div>
       <div class="paper">
         <p class="lede">在 PPO 正式训练之前，我们需要先准备一个扮演“裁判”的 Reward 模型（奖励模型）。它通常紧接在监督微调（SFT）之后登场，负责给大模型的回答打出具体的奖励分数。</p>
         <p class="lede">但训练这个“裁判”最棘手的问题是数据从哪来——如果让标注员直接给一个回答打分（比如“这个回答值 76 分还是 81 分”），每个人的尺度都不一样，很难保证标准统一。于是业界普遍采用<strong>偏好数据（Preference Data）</strong>：针对同一个问题，让模型生成两个不同的回答，标注员只需挑出更好的那个作为 <strong>Chosen</strong>，较差的那个作为 <strong>Rejected</strong>。正所谓“不怕不识货，就怕货比货”，两两对比远比直接打绝对分容易得多。</p>

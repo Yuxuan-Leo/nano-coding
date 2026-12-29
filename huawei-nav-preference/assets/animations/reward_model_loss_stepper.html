@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style id="widget-theme-vars">
+:root{
+  --background:#ffffff;--foreground:hsl(0 0% 9%);--card:hsl(0 0% 100%);
+  --card-border:rgba(0,0,0,.14);--border:rgba(0,0,0,.14);
+  --muted-foreground:hsl(0 0% 40%);
+  --primary:#185FA5;--primary-foreground:#ffffff;
+  --success:#3B6D11;--warning:#854F0B;--error:#A32D2D;
+}
+:root[data-theme="dark"]{
+  --background:hsl(0 0% 13%);--foreground:hsl(0 0% 98%);--card:hsl(0 0% 16%);
+  --card-border:rgba(255,255,255,.14);--border:rgba(255,255,255,.14);
+  --muted-foreground:hsl(0 0% 64%);
+  --primary:#85B7EB;--primary-foreground:#0d0e11;
+  --success:#97C459;--warning:#EF9F27;--error:#F09595;
+}
+html,body{background:transparent;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--foreground)}
+</style>
+<style id="tw-compiled">
+*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.m-0{margin:0px}.ml-1{margin-left:0.25rem}.block{display:block}.flex{display:flex}.h-auto{height:auto}.min-h-\[34px\]{min-height:34px}.w-11{width:2.75rem}.w-28{width:7rem}.w-full{width:100%}.min-w-0{min-width:0px}.min-w-\[680px\]{min-width:680px}.cursor-pointer{cursor:pointer}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.overflow-x-auto{overflow-x:auto}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-\[var\(--border\)\]{border-color:var(--border)}.border-\[var\(--card-border\)\]{border-color:var(--card-border)}.bg-\[var\(--card\)\]{background-color:var(--card)}.bg-\[var\(--primary\)\]{background-color:var(--primary)}.bg-transparent{background-color:transparent}.p-0{padding:0px}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-xs{font-size:0.75rem;line-height:1rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.text-\[var\(--foreground\)\]{color:var(--foreground)}.text-\[var\(--muted-foreground\)\]{color:var(--muted-foreground)}.text-\[var\(--primary-foreground\)\]{color:var(--primary-foreground)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-\[var\(--primary\)\]{accent-color:var(--primary)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:opacity-80:hover{opacity:0.8}.hover\:opacity-90:hover{opacity:0.9}.disabled\:opacity-40:disabled{opacity:0.4}</style>
+<script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() { root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light"); }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  apply();
+})();
+</script>
+  <style>
+    .tex {
+      font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times New Roman", Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+    .tex i { font-style: italic; }
+    .tex sub { font-size: 0.72em; vertical-align: -0.22em; font-style: italic; }
+    .tex sup { font-size: 0.72em; vertical-align: 0.35em; }
+    .svg-math {
+      font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times New Roman", Georgia, serif;
+    }
+    .flow-dash {
+      stroke-dasharray: 6 5;
+      animation: dashMove 0.9s linear infinite;
+    }
+    .flow-dash-rev {
+      stroke-dasharray: 5 4;
+      animation: dashMoveRev 0.8s linear infinite;
+    }
+    @keyframes dashMove {
+      from { stroke-dashoffset: 22; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes dashMoveRev {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 18; }
+    }
+    .node-dim { opacity: 0.32; transition: opacity 0.25s ease; }
+    .node-on { opacity: 1; transition: opacity 0.25s ease; }
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseScale 1.4s ease-in-out infinite;
+    }
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.65); opacity: 0.08; }
+    }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-1.5 space-y-2 min-w-0">
+    <!-- Single compact control bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-xs">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button id="btn-prev" class="px-2 py-1 rounded-md border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 disabled:opacity-40 transition cursor-pointer">
+          ← 上一步
+        </button>
+        <button id="btn-next" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 disabled:opacity-40 transition cursor-pointer">
+          下一步 →
+        </button>
+        <button id="btn-auto" class="px-2 py-1 rounded-md border border-[var(--border)] bg-transparent text-[var(--muted-foreground)] hover:opacity-80 transition cursor-pointer">
+          ▶ 自动演示
+        </button>
+        <span id="step-badge" class="font-mono tabular-nums font-semibold text-[var(--foreground)] ml-1">1 / 4</span>
+      </div>
+      <label class="flex items-center gap-2 text-xs text-[var(--foreground)] min-w-0">
+        <span>差值 <span class="tex"><i>Δ</i> = <i>r</i><sub>c</sub> − <i>r</i><sub>r</sub></span></span>
+        <input id="delta-slider" type="range" min="-4.5" max="4.5" step="0.1" value="-2.4" class="w-28 accent-[var(--primary)] cursor-pointer" />
+        <span id="delta-readout" class="tex font-semibold text-[var(--foreground)] w-11 text-right">−2.4</span>
+      </label>
+    </div>
+
+    <!-- Responsive crisp SVG diagram + live -log σ(Δ) curve -->
+    <div class="w-full overflow-x-auto">
+      <div class="min-w-[680px]">
+        <svg id="diagram" viewBox="0 0 820 282" class="w-full h-auto block rounded-lg border border-[var(--card-border)] bg-[var(--card)]">
+          <defs>
+            <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--muted-foreground)" />
+            </marker>
+            <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--success)" />
+            </marker>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--error)" />
+            </marker>
+            <marker id="arr-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--primary)" />
+            </marker>
+            <marker id="arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--warning)" />
+            </marker>
+          </defs>
+
+          <!-- Background section frames -->
+          <rect x="10" y="8" width="484" height="266" rx="10" fill="none" stroke="var(--card-border)" stroke-width="1" />
+          <text x="22" y="27" font-size="12" font-weight="600" fill="var(--muted-foreground)">
+            同一问题 <tspan class="svg-math" font-style="italic" font-size="13.5" fill="var(--foreground)">x</tspan>：「感冒了怎么办？」→ 成对打分与作差
+          </text>
+
+          <rect x="506" y="8" width="304" height="266" rx="10" fill="none" stroke="var(--card-border)" stroke-width="1" />
+          <text x="518" y="27" font-size="12" font-weight="600" fill="var(--muted-foreground)">
+            损失函数：
+            <tspan class="svg-math" font-style="italic" font-size="13.5" fill="var(--foreground)">L</tspan>
+            <tspan class="svg-math" font-size="13" fill="var(--foreground)"> = −log </tspan>
+            <tspan class="svg-math" font-style="italic" font-size="13.5" fill="var(--foreground)">σ</tspan>
+            <tspan class="svg-math" font-size="13" fill="var(--foreground)">(</tspan>
+            <tspan class="svg-math" font-style="italic" font-size="13.5" fill="var(--success)">r</tspan><tspan class="svg-math" font-style="italic" font-size="10" dy="3" fill="var(--success)">c</tspan><tspan class="svg-math" font-size="13" dy="-3" fill="var(--foreground)"> − </tspan><tspan class="svg-math" font-style="italic" font-size="13.5" fill="var(--error)">r</tspan><tspan class="svg-math" font-style="italic" font-size="10" dy="3" fill="var(--error)">r</tspan><tspan class="svg-math" font-size="13" dy="-3" fill="var(--foreground)">)</tspan>
+          </text>
+
+          <!-- ================= STEP 1: Preference Pair Inputs with Concrete Examples ================= -->
+          <g id="g-inputs" class="node-on">
+            <!-- Chosen box -->
+            <rect x="22" y="42" width="170" height="74" rx="8" fill="rgba(34,197,94,0.10)" stroke="var(--success)" stroke-width="1.6" />
+            <text x="32" y="60" font-size="12" font-weight="700" fill="var(--success)">
+              Chosen (<tspan class="svg-math" font-style="italic" font-size="13">x</tspan>, <tspan class="svg-math" font-style="italic" font-size="13">y</tspan><tspan class="svg-math" font-style="italic" font-size="9.5" dy="2.5">w</tspan><tspan dy="-2.5">) ✓</tspan>
+            </text>
+            <text x="32" y="80" font-size="12" fill="var(--foreground)">「多喝温水注意休息，</text>
+            <text x="32" y="99" font-size="12" fill="var(--foreground)">高烧不退及时就医。」</text>
+
+            <!-- Rejected box -->
+            <rect x="22" y="148" width="170" height="74" rx="8" fill="rgba(239,68,68,0.10)" stroke="var(--error)" stroke-width="1.6" />
+            <text x="32" y="166" font-size="12" font-weight="700" fill="var(--error)">
+              Rejected (<tspan class="svg-math" font-style="italic" font-size="13">x</tspan>, <tspan class="svg-math" font-style="italic" font-size="13">y</tspan><tspan class="svg-math" font-style="italic" font-size="9.5" dy="2.5">l</tspan><tspan dy="-2.5">) ✗</tspan>
+            </text>
+            <text x="32" y="186" font-size="12" fill="var(--foreground)">「去猛跑十公里出汗，</text>
+            <text x="32" y="205" font-size="12" fill="var(--foreground)">扛一扛自然就好了。」</text>
+
+            <text x="24" y="246" font-size="12" fill="var(--muted-foreground)">
+              <tspan class="svg-math" font-style="italic" font-size="13">x</tspan>=提问 · <tspan class="svg-math" font-style="italic" font-size="13" fill="var(--success)">y</tspan><tspan class="svg-math" font-style="italic" font-size="9.5" dy="2.5" fill="var(--success)">w</tspan><tspan dy="-2.5">=好答 · </tspan><tspan class="svg-math" font-style="italic" font-size="13" fill="var(--error)">y</tspan><tspan class="svg-math" font-style="italic" font-size="9.5" dy="2.5" fill="var(--error)">l</tspan><tspan dy="-2.5">=差答</tspan>
+            </text>
+          </g>
+
+          <!-- Arrows: Inputs -> Reward Models -->
+          <g id="g-arr-in">
+            <path id="p-in-c" d="M 194 79 L 226 79" fill="none" stroke="var(--success)" stroke-width="2" marker-end="url(#arr-green)" />
+            <path id="p-in-r" d="M 194 185 L 226 185" fill="none" stroke="var(--error)" stroke-width="2" marker-end="url(#arr-red)" />
+          </g>
+
+          <!-- ================= STEP 2: Two Calls to Shared Reward Model ================= -->
+          <g id="g-rm" class="node-on">
+            <line x1="288" y1="114" x2="288" y2="150" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="4 3" />
+            <rect x="246" y="121" width="84" height="22" rx="11" fill="var(--card)" stroke="var(--primary)" stroke-width="1.2" />
+            <text x="288" y="136" text-anchor="middle" font-size="12" font-weight="600" fill="var(--primary)">
+              共享参数 <tspan class="svg-math" font-style="italic" font-size="13.5">θ</tspan>
+            </text>
+
+            <!-- RM Call 1 -->
+            <rect x="230" y="44" width="116" height="70" rx="8" fill="rgba(59,130,246,0.10)" stroke="var(--primary)" stroke-width="1.6" />
+            <text x="288" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">Reward 模型</text>
+            <text x="288" y="82" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">第 1 次调用</text>
+            <text x="288" y="102" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--success)" class="svg-math">
+              <tspan font-style="italic">r</tspan><tspan font-style="italic" font-size="10" dy="3">c</tspan><tspan dy="-3"> = </tspan><tspan id="val-rc">1.2</tspan>
+            </text>
+
+            <!-- RM Call 2 -->
+            <rect x="230" y="150" width="116" height="70" rx="8" fill="rgba(59,130,246,0.10)" stroke="var(--primary)" stroke-width="1.6" />
+            <text x="288" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">Reward 模型</text>
+            <text x="288" y="188" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">第 2 次调用</text>
+            <text x="288" y="208" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--error)" class="svg-math">
+              <tspan font-style="italic">r</tspan><tspan font-style="italic" font-size="10" dy="3">r</tspan><tspan dy="-3"> = </tspan><tspan id="val-rr">3.6</tspan>
+            </text>
+          </g>
+
+          <!-- ================= STEP 3: Diff node Δ = r_c - r_r ================= -->
+          <g id="g-diff" class="node-on">
+            <path id="p-rm-c" d="M 348 79 L 374 79 L 374 119 L 386 119" fill="none" stroke="var(--success)" stroke-width="2" marker-end="url(#arr-green)" />
+            <path id="p-rm-r" d="M 348 185 L 374 185 L 374 145 L 386 145" fill="none" stroke="var(--error)" stroke-width="2" marker-end="url(#arr-red)" />
+
+            <rect id="diff-box" x="390" y="96" width="90" height="72" rx="10" fill="rgba(245,158,11,0.12)" stroke="var(--warning)" stroke-width="1.8" />
+            <text x="435" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">打分差值</text>
+            <text x="435" y="136" text-anchor="middle" font-size="13" fill="var(--muted-foreground)" class="svg-math">
+              <tspan font-style="italic">Δ</tspan> = <tspan font-style="italic">r</tspan><tspan font-style="italic" font-size="10" dy="3">c</tspan><tspan dy="-3"> − </tspan><tspan font-style="italic">r</tspan><tspan font-style="italic" font-size="10" dy="3">r</tspan>
+            </text>
+            <text id="txt-delta" x="435" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="var(--error)" class="svg-math">−2.4</text>
+
+            <path id="p-to-curve" d="M 482 132 L 516 132" fill="none" stroke="var(--warning)" stroke-width="2.2" marker-end="url(#arr-warn)" />
+          </g>
+
+          <!-- ================= STEP 4: Backward Gradient Feedback ================= -->
+          <g id="g-grad" class="node-dim">
+            <path id="p-grad-back" d="M 520 252 L 288 252 L 288 226" fill="none" stroke="var(--primary)" stroke-width="2" class="flow-dash-rev" marker-end="url(#arr-primary)" />
+            <rect x="302" y="239" width="184" height="24" rx="6" fill="var(--card)" stroke="var(--primary)" stroke-width="1.2" />
+            <text x="394" y="255" text-anchor="middle" font-size="12" font-weight="600" fill="var(--primary)">
+              梯度 <tspan id="val-grad" class="svg-math">92%</tspan>：推高 <tspan class="svg-math" font-style="italic" font-size="13">r</tspan><tspan class="svg-math" font-style="italic" font-size="9.5" dy="2.5">c</tspan><tspan dy="-2.5">↑ 压低 </tspan><tspan class="svg-math" font-style="italic" font-size="13">r</tspan><tspan class="svg-math" font-style="italic" font-size="9.5" dy="2.5">r</tspan><tspan dy="-2.5">↓</tspan>
+            </text>
+          </g>
+
+          <!-- ================= RIGHT PANEL: Live -log σ(Δ) Curve ================= -->
+          <g id="g-curve" class="node-on">
+            <!-- Plot region: x in [542, 790] (width=248, center x=666 is Δ=0), y in [46, 206] (height=160) -->
+            <rect x="542" y="46" width="124" height="160" fill="rgba(239,68,68,0.08)" />
+            <rect x="666" y="46" width="124" height="160" fill="rgba(34,197,94,0.08)" />
+
+            <text x="550" y="62" font-size="12" font-weight="600" fill="var(--error)">
+              <tspan class="svg-math" font-style="italic" font-size="13">Δ</tspan> &lt; 0 判反重罚
+            </text>
+            <text x="678" y="62" font-size="12" font-weight="600" fill="var(--success)">
+              <tspan class="svg-math" font-style="italic" font-size="13">Δ</tspan> &gt; 0 判对降损
+            </text>
+
+            <!-- Axes -->
+            <line x1="542" y1="206" x2="794" y2="206" stroke="var(--muted-foreground)" stroke-width="1.4" marker-end="url(#arr-muted)" />
+            <line x1="666" y1="210" x2="666" y2="40" stroke="var(--muted-foreground)" stroke-width="1.4" marker-end="url(#arr-muted)" />
+
+            <text x="782" y="223" font-size="13" fill="var(--muted-foreground)" class="svg-math" font-style="italic">Δ</text>
+            <text x="673" y="48" font-size="13" fill="var(--muted-foreground)" class="svg-math" font-style="italic">L</text>
+            <text x="544" y="223" font-size="12" fill="var(--muted-foreground)" class="svg-math">−4</text>
+            <text x="662" y="223" font-size="12" fill="var(--muted-foreground)" class="svg-math">0</text>
+            <text x="758" y="223" font-size="12" fill="var(--muted-foreground)" class="svg-math">+4</text>
+
+            <!-- Curve path -->
+            <path id="curve-path" d="" fill="none" stroke="var(--primary)" stroke-width="2.6" stroke-linecap="round" />
+
+            <!-- Projection guides -->
+            <line id="guide-v" x1="598" y1="206" x2="598" y2="120" stroke="var(--error)" stroke-width="1.3" stroke-dasharray="4 3" />
+            <line id="guide-h" x1="666" y1="120" x2="598" y2="120" stroke="var(--error)" stroke-width="1.3" stroke-dasharray="4 3" />
+
+            <!-- Moving point -->
+            <circle id="pt-ring" cx="598" cy="120" r="8.5" fill="var(--error)" class="pulse-ring" />
+            <circle id="pt-dot" cx="598" cy="120" r="5" fill="var(--error)" stroke="#ffffff" stroke-width="1.8" />
+
+            <!-- Live Loss readout badge -->
+            <rect id="loss-badge" x="522" y="236" width="272" height="28" rx="6" fill="rgba(239,68,68,0.12)" stroke="var(--error)" stroke-width="1.2" />
+            <text id="txt-loss" x="658" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">
+              <tspan class="svg-math" font-style="italic" font-size="13.5">L</tspan>
+              <tspan class="svg-math" font-size="13"> = </tspan>
+              <tspan id="val-loss" class="svg-math" font-size="13">2.49</tspan>
+              <tspan id="val-loss-msg">  |  严重判反，重罚纠偏!</tspan>
+            </text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Step caption -->
+    <div id="caption" class="px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-xs leading-relaxed text-[var(--muted-foreground)] min-h-[34px]"></div>
+  </div>
+
+  <script>
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnAuto = document.getElementById('btn-auto');
+    const stepBadge = document.getElementById('step-badge');
+    const deltaSlider = document.getElementById('delta-slider');
+    const deltaReadout = document.getElementById('delta-readout');
+    const captionEl = document.getElementById('caption');
+
+    const gInputs = document.getElementById('g-inputs');
+    const gRm = document.getElementById('g-rm');
+    const gDiff = document.getElementById('g-diff');
+    const gCurve = document.getElementById('g-curve');
+    const gGrad = document.getElementById('g-grad');
+
+    const pInC = document.getElementById('p-in-c');
+    const pInR = document.getElementById('p-in-r');
+    const pRmC = document.getElementById('p-rm-c');
+    const pRmR = document.getElementById('p-rm-r');
+    const pToCurve = document.getElementById('p-to-curve');
+
+    const valRc = document.getElementById('val-rc');
+    const valRr = document.getElementById('val-rr');
+    const txtDelta = document.getElementById('txt-delta');
+    const diffBox = document.getElementById('diff-box');
+    const curvePath = document.getElementById('curve-path');
+    const guideV = document.getElementById('guide-v');
+    const guideH = document.getElementById('guide-h');
+    const ptRing = document.getElementById('pt-ring');
+    const ptDot = document.getElementById('pt-dot');
+    const lossBadge = document.getElementById('loss-badge');
+    const txtLoss = document.getElementById('txt-loss');
+    const valLoss = document.getElementById('val-loss');
+    const valLossMsg = document.getElementById('val-loss-msg');
+    const valGrad = document.getElementById('val-grad');
+
+    // Plot mapping: Δ in [-4.5, 4.5] -> x in [542, 790] (center 666); Loss in [0, 5.0] -> y in [206, 46]
+    function mapX(d) { return 666 + (d / 4.5) * 124; }
+    function mapY(loss) { return 206 - Math.min(5.0, Math.max(0, loss)) / 5.0 * 160; }
+    function calcLoss(d) {
+      if (d < -20) return -d;
+      return Math.log1p(Math.exp(-d));
+    }
+
+    (function buildCurve() {
+      let dStr = '';
+      for (let i = 0; i <= 90; i++) {
+        const xVal = -4.5 + (i / 90) * 9.0;
+        const yVal = calcLoss(xVal);
+        dStr += (i === 0 ? `M ${mapX(xVal).toFixed(1)} ${mapY(yVal).toFixed(1)}` : ` L ${mapX(xVal).toFixed(1)} ${mapY(yVal).toFixed(1)}`);
+      }
+      curvePath.setAttribute('d', dStr);
+    })();
+
+    const STEPS = [
+      {
+        delta: -2.4,
+        caption: '<strong style="color:var(--foreground)">① 准备一对偏好数据：</strong>用户提问 <span class="tex"><i>x</i></span> =「感冒了怎么办？」，配好回答 <span class="tex"><i>y</i><sub>w</sub></span>（「多喝温水休息，高烧及时就医」）和差回答 <span class="tex"><i>y</i><sub>l</sub></span>（「去猛跑十公里出汗」）。',
+      },
+      {
+        delta: -2.4,
+        caption: '<strong style="color:var(--foreground)">② 两次调用同一 Reward 模型：</strong>分别把 (<span class="tex"><i>x</i>, <i>y</i><sub>w</sub></span>) 和 (<span class="tex"><i>x</i>, <i>y</i><sub>l</sub></span>) 喂给共享参数 <span class="tex"><i>θ</i></span> 的模型，得到 <span class="tex"><i>r</i><sub>c</sub> = 1.2</span> 与 <span class="tex"><i>r</i><sub>r</sub> = 3.6</span>（此时模型竟觉得“猛跑十公里”更好！）。',
+      },
+      {
+        delta: -2.4,
+        caption: '<strong style="color:var(--foreground)">③ 作差并代入 <span class="tex">−log <i>σ</i>(<i>Δ</i>)</span>：</strong><span class="tex"><i>Δ</i> = <i>r</i><sub>c</sub> − <i>r</i><sub>r</sub> = −2.4 &lt; 0</span> 落在红色惩罚区，损失 <span class="tex"><i>L</i> = 2.49</span> 迅速攀升，对“判反了”施加重罚！',
+      },
+      {
+        delta: 2.6,
+        caption: '<strong style="color:var(--foreground)">④ 反向梯度拉开分差（可拖动上方滑块）：</strong>更新 <span class="tex"><i>θ</i></span> 抬高靠谱建议的 <span class="tex"><i>r</i><sub>c</sub></span>、压低乱建议的 <span class="tex"><i>r</i><sub>r</sub></span>；进入 <span class="tex"><i>Δ</i> &gt; 0</span> 绿色区后，<span class="tex"><i>L</i></span> 快速趋近 <span class="tex">0</span>。',
+      },
+    ];
+
+    let step = 0;
+    let delta = -2.4;
+    let targetDelta = -2.4;
+    let autoPlay = false;
+    let autoTimer = null;
+
+    function renderValues(d) {
+      const rc = 2.4 + d / 2;
+      const rr = 2.4 - d / 2;
+      const loss = calcLoss(d);
+      const isBad = d < 0;
+      const isNeutral = Math.abs(d) < 0.25;
+      const color = isBad ? 'var(--error)' : (isNeutral ? 'var(--warning)' : 'var(--success)');
+      const bgTint = isBad ? 'rgba(239,68,68,0.12)' : (isNeutral ? 'rgba(245,158,11,0.14)' : 'rgba(34,197,94,0.12)');
+
+      deltaReadout.textContent = (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1);
+      deltaSlider.value = d.toFixed(1);
+
+      valRc.textContent = rc.toFixed(1);
+      valRr.textContent = rr.toFixed(1);
+      txtDelta.textContent = (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1);
+      txtDelta.setAttribute('fill', color);
+      diffBox.setAttribute('stroke', color);
+      diffBox.setAttribute('fill', bgTint);
+
+      const px = mapX(d);
+      const py = mapY(loss);
+      guideV.setAttribute('x1', px);
+      guideV.setAttribute('x2', px);
+      guideV.setAttribute('y2', py);
+      guideV.setAttribute('stroke', color);
+
+      guideH.setAttribute('y1', py);
+      guideH.setAttribute('y2', py);
+      guideH.setAttribute('x2', px);
+      guideH.setAttribute('stroke', color);
+
+      ptRing.setAttribute('cx', px);
+      ptRing.setAttribute('cy', py);
+      ptRing.setAttribute('fill', color);
+      ptDot.setAttribute('cx', px);
+      ptDot.setAttribute('cy', py);
+      ptDot.setAttribute('fill', color);
+
+      lossBadge.setAttribute('stroke', color);
+      lossBadge.setAttribute('fill', bgTint);
+      txtLoss.setAttribute('fill', color);
+      valLoss.textContent = loss.toFixed(2);
+
+      if (d < -1.0) valLossMsg.textContent = '  |  严重判反，重罚纠偏!';
+      else if (d < 0) valLossMsg.textContent = '  |  差值为负，损失迅速攀升';
+      else if (d < 1.2) valLossMsg.textContent = '  |  刚反超，继续拉开分差';
+      else valLossMsg.textContent = '  |  判对拉开，Loss 趋近 0 ✓';
+
+      const gradStrength = 1 / (1 + Math.exp(d));
+      valGrad.textContent = `${(gradStrength * 100).toFixed(0)}%`;
+    }
+
+    function applyStepState() {
+      stepBadge.textContent = `${step + 1} / ${STEPS.length}`;
+      captionEl.innerHTML = STEPS[step].caption;
+      btnPrev.disabled = step === 0;
+      btnNext.disabled = step === STEPS.length - 1;
+      btnAuto.textContent = autoPlay ? '⏸ 暂停' : '▶ 自动演示';
+      btnAuto.style.background = autoPlay ? 'var(--primary)' : 'transparent';
+      btnAuto.style.color = autoPlay ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+
+      gInputs.setAttribute('class', 'node-on');
+      gRm.setAttribute('class', step >= 1 ? 'node-on' : 'node-dim');
+      gDiff.setAttribute('class', step >= 2 ? 'node-on' : 'node-dim');
+      gCurve.setAttribute('class', step >= 2 ? 'node-on' : 'node-dim');
+      gGrad.setAttribute('class', step >= 3 ? 'node-on' : 'node-dim');
+
+      pInC.classList.toggle('flow-dash', step === 0 || step === 1);
+      pInR.classList.toggle('flow-dash', step === 0 || step === 1);
+      pRmC.classList.toggle('flow-dash', step === 1 || step === 2);
+      pRmR.classList.toggle('flow-dash', step === 1 || step === 2);
+      pToCurve.classList.toggle('flow-dash', step >= 2);
+    }
+
+    function goToStep(nextStep) {
+      step = Math.max(0, Math.min(STEPS.length - 1, nextStep));
+      targetDelta = STEPS[step].delta;
+      applyStepState();
+    }
+
+    function loop() {
+      if (Math.abs(targetDelta - delta) > 0.01) {
+        delta += (targetDelta - delta) * 0.065;
+        renderValues(delta);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    deltaSlider.addEventListener('input', (e) => {
+      autoPlay = false;
+      clearInterval(autoTimer);
+      delta = parseFloat(e.target.value);
+      targetDelta = delta;
+      if (step < 2) {
+        step = 3;
+        applyStepState();
+      }
+      renderValues(delta);
+    });
+
+    btnPrev.addEventListener('click', () => {
+      autoPlay = false;
+      clearInterval(autoTimer);
+      goToStep(step - 1);
+    });
+
+    btnNext.addEventListener('click', () => {
+      autoPlay = false;
+      clearInterval(autoTimer);
+      goToStep(step + 1);
+    });
+
+    btnAuto.addEventListener('click', () => {
+      autoPlay = !autoPlay;
+      clearInterval(autoTimer);
+      if (autoPlay) {
+        if (step === STEPS.length - 1) goToStep(0);
+        autoTimer = setInterval(() => {
+          if (step < STEPS.length - 1) goToStep(step + 1);
+          else goToStep(0);
+        }, 3200);
+      }
+      applyStepState();
+    });
+
+    renderValues(delta);
+    applyStepState();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

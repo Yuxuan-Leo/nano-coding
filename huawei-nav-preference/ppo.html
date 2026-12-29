@@ -400,6 +400,12 @@ trainer.save_model("./reward_model")</pre>
 
     <section class="block" id="four-models">
       <div class="sec-head"><h2 style="white-space:normal">3. PPO 四个模型</h2><span class="rule"></span></div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/ppo_four_models_stepper.html" title="PPO 训练中的四个模型：基准模型、训练模型、Reward 模型、价值模型与显存瓶颈" loading="lazy" scrolling="no"></iframe>
+          <figcaption>PPO 训练中的四个模型（5 步分步演示）：基准模型 π_ref（冻结）→ 训练模型 π_θ（KL 约束）→ Reward 模型 r_φ 只取末位 Token 过 Score Head 打分 → 价值模型 V_ψ 为每个 Token 输出期望回报 → 四个 7B 模型同时加载导致显存超过 100 GB+</figcaption>
+        </figure>
+      </div>
       <div class="paper">
         <p class="lede">接下来，我们来讨论 PPO 模型的训练。首先讨论训练 PPO 时都涉及哪些模型。确切地说，训练 PPO 时需要四个模型。</p>
         <p class="lede">第一个是<strong>基准模型</strong>，一般是 SFT 之后的大模型，作为基准。新训练的模型输出的概率分布不能和基准模型相差太大。基准模型输出是通过 LM Head。它的输入维度是 Token 的 Hidden Size，输出是字典维度，然后根据概率抽样得到输出 Token。</p>

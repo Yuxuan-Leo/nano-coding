@@ -116,6 +116,16 @@
 
     <section class="block" id="variance-reduction">
       <div class="sec-head"><h2 style="white-space:normal">5. 降低方差：return-to-go、折扣与 baseline</h2><span class="rule"></span></div>
+      <div class="anim-row anim-row--stack">
+        <figure class="anim-card">
+          <iframe src="assets/animations/advantage_function_flowchart.html" title="从高方差采样回报到优势函数的流程图" scrolling="no"></iframe>
+          <figcaption>从高方差采样回报到优势函数：带 baseline 的策略梯度 → 用期望值替代随机采样（动作价值 $Q_\theta(s,a)$）、用状态价值 $V_\theta(s)$ 作 baseline → $A_\theta(s,a)=Q_\theta(s,a)-V_\theta(s)$ 代回策略梯度</figcaption>
+        </figure>
+        <figure class="anim-card">
+          <iframe src="assets/animations/advantage_unroll_flowchart.html" title="用单一 V 网络多步展开估算优势函数" scrolling="no"></iframe>
+          <figcaption>用单一 $V_\theta$ 网络多步展开估算优势 $A_\theta^1$ 到 $A_\theta^T$：省掉 $Q$ 网络，向前看 1 步、2 步、3 步……直到终局，逐步对比偏差与方差</figcaption>
+        </figure>
+      </div>
       <div class="paper">
         <p class="lede">刚才的直观意义还有改进空间。</p>
         <p class="lede"><strong>第一点</strong>：是否增大或减小在状态 $s$ 下做动作 $a$ 的概率，应该看做了这个动作<strong>之后</strong>到游戏结束累积的 reward，而不是整条 trajectory 累积的 reward。因为一个动作只能影响它后面的 reward，不能影响它之前的。</p>
@@ -126,6 +136,12 @@
         <p class="lede">还有一种情况会影响算法稳定性，那就是“好的局势”和“坏的局势”。比如在好的局势下，不论你做什么动作都能得到正的 reward；反过来在坏的局势下，不论做什么动作都会得到负 reward。以好的局势为例，所有动作都能得到正的 reward，算法就会增加所有动作的概率——reward 大的动作概率增加得多一些，但这样训练很慢。最好是让相对好的动作概率增加、相对差的动作概率减小，训练就会快很多。办法是给所有动作的 return 都减去一个 baseline，这样就能反映动作相对其他动作的价值了。对于坏的局势也一样：只要 baseline 选得合适，即使在好的局势和坏的局势下，动作得到的 return 也会变成有正有负。于是我们在公式里再减去一个 baseline：</p>
         <div class="formula" data-tex="A \approx R_t - \text{baseline}"></div>
         <p class="lede">这个 baseline 怎么确定？后面会讲，它也需要用神经网络来估算。这就是 <strong>actor-critic</strong> 算法：用来做动作的神经网络是 actor，负责做动作，就像体操运动员；给体操运动员的动作打分裁判是 critic 网络，用来评估 actor 动作的好坏。</p>
+      </div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/advantage_complete_flowchart.html" title="完整版优势函数推导与单 V 网络多步展开交互流程图" scrolling="no"></iframe>
+          <figcaption>完整版优势函数推导与单 $V_\theta$ 多步展开：① 策略梯度改造——用 $Q_\theta(s,a)$ 的期望回报代替单次采样、用 $V_\theta(s)$ 作 baseline，$A_\theta(s,a)=Q_\theta(s,a)-V_\theta(s)$ 代回策略梯度 → ② 省掉 $Q$ 网络，只用 $V_\theta$ 把未来拆成“实测奖励 + Critic 估的剩余价值”向前展开 → ③ 算例 $\gamma=0.8$、$V_\theta=50$，逐看 1 步 / 2 步 / 3 步 / T 步到底</figcaption>
+        </figure>
       </div>
     </section>
 

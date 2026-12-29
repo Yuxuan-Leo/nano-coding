@@ -19,7 +19,7 @@
 })();
 
 (function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"], .side-pagetoc a[href^="#"]'));
   var sections = links.map(function (a) {
     return document.getElementById(a.getAttribute('href').slice(1));
   }).filter(Boolean);

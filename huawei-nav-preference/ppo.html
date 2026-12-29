@@ -216,7 +216,7 @@
           </figure>
         </div>
         <p class="lede">接着根据 log 函数的求导公式，把表达式整理后就是带重要性权重的梯度：</p>
-        <div class="formula" data-tex="\begin{aligned} \nabla_\theta J(\theta) &= \mathbb{E}_{\tau\sim \pi_{\theta'}}\Big[ \\ &\quad \sum_t r_t(\theta)\,A^{\pi_{\theta'}}(s_t,a_t) \\ &\quad \cdot \nabla_\theta\log \pi_\theta(a_t\mid s_t)\Big] \end{aligned}"></div>
+        <div class="formula" data-tex="\nabla_\theta J(\theta) = \mathbb{E}_{\tau\sim \pi_{\theta'}}\Big[\sum_t r_t(\theta)\,A^{\pi_{\theta'}}(s_t,a_t)\cdot \nabla_\theta\log \pi_\theta(a_t\mid s_t)\Big]"></div>
         <p class="lede">这个公式是梯度公式；去掉求梯度并在前面加上负号，就变成 PPO 算法的 loss 函数（原始形式）：</p>
         <div class="formula" data-tex="L(\theta) = -\mathbb{E}_{\tau\sim \pi_{\theta'}}\left[\sum_t r_t(\theta)\,A^{\pi_{\theta'}}(s_t,a_t)\right]"></div>
         <p class="lede">可以看到：用参考策略 $\theta'$ 进行数据采样、计算优势函数，然后用训练策略 $\theta$ 做某个动作的概率除以参考策略 $\theta'$ 做该动作的概率，来调整优势函数。这样既可以用参考策略采样，采样的数据还能多次训练 policy 网络，解决了 on-policy 训练效率太低的问题。</p>

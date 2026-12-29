@@ -228,7 +228,7 @@
           <li>蓝色部分是截断函数：$\operatorname{clip}\!\left(r_t(\theta),\,1-\varepsilon,\,1+\varepsilon\right)\cdot A_t$，其中把比例 $\pi_\theta/\pi_{\theta'}$ 截在 $[1-\varepsilon,\,1+\varepsilon]$ 之间（小于 $1-\varepsilon$ 就返回 $1-\varepsilon$，大于 $1+\varepsilon$ 就返回 $1+\varepsilon$，在区间内则返回它本身）</li>
         </ul>
         <p class="lede">即：</p>
-        <div class="formula" data-tex="\begin{aligned} L^{\mathrm{CLIP}}(\theta) = \mathbb{E}\Big[\min\big(&r_t(\theta)\,A_t, \\ &\operatorname{clip}(r_t(\theta),1-\varepsilon, \\ &\qquad 1+\varepsilon)\,A_t\big)\Big] \end{aligned}"></div>
+        <div class="formula" data-tex="L^{\mathrm{CLIP}}(\theta) = \mathbb{E}\Big[\min\big(r_t(\theta)\,A_t,\ \operatorname{clip}(r_t(\theta),1-\varepsilon,1+\varepsilon)\,A_t\big)\Big]"></div>
         <p class="lede">取负号后就是优化器要最小化的 loss。这限制了 $\pi_\theta$ 和 $\pi_{\theta'}$ 的概率值不能相差太大。如果 $\varepsilon$ 取 $0.2$：当优势函数值为正时，就应当调整 $\pi_\theta$ 让它尽可能大；但当 $\pi_\theta$ 已经调整到是 $\pi_{\theta'}$ 的 $1.2$ 倍时，就不能再往上调整了。同样，如果优势函数为负值，就让 $\pi_\theta$ 尽可能小；但当它小到 $\pi_{\theta'}$ 的 $0.8$ 倍时，就不能再小了。</p>
       </div>
     </section>

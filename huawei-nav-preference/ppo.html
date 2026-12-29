@@ -189,6 +189,38 @@
       </div>
     </section>
 
+    <section class="block" id="ppo-importance">
+      <div class="sec-head"><h2 style="white-space:normal">7. PPO：用重要性采样复用数据</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="lede">有了上面的知识准备，可以来学 PPO 了。</p>
+        <p class="lede">之前讲过 on-policy 训练模式：采集数据用的策略和训练的策略是同一个。这带来的问题是采集的数据只能用一次就得丢弃，重新采集再训练，训练速度非常慢。如果训练用的模型和采集数据的模型不是同一个，并且采集的数据可以多次用来训练，就能大大提高训练速度。</p>
+        <p class="lede">先看一个例子。老师针对小明的表现表扬或批评小明：如果老师表扬小明，小明就加强被表扬的行为；如果批评小明，小明就减少被批评的行为。这就是 on-policy 训练过程，因为老师表扬/批评的是小明，小明调整的也是小明自己言行的 policy。那对于其他同学呢？他们能根据老师对小明的表扬或批评，调整自己言行的 policy 吗？当然可以：同学们可以参考老师对小明的批评或表扬，调整自己的 policy，这就是 <strong>off-policy</strong>。如果老师批评小明上课玩手机，你上课玩手机的概率比小明还多，那你调整自己玩手机行为的幅度就应该比小明更大；如果你玩手机的概率比小明少，调整幅度就比小明小一些。</p>
+        <p class="lede"><strong>重要性采样</strong>。我们想求 $f(x)$ 的期望，其中 $x$ 服从分布 $p$：</p>
+        <div class="formula" data-tex="\mathbb{E}_{x\sim p}[f(x)] = \sum_x f(x)\,p(x)"></div>
+        <p class="lede">如果只能从分布 $q$ 采样，就乘以 $q(x)$ 再除以 $q(x)$，等式不变：</p>
+        <div class="formula" data-tex="\begin{aligned} \mathbb{E}_{x\sim p}[f(x)] &= \sum_x f(x)\,\frac{p(x)}{q(x)}\,q(x) \\ &= \mathbb{E}_{x\sim q}\left[f(x)\,\frac{p(x)}{q(x)}\right] \end{aligned}"></div>
+        <p class="lede">其含义是：在 $q$ 分布下采样，计算 $f(x)\cdot\frac{p(x)}{q(x)}$ 的期望，结果等于在 $p$ 分布下采样计算 $f(x)$ 的期望。进一步，转化后的期望约等于：$x$ 服从 $q$ 分布，采样 $N$ 条记录然后求平均。这里有一个前提：在 $p(x)>0$ 的 $x$ 上必须有 $q(x)>0$；而且 $p$ 和 $q$ 差别很大时，重要性权重的方差会很大，训练会不稳定。</p>
+        <p class="lede"><strong>用旧策略的数据更新新策略</strong>。用重要性采样来更新目标函数的梯度公式，就可以把 on-policy 训练替换成 off-policy 训练。用一个参考策略（旧策略，记作 $\theta'$）来采样，计算参考策略 $\theta'$ 的优势函数，然后用它来更新训练策略 $\theta$；只需要在公式里加上重要性采样系数：</p>
+        <div class="formula" data-tex="r_t(\theta) = \frac{\pi_\theta(a_t\mid s_t)}{\pi_{\theta'}(a_t\mid s_t)}"></div>
+        <p class="lede">这个公式也很符合直觉。用老师教育学生的例子：$\theta'$ 是小明的策略，$\theta$ 是你的策略，$\theta'$ 的优势函数就是老师对小明的批评或表扬。你不能直接拿老师对小明言行的批评或表扬来更新你自己的言行准则——比如小明上课玩手机被老师批评，小明玩手机的概率是 $10\%$，你玩手机的概率是 $20\%$，那么你在更新自己玩手机这个行为时，强度应该是小明的二倍才对。</p>
+        <p class="lede">接着根据 log 函数的求导公式，把表达式整理后就是带重要性权重的梯度：</p>
+        <div class="formula" data-tex="\begin{aligned} \nabla_\theta J(\theta) &= \mathbb{E}_{\tau\sim \pi_{\theta'}}\Big[ \\ &\quad \sum_t r_t(\theta)\,A^{\pi_{\theta'}}(s_t,a_t) \\ &\quad \cdot \nabla_\theta\log \pi_\theta(a_t\mid s_t)\Big] \end{aligned}"></div>
+        <p class="lede">这个公式是梯度公式；去掉求梯度并在前面加上负号，就变成 PPO 算法的 loss 函数（原始形式）：</p>
+        <div class="formula" data-tex="L(\theta) = -\mathbb{E}_{\tau\sim \pi_{\theta'}}\left[\sum_t r_t(\theta)\,A^{\pi_{\theta'}}(s_t,a_t)\right]"></div>
+        <p class="lede">可以看到：用参考策略 $\theta'$ 进行数据采样、计算优势函数，然后用训练策略 $\theta$ 做某个动作的概率除以参考策略 $\theta'$ 做该动作的概率，来调整优势函数。这样既可以用参考策略采样，采样的数据还能多次训练 policy 网络，解决了 on-policy 训练效率太低的问题。</p>
+        <p class="lede"><strong>限制新旧策略的差距</strong>。但有一个限制：参考策略不能和训练策略在同一状态下给出的动作概率分布差别太大。还是用老师教育学生举例：老师对和你差不多的学生的教育和批评，对你是最有价值的；如果你是一个优秀学生，老师对一个坏学生的批评对你的意义就不大。比如一个坏学生每次考试都交白卷，老师批评他不该交白卷，这个批评对你没有参考意义，因为你交白卷的概率为零，已经没什么可调整的了；老师表扬这个差学生“这节课虽然没听课，但也没骂老师”，这个表扬对你也没有参考意义，因为你从来不会骂老师。</p>
+        <p class="lede">怎么给 loss 增加“训练策略不能和参考策略分布相差太大”这个约束？一种办法是加上 <strong>KL 散度</strong>的约束。KL 散度是描述两个概率分布相似程度的量化指标：两个概率分布完全一致，KL 散度为 0；分布越不一致，KL 散度值越大。通过系数 $\beta$ 来调整 KL 散度约束的大小。</p>
+        <p class="lede">PPO 还有另一种实现：用 <strong>截断（clip）函数</strong>替代 KL 散度，防止训练策略和参考策略偏差过大。这个 loss 由两部分构成（分别对应红色部分和蓝色部分），最后取这两部分中较小的那个值：</p>
+        <ul>
+          <li>红色部分是原始公式：$r_t(\theta)\cdot A_t$</li>
+          <li>蓝色部分是截断函数：$\operatorname{clip}\!\left(r_t(\theta),\,1-\varepsilon,\,1+\varepsilon\right)\cdot A_t$，其中把比例 $\pi_\theta/\pi_{\theta'}$ 截在 $[1-\varepsilon,\,1+\varepsilon]$ 之间（小于 $1-\varepsilon$ 就返回 $1-\varepsilon$，大于 $1+\varepsilon$ 就返回 $1+\varepsilon$，在区间内则返回它本身）</li>
+        </ul>
+        <p class="lede">即：</p>
+        <div class="formula" data-tex="\begin{aligned} L^{\mathrm{CLIP}}(\theta) = \mathbb{E}\Big[\min\big(&r_t(\theta)\,A_t, \\ &\operatorname{clip}(r_t(\theta),1-\varepsilon, \\ &\qquad 1+\varepsilon)\,A_t\big)\Big] \end{aligned}"></div>
+        <p class="lede">取负号后就是优化器要最小化的 loss。这限制了 $\pi_\theta$ 和 $\pi_{\theta'}$ 的概率值不能相差太大。如果 $\varepsilon$ 取 $0.2$：当优势函数值为正时，就应当调整 $\pi_\theta$ 让它尽可能大；但当 $\pi_\theta$ 已经调整到是 $\pi_{\theta'}$ 的 $1.2$ 倍时，就不能再往上调整了。同样，如果优势函数为负值，就让 $\pi_\theta$ 尽可能小；但当它小到 $\pi_{\theta'}$ 的 $0.8$ 倍时，就不能再小了。</p>
+      </div>
+    </section>
+
     <section class="block" id="notes" hidden>
       <div class="sec-head"><h2>讲解</h2><span class="rule"></span></div>
       <div class="anim-row">

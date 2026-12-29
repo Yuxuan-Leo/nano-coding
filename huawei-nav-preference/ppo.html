@@ -287,6 +287,19 @@
           <figcaption>共享主干融合结构（4 步分步演示）：同一 LLM 主干 → 左路 LM Head 输出词表概率，右路 Score Head 只取末位 Token 输出 1 个评分（含 2 个回答示例）</figcaption>
         </figure>
       </div>
+      <div class="paper">
+        <h3>用 Hugging Face TRL 训练 Reward 模型</h3>
+        <p class="lede">下边我们看一下如何利用 Hugging Face TRL 库里面的 Reward 模型来训练一个 Reward 模型。首先看一下数据：每一条数据都包含三个部分，Question、Chosen、Rejected。接下来看一下训练代码。</p>
+        <p class="lede">首先是定义 Tokenizer 和 Model。注意，这个模型的类型是序列分类模型 <code>AutoModelForSequenceClassification</code>；当分类为 1 时，它就是一个回归模型，可以输出单个连续值。模型以量化方式加载，并定义 LoRA Config，Config 里需要指定训练的任务为 <code>SequenceClassification</code>。</p>
+        <p class="lede">然后为量化模型训练做准备，得到 LoRA 模型。接下来加载偏好数据，并对数据进行处理：把问题和回答拼接起来，既包括 Chosen 的回答，也包括 Rejected 的回答；再分别对两个问答对进行分词，生成一个新的数据样本。这个数据样本里必须包含四项：</p>
+        <ol>
+          <li><code>Input IDs chosen</code></li>
+          <li><code>Attention Mask chosen</code></li>
+          <li><code>Input IDs rejected</code></li>
+          <li><code>Attention Mask rejected</code></li>
+        </ol>
+        <p class="lede">最后定义一个训练 Reward 模型的 Config，这里可以指定模型输出的位置、训练的 epoch 数、每个 GPU 上的 Batch Size；然后定义一个 Reward Trainer，传入模型、Tokenizer、Reward Config 和训练数据集，就可以调用 <code>Trainer.train</code> 进行训练了。</p>
+      </div>
     </section>
 
     <section class="block" id="notes" hidden>

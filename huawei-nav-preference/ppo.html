@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PPO：Proximal Policy Optimization · 1.3 PPO</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e11'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d6b25e'%3E%26%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=20261225a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261229a">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 <script src="assets/js/site.js" defer></script>
 </head>
@@ -24,6 +24,7 @@
     </nav>
     <nav class="side-pagetoc" aria-label="本页章节">
       <p class="side-pagetoc-title">本页章节</p>
+      <p class="side-pagetoc-group">一.PPO基础</p>
       <a href="#basics"><span class="num">1.</span>强化学习的基础概念：以超级玛丽为例</a>
       <a href="#objective"><span class="num">2.</span>期望复习与强化学习的目标</a>
       <a href="#policy-gradient"><span class="num">3.</span>策略梯度：让高回报的动作更常出现</a>
@@ -31,6 +32,8 @@
       <a href="#variance-reduction"><span class="num">5.</span>降低方差：return-to-go、折扣与 baseline</a>
       <a href="#value-gae"><span class="num">6.</span>价值函数、优势函数与 GAE</a>
       <a href="#ppo-importance"><span class="num">7.</span>PPO：用重要性采样复用数据</a>
+      <p class="side-pagetoc-group">二.PPO算法原理</p>
+      <a href="#reward-model"><span class="num">1.</span>为什么用“偏好数据”训练 Reward 模型？</a>
     </nav>
     <div class="side-foot">
       <a href="index.html#rl">← 返回强化学习</a>
@@ -44,6 +47,11 @@
       <h1>PPO：近端策略优化</h1>
       <p class="sub">Proximal Policy Optimization · CartPole-v1 从零实现</p>
     </header>
+
+    <div class="part-head" id="part-ppo-basics">
+      <h2>一.PPO基础</h2>
+      <span class="rule"></span>
+    </div>
 
     <section class="block" id="basics">
       <div class="sec-head"><h2 style="white-space:normal">1. 强化学习的基础概念：以超级玛丽为例</h2><span class="rule"></span></div>
@@ -244,6 +252,20 @@
         <p class="lede">即：</p>
         <div class="formula" data-tex="L^{\mathrm{CLIP}}(\theta) = \mathbb{E}\Big[\min\big(r_t(\theta)\,A_t,\ \operatorname{clip}(r_t(\theta),1-\varepsilon,1+\varepsilon)\,A_t\big)\Big]"></div>
         <p class="lede">取负号后就是优化器要最小化的 loss。这限制了 $\pi_\theta$ 和 $\pi_{\theta'}$ 的概率值不能相差太大。如果 $\varepsilon$ 取 $0.2$：当优势函数值为正时，就应当调整 $\pi_\theta$ 让它尽可能大；但当 $\pi_\theta$ 已经调整到是 $\pi_{\theta'}$ 的 $1.2$ 倍时，就不能再往上调整了。同样，如果优势函数为负值，就让 $\pi_\theta$ 尽可能小；但当它小到 $\pi_{\theta'}$ 的 $0.8$ 倍时，就不能再小了。</p>
+      </div>
+    </section>
+
+    <div class="part-head" id="part-ppo-principles">
+      <h2>二.PPO算法原理</h2>
+      <span class="rule"></span>
+    </div>
+
+    <section class="block" id="reward-model">
+      <div class="sec-head"><h2 style="white-space:normal">1. 为什么用“偏好数据”训练 Reward 模型？</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="lede">在 PPO 正式训练之前，我们需要先准备一个扮演“裁判”的 Reward 模型（奖励模型）。它通常紧接在监督微调（SFT）之后登场，负责给大模型的回答打出具体的奖励分数。</p>
+        <p class="lede">但训练这个“裁判”最棘手的问题是数据从哪来——如果让标注员直接给一个回答打分（比如“这个回答值 76 分还是 81 分”），每个人的尺度都不一样，很难保证标准统一。于是业界普遍采用<strong>偏好数据（Preference Data）</strong>：针对同一个问题，让模型生成两个不同的回答，标注员只需挑出更好的那个作为 <strong>Chosen</strong>，较差的那个作为 <strong>Rejected</strong>。正所谓“不怕不识货，就怕货比货”，两两对比远比直接打绝对分容易得多。</p>
+        <p class="lede">下面这张图展示了偏好数据是如何从“货比货”变成 Reward 模型训练信号的：</p>
       </div>
     </section>
 

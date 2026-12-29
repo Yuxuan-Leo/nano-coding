@@ -393,6 +393,17 @@ trainer.save_model("./reward_model")</pre>
       </div>
     </section>
 
+    <section class="block" id="four-models">
+      <div class="paper">
+        <p class="lede">接下来，我们来讨论 PPO 模型的训练。首先讨论训练 PPO 时都涉及哪些模型。确切地说，训练 PPO 时需要四个模型。</p>
+        <p class="lede">第一个是<strong>基准模型</strong>，一般是 SFT 之后的大模型，作为基准。新训练的模型输出的概率分布不能和基准模型相差太大。基准模型输出是通过 LM Head。它的输入维度是 Token 的 Hidden Size，输出是字典维度，然后根据概率抽样得到输出 Token。</p>
+        <p class="lede">第二个是<strong>训练的模型</strong>，它的结构和基准模型是完全一致的，PPO 训练的目标就是优化训练模型。同时，模型输出的概率分布不能与基准模型相差太大。</p>
+        <p class="lede">第三个模型是 <strong>Reward 模型</strong>。它来对一个问答序列进行评分，输出一个分数，它的输出是通过一个 Score Head，输入维度是 Token 的 Hidden Size，输出维度是 1。问答对序列的最后一个 Token 的输出，通过 Score Head 计算后，得到的就是这个问答序列的得分。</p>
+        <p class="lede">第四个模型是<strong>状态价值模型</strong>，它会对每个状态评估它的价值。也就是根据截止到目前的 Token 序列，预测到序列生成结束后，这个问答序列它的期望回报是多少。它的输出是通过一个 Value Head，输入维度是 Token 的 Hidden Size，输出维度是 1。和 Reward 模型不同的是，它需要对每个 Token 都输出，截止到当前 Token，期望的回报是多少。每个输出的 Token 都共享这个 Value Head 的权重。</p>
+        <p class="lede">这四个模型除了各自最后一层的 Head 不同，底层都是大模型。如果训练时同时加载四个大模型，那显存占用就太大。</p>
+      </div>
+    </section>
+
     <section class="block" id="notes" hidden>
       <div class="sec-head"><h2>讲解</h2><span class="rule"></span></div>
       <div class="anim-row">

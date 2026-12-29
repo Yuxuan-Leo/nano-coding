@@ -1,0 +1,280 @@
+{
+ "arm": "A",
+ "moves": [
+  {
+   "turn": 4,
+   "cell": 4,
+   "step": 47,
+   "target": [
+    0.691,
+    -0.055,
+    0.085
+   ],
+   "at": [
+    0.6941,
+    -0.046,
+    0.0934
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 12.7,
+   "ok": false,
+   "line": "Move: short of target - at (0.694, -0.046, 0.093) pitch 0 yaw -91 roll -91, 13 mm / 2° from (0.691, -0.055, 0.085) pitch 0 yaw -90 roll -90  47 steps  [253 steps left]"
+  },
+  {
+   "turn": 6,
+   "cell": 6,
+   "step": 72,
+   "target": [
+    0.691,
+    -0.151,
+    0.085
+   ],
+   "at": [
+    0.6922,
+    -0.1404,
+    0.0882
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 11.1,
+   "ok": false,
+   "line": "Move: short of target - at (0.692, -0.140, 0.088) pitch 20 yaw -90 roll -90, 11 mm / 1° from (0.691, -0.151, 0.085) pitch 20 yaw -90 roll -90  25 steps  [228 steps left]"
+  },
+  {
+   "turn": 8,
+   "cell": 8,
+   "step": 118,
+   "target": [
+    0.6925,
+    -0.0882,
+    0.0958
+   ],
+   "at": [
+    0.6925,
+    -0.0886,
+    0.0987
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.9,
+   "ok": true,
+   "line": "Move: at (0.693, -0.089, 0.099) pitch 20 yaw -90 roll -90  ±3 mm 0°  32 steps  [182 steps left]"
+  },
+  {
+   "turn": 9,
+   "cell": 9,
+   "step": 142,
+   "target": [
+    0.6925,
+    -0.0336,
+    0.0987
+   ],
+   "at": [
+    0.6925,
+    -0.0343,
+    0.1015
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.9,
+   "ok": true,
+   "line": "Move: at (0.693, -0.034, 0.102) pitch 20 yaw -90 roll -90  ±3 mm 0°  24 steps  [158 steps left]"
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "digest": "650375c1f592691b9d23192df2effdbcbd81a4393f282fc9a67ab0794d8a94ea",
+   "mode": "live"
+  },
+  {
+   "turn": 2,
+   "digest": "cbc794d14a976255f420ee6de4c3a04f7877e41a2c38f54e120af6f1259cd005",
+   "mode": "live"
+  },
+  {
+   "turn": 3,
+   "digest": "f2673404b2a3032c8ed5231e3147250f60a4ddb5597584094178aff447e794c0",
+   "mode": "live"
+  },
+  {
+   "turn": 4,
+   "digest": "2b9af03761429f59074252811305b9ce0b6eab6d6468a2bb1547b6a53654b537",
+   "mode": "live"
+  },
+  {
+   "turn": 5,
+   "digest": "da5b5efb6981d919902e74b7205ddc95ef02109e71ea82f8d75e641d55e084e8",
+   "mode": "live"
+  },
+  {
+   "turn": 6,
+   "digest": "94d0d7f74d7fbee8c44381d542f5bdc4a9417e23b96660a8ec04e5d77421e8ed",
+   "mode": "live"
+  },
+  {
+   "turn": 7,
+   "digest": "4db3d1d4d48706cca5c9096aa47a177b41782eb4ed38e03663cb0c433f0dfc90",
+   "mode": "live"
+  },
+  {
+   "turn": 8,
+   "digest": "eb8d7a4b7204cdf626f8f09574fd787b1a1d78841b406bca0a23781ec31f8264",
+   "mode": "live"
+  },
+  {
+   "turn": 9,
+   "digest": "1444fae7132f35e234fc20b5c849456545999c9349bb9b04608e1bf848e83a72",
+   "mode": "live"
+  },
+  {
+   "turn": 10,
+   "digest": "f28cef5caa6e4005fafb61f257e8ff82f6248866609c25069965ae14e045cb50",
+   "mode": "live"
+  }
+ ],
+ "first": null,
+ "decision": null,
+ "events": [
+  {
+   "turn": 1,
+   "step": 0,
+   "raw": [
+    [
+     162,
+     263,
+     27,
+     44,
+     567,
+     0.74
+    ],
+    [
+     172,
+     324,
+     23,
+     42,
+     428,
+     0.67
+    ],
+    [
+     170,
+     310,
+     29,
+     70,
+     875,
+     0.64
+    ],
+    [
+     168,
+     297,
+     26,
+     43,
+     447,
+     0.59
+    ],
+    [
+     167,
+     292,
+     35,
+     103,
+     1443,
+     0.25
+    ]
+   ],
+   "ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "learned": [
+    0,
+    3,
+    1,
+    2,
+    4
+   ],
+   "geometry": null,
+   "order": [
+    0,
+    2,
+    1,
+    3,
+    4
+   ],
+   "loss": 0.10878132794409882
+  },
+  {
+   "turn": 2,
+   "step": 0,
+   "raw": [
+    [
+     162,
+     263,
+     27,
+     44,
+     567,
+     0.74
+    ],
+    [
+     172,
+     324,
+     23,
+     42,
+     428,
+     0.67
+    ],
+    [
+     170,
+     310,
+     29,
+     70,
+     875,
+     0.64
+    ],
+    [
+     168,
+     297,
+     26,
+     43,
+     447,
+     0.59
+    ],
+    [
+     167,
+     292,
+     35,
+     103,
+     1443,
+     0.25
+    ]
+   ],
+   "ids": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "learned": [
+    0,
+    3,
+    1,
+    2,
+    4
+   ],
+   "geometry": null,
+   "order": [
+    0,
+    2,
+    1,
+    3,
+    4
+   ],
+   "loss": 0.10878132794409882
+  }
+ ],
+ "changed": null
+}

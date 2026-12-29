@@ -1,0 +1,184 @@
+{
+ "bench": "libero",
+ "task": "libero_goal_t0",
+ "seed": 27,
+ "suite": "libero_goal",
+ "task_index": 0,
+ "init_state": 27,
+ "robot": "MountedPanda",
+ "instruction": "Open the middle layer of the drawer",
+ "environment": "libero",
+ "embodiment": "panda",
+ "eef": {
+  "site": "gripper0_right_grip_site",
+  "definition": "fixed grasp reference between fingers; not a fingertip",
+  "tool_axes": "x points out of hand, y along finger closing line, z completes right-handed frame",
+  "T_flange_tcp": [
+   [
+    -1.1863239285372064e-17,
+    -0.7074550334094641,
+    0.7067583573638256,
+    0.0
+   ],
+   [
+    1.4681854526328883e-17,
+    -0.7067583573638256,
+    -0.7074550334094645,
+    2.7755575615628914e-17
+   ],
+   [
+    0.9999999999999994,
+    -1.5210456249442136e-18,
+    -1.3930351737146474e-17,
+    0.0970000000000002
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "initial_camera_poses_cv": {
+  "agentview": [
+   [
+    -7.268184498698815e-08,
+    0.6282664504107425,
+    -0.7779982437565529,
+    1.318613174683477
+   ],
+   [
+    0.9999999999999858,
+    -7.268184498698815e-08,
+    -1.521152659944569e-07,
+    0.0
+   ],
+   [
+    -1.521152659944569e-07,
+    -0.7779982437565529,
+    -0.6282664504107283,
+    0.6983500240372423
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "wrist": [
+   [
+    -0.04262492034960064,
+    -0.9974267038117827,
+    -0.05764622006992819,
+    0.508800085167835
+   ],
+   [
+    -0.9990828227890226,
+    0.04231805052206128,
+    0.006534202929858984,
+    -0.007079537637694295
+   ],
+   [
+    -0.004077912837041453,
+    0.057871868150014494,
+    -0.9983156903022804,
+    0.3498728019585374
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "initial_tool_angles": [
+  86.67,
+  -2.44,
+  0.0
+ ],
+ "camera_calibration": null,
+ "success": true,
+ "progress": null,
+ "step": 132,
+ "step_limit": 300,
+ "verdict": {
+  "success": true,
+  "step": 132,
+  "step_limit": 300,
+  "finished": true
+ },
+ "end": "episode_over",
+ "finish": null,
+ "turns": 7,
+ "cells": 7,
+ "robot_calls": {
+  "task": 1,
+  "state": 3,
+  "look": 6,
+  "find": 2,
+  "measure": 2,
+  "to_world": 12,
+  "goto": 8,
+  "gripper": 1
+ },
+ "tokens": {
+  "prompt": 78881,
+  "completion": 721,
+  "cached": 0,
+  "reasoning": 0
+ },
+ "pictures": {
+  "shown": 8,
+  "dropped": 0
+ },
+ "seconds": 66.2,
+ "open_s": 12.4,
+ "gateway_lost_s": 0.0,
+ "settings": {
+  "api": "openai",
+  "api_base": "http://127.0.0.1:29716/v1",
+  "api_proxy": "",
+  "responses": false,
+  "ca_file": "",
+  "model": "fast-rua-4b-sft",
+  "reasoning_effort": "",
+  "thinking_display": "summarized",
+  "max_tokens": 8192,
+  "skills": false,
+  "ladder": false,
+  "max_turns": 60,
+  "budget_s": 1800.0,
+  "nudges": 3,
+  "images_max": 20,
+  "images_low": 14,
+  "images_bytes_max": 10000000,
+  "jpeg_quality": 90,
+  "cell_cpu_s": 120.0,
+  "cell_idle_s": 150.0,
+  "cell_total_s": 1800.0,
+  "sam3_url": "http://127.0.0.1:29301",
+  "depth": true,
+  "request_timeout_s": 900.0,
+  "stream": false,
+  "history_reasoning": false,
+  "motion": "v1",
+  "script": "",
+  "sent": {
+   "model": "fast-rua-4b-sft",
+   "reasoning_effort": "",
+   "max_tokens": 8192,
+   "tool_choice": "auto",
+   "request_timeout_s": 900.0,
+   "stream": false
+  }
+ },
+ "card": {
+  "task": "libero_goal_t0",
+  "skill": false
+ },
+ "errors": [],
+ "rua_harness": "1.5.0"
+}

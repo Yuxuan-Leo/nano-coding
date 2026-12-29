@@ -1,0 +1,201 @@
+{
+ "arm": "B",
+ "moves": [
+  {
+   "turn": 3,
+   "cell": 3,
+   "step": 42,
+   "target": [
+    0.7,
+    -0.134,
+    0.107
+   ],
+   "at": [
+    0.5977,
+    -0.1073,
+    0.1419
+   ],
+   "blocked": true,
+   "moved": true,
+   "err_mm": 111.4,
+   "ok": false,
+   "line": "Move: BLOCKED - at (0.598, -0.107, 0.142) pitch 18 yaw -90 roll -88, 111 mm / 19° from (0.700, -0.134, 0.107) pitch 0 yaw -90 roll -90  42 steps  [258 steps left]"
+  },
+  {
+   "turn": 4,
+   "cell": 4,
+   "step": 64,
+   "target": [
+    0.695,
+    -0.134,
+    0.107
+   ],
+   "at": [
+    0.5981,
+    -0.1186,
+    0.1356
+   ],
+   "blocked": true,
+   "moved": true,
+   "err_mm": 102.2,
+   "ok": false,
+   "line": "Move: BLOCKED - at (0.598, -0.119, 0.136) pitch 20 yaw -89 roll -88, 102 mm / 2° from (0.695, -0.134, 0.107) pitch 20 yaw -90 roll -90  22 steps  [236 steps left]"
+  },
+  {
+   "turn": 5,
+   "cell": 5,
+   "step": 86,
+   "target": [
+    0.695,
+    -0.134,
+    0.107
+   ],
+   "at": [
+    0.5978,
+    -0.1087,
+    0.1314
+   ],
+   "blocked": true,
+   "moved": true,
+   "err_mm": 103.3,
+   "ok": false,
+   "line": "Move: BLOCKED - at (0.598, -0.109, 0.131) pitch 34 yaw -89 roll -88, 103 mm / 11° from (0.695, -0.134, 0.107) pitch 45 yaw -90 roll -90  22 steps  [214 steps left]"
+  },
+  {
+   "turn": 6,
+   "cell": 6,
+   "step": 110,
+   "target": [
+    0.695,
+    -0.029,
+    0.132
+   ],
+   "at": [
+    0.6993,
+    -0.0233,
+    0.1309
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 7.2,
+   "ok": true,
+   "line": "Move: at (0.699, -0.023, 0.131) pitch 19 yaw -92 roll -91  ±7 mm 2°  24 steps  [190 steps left]"
+  },
+  {
+   "turn": 6,
+   "cell": 6,
+   "step": 140,
+   "target": [
+    0.695,
+    -0.134,
+    0.107
+   ],
+   "at": [
+    0.695,
+    -0.1284,
+    0.1047
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 6.0,
+   "ok": true,
+   "line": "Move: at (0.695, -0.128, 0.105) pitch 20 yaw -90 roll -90  ±6 mm 0°  30 steps  [160 steps left]"
+  },
+  {
+   "turn": 7,
+   "cell": 7,
+   "step": 164,
+   "target": [
+    0.695,
+    -0.0736,
+    0.1047
+   ],
+   "at": [
+    0.695,
+    -0.0765,
+    0.1047
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.9,
+   "ok": true,
+   "line": "Move: at (0.695, -0.076, 0.105) pitch 20 yaw -90 roll -90  ±3 mm 0°  14 steps  [136 steps left]"
+  },
+  {
+   "turn": 8,
+   "cell": 8,
+   "step": 178,
+   "target": [
+    0.695,
+    -0.0215,
+    0.1047
+   ],
+   "at": [
+    0.695,
+    -0.024,
+    0.1045
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.6,
+   "ok": true,
+   "line": "Move: at (0.695, -0.024, 0.104) pitch 20 yaw -90 roll -90  ±3 mm 0°  14 steps  [122 steps left]"
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "digest": "966d020b15acaa94f1533c3a01fbc98ba20e3d5bbc25e2bc1c28d880d3666aa7",
+   "mode": "replay"
+  },
+  {
+   "turn": 2,
+   "digest": "6f810bf3965614f3e639980713e397b34a53c64ec42fa181e7b99ca1a851b480",
+   "mode": "replay"
+  },
+  {
+   "turn": 3,
+   "digest": "a9ad7af25dcbc9508b469443aca566c01e16f48e9f60c7266254355a67a75efc",
+   "mode": "replay"
+  },
+  {
+   "turn": 4,
+   "digest": "0eec67649346ac77fc711a8ea8bcf1c4e3701cbc5ea0e1f23e483948313af45a",
+   "mode": "replay"
+  },
+  {
+   "turn": 5,
+   "digest": "18c4090af575b6c95b4755a2c2584bee593242806d272c49b5360b32de19af9b",
+   "mode": "replay"
+  },
+  {
+   "turn": 6,
+   "digest": "126cc338901de97d082b491b770f2c35d4195f76a176c0215667cf4bd22e46eb",
+   "mode": "repair"
+  },
+  {
+   "turn": 7,
+   "digest": "7408253e5823b3cca9b5c4061100e0eb444eb60d8052a7967e7fe2b5283f4c12",
+   "mode": "live"
+  },
+  {
+   "turn": 8,
+   "digest": "b32231104014f5c0d9f86897a9af46e1deb4dfba4bb95a1d91f12ad8cab58ad9",
+   "mode": "live"
+  },
+  {
+   "turn": 9,
+   "digest": "6974f3ca46f8e95b4e45aef9153b7f95445320c8e272c74e1fdd0207c3a69ead",
+   "mode": "live"
+  }
+ ],
+ "first": 2,
+ "decision": {
+  "step": 86,
+  "cell": 5,
+  "turn": 5,
+  "request": "126cc338901de97d082b491b770f2c35d4195f76a176c0215667cf4bd22e46eb",
+  "code": "print(robot.goto((0.6950,-0.0290,0.1320),pitch=20,yaw=-90,roll=-90,grip='open'))\nfix=robot.goto((0.6950,-0.1340,0.1070),pitch=20,yaw=-90,roll=-90)\nprint(fix)\nif fix.err_mm<=15:\n    print(robot.gripper('close'))\nrobot.look('all',tile=True)",
+  "physics": "bbf7279b18040cdd8cb664e23ba6a1246da9e26701bf24780cd1fa7b35b3b4e6"
+ }
+}

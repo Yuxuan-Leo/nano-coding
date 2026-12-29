@@ -1,0 +1,17 @@
+{
+  "path": "1797696857310545645/libero_goal_t0_s13-20261220T001417",
+  "gpu": 5,
+  "seed": 13,
+  "arm": "B",
+  "success": 0,
+  "step": 300,
+  "turns": 7,
+  "blocked": 3,
+  "eligible": 1,
+  "split": 159,
+  "split_turn": 5,
+  "live": 1,
+  "replay": 5,
+  "end": "episode_over",
+  "opening_mm": 0
+}

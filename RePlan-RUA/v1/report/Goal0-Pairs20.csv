@@ -1,0 +1,21 @@
+﻿seed,outcome,triggered,A_success,B_success,split_step,split_turn,A_steps,B_steps,delta_steps,A_blocked,B_blocked,delta_blocked,A_open_mm,B_open_mm,A_turns,B_turns,A_end,B_end,target_xyz,prev_err_mm,err_mm,via_err_mm,approach_err_mm,close,fix_steps,steps_left,fix_end,A_after_blocked,B_after_blocked
+5,均成功,0,1,1,,,159,159,0,0,0,0,143,143,8,8,episode_over,episode_over,,,,,,,,,,,
+6,均失败,0,0,0,,,300,300,0,0,0,0,0,0,18,18,episode_over,episode_over,,,,,,,,,,,
+7,均成功,0,1,1,,,123,123,0,0,0,0,141,141,9,9,episode_over,episode_over,,,,,,,,,,,
+8,均失败,0,0,0,,,300,300,0,0,0,0,0,0,17,17,episode_over,episode_over,,,,,,,,,,,
+9,均失败,0,0,0,,,300,300,0,0,0,0,0,0,18,18,episode_over,episode_over,,,,,,,,,,,
+10,均成功,0,1,1,,,150,150,0,0,0,0,144,144,9,9,episode_over,episode_over,,,,,,,,,,,
+11,均失败,0,0,0,,,300,300,0,1,1,0,0,0,19,19,episode_over,episode_over,,,,,,,,,,,
+12,均失败,1,0,0,121,5,300,300,0,10,14,4,0,0,13,18,episode_over,episode_over,"0.695, -0.137, 0.040",86.1,107.5,4.6,48.7,0,58,179,179,7,11
+13,均失败,1,0,0,159,5,300,300,0,5,3,-2,0,0,8,7,episode_over,episode_over,"0.683, -0.130, 0.040",87.1,74.3,4.4,43.2,0,106,141,265,2,0
+14,均成功,0,1,1,,,123,123,0,0,0,0,141,141,9,9,episode_over,episode_over,,,,,,,,,,,
+15,均成功,0,1,1,,,159,159,0,0,0,0,142,142,7,7,episode_over,episode_over,,,,,,,,,,,
+16,均失败,1,0,0,134,9,300,300,0,5,7,2,0,0,15,16,episode_over,episode_over,"0.697, -0.145, 0.039",65.2,46.5,106.4,96.1,0,36,166,170,3,5
+17,均失败,0,0,0,,,281,281,0,0,0,0,0,0,60,60,turn_limit,turn_limit,,,,,,,,,,,
+18,救回,1,0,1,150,7,300,268,-32,6,5,-1,0,144,16,11,episode_over,episode_over,"0.695, -0.151, 0.107",113.6,103.0,2.1,5.6,1,83,150,233,1,0
+19,均成功,0,1,1,,,123,123,0,0,0,0,141,141,8,8,episode_over,episode_over,,,,,,,,,,,
+20,均成功,0,1,1,,,134,134,0,0,0,0,142,142,9,9,episode_over,episode_over,,,,,,,,,,,
+21,均失败,0,0,0,,,300,300,0,0,0,0,0,0,14,14,episode_over,episode_over,,,,,,,,,,,
+22,均失败,0,0,0,,,300,300,0,1,1,0,0,0,19,19,episode_over,episode_over,,,,,,,,,,,
+23,均失败,0,0,0,,,300,300,0,7,7,0,0,0,15,15,episode_over,episode_over,,,,,,,,,,,
+24,救回,1,0,1,86,5,300,186,-114,23,3,-20,0,145,26,9,episode_over,episode_over,"0.695, -0.134, 0.107",102.2,103.3,7.2,6.0,1,64,214,150,20,0

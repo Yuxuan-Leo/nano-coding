@@ -1,0 +1,20 @@
+Ran 8 tests in 2.362s
+OK
+Ran 4 tests in 0.070s
+OK
+865 assets verified
+0 50 Pick the alphabet soup and place it in the basket
+1 50 Pick the cream cheese and place it in the basket
+2 50 Pick the salad dressing and place it in the basket
+3 50 Pick the bbq sauce and place it in the basket
+4 50 Pick the ketchup and place it in the basket
+5 50 Pick the tomato sauce and place it in the basket
+6 50 Pick the butter and place it in the basket
+7 50 Pick the milk and place it in the basket
+8 50 Pick the chocolate pudding and place it in the basket
+9 50 Pick the orange juice and place it in the basket
+agentview (512, 512, 3) 0.7384951114654541 2.792513132095337
+wrist (512, 512, 3) 0.04176269471645355 0.3592017889022827
+SIM_OK {'step': 1, 'horizon': 280, 'success': False, 'over': False, 'timing': {'physics_s': 0.013406354992184788, 'observation_s': 1.2159982289886102}}
+SAM3_OK 1 8
+MODEL_TOOL_OK fast-rua-4b-sft

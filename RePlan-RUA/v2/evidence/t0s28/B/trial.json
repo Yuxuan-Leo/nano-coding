@@ -1,0 +1,280 @@
+{
+ "arm": "B",
+ "moves": [
+  {
+   "turn": 3,
+   "cell": 3,
+   "step": 42,
+   "target": [
+    0.691,
+    -0.151,
+    0.107
+   ],
+   "at": [
+    0.5896,
+    -0.1179,
+    0.1417
+   ],
+   "blocked": true,
+   "moved": true,
+   "err_mm": 112.1,
+   "ok": false,
+   "line": "Move: BLOCKED - at (0.590, -0.118, 0.142) pitch 19 yaw -90 roll -88, 112 mm / 19° from (0.691, -0.151, 0.107) pitch 0 yaw -90 roll -90  42 steps  [258 steps left]"
+  },
+  {
+   "turn": 4,
+   "cell": 4,
+   "step": 64,
+   "target": [
+    0.691,
+    -0.151,
+    0.107
+   ],
+   "at": [
+    0.5895,
+    -0.1305,
+    0.1367
+   ],
+   "blocked": true,
+   "moved": true,
+   "err_mm": 107.8,
+   "ok": false,
+   "line": "Move: BLOCKED - at (0.590, -0.131, 0.137) pitch 20 yaw -90 roll -88, 108 mm / 2° from (0.691, -0.151, 0.107) pitch 20 yaw -90 roll -90  22 steps  [236 steps left]"
+  },
+  {
+   "turn": 5,
+   "cell": 5,
+   "step": 88,
+   "target": [
+    0.691,
+    -0.046,
+    0.132
+   ],
+   "at": [
+    0.6941,
+    -0.0421,
+    0.1315
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 5.0,
+   "ok": true,
+   "line": "Move: at (0.694, -0.042, 0.132) pitch 19 yaw -91 roll -90  ±5 mm 1°  24 steps  [212 steps left]"
+  },
+  {
+   "turn": 5,
+   "cell": 5,
+   "step": 118,
+   "target": [
+    0.691,
+    -0.151,
+    0.107
+   ],
+   "at": [
+    0.6913,
+    -0.1458,
+    0.1046
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 5.7,
+   "ok": true,
+   "line": "Move: at (0.691, -0.146, 0.105) pitch 20 yaw -90 roll -90  ±6 mm 0°  30 steps  [182 steps left]"
+  },
+  {
+   "turn": 6,
+   "cell": 6,
+   "step": 142,
+   "target": [
+    0.6913,
+    -0.091,
+    0.1047
+   ],
+   "at": [
+    0.6913,
+    -0.0939,
+    0.1047
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 3.0,
+   "ok": true,
+   "line": "Move: at (0.691, -0.094, 0.105) pitch 20 yaw -90 roll -90  ±3 mm 0°  14 steps  [158 steps left]"
+  },
+  {
+   "turn": 7,
+   "cell": 7,
+   "step": 156,
+   "target": [
+    0.6913,
+    -0.0389,
+    0.1047
+   ],
+   "at": [
+    0.6912,
+    -0.0416,
+    0.1046
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.7,
+   "ok": true,
+   "line": "Move: at (0.691, -0.042, 0.105) pitch 20 yaw -90 roll -90  ±3 mm 0°  14 steps  [144 steps left]"
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "digest": "57f434a992fd2603dec0bdd66b0d2ec0f5e004ef22850c21479a65bfcd3c8613",
+   "mode": "replay"
+  },
+  {
+   "turn": 2,
+   "digest": "34a5e07d04c4baadadee00deb5742f8031d39293a12c90c0ce9e73a8efe166c0",
+   "mode": "live"
+  },
+  {
+   "turn": 3,
+   "digest": "061f9a500cdef97425370f238797ed05ceb189a9ddfa7cd4b3d77c18ae4d73dd",
+   "mode": "live"
+  },
+  {
+   "turn": 4,
+   "digest": "66fe1ccca7b5b7a40f2183375434cb240bd719d0c5217ad1ede5d7c1e1151553",
+   "mode": "live"
+  },
+  {
+   "turn": 5,
+   "digest": "0de32315a05c058df16079ece63db3b5fb81ebe1b78667eca5cc60ba53ddf058",
+   "mode": "repair"
+  },
+  {
+   "turn": 6,
+   "digest": "b6b6ece987c84b4e53e104413758ae1b05f293a0a6e3569c376df9d7c9feac36",
+   "mode": "live"
+  },
+  {
+   "turn": 7,
+   "digest": "a91b2d7f77f48103a348c4856f9acb15ace12a95ae004669f4839eb2b012da2f",
+   "mode": "live"
+  },
+  {
+   "turn": 8,
+   "digest": "9a824590c7e2ab76f187c118811e8bd656f064dc7c2bd9d52f91908ec78f1b7c",
+   "mode": "live"
+  }
+ ],
+ "first": 1,
+ "decision": {
+  "step": 64,
+  "cell": 4,
+  "turn": 4,
+  "request": "0de32315a05c058df16079ece63db3b5fb81ebe1b78667eca5cc60ba53ddf058",
+  "code": "print(robot.goto((0.6910,-0.0460,0.1320),pitch=20,yaw=-90,roll=-90,grip='open'))\nfix=robot.goto((0.6910,-0.1510,0.1070),pitch=20,yaw=-90,roll=-90)\nprint(fix)\nif fix.err_mm<=15:\n    print(robot.gripper('close'))\nrobot.look('all',tile=True)"
+ },
+ "events": [
+  {
+   "turn": 1,
+   "step": 0,
+   "raw": [
+    [
+     153,
+     341,
+     29,
+     51,
+     644,
+     0.86
+    ],
+    [
+     141,
+     264,
+     34,
+     53,
+     856,
+     0.85
+    ],
+    [
+     148,
+     306,
+     32,
+     52,
+     694,
+     0.82
+    ]
+   ],
+   "ids": [
+    1,
+    2,
+    3
+   ],
+   "learned": [
+    1,
+    2,
+    0
+   ],
+   "geometry": [
+    1,
+    2,
+    0
+   ],
+   "order": [
+    1,
+    2,
+    0
+   ],
+   "loss": 0.025974844189932317
+  },
+  {
+   "turn": 2,
+   "step": 0,
+   "raw": [
+    [
+     153,
+     341,
+     29,
+     51,
+     644,
+     0.86
+    ],
+    [
+     141,
+     264,
+     34,
+     53,
+     856,
+     0.85
+    ],
+    [
+     148,
+     306,
+     32,
+     52,
+     694,
+     0.82
+    ]
+   ],
+   "ids": [
+    4,
+    5,
+    6
+   ],
+   "learned": [
+    1,
+    2,
+    0
+   ],
+   "geometry": [
+    1,
+    2,
+    0
+   ],
+   "order": [
+    1,
+    2,
+    0
+   ],
+   "loss": 0.025974844189932317
+  }
+ ],
+ "changed": 1
+}

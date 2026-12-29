@@ -1,0 +1,5 @@
+﻿arm,strategy,n,wins,rescued,harmed,net,only_win,mean_remaining_steps_used,mean_post_turns,mean_post_calls,mean_post_output_tokens,mean_post_wall_s,rescues,harms
+A,继续执行,16,2,0,0,0,1,185.31,19.62,19.62,2957.06,297.36,,
+B,局部纠偏,16,3,2,1,1,2,240.62,14.81,13.81,1249.75,230.24,Gt0s2 Gt0s3,Gt2s3
+C,重新感知,16,1,0,1,-1,0,185.62,21.44,20.44,2857.75,302.37,,Gt2s3
+D,完整重规划,16,0,0,2,-2,0,227.06,16.81,16.81,2080.12,209.04,,Gt2s3 Gt0s1

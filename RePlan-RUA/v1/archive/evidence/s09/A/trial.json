@@ -1,0 +1,319 @@
+{
+ "arm": "A",
+ "moves": [
+  {
+   "turn": 3,
+   "cell": 3,
+   "step": 54,
+   "target": [
+    0.695,
+    -0.055,
+    0.179
+   ],
+   "at": [
+    0.6958,
+    -0.0536,
+    0.1784
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.7,
+   "ok": true,
+   "line": "Move: at (0.696, -0.054, 0.178) pitch 0 yaw -90 roll -90  ±2 mm 0°  54 steps  [246 steps left]"
+  },
+  {
+   "turn": 5,
+   "cell": 5,
+   "step": 71,
+   "target": [
+    0.703,
+    -0.146,
+    0.178
+   ],
+   "at": [
+    0.702,
+    -0.1442,
+    0.1787
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.2,
+   "ok": true,
+   "line": "Move: at (0.702, -0.144, 0.179) pitch 0 yaw -90 roll -90  ±2 mm 0°  17 steps  [229 steps left]"
+  },
+  {
+   "turn": 6,
+   "cell": 6,
+   "step": 95,
+   "target": [
+    0.7028,
+    -0.0914,
+    0.178
+   ],
+   "at": [
+    0.7027,
+    -0.0942,
+    0.1779
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.8,
+   "ok": true,
+   "line": "Move: at (0.703, -0.094, 0.178) pitch 0 yaw -90 roll -90  ±3 mm 0°  14 steps  [205 steps left]"
+  },
+  {
+   "turn": 7,
+   "cell": 7,
+   "step": 110,
+   "target": [
+    0.7027,
+    -0.0392,
+    0.1779
+   ],
+   "at": [
+    0.7027,
+    -0.0414,
+    0.1777
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.1,
+   "ok": true,
+   "line": "Move: at (0.703, -0.041, 0.178) pitch 0 yaw -90 roll -90  ±2 mm 0°  15 steps  [190 steps left]"
+  },
+  {
+   "turn": 8,
+   "cell": 8,
+   "step": 127,
+   "target": [
+    0.7027,
+    0.0136,
+    0.1777
+   ],
+   "at": [
+    0.7026,
+    0.0122,
+    0.1775
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.5,
+   "ok": true,
+   "line": "Move: at (0.703, 0.012, 0.177) pitch 0 yaw -90 roll -90  ±2 mm 0°  17 steps  [173 steps left]"
+  },
+  {
+   "turn": 9,
+   "cell": 9,
+   "step": 152,
+   "target": [
+    0.7026,
+    0.0672,
+    0.1775
+   ],
+   "at": [
+    0.7033,
+    0.0665,
+    0.177
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.1,
+   "ok": true,
+   "line": "Move: at (0.703, 0.067, 0.177) pitch 0 yaw -90 roll -90  ±1 mm 0°  25 steps  [148 steps left]"
+  },
+  {
+   "turn": 12,
+   "cell": 12,
+   "step": 185,
+   "target": [
+    0.6781,
+    0.068,
+    0.2024
+   ],
+   "at": [
+    0.6769,
+    0.066,
+    0.2029
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.3,
+   "ok": true,
+   "line": "Move: at (0.677, 0.066, 0.203) pitch 0 yaw -90 roll -90  ±2 mm 1°  19 steps  [115 steps left]"
+  },
+  {
+   "turn": 13,
+   "cell": 13,
+   "step": 203,
+   "target": [
+    0.695,
+    0.067,
+    0.178
+   ],
+   "at": [
+    0.6956,
+    0.0681,
+    0.1778
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.3,
+   "ok": true,
+   "line": "Move: at (0.696, 0.068, 0.178) pitch 0 yaw -90 roll -90  ±1 mm 0°  18 steps  [97 steps left]"
+  },
+  {
+   "turn": 15,
+   "cell": 15,
+   "step": 223,
+   "target": [
+    0.708,
+    0.015,
+    0.178
+   ],
+   "at": [
+    0.7079,
+    0.0164,
+    0.1781
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.4,
+   "ok": true,
+   "line": "Move: at (0.708, 0.016, 0.178) pitch 0 yaw -90 roll -90  ±1 mm 0°  20 steps  [77 steps left]"
+  },
+  {
+   "turn": 16,
+   "cell": 16,
+   "step": 258,
+   "target": [
+    0.7076,
+    0.0693,
+    0.1782
+   ],
+   "at": [
+    0.7083,
+    0.0687,
+    0.1777
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.1,
+   "ok": true,
+   "line": "Move: at (0.708, 0.069, 0.178) pitch 0 yaw -90 roll -90  ±1 mm 0°  25 steps  [42 steps left]"
+  },
+  {
+   "turn": 17,
+   "cell": 17,
+   "step": 292,
+   "target": [
+    0.6833,
+    0.0704,
+    0.203
+   ],
+   "at": [
+    0.682,
+    0.0685,
+    0.2035
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.4,
+   "ok": true,
+   "line": "Move: at (0.682, 0.069, 0.203) pitch 0 yaw -90 roll -90  ±2 mm 1°  20 steps  [8 steps left]"
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "digest": "352b2e5fdcb68a379e18a89b9c65c79a80b6548d3e5fd4153748ff7817c83b0b",
+   "mode": "live"
+  },
+  {
+   "turn": 2,
+   "digest": "addd408890712bec69d8ce177401ee4b3a48bc45043a3b56607742a24105bfff",
+   "mode": "live"
+  },
+  {
+   "turn": 3,
+   "digest": "b5f4a8a1b506d81b13a7bdfbb7c1ae51abb68d1092cda97cf9b6b3873ad5332e",
+   "mode": "live"
+  },
+  {
+   "turn": 4,
+   "digest": "a23f64367443ba3e089a39e0fcead2b820878cd4aac755c24999fb5cedd2d2a7",
+   "mode": "live"
+  },
+  {
+   "turn": 5,
+   "digest": "b536d4c1f992e8afd3b837d29414804b1e3fabdfdc90b1e7884d6043b2f892fa",
+   "mode": "live"
+  },
+  {
+   "turn": 6,
+   "digest": "8815cfd3098b99f93b7b74108621a6e91ab37842d7ce494713289eaba2082e9c",
+   "mode": "live"
+  },
+  {
+   "turn": 7,
+   "digest": "59830939fadd092fdbe069307610ec26775bb08e703f59e5548617761974f132",
+   "mode": "live"
+  },
+  {
+   "turn": 8,
+   "digest": "8fa9f3928e77d41e5431731efc9f9a503b2c3e1a69f7c638e6bea41a217a295f",
+   "mode": "live"
+  },
+  {
+   "turn": 9,
+   "digest": "897708afea76aa5e178c77f9b9ee858a51718b92a6345cc83cbf35db55b0e7fe",
+   "mode": "live"
+  },
+  {
+   "turn": 10,
+   "digest": "e5209d6b1c92b86fd7c7aa4ac52a406c59385a459a52fbf077b642e89f74c239",
+   "mode": "live"
+  },
+  {
+   "turn": 11,
+   "digest": "02009ee8046e8fb7216070ce3a9a6153505817f56fb87531c74d5980b37b9d18",
+   "mode": "live"
+  },
+  {
+   "turn": 12,
+   "digest": "040b6403e6b8c0ed1d9f60d3fb3984c57b8b232747ac822649b587184b8de546",
+   "mode": "live"
+  },
+  {
+   "turn": 13,
+   "digest": "32657840ba0c42229faabaee4fe82dedc93ff05462d8f8447e5bdf10b3425e23",
+   "mode": "live"
+  },
+  {
+   "turn": 14,
+   "digest": "f3e5ca4d9c3b7c54d6a879f7b546e1f3a4abeab32dfb570e6238e786e331e515",
+   "mode": "live"
+  },
+  {
+   "turn": 15,
+   "digest": "2b50392c9e951c1e8a766688f806afb43fc451c6b10303dc5bd686f46f0316be",
+   "mode": "live"
+  },
+  {
+   "turn": 16,
+   "digest": "ea762d065b796e09d74fdc24bfa942da5e6552dd84fffd19650a7cd282edd52e",
+   "mode": "live"
+  },
+  {
+   "turn": 17,
+   "digest": "19bd0245179e1cc2f467aa4e26f294aa614bf96a48636d801154b232cd95b59c",
+   "mode": "live"
+  },
+  {
+   "turn": 18,
+   "digest": "ba8220a78a4b1ba0301de90bcfaaaa23612c3f238e9b0ed76b7c935b2534d51d",
+   "mode": "live"
+  }
+ ],
+ "first": null,
+ "decision": null
+}

@@ -1,0 +1,72 @@
+{
+  "task": "libero_object_t0",
+  "instruction": "Pick the alphabet soup and place it in the basket",
+  "seed": 0,
+  "init_state": 0,
+  "success": true,
+  "turns": 7,
+  "step": 157,
+  "step_limit": 280,
+  "robot_calls": {
+    "task": 1,
+    "measure": 6,
+    "look": 7,
+    "state": 1,
+    "goto": 5,
+    "gripper": 1,
+    "to_world": 5,
+    "find": 1
+  },
+  "end": "episode_over",
+  "errors": [],
+  "seconds": 50.7,
+  "tokens": {
+    "prompt": 74877,
+    "completion": 701,
+    "cached": 0,
+    "reasoning": 0
+  },
+  "actions": [
+    [
+      "task",
+      "measure",
+      "measure",
+      "look"
+    ],
+    [
+      "measure",
+      "measure",
+      "look",
+      "state"
+    ],
+    [
+      "goto",
+      "measure",
+      "look"
+    ],
+    [
+      "goto",
+      "gripper",
+      "goto",
+      "look"
+    ],
+    [
+      "goto",
+      "measure",
+      "look",
+      "look"
+    ],
+    [
+      "to_world",
+      "to_world",
+      "to_world",
+      "to_world",
+      "to_world",
+      "find",
+      "look"
+    ],
+    [
+      "goto"
+    ]
+  ]
+}

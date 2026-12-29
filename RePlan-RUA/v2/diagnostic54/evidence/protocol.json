@@ -1,0 +1,13 @@
+{
+  "groups": {
+    "0": [
+      28,
+      31,
+      40
+    ]
+  },
+  "selection": "Post hoc: all cases where top 3 by score followed by row sorting misses a projected center at 54 deg. Diagnostic only, excluded from main outcome.",
+  "A": "score top3 sorted by y, unchanged tail + V1",
+  "B": "frozen ranker + V1",
+  "fov": 54
+}

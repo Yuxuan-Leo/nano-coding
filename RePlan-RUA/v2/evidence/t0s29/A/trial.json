@@ -1,0 +1,459 @@
+{
+ "arm": "A",
+ "moves": [
+  {
+   "turn": 4,
+   "cell": 4,
+   "step": 43,
+   "target": [
+    0.689,
+    -0.046,
+    0.178
+   ],
+   "at": [
+    0.6931,
+    -0.0389,
+    0.1745
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 8.9,
+   "ok": true,
+   "line": "Move: at (0.693, -0.039, 0.174) pitch 0 yaw -92 roll -90  ±9 mm 2°  43 steps  [257 steps left]"
+  },
+  {
+   "turn": 6,
+   "cell": 6,
+   "step": 61,
+   "target": [
+    0.689,
+    -0.146,
+    0.178
+   ],
+   "at": [
+    0.687,
+    -0.1452,
+    0.1791
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.4,
+   "ok": true,
+   "line": "Move: at (0.687, -0.145, 0.179) pitch 0 yaw -90 roll -90  ±2 mm 1°  18 steps  [239 steps left]"
+  },
+  {
+   "turn": 7,
+   "cell": 7,
+   "step": 85,
+   "target": [
+    0.6888,
+    -0.0914,
+    0.1779
+   ],
+   "at": [
+    0.6888,
+    -0.0942,
+    0.1779
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.8,
+   "ok": true,
+   "line": "Move: at (0.689, -0.094, 0.178) pitch 0 yaw -90 roll -90  ±3 mm 0°  14 steps  [215 steps left]"
+  },
+  {
+   "turn": 8,
+   "cell": 8,
+   "step": 99,
+   "target": [
+    0.6888,
+    -0.0392,
+    0.1779
+   ],
+   "at": [
+    0.6887,
+    -0.0418,
+    0.1777
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.6,
+   "ok": true,
+   "line": "Move: at (0.689, -0.042, 0.178) pitch 0 yaw -90 roll -90  ±3 mm 0°  14 steps  [201 steps left]"
+  },
+  {
+   "turn": 9,
+   "cell": 9,
+   "step": 114,
+   "target": [
+    0.6887,
+    0.0132,
+    0.1777
+   ],
+   "at": [
+    0.6886,
+    0.0114,
+    0.1774
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.8,
+   "ok": true,
+   "line": "Move: at (0.689, 0.011, 0.177) pitch 0 yaw -90 roll -90  ±2 mm 0°  15 steps  [186 steps left]"
+  },
+  {
+   "turn": 10,
+   "cell": 10,
+   "step": 138,
+   "target": [
+    0.6886,
+    0.0664,
+    0.1774
+   ],
+   "at": [
+    0.6893,
+    0.0654,
+    0.177
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.3,
+   "ok": true,
+   "line": "Move: at (0.689, 0.065, 0.177) pitch 0 yaw -90 roll -90  ±1 mm 0°  24 steps  [162 steps left]"
+  },
+  {
+   "turn": 12,
+   "cell": 12,
+   "step": 166,
+   "target": [
+    0.6888,
+    0.092,
+    0.1775
+   ],
+   "at": [
+    0.6883,
+    0.0906,
+    0.1776
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.5,
+   "ok": true,
+   "line": "Move: at (0.688, 0.091, 0.178) pitch 0 yaw -90 roll -90  ±2 mm 0°  14 steps  [134 steps left]"
+  },
+  {
+   "turn": 13,
+   "cell": 13,
+   "step": 194,
+   "target": [
+    0.689,
+    -0.045,
+    0.178
+   ],
+   "at": [
+    0.6872,
+    -0.0441,
+    0.1788
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.2,
+   "ok": true,
+   "line": "Move: at (0.687, -0.044, 0.179) pitch 0 yaw -89 roll -90  ±2 mm 1°  28 steps  [106 steps left]"
+  },
+  {
+   "turn": 14,
+   "cell": 14,
+   "step": 214,
+   "target": [
+    0.689,
+    -0.146,
+    0.178
+   ],
+   "at": [
+    0.6883,
+    -0.1435,
+    0.1784
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.7,
+   "ok": true,
+   "line": "Move: at (0.688, -0.143, 0.178) pitch 0 yaw -90 roll -90  ±3 mm 0°  20 steps  [86 steps left]"
+  },
+  {
+   "turn": 14,
+   "cell": 14,
+   "step": 241,
+   "target": [
+    0.689,
+    -0.091,
+    0.178
+   ],
+   "at": [
+    0.6884,
+    -0.0933,
+    0.1793
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.7,
+   "ok": true,
+   "line": "Move: at (0.688, -0.093, 0.179) pitch 0 yaw -90 roll -90  ±3 mm 0°  17 steps  [59 steps left]"
+  },
+  {
+   "turn": 15,
+   "cell": 15,
+   "step": 257,
+   "target": [
+    0.689,
+    -0.04,
+    0.178
+   ],
+   "at": [
+    0.6884,
+    -0.0422,
+    0.1794
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.7,
+   "ok": true,
+   "line": "Move: at (0.688, -0.042, 0.179) pitch 0 yaw -90 roll -90  ±3 mm 0°  16 steps  [43 steps left]"
+  },
+  {
+   "turn": 16,
+   "cell": 16,
+   "step": 275,
+   "target": [
+    0.689,
+    0.012,
+    0.178
+   ],
+   "at": [
+    0.6884,
+    -0.0029,
+    0.1803
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 15.1,
+   "ok": false,
+   "line": "Move: short of target - at (0.688, -0.003, 0.180) pitch 0 yaw -90 roll -90, 15 mm / 0° from (0.689, 0.012, 0.178) pitch 0 yaw -90 roll -90  18 steps  [25 steps left]"
+  },
+  {
+   "turn": 17,
+   "cell": 17,
+   "step": 287,
+   "target": [
+    0.689,
+    -0.04,
+    0.178
+   ],
+   "at": [
+    0.6884,
+    -0.0381,
+    0.1791
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.2,
+   "ok": true,
+   "line": "Move: at (0.688, -0.038, 0.179) pitch 0 yaw -90 roll -90  ±2 mm 0°  12 steps  [13 steps left]"
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "digest": "f8327baec6bc0571b460b36923497524fe0ab95ac9130431e2e5fc0a2fe5cc16",
+   "mode": "live"
+  },
+  {
+   "turn": 2,
+   "digest": "ede3c91d182834a754d56553e55a85a1af686426ae956a1718e133c11faf9ece",
+   "mode": "live"
+  },
+  {
+   "turn": 3,
+   "digest": "9ec9f713fdf780e85db57bf3c5d125dd523b66ba1bacfbccfc0eddceeb30624e",
+   "mode": "live"
+  },
+  {
+   "turn": 4,
+   "digest": "1e0b6d1b6b4d07dff748bea7ad0e07ad3fa705abc9994bf54981287900c3620b",
+   "mode": "live"
+  },
+  {
+   "turn": 5,
+   "digest": "e298ae24fa1d2a6e9ddb03ecd795c6731be2ca31794260c19614152908f5cc27",
+   "mode": "live"
+  },
+  {
+   "turn": 6,
+   "digest": "0fea3af86167316dd211cecd1744db38d736465264d58ef40afdd214625e990d",
+   "mode": "live"
+  },
+  {
+   "turn": 7,
+   "digest": "77ae4cdd9a000ecaf746cdfaeba1fe0240c0e4e3eb922ceba45342916694fd9a",
+   "mode": "live"
+  },
+  {
+   "turn": 8,
+   "digest": "fa55337a3c41664e91fb287e1280b555dc4bea06a769210ca4af6d3c5f72c32b",
+   "mode": "live"
+  },
+  {
+   "turn": 9,
+   "digest": "4ba6ede2cff463f92172152aadb135cd3c64c0757f1eebd0edb0a89ed2d2ba7d",
+   "mode": "live"
+  },
+  {
+   "turn": 10,
+   "digest": "2297016b1259f8e9e80437a88e764b3e3a586aa2cbdf589294319c691123ba10",
+   "mode": "live"
+  },
+  {
+   "turn": 11,
+   "digest": "f2488c43adc40bf5e8f6de22cb943440d7b57f37beb7bc99bce0f08bdec962c5",
+   "mode": "live"
+  },
+  {
+   "turn": 12,
+   "digest": "0e95dfcb05bfc14b3ad32534a3dc3acd8e33f27601093a3810f554d5e11b1581",
+   "mode": "live"
+  },
+  {
+   "turn": 13,
+   "digest": "4ee58d291ea1939320d4e13fb20240cda82b18426c096b3c418811b08b2d6439",
+   "mode": "live"
+  },
+  {
+   "turn": 14,
+   "digest": "a842fe28d65e514a29e284476ec0b2db83bdef4b90548b1a20e82d82216a7ed1",
+   "mode": "live"
+  },
+  {
+   "turn": 15,
+   "digest": "3741ae6195d0df24924267581b96904c31f65d7e09ee5a9cb8a3aa2fa5347fd2",
+   "mode": "live"
+  },
+  {
+   "turn": 16,
+   "digest": "efcbfd2ba5192b6685ff32d30f652795b4d81c2b673b3d82009d1be8d8311446",
+   "mode": "live"
+  },
+  {
+   "turn": 17,
+   "digest": "14ed56f5fd8a30fd4de8a144add1ad00e5f0433d4f138d55f3ac63bc649199b7",
+   "mode": "live"
+  }
+ ],
+ "first": null,
+ "decision": null,
+ "events": [
+  {
+   "turn": 1,
+   "step": 0,
+   "raw": [
+    [
+     158,
+     339,
+     29,
+     51,
+     635,
+     0.75
+    ],
+    [
+     147,
+     263,
+     33,
+     54,
+     846,
+     0.74
+    ],
+    [
+     154,
+     305,
+     30,
+     52,
+     676,
+     0.7
+    ]
+   ],
+   "ids": [
+    1,
+    2,
+    3
+   ],
+   "learned": [
+    1,
+    2,
+    0
+   ],
+   "geometry": [
+    1,
+    2,
+    0
+   ],
+   "order": [
+    0,
+    1,
+    2
+   ],
+   "loss": 0.06263395792770828
+  },
+  {
+   "turn": 2,
+   "step": 0,
+   "raw": [
+    [
+     158,
+     339,
+     29,
+     51,
+     635,
+     0.75
+    ],
+    [
+     147,
+     263,
+     33,
+     54,
+     846,
+     0.74
+    ],
+    [
+     154,
+     305,
+     30,
+     52,
+     676,
+     0.7
+    ]
+   ],
+   "ids": [
+    4,
+    5,
+    6
+   ],
+   "learned": [
+    1,
+    2,
+    0
+   ],
+   "geometry": [
+    1,
+    2,
+    0
+   ],
+   "order": [
+    0,
+    1,
+    2
+   ],
+   "loss": 0.06263395792770828
+  }
+ ],
+ "changed": null
+}

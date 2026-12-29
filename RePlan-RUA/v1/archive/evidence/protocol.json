@@ -1,0 +1,9 @@
+{
+ "task": "libero_goal_t0", "seeds": [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],
+ "model": "fast-rua-4b-sft","steps":300,"max_turns":60,"wall_budget":1800,"temperature":0.0,
+ "detector":"First pair of consecutive real goto results with moved and BLOCKED on same target XYZ at the simulator's printed precision of 0.001 m. Ignore dry runs. A normal or short move breaks the streak. No task outcomes or simulator oracle features.",
+ "decision":"At the next model request only, at most once per episode. No intervention if episode already over.",
+ "repair":"Reuse prior policies.adjust('blocked'). Open approach (x,y+0.105,z+0.025), return to (x,y,z), pitch 20 yaw -90 roll -90. Close only for err_mm<=15. Observe. One reply charged.",
+ "control":"A is native. B is a fresh simulation on identical init_state, verifying model requests and replaying the same replies until the event, live after repair. Without a trigger, replay all actions and verify the full physical trajectory.",
+ "analysis":"All 20 matched seeds. Primary metrics paired rescue (A=0 B=1), harm (A=1 B=0) and net successes. Report trigger count and control step and BLOCKED counts. Retry invalid execution only, never resample a valid failure."
+}

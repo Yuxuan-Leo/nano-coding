@@ -1,0 +1,134 @@
+{
+ "arm": "A",
+ "moves": [
+  {
+   "turn": 4,
+   "cell": 4,
+   "step": 45,
+   "target": [
+    0.686,
+    -0.04,
+    0.107
+   ],
+   "at": [
+    0.6912,
+    -0.0318,
+    0.1029
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 10.5,
+   "ok": false,
+   "line": "Move: short of target - at (0.691, -0.032, 0.103) pitch -1 yaw -92 roll -90, 10 mm / 2° from (0.686, -0.040, 0.107) pitch 0 yaw -90 roll -90  45 steps  [255 steps left]"
+  },
+  {
+   "turn": 6,
+   "cell": 6,
+   "step": 97,
+   "target": [
+    0.686,
+    -0.141,
+    0.107
+   ],
+   "at": [
+    0.6856,
+    -0.1441,
+    0.105
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 3.7,
+   "ok": true,
+   "line": "Move: at (0.686, -0.144, 0.105) pitch 0 yaw -90 roll -90  ±4 mm 0°  52 steps  [203 steps left]"
+  },
+  {
+   "turn": 7,
+   "cell": 7,
+   "step": 126,
+   "target": [
+    0.6841,
+    -0.093,
+    0.1019
+   ],
+   "at": [
+    0.6841,
+    -0.0951,
+    0.1035
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.7,
+   "ok": true,
+   "line": "Move: at (0.684, -0.095, 0.103) pitch 0 yaw -90 roll -90  ±3 mm 0°  18 steps  [174 steps left]"
+  },
+  {
+   "turn": 8,
+   "cell": 8,
+   "step": 141,
+   "target": [
+    0.6841,
+    -0.0401,
+    0.1035
+   ],
+   "at": [
+    0.684,
+    -0.0424,
+    0.1037
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.3,
+   "ok": true,
+   "line": "Move: at (0.684, -0.042, 0.104) pitch 0 yaw -90 roll -90  ±2 mm 0°  15 steps  [159 steps left]"
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "digest": "a99d63881d2ed111cbc63f6167e67226bf7e5b110cbf534d30f5cf4e512dc1d9",
+   "mode": "live"
+  },
+  {
+   "turn": 2,
+   "digest": "91cfc8a387534bd033e10c1f3b643b460dc9c8bb00464d228b645737a7d5a79b",
+   "mode": "live"
+  },
+  {
+   "turn": 3,
+   "digest": "be61b0ea3895d548b971bf307a60500d7aee670fe265294a5c763c3aac57d089",
+   "mode": "live"
+  },
+  {
+   "turn": 4,
+   "digest": "25b920da33c047d4aa155d5f8f11dd5b41b8e0af1a4df32d3ce6c032861b12b1",
+   "mode": "live"
+  },
+  {
+   "turn": 5,
+   "digest": "575da9d2d6ab8716fcff9033b2b536f42f69f020773c72532b061a8027e9e766",
+   "mode": "live"
+  },
+  {
+   "turn": 6,
+   "digest": "e15d212572e21a7dd2d6fdeb5ef019fd3a75e3879dc0721d9a454d2a64e3e7eb",
+   "mode": "live"
+  },
+  {
+   "turn": 7,
+   "digest": "5a45350ead1f3ac2d403a4b3789953214a1cdeeb4543d45c4ff5bd02d36d6d26",
+   "mode": "live"
+  },
+  {
+   "turn": 8,
+   "digest": "354556c987ec81e1b3d6ae080f6bf1a2cc06bb4b938959a7469f0d2070020dcb",
+   "mode": "live"
+  },
+  {
+   "turn": 9,
+   "digest": "8989ecb611fa3527bdc2ffa7c6a61523d1e96ad37dbdbb1cb33e7c29a1f86fac",
+   "mode": "live"
+  }
+ ],
+ "first": null,
+ "decision": null
+}

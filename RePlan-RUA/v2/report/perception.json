@@ -1,0 +1,54 @@
+{
+  "1.0": {
+    "native": 0,
+    "simple": 20,
+    "top3": 20,
+    "learned": 20,
+    "possible": 20,
+    "simple_used": 20,
+    "learned_used": 20,
+    "native_mid": 8,
+    "simple_mid": 20,
+    "top3_mid": 20,
+    "learned_mid": 20
+  },
+  "0.8": {
+    "native": 0,
+    "simple": 11,
+    "top3": 20,
+    "learned": 20,
+    "possible": 20,
+    "simple_used": 11,
+    "learned_used": 20,
+    "native_mid": 4,
+    "simple_mid": 14,
+    "top3_mid": 20,
+    "learned_mid": 20
+  },
+  "1.2": {
+    "native": 0,
+    "simple": 1,
+    "top3": 17,
+    "learned": 20,
+    "possible": 20,
+    "simple_used": 1,
+    "learned_used": 20,
+    "native_mid": 9,
+    "simple_mid": 9,
+    "top3_mid": 18,
+    "learned_mid": 20
+  },
+  "handle": {
+    "native": 0,
+    "simple": 0,
+    "top3": 20,
+    "learned": 20,
+    "possible": 20,
+    "simple_used": 0,
+    "learned_used": 20,
+    "native_mid": 7,
+    "simple_mid": 7,
+    "top3_mid": 20,
+    "learned_mid": 20
+  }
+}

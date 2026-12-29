@@ -1,0 +1,134 @@
+{
+ "arm": "B",
+ "moves": [
+  {
+   "turn": 4,
+   "cell": 4,
+   "step": 54,
+   "target": [
+    0.702,
+    -0.035,
+    0.107
+   ],
+   "at": [
+    0.7065,
+    -0.0289,
+    0.1042
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 8.1,
+   "ok": true,
+   "line": "Move: at (0.707, -0.029, 0.104) pitch -1 yaw -91 roll -90  ±8 mm 2°  54 steps  [246 steps left]"
+  },
+  {
+   "turn": 6,
+   "cell": 6,
+   "step": 79,
+   "target": [
+    0.702,
+    -0.135,
+    0.107
+   ],
+   "at": [
+    0.7002,
+    -0.1348,
+    0.1083
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.3,
+   "ok": true,
+   "line": "Move: at (0.700, -0.135, 0.108) pitch 0 yaw -90 roll -90  ±2 mm 1°  25 steps  [221 steps left]"
+  },
+  {
+   "turn": 7,
+   "cell": 7,
+   "step": 105,
+   "target": [
+    0.7014,
+    -0.0804,
+    0.1059
+   ],
+   "at": [
+    0.7013,
+    -0.0828,
+    0.1051
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.5,
+   "ok": true,
+   "line": "Move: at (0.701, -0.083, 0.105) pitch 0 yaw -90 roll -90  ±2 mm 0°  15 steps  [195 steps left]"
+  },
+  {
+   "turn": 8,
+   "cell": 8,
+   "step": 123,
+   "target": [
+    0.7013,
+    -0.0278,
+    0.1051
+   ],
+   "at": [
+    0.7013,
+    -0.0296,
+    0.1045
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.9,
+   "ok": true,
+   "line": "Move: at (0.701, -0.030, 0.104) pitch 0 yaw -90 roll -90  ±2 mm 0°  18 steps  [177 steps left]"
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "digest": "023e0c9f6c9edfce24c39f201e545ee37fe2c3f4e823d8f79f313bdb03b7ba98",
+   "mode": "replay"
+  },
+  {
+   "turn": 2,
+   "digest": "299e0056508f45b9c51bfb0872ec9757ca55fdbcfff6d0fe6acdbd5437aa8884",
+   "mode": "replay"
+  },
+  {
+   "turn": 3,
+   "digest": "becb0e14e453f5d97d07689dcd8873eb124d9ed42856a2e4ac073c494c1a4dbf",
+   "mode": "replay"
+  },
+  {
+   "turn": 4,
+   "digest": "3e6f0d47d5c9596c799a8e5eee77113f51bf9ee89ed63a2a905dcdd2b24a8614",
+   "mode": "replay"
+  },
+  {
+   "turn": 5,
+   "digest": "83918a1244923bae404a1d412885050c3adfb35ca5f0c90836b602762ccb4586",
+   "mode": "replay"
+  },
+  {
+   "turn": 6,
+   "digest": "76d62f05ddec7332af6c45755df6ad5b68b3b3a03438d4540ddba3e63564cc89",
+   "mode": "replay"
+  },
+  {
+   "turn": 7,
+   "digest": "9a5545b8204a60bfcf2d4b32ef10885c556b4ec743922219800c4caa4d0817d0",
+   "mode": "replay"
+  },
+  {
+   "turn": 8,
+   "digest": "f3c3796eeedd8468b68c6d08097d378f62a1a6c6ea980e6bba8582b94f46e17a",
+   "mode": "replay"
+  },
+  {
+   "turn": 9,
+   "digest": "57c965b8d27488ce2019adfeed819f6fcf3b88d298ca7ce7eb9c245e43c20282",
+   "mode": "replay"
+  }
+ ],
+ "first": null,
+ "decision": null
+}

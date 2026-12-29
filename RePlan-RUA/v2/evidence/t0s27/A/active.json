@@ -1,0 +1,19 @@
+{
+  "path": "1797699607926503397/libero_goal_t0_s27-20261220T010008",
+  "gpu": 5,
+  "task": "libero_goal_t0",
+  "seed": 27,
+  "arm": "A",
+  "success": 1,
+  "step": 133,
+  "turns": 7,
+  "changed": null,
+  "repair_step": null,
+  "top": 0,
+  "middle": 142,
+  "bottom": 0,
+  "blocked": 0,
+  "events": 2,
+  "end": "episode_over",
+  "first_z": 107
+}

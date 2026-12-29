@@ -1,0 +1,151 @@
+﻿tag,group,task,target,seed,success,step,limit,end,turns,closes,first_close_cell,prior_trigger,prior_step,first_alert_cell,first_alert_turn,alert_step,first_alert,remaining,alerts,alert_types,left60,left100,left150,empty_count,second_empty_left,stall_turn,stall_step,same_cell,before_close_mm,before_close_left,instruction,context_extended,restored_turns,restored_step,max_same_code,max_idle_turns,kind,review_cell,review_before,review_after,review_left
+Gt0s0,Goal,libero_goal_t0,打开中层抽屉,0,1,156,300,episode_over,9,1,6,0,,,,,,,0,,0,0,0,0,,,,,,,Open the middle layer of the drawer,0,,,2,3,,,,,
+Gt0s1,Goal,libero_goal_t0,打开中层抽屉,1,1,158,300,episode_over,11,1,8,1,46,4,4,46,受阻,254,3,受阻,1,1,1,0,,,,,,,Open the middle layer of the drawer,0,,,2,3,,,,,
+Gt0s2,Goal,libero_goal_t0,打开中层抽屉,2,0,300,300,episode_over,16,1,12,1,41,3,3,41,受阻,259,12,受阻、空夹提示,1,1,1,1,,,,12,38,62,Open the middle layer of the drawer,0,,,1,2,路径反复受阻,4,41,62,238
+Gt0s3,Goal,libero_goal_t0,打开中层抽屉,3,0,300,300,episode_over,15,0,,1,42,3,3,42,受阻,258,12,受阻,1,1,1,0,,,,,,,Open the middle layer of the drawer,0,,,1,2,路径反复受阻,4,42,64,236
+Gt0s4,Goal,libero_goal_t0,打开中层抽屉,4,0,300,300,episode_over,15,0,,1,51,4,4,51,受阻,249,11,受阻,1,1,1,0,,,,,,,Open the middle layer of the drawer,0,,,7,3,路径反复受阻,5,51,83,217
+Gt1s0,Goal,libero_goal_t1,碗放到炉上,0,1,116,300,episode_over,6,1,3,0,,4,4,105,滑落提示,195,1,滑落提示,1,1,1,0,,,,,,,Put the bowl on the stove,0,,,1,1,,,,,
+Gt1s1,Goal,libero_goal_t1,碗放到炉上,1,1,121,300,episode_over,6,1,3,0,,4,4,111,滑落提示,189,1,滑落提示,1,1,1,0,,,,,,,Put the bowl on the stove,0,,,1,1,,,,,
+Gt1s2,Goal,libero_goal_t1,碗放到炉上,2,1,116,300,episode_over,6,1,3,0,,4,4,106,滑落提示,194,1,滑落提示,1,1,1,0,,,,,,,Put the bowl on the stove,0,,,1,1,,,,,
+Gt1s3,Goal,libero_goal_t1,碗放到炉上,3,1,118,300,episode_over,5,1,3,0,,,,,,,0,,0,0,0,0,,,,,,,Put the bowl on the stove,0,,,1,1,,,,,
+Gt1s4,Goal,libero_goal_t1,碗放到炉上,4,1,114,300,episode_over,6,1,3,0,,4,4,105,滑落提示,195,1,滑落提示,1,1,1,0,,,,,,,Put the bowl on the stove,0,,,1,1,,,,,
+Gt2s0,Goal,libero_goal_t2,酒瓶放到抽屉柜顶,0,0,300,300,episode_over,14,1,4,0,,4,4,133,受阻、滑落提示,167,1,受阻、滑落提示,1,1,1,0,,,,4,167,213,Put the wine bottle on the top of the drawer,0,,,1,1,接近偏差,4,58,133,167
+Gt2s1,Goal,libero_goal_t2,酒瓶放到抽屉柜顶,1,0,300,300,episode_over,7,2,4,0,,4,4,151,受阻、滑落提示,149,1,受阻、滑落提示,1,1,0,0,,,,4,175,196,Put the wine bottle on the top of the drawer,0,,,1,1,接近偏差,4,73,151,149
+Gt2s2,Goal,libero_goal_t2,酒瓶放到抽屉柜顶,2,0,300,300,episode_over,7,1,4,0,,4,4,150,受阻、滑落提示,150,1,受阻、滑落提示,1,1,1,0,,,,4,181,198,Put the wine bottle on the top of the drawer,0,,,1,1,接近偏差,4,72,150,150
+Gt2s3,Goal,libero_goal_t2,酒瓶放到抽屉柜顶,3,1,291,300,episode_over,10,2,4,0,,4,4,117,受阻、空夹提示,183,1,受阻、空夹提示,1,1,1,1,,,,4,158,197,Put the wine bottle on the top of the drawer,0,,,1,2,,,,,
+Gt2s4,Goal,libero_goal_t2,酒瓶放到抽屉柜顶,4,1,135,300,episode_over,7,1,3,0,,,,,,,0,,0,0,0,0,,,,,,,Put the wine bottle on the top of the drawer,0,,,1,1,,,,,
+Gt3s0,Goal,libero_goal_t3,开上层抽屉并放入碗,0,0,300,300,episode_over,10,1,5,0,,9,9,254,受阻,46,1,受阻,0,0,0,0,,,,,,,Open the top layer of the drawer and put the bowl inside,0,,,1,2,选错目标,6,83,97,203
+Gt3s1,Goal,libero_goal_t3,开上层抽屉并放入碗,1,0,300,300,episode_over,11,2,4,0,,9,9,251,受阻,49,2,受阻、空夹提示,0,0,0,1,,,,,,,Open the top layer of the drawer and put the bowl inside,0,,,1,1,剩余步数不足,6,102,151,149
+Gt3s2,Goal,libero_goal_t3,开上层抽屉并放入碗,2,0,300,300,episode_over,9,1,4,1,43,3,3,43,受阻,257,2,受阻,1,1,1,0,,,,,,,Open the top layer of the drawer and put the bowl inside,0,,,1,2,选错目标,5,76,90,210
+Gt3s3,Goal,libero_goal_t3,开上层抽屉并放入碗,3,0,300,300,episode_over,12,3,9,1,54,3,3,54,受阻,246,6,受阻、空夹提示,1,1,1,2,55,,,9,26,125,Open the top layer of the drawer and put the bowl inside,0,,,1,1,路径反复受阻,5,96,117,183
+Gt3s4,Goal,libero_goal_t3,开上层抽屉并放入碗,4,0,300,300,episode_over,10,0,,1,80,5,5,80,受阻,220,5,受阻,1,1,1,0,,,,,,,Open the top layer of the drawer and put the bowl inside,0,,,5,1,路径反复受阻,6,80,142,158
+Gt4s0,Goal,libero_goal_t4,碗放到抽屉柜顶,0,1,143,300,episode_over,6,1,3,0,,4,4,122,滑落提示,178,1,滑落提示,1,1,1,0,,,,,,,Put the bowl on the top of the drawer,0,,,1,1,,,,,
+Gt4s1,Goal,libero_goal_t4,碗放到抽屉柜顶,1,1,173,300,episode_over,7,1,4,0,,5,5,148,滑落提示,152,1,滑落提示,1,1,1,0,,,,,,,Put the bowl on the top of the drawer,0,,,1,1,,,,,
+Gt4s2,Goal,libero_goal_t4,碗放到抽屉柜顶,2,1,159,300,episode_over,6,1,3,0,,4,4,135,滑落提示,165,1,滑落提示,1,1,1,0,,,,,,,Put the bowl on the top of the drawer,0,,,1,1,,,,,
+Gt4s3,Goal,libero_goal_t4,碗放到抽屉柜顶,3,1,144,300,episode_over,6,1,3,0,,3,3,92,滑落提示,208,1,滑落提示,1,1,1,0,,,,,,,Put the bowl on the top of the drawer,0,,,1,1,,,,,
+Gt4s4,Goal,libero_goal_t4,碗放到抽屉柜顶,4,1,283,300,episode_over,8,2,4,0,,4,4,131,受阻、空夹提示,169,2,受阻、空夹提示、滑落提示,1,1,1,1,,,,4,258,183,Put the bowl on the top of the drawer,0,,,1,1,,,,,
+Gt5s0,Goal,libero_goal_t5,盘子推至炉前,0,1,114,300,episode_over,4,1,3,0,,,,,,,0,,0,0,0,0,,,,,,,Push the plate to the front of the stove,0,,,1,1,,,,,
+Gt5s1,Goal,libero_goal_t5,盘子推至炉前,1,1,105,300,episode_over,4,1,3,0,,,,,,,0,,0,0,0,0,,,,,,,Push the plate to the front of the stove,0,,,1,1,,,,,
+Gt5s2,Goal,libero_goal_t5,盘子推至炉前,2,1,103,300,episode_over,4,1,3,0,,,,,,,0,,0,0,0,0,,,,,,,Push the plate to the front of the stove,0,,,1,1,,,,,
+Gt5s3,Goal,libero_goal_t5,盘子推至炉前,3,1,106,300,episode_over,4,1,3,0,,,,,,,0,,0,0,0,0,,,,,,,Push the plate to the front of the stove,0,,,1,1,,,,,
+Gt5s4,Goal,libero_goal_t5,盘子推至炉前,4,1,114,300,episode_over,4,1,3,0,,,,,,,0,,0,0,0,0,,,,,,,Push the plate to the front of the stove,0,,,1,1,,,,,
+Gt6s0,Goal,libero_goal_t6,奶油奶酪放在碗上,0,1,133,300,episode_over,6,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,Put the cream cheese on the bowl,0,,,1,2,,,,,
+Gt6s1,Goal,libero_goal_t6,奶油奶酪放在碗上,1,1,114,300,episode_over,7,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,Put the cream cheese on the bowl,0,,,1,2,,,,,
+Gt6s2,Goal,libero_goal_t6,奶油奶酪放在碗上,2,1,127,300,episode_over,6,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,Put the cream cheese on the bowl,0,,,1,2,,,,,
+Gt6s3,Goal,libero_goal_t6,奶油奶酪放在碗上,3,1,128,300,episode_over,6,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,Put the cream cheese on the bowl,0,,,1,2,,,,,
+Gt6s4,Goal,libero_goal_t6,奶油奶酪放在碗上,4,1,119,300,episode_over,6,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,Put the cream cheese on the bowl,0,,,1,2,,,,,
+Gt7s0,Goal,libero_goal_t7,打开炉灶,0,1,100,300,episode_over,6,1,5,0,,,,,,,0,,0,0,0,0,,,,,,,Turn on the stove,0,,,1,2,,,,,
+Gt7s1,Goal,libero_goal_t7,打开炉灶,1,1,96,300,episode_over,7,1,6,1,62,5,5,62,受阻,238,1,受阻,1,1,1,0,,,,,,,Turn on the stove,0,,,1,2,,,,,
+Gt7s2,Goal,libero_goal_t7,打开炉灶,2,1,131,300,episode_over,8,1,7,1,61,5,5,61,受阻,239,1,受阻,1,1,1,0,,,,,,,Turn on the stove,0,,,1,2,,,,,
+Gt7s3,Goal,libero_goal_t7,打开炉灶,3,1,94,300,episode_over,7,1,6,1,60,5,5,60,受阻,240,1,受阻,1,1,1,0,,,,,,,Turn on the stove,0,,,1,2,,,,,
+Gt7s4,Goal,libero_goal_t7,打开炉灶,4,1,95,300,episode_over,7,1,6,1,61,5,5,61,受阻,239,1,受阻,1,1,1,0,,,,,,,Turn on the stove,0,,,1,2,,,,,
+Gt8s0,Goal,libero_goal_t8,碗放到盘子上,0,1,118,300,episode_over,6,1,3,0,,4,4,100,滑落提示,200,1,滑落提示,1,1,1,0,,,,,,,Put the bowl on the plate,0,,,1,1,,,,,
+Gt8s1,Goal,libero_goal_t8,碗放到盘子上,1,1,114,300,episode_over,6,1,3,0,,4,4,102,滑落提示,198,1,滑落提示,1,1,1,0,,,,,,,Put the bowl on the plate,0,,,1,1,,,,,
+Gt8s2,Goal,libero_goal_t8,碗放到盘子上,2,1,112,300,episode_over,4,1,3,0,,,,,,,0,,0,0,0,0,,,,,,,Put the bowl on the plate,0,,,1,1,,,,,
+Gt8s3,Goal,libero_goal_t8,碗放到盘子上,3,1,115,300,episode_over,6,1,3,0,,4,4,98,滑落提示,202,1,滑落提示,1,1,1,0,,,,,,,Put the bowl on the plate,0,,,1,1,,,,,
+Gt8s4,Goal,libero_goal_t8,碗放到盘子上,4,1,115,300,episode_over,6,1,3,0,,4,4,98,滑落提示,202,1,滑落提示,1,1,1,0,,,,,,,Put the bowl on the plate,0,,,1,1,,,,,
+Gt9s0,Goal,libero_goal_t9,酒瓶放到架上,0,1,107,300,episode_over,6,1,3,0,,,,,,,0,,0,0,0,0,,,,,,,Put the wine bottle on the rack,0,,,1,1,,,,,
+Gt9s1,Goal,libero_goal_t9,酒瓶放到架上,1,1,109,300,episode_over,6,1,3,0,,,,,,,0,,0,0,0,0,,,,,,,Put the wine bottle on the rack,0,,,1,1,,,,,
+Gt9s2,Goal,libero_goal_t9,酒瓶放到架上,2,1,122,300,episode_over,8,1,3,0,,,,,,,0,,0,0,0,0,,,,,,,Put the wine bottle on the rack,0,,,1,1,,,,,
+Gt9s3,Goal,libero_goal_t9,酒瓶放到架上,3,1,202,300,episode_over,7,2,5,0,,5,5,108,受阻、滑落提示,192,1,受阻、滑落提示,1,1,1,0,,,,5,155,230,Put the wine bottle on the rack,0,,,1,1,,,,,
+Gt9s4,Goal,libero_goal_t9,酒瓶放到架上,4,0,300,300,episode_over,13,1,4,0,,5,5,105,受阻,195,6,受阻,1,1,1,0,,,,,,,Put the wine bottle on the rack,0,,,1,2,路径反复受阻,7,128,144,156
+Lt0s0,Long,libero_10_t0,汤罐和番茄酱罐入篮,0,1,345,520,episode_over,12,2,4,0,,7,7,141,受阻,379,1,受阻,1,1,1,0,,,,,,,put both the alphabet soup and the tomato sauce in the basket,0,,,1,2,,,,,
+Lt0s1,Long,libero_10_t0,汤罐和番茄酱罐入篮,1,1,341,520,episode_over,11,2,4,0,,7,7,136,受阻,384,1,受阻,1,1,1,0,,,,,,,put both the alphabet soup and the tomato sauce in the basket,0,,,1,2,,,,,
+Lt0s2,Long,libero_10_t0,汤罐和番茄酱罐入篮,2,1,334,520,episode_over,12,2,4,0,,7,7,135,受阻,385,1,受阻,1,1,1,0,,,,,,,put both the alphabet soup and the tomato sauce in the basket,0,,,1,2,,,,,
+Lt0s3,Long,libero_10_t0,汤罐和番茄酱罐入篮,3,1,337,520,episode_over,13,2,4,0,,7,7,168,受阻,352,1,受阻,1,1,1,0,,,,,,,put both the alphabet soup and the tomato sauce in the basket,0,,,1,2,,,,,
+Lt0s4,Long,libero_10_t0,汤罐和番茄酱罐入篮,4,1,327,520,episode_over,11,2,4,0,,,,,,,0,,0,0,0,0,,,,,,,put both the alphabet soup and the tomato sauce in the basket,0,,,1,2,,,,,
+Lt1s0,Long,libero_10_t1,奶油奶酪和黄油入篮,0,1,447,520,episode_over,15,2,4,0,,7,7,137,受阻,383,4,受阻,1,1,1,0,,,,,,,put both the cream cheese box and the butter in the basket,0,,,1,2,,,,,
+Lt1s1,Long,libero_10_t1,奶油奶酪和黄油入篮,1,0,520,520,episode_over,17,4,4,0,,7,7,137,受阻,383,7,受阻、空夹提示、滑落提示,1,1,1,1,,,,,,,put both the cream cheese box and the butter in the basket,0,,,1,2,第二件抓取,10,236,258,262
+Lt1s2,Long,libero_10_t1,奶油奶酪和黄油入篮,2,0,520,520,episode_over,40,2,8,1,38,7,7,38,受阻,482,15,受阻、滑落提示,1,1,1,0,,,,,,,put both the cream cheese box and the butter in the basket,1,39,516,1,6,选错目标,12,99,156,364
+Lt1s3,Long,libero_10_t1,奶油奶酪和黄油入篮,3,1,358,520,episode_over,10,2,4,0,,7,7,142,受阻,378,1,受阻,1,1,1,0,,,,,,,put both the cream cheese box and the butter in the basket,0,,,1,2,,,,,
+Lt1s4,Long,libero_10_t1,奶油奶酪和黄油入篮,4,0,520,520,episode_over,19,3,4,0,,7,7,138,受阻,382,8,受阻、滑落提示,1,1,1,0,,,,,,,put both the cream cheese box and the butter in the basket,0,,,1,2,第二件抓取,10,232,250,270
+Lt2s0,Long,libero_10_t2,开炉灶并放上摩卡壶,0,1,315,520,episode_over,10,2,3,0,,7,7,243,受阻,277,1,受阻,1,1,1,0,,,,,,,turn on the stove and put the moka pot on it,0,,,1,2,,,,,
+Lt2s1,Long,libero_10_t2,开炉灶并放上摩卡壶,1,1,328,520,episode_over,9,2,3,0,,6,6,241,受阻,279,1,受阻,1,1,1,0,,,,,,,turn on the stove and put the moka pot on it,0,,,1,1,,,,,
+Lt2s2,Long,libero_10_t2,开炉灶并放上摩卡壶,2,1,324,520,episode_over,9,2,3,0,,6,6,240,受阻,280,1,受阻,1,1,1,0,,,,,,,turn on the stove and put the moka pot on it,0,,,1,1,,,,,
+Lt2s3,Long,libero_10_t2,开炉灶并放上摩卡壶,3,1,323,520,episode_over,10,2,3,0,,6,6,238,受阻,282,1,受阻,1,1,1,0,,,,,,,turn on the stove and put the moka pot on it,0,,,1,1,,,,,
+Lt2s4,Long,libero_10_t2,开炉灶并放上摩卡壶,4,1,281,520,episode_over,9,2,3,0,,6,6,214,受阻,306,1,受阻,1,1,1,0,,,,,,,turn on the stove and put the moka pot on it,0,,,1,1,,,,,
+Lt3s0,Long,libero_10_t3,黑碗放入底层抽屉并关上,0,0,520,520,episode_over,15,6,4,0,,4,4,104,受阻、滑落提示,416,6,受阻、滑落提示、空夹提示,1,1,1,5,296,,,4,16,458,put the black bowl in the bottom drawer of the cabinet and close it,0,,,1,1,反复空夹,5,104,149,371
+Lt3s1,Long,libero_10_t3,黑碗放入底层抽屉并关上,1,0,520,520,episode_over,11,6,3,0,,3,3,108,空夹提示,412,6,空夹提示,1,1,1,6,365,,,,,,put the black bowl in the bottom drawer of the cabinet and close it,0,,,1,1,反复空夹,4,108,155,365
+Lt3s2,Long,libero_10_t3,黑碗放入底层抽屉并关上,2,0,520,520,episode_over,15,7,4,0,,4,4,109,空夹提示,411,8,空夹提示、受阻、滑落提示,1,1,1,4,352,,,,,,put the black bowl in the bottom drawer of the cabinet and close it,0,,,1,1,反复空夹,5,109,168,352
+Lt3s3,Long,libero_10_t3,黑碗放入底层抽屉并关上,3,0,130,520,turn_limit,60,1,4,0,,,,,,,0,,0,0,0,0,,9,130,,,,put the black bowl in the bottom drawer of the cabinet and close it,1,21,130,54,55,观察循环,9,130,130,390
+Lt3s4,Long,libero_10_t3,黑碗放入底层抽屉并关上,4,0,520,520,episode_over,17,5,3,0,,4,4,121,滑落提示,399,3,滑落提示、受阻,1,1,1,0,,,,,,,put the black bowl in the bottom drawer of the cabinet and close it,0,,,1,1,搬运与放置,8,177,199,321
+Lt4s0,Long,libero_10_t4,两只杯子分别放到指定盘上,0,0,24,520,turn_limit,60,0,,0,,,,,,,0,,0,0,0,0,,7,24,,,,put the white mug on the left plate and put the yellow and white mug on the right plate,1,48,24,56,57,观察循环,7,24,24,496
+Lt4s1,Long,libero_10_t4,两只杯子分别放到指定盘上,1,1,308,520,episode_over,12,2,5,0,,,,,,,0,,0,0,0,0,,,,,,,put the white mug on the left plate and put the yellow and white mug on the right plate,0,,,1,2,,,,,
+Lt4s2,Long,libero_10_t4,两只杯子分别放到指定盘上,2,0,520,520,episode_over,32,1,6,0,,12,12,249,受阻,271,8,受阻,1,1,1,0,,,,,,,put the white mug on the left plate and put the yellow and white mug on the right plate,0,,,1,2,搬运与放置,12,226,249,271
+Lt4s3,Long,libero_10_t4,两只杯子分别放到指定盘上,3,1,311,520,episode_over,12,2,5,0,,,,,,,0,,0,0,0,0,,,,,,,put the white mug on the left plate and put the yellow and white mug on the right plate,0,,,1,2,,,,,
+Lt4s4,Long,libero_10_t4,两只杯子分别放到指定盘上,4,1,311,520,episode_over,12,2,5,0,,,,,,,0,,0,0,0,0,,,,,,,put the white mug on the left plate and put the yellow and white mug on the right plate,0,,,1,2,,,,,
+Lt5s0,Long,libero_10_t5,书放到收纳盒后格,0,1,134,520,episode_over,7,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,pick up the book and place it in the back compartment of the caddy,0,,,1,1,,,,,
+Lt5s1,Long,libero_10_t5,书放到收纳盒后格,1,1,136,520,episode_over,7,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,pick up the book and place it in the back compartment of the caddy,0,,,1,1,,,,,
+Lt5s2,Long,libero_10_t5,书放到收纳盒后格,2,1,142,520,episode_over,7,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,pick up the book and place it in the back compartment of the caddy,0,,,1,1,,,,,
+Lt5s3,Long,libero_10_t5,书放到收纳盒后格,3,0,520,520,episode_over,21,3,4,0,,7,7,137,受阻,383,5,受阻、空夹提示,1,1,1,1,,,,,,,pick up the book and place it in the back compartment of the caddy,0,,,1,1,路径反复受阻,9,137,195,325
+Lt5s4,Long,libero_10_t5,书放到收纳盒后格,4,1,137,520,episode_over,7,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,pick up the book and place it in the back compartment of the caddy,0,,,1,1,,,,,
+Lt6s0,Long,libero_10_t6,白杯放到盘上、布丁放到盘右,0,1,314,520,episode_over,10,2,3,0,,9,9,307,受阻,213,1,受阻,1,1,1,0,,,,,,,put the white mug on the plate and put the chocolate pudding to the right of the plate,0,,,1,1,,,,,
+Lt6s1,Long,libero_10_t6,白杯放到盘上、布丁放到盘右,1,1,330,520,episode_over,11,2,4,0,,10,10,319,受阻,201,1,受阻,1,1,1,0,,,,,,,put the white mug on the plate and put the chocolate pudding to the right of the plate,0,,,1,1,,,,,
+Lt6s2,Long,libero_10_t6,白杯放到盘上、布丁放到盘右,2,0,520,520,episode_over,18,3,5,0,,11,11,323,受阻,197,3,受阻,1,1,1,0,,,,,,,put the white mug on the plate and put the chocolate pudding to the right of the plate,0,,,1,2,搬运与放置,11,308,323,197
+Lt6s3,Long,libero_10_t6,白杯放到盘上、布丁放到盘右,3,1,345,520,episode_over,11,2,4,0,,10,10,321,受阻,199,1,受阻,1,1,1,0,,,,,,,put the white mug on the plate and put the chocolate pudding to the right of the plate,0,,,1,1,,,,,
+Lt6s4,Long,libero_10_t6,白杯放到盘上、布丁放到盘右,4,1,300,520,episode_over,9,2,3,0,,,,,,,0,,0,0,0,0,,,,,,,put the white mug on the plate and put the chocolate pudding to the right of the plate,0,,,1,1,,,,,
+Lt7s0,Long,libero_10_t7,汤罐和奶油奶酪入篮,0,1,327,520,episode_over,11,2,4,0,,7,7,146,受阻,374,1,受阻,1,1,1,0,,,,,,,put both the alphabet soup and the cream cheese box in the basket,0,,,1,2,,,,,
+Lt7s1,Long,libero_10_t7,汤罐和奶油奶酪入篮,1,1,328,520,episode_over,12,2,4,0,,7,7,151,受阻,369,1,受阻,1,1,1,0,,,,,,,put both the alphabet soup and the cream cheese box in the basket,0,,,1,2,,,,,
+Lt7s2,Long,libero_10_t7,汤罐和奶油奶酪入篮,2,1,330,520,episode_over,11,2,4,0,,7,7,151,受阻,369,1,受阻,1,1,1,0,,,,,,,put both the alphabet soup and the cream cheese box in the basket,0,,,1,2,,,,,
+Lt7s3,Long,libero_10_t7,汤罐和奶油奶酪入篮,3,1,332,520,episode_over,12,2,4,0,,7,7,151,受阻,369,1,受阻,1,1,1,0,,,,,,,put both the alphabet soup and the cream cheese box in the basket,0,,,1,2,,,,,
+Lt7s4,Long,libero_10_t7,汤罐和奶油奶酪入篮,4,1,331,520,episode_over,10,2,4,0,,6,6,147,受阻,373,1,受阻,1,1,1,0,,,,,,,put both the alphabet soup and the cream cheese box in the basket,0,,,1,2,,,,,
+Lt8s0,Long,libero_10_t8,两把摩卡壶放到炉上,0,1,489,520,episode_over,21,2,8,1,59,5,5,59,受阻,461,8,受阻,1,1,1,0,,,,,,,put both moka pots on the stove,0,,,1,2,,,,,
+Lt8s1,Long,libero_10_t8,两把摩卡壶放到炉上,1,0,520,520,episode_over,20,4,7,1,56,5,5,56,受阻,464,5,受阻、滑落提示、空夹提示,1,1,1,2,4,,,,,,put both moka pots on the stove,0,,,1,2,搬运与放置,14,334,381,139
+Lt8s2,Long,libero_10_t8,两把摩卡壶放到炉上,2,0,520,520,episode_over,25,3,5,0,,5,5,93,受阻,427,8,受阻、滑落提示,1,1,1,0,,,,5,44,460,put both moka pots on the stove,0,,,1,2,第二件抓取,11,247,278,242
+Lt8s3,Long,libero_10_t8,两把摩卡壶放到炉上,3,0,520,520,episode_over,22,2,8,1,60,6,6,60,受阻,460,5,受阻,1,1,1,0,,,,,,,put both moka pots on the stove,0,,,1,2,搬运与放置,16,347,366,154
+Lt8s4,Long,libero_10_t8,两把摩卡壶放到炉上,4,0,520,520,episode_over,28,6,7,1,58,5,5,58,受阻,462,13,受阻、空夹提示、滑落提示,1,1,1,2,383,,,,,,put both moka pots on the stove,0,,,1,2,反复空夹,11,123,137,383
+Lt9s0,Long,libero_10_t9,杯子放进微波炉并关门,0,0,139,520,turn_limit,60,1,3,0,,,,,,,0,,0,0,0,0,,7,139,,,,put the yellow and white mug in the microwave and close it,1,15,139,56,56,观察循环,7,139,139,381
+Lt9s1,Long,libero_10_t9,杯子放进微波炉并关门,1,0,520,520,episode_over,13,1,4,0,,7,7,147,受阻,373,6,受阻,1,1,1,0,,,,,,,put the yellow and white mug in the microwave and close it,0,,,1,1,路径反复受阻,8,147,199,321
+Lt9s2,Long,libero_10_t9,杯子放进微波炉并关门,2,0,130,520,turn_limit,60,1,3,0,,,,,,,0,,0,0,0,0,,7,130,,,,put the yellow and white mug in the microwave and close it,1,14,130,56,56,观察循环,7,130,130,390
+Lt9s3,Long,libero_10_t9,杯子放进微波炉并关门,3,0,520,520,episode_over,21,1,4,0,,4,4,97,受阻,423,2,受阻、滑落提示,1,1,1,0,,,,4,12,463,put the yellow and white mug in the microwave and close it,0,,,1,2,路径反复受阻,8,172,189,331
+Lt9s4,Long,libero_10_t9,杯子放进微波炉并关门,4,0,520,520,episode_over,27,1,5,0,,8,8,146,受阻,374,12,受阻,1,1,1,0,,,,,,,put the yellow and white mug in the microwave and close it,0,,,2,2,路径反复受阻,9,146,193,327
+St0s0,Spatial,libero_spatial_t0,盘与小盅之间的黑碗放到盘子上,0,1,117,220,episode_over,8,1,5,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl between the plate and the ramekin and place it on the plate,0,,,1,2,,,,,
+St0s1,Spatial,libero_spatial_t0,盘与小盅之间的黑碗放到盘子上,1,1,109,220,episode_over,6,1,5,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl between the plate and the ramekin and place it on the plate,0,,,1,2,,,,,
+St0s2,Spatial,libero_spatial_t0,盘与小盅之间的黑碗放到盘子上,2,1,133,220,episode_over,9,1,6,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl between the plate and the ramekin and place it on the plate,0,,,1,2,,,,,
+St0s3,Spatial,libero_spatial_t0,盘与小盅之间的黑碗放到盘子上,3,1,127,220,episode_over,7,1,5,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl between the plate and the ramekin and place it on the plate,0,,,1,2,,,,,
+St0s4,Spatial,libero_spatial_t0,盘与小盅之间的黑碗放到盘子上,4,1,128,220,episode_over,7,1,4,0,,5,5,113,滑落提示,107,1,滑落提示,1,1,0,0,,,,,,,Pick the akita black bowl between the plate and the ramekin and place it on the plate,0,,,1,2,,,,,
+St1s0,Spatial,libero_spatial_t1,小盅旁的黑碗放到盘子上,0,1,162,220,episode_over,9,1,5,0,,6,6,137,滑落提示,83,1,滑落提示,1,0,0,0,,,,,,,Pick the akita black bowl next to the ramekin and place it on the plate,0,,,1,2,,,,,
+St1s1,Spatial,libero_spatial_t1,小盅旁的黑碗放到盘子上,1,1,146,220,episode_over,8,1,5,0,,6,6,126,滑落提示,94,1,滑落提示,1,0,0,0,,,,,,,Pick the akita black bowl next to the ramekin and place it on the plate,0,,,1,2,,,,,
+St1s2,Spatial,libero_spatial_t1,小盅旁的黑碗放到盘子上,2,1,142,220,episode_over,9,1,5,0,,5,5,91,滑落提示,129,1,滑落提示,1,1,0,0,,,,,,,Pick the akita black bowl next to the ramekin and place it on the plate,0,,,1,2,,,,,
+St1s3,Spatial,libero_spatial_t1,小盅旁的黑碗放到盘子上,3,1,145,220,episode_over,8,1,5,0,,6,6,127,滑落提示,93,1,滑落提示,1,0,0,0,,,,,,,Pick the akita black bowl next to the ramekin and place it on the plate,0,,,1,2,,,,,
+St1s4,Spatial,libero_spatial_t1,小盅旁的黑碗放到盘子上,4,1,139,220,episode_over,8,1,5,0,,6,6,127,滑落提示,93,1,滑落提示,1,0,0,0,,,,,,,Pick the akita black bowl next to the ramekin and place it on the plate,0,,,1,2,,,,,
+St2s0,Spatial,libero_spatial_t2,桌中央的黑碗放到盘子上,0,1,125,220,episode_over,7,1,4,0,,5,5,110,滑落提示,110,1,滑落提示,1,1,0,0,,,,,,,Pick the akita black bowl from table center and place it on the plate,0,,,1,2,,,,,
+St2s1,Spatial,libero_spatial_t2,桌中央的黑碗放到盘子上,1,1,137,220,episode_over,7,1,4,0,,5,5,115,滑落提示,105,1,滑落提示,1,1,0,0,,,,,,,Pick the akita black bowl from table center and place it on the plate,0,,,1,2,,,,,
+St2s2,Spatial,libero_spatial_t2,桌中央的黑碗放到盘子上,2,1,134,220,episode_over,8,1,5,0,,6,6,113,滑落提示,107,1,滑落提示,1,1,0,0,,,,,,,Pick the akita black bowl from table center and place it on the plate,0,,,1,2,,,,,
+St2s3,Spatial,libero_spatial_t2,桌中央的黑碗放到盘子上,3,1,120,220,episode_over,7,1,4,0,,5,5,110,滑落提示,110,1,滑落提示,1,1,0,0,,,,,,,Pick the akita black bowl from table center and place it on the plate,0,,,1,2,,,,,
+St2s4,Spatial,libero_spatial_t2,桌中央的黑碗放到盘子上,4,1,143,220,episode_over,7,1,4,0,,5,5,122,滑落提示,98,1,滑落提示,1,0,0,0,,,,,,,Pick the akita black bowl from table center and place it on the plate,0,,,1,2,,,,,
+St3s0,Spatial,libero_spatial_t3,饼干盒上的黑碗放到盘子上,0,1,154,220,episode_over,8,1,5,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl on the cookies box and place it on the plate,0,,,1,2,,,,,
+St3s1,Spatial,libero_spatial_t3,饼干盒上的黑碗放到盘子上,1,1,135,220,episode_over,6,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl on the cookies box and place it on the plate,0,,,1,2,,,,,
+St3s2,Spatial,libero_spatial_t3,饼干盒上的黑碗放到盘子上,2,1,145,220,episode_over,9,1,5,0,,7,7,123,滑落提示,97,1,滑落提示,1,0,0,0,,,,,,,Pick the akita black bowl on the cookies box and place it on the plate,0,,,1,2,,,,,
+St3s3,Spatial,libero_spatial_t3,饼干盒上的黑碗放到盘子上,3,1,130,220,episode_over,6,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl on the cookies box and place it on the plate,0,,,1,2,,,,,
+St3s4,Spatial,libero_spatial_t3,饼干盒上的黑碗放到盘子上,4,1,149,220,episode_over,6,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl on the cookies box and place it on the plate,0,,,1,2,,,,,
+St4s0,Spatial,libero_spatial_t4,木柜上层的黑碗放到盘子上,0,0,220,220,episode_over,9,1,4,0,,5,5,161,受阻,59,1,受阻,0,0,0,0,,,,,,,Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate,0,,,1,2,选错目标,4,52,113,107
+St4s1,Spatial,libero_spatial_t4,木柜上层的黑碗放到盘子上,1,0,220,220,episode_over,6,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate,0,,,1,2,选错目标,4,46,114,106
+St4s2,Spatial,libero_spatial_t4,木柜上层的黑碗放到盘子上,2,0,220,220,episode_over,7,1,4,0,,4,4,112,滑落提示,108,1,滑落提示,1,1,0,0,,,,,,,Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate,0,,,1,2,选错目标,4,45,112,108
+St4s3,Spatial,libero_spatial_t4,木柜上层的黑碗放到盘子上,3,0,220,220,episode_over,18,1,6,0,,7,7,112,受阻,108,9,受阻,1,1,0,0,,,,,,,Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate,0,,,1,3,选错目标,6,40,85,135
+St4s4,Spatial,libero_spatial_t4,木柜上层的黑碗放到盘子上,4,0,220,220,episode_over,8,1,4,0,,5,5,174,受阻,46,1,受阻,0,0,0,0,,,,,,,Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate,0,,,1,2,选错目标,4,63,139,81
+St5s0,Spatial,libero_spatial_t5,小盅上的黑碗放到盘子上,0,1,159,220,episode_over,8,1,5,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl on the ramekin and place it on the plate,0,,,1,2,,,,,
+St5s1,Spatial,libero_spatial_t5,小盅上的黑碗放到盘子上,1,1,134,220,episode_over,8,1,5,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl on the ramekin and place it on the plate,0,,,1,2,,,,,
+St5s2,Spatial,libero_spatial_t5,小盅上的黑碗放到盘子上,2,1,138,220,episode_over,7,1,4,0,,4,4,80,滑落提示,140,1,滑落提示,1,1,0,0,,,,,,,Pick the akita black bowl on the ramekin and place it on the plate,0,,,1,2,,,,,
+St5s3,Spatial,libero_spatial_t5,小盅上的黑碗放到盘子上,3,1,132,220,episode_over,8,1,5,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl on the ramekin and place it on the plate,0,,,1,2,,,,,
+St5s4,Spatial,libero_spatial_t5,小盅上的黑碗放到盘子上,4,1,133,220,episode_over,8,1,5,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl on the ramekin and place it on the plate,0,,,1,2,,,,,
+St6s0,Spatial,libero_spatial_t6,饼干盒旁的黑碗放到盘子上,0,1,145,220,episode_over,9,1,6,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl next to the cookies box and place it on the plate,0,,,1,3,,,,,
+St6s1,Spatial,libero_spatial_t6,饼干盒旁的黑碗放到盘子上,1,0,220,220,episode_over,11,0,,1,62,6,6,62,受阻,158,4,受阻,1,1,1,0,,,,,,,Pick the akita black bowl next to the cookies box and place it on the plate,0,,,1,2,路径反复受阻,7,62,92,128
+St6s2,Spatial,libero_spatial_t6,饼干盒旁的黑碗放到盘子上,2,1,194,220,episode_over,10,1,7,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl next to the cookies box and place it on the plate,0,,,1,3,,,,,
+St6s3,Spatial,libero_spatial_t6,饼干盒旁的黑碗放到盘子上,3,0,220,220,episode_over,15,1,6,0,,8,8,155,滑落提示,65,1,滑落提示,1,0,0,0,,,,,,,Pick the akita black bowl next to the cookies box and place it on the plate,0,,,1,3,搬运与放置,8,127,155,65
+St6s4,Spatial,libero_spatial_t6,饼干盒旁的黑碗放到盘子上,4,0,220,220,episode_over,10,1,10,1,59,6,6,59,受阻,161,3,受阻,1,1,1,0,,,,,,,Pick the akita black bowl next to the cookies box and place it on the plate,0,,,1,2,剩余步数不足,7,59,87,133
+St7s0,Spatial,libero_spatial_t7,炉上的黑碗放到盘子上,0,1,165,220,episode_over,7,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl on the stove and place it on the plate,0,,,1,2,,,,,
+St7s1,Spatial,libero_spatial_t7,炉上的黑碗放到盘子上,1,1,174,220,episode_over,7,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl on the stove and place it on the plate,0,,,1,2,,,,,
+St7s2,Spatial,libero_spatial_t7,炉上的黑碗放到盘子上,2,1,163,220,episode_over,7,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl on the stove and place it on the plate,0,,,1,2,,,,,
+St7s3,Spatial,libero_spatial_t7,炉上的黑碗放到盘子上,3,1,162,220,episode_over,7,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl on the stove and place it on the plate,0,,,1,2,,,,,
+St7s4,Spatial,libero_spatial_t7,炉上的黑碗放到盘子上,4,1,158,220,episode_over,8,1,4,0,,5,5,131,滑落提示,89,1,滑落提示,1,0,0,0,,,,,,,Pick the akita black bowl on the stove and place it on the plate,0,,,1,2,,,,,
+St8s0,Spatial,libero_spatial_t8,盘子旁的黑碗放到盘子上,0,1,127,220,episode_over,6,1,5,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl next to the plate and place it on the plate,0,,,1,2,,,,,
+St8s1,Spatial,libero_spatial_t8,盘子旁的黑碗放到盘子上,1,1,127,220,episode_over,6,1,5,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl next to the plate and place it on the plate,0,,,1,2,,,,,
+St8s2,Spatial,libero_spatial_t8,盘子旁的黑碗放到盘子上,2,1,157,220,episode_over,7,1,5,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl next to the plate and place it on the plate,0,,,1,2,,,,,
+St8s3,Spatial,libero_spatial_t8,盘子旁的黑碗放到盘子上,3,1,186,220,episode_over,7,1,5,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl next to the plate and place it on the plate,0,,,1,2,,,,,
+St8s4,Spatial,libero_spatial_t8,盘子旁的黑碗放到盘子上,4,1,149,220,episode_over,7,1,5,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl next to the plate and place it on the plate,0,,,1,2,,,,,
+St9s0,Spatial,libero_spatial_t9,木柜顶的黑碗放到盘子上,0,0,220,220,episode_over,7,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl on the wooden cabinet and place it on the plate,0,,,1,2,搬运与放置,4,63,141,79
+St9s1,Spatial,libero_spatial_t9,木柜顶的黑碗放到盘子上,1,0,220,220,episode_over,8,1,4,0,,,,,,,0,,0,0,0,0,,,,,,,Pick the akita black bowl on the wooden cabinet and place it on the plate,0,,,1,2,搬运与放置,5,105,130,90
+St9s2,Spatial,libero_spatial_t9,木柜顶的黑碗放到盘子上,2,1,208,220,episode_over,8,1,5,0,,6,6,178,滑落提示,42,1,滑落提示,0,0,0,0,,,,,,,Pick the akita black bowl on the wooden cabinet and place it on the plate,0,,,1,2,,,,,
+St9s3,Spatial,libero_spatial_t9,木柜顶的黑碗放到盘子上,3,0,220,220,episode_over,7,1,4,0,,5,5,204,滑落提示,16,1,滑落提示,0,0,0,0,,,,,,,Pick the akita black bowl on the wooden cabinet and place it on the plate,0,,,1,2,搬运与放置,4,62,135,85
+St9s4,Spatial,libero_spatial_t9,木柜顶的黑碗放到盘子上,4,0,220,220,episode_over,8,1,4,0,,6,6,190,滑落提示,30,1,滑落提示,0,0,0,0,,,,,,,Pick the akita black bowl on the wooden cabinet and place it on the plate,0,,,1,2,搬运与放置,5,108,125,95

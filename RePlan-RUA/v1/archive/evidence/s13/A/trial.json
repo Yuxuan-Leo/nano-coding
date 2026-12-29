@@ -1,0 +1,156 @@
+{
+ "arm": "A",
+ "moves": [
+  {
+   "turn": 3,
+   "cell": 3,
+   "step": 58,
+   "target": [
+    0.683,
+    -0.03,
+    0.04
+   ],
+   "at": [
+    0.6054,
+    -0.0211,
+    0.0967
+   ],
+   "blocked": true,
+   "moved": true,
+   "err_mm": 96.6,
+   "ok": false,
+   "line": "Move: BLOCKED - at (0.605, -0.021, 0.097) pitch 13 yaw -90 roll -91, 97 mm / 13° from (0.683, -0.030, 0.040) pitch 0 yaw -90 roll -90  58 steps  [242 steps left]"
+  },
+  {
+   "turn": 4,
+   "cell": 4,
+   "step": 86,
+   "target": [
+    0.683,
+    -0.13,
+    0.04
+   ],
+   "at": [
+    0.6193,
+    -0.0988,
+    0.0907
+   ],
+   "blocked": true,
+   "moved": true,
+   "err_mm": 87.1,
+   "ok": false,
+   "line": "Move: BLOCKED - at (0.619, -0.099, 0.091) pitch 17 yaw -89 roll -93, 87 mm / 4° from (0.683, -0.130, 0.040) pitch 15 yaw -90 roll -90  28 steps  [214 steps left]"
+  },
+  {
+   "turn": 5,
+   "cell": 5,
+   "step": 159,
+   "target": [
+    0.683,
+    -0.13,
+    0.04
+   ],
+   "at": [
+    0.6432,
+    -0.1137,
+    0.1006
+   ],
+   "blocked": true,
+   "moved": true,
+   "err_mm": 74.3,
+   "ok": false,
+   "line": "Move: BLOCKED - at (0.643, -0.114, 0.101) pitch 2 yaw -97 roll 127, 74 mm / 38° from (0.683, -0.130, 0.040) pitch 0 yaw -90 roll 90  73 steps  [141 steps left]"
+  },
+  {
+   "turn": 6,
+   "cell": 6,
+   "step": 217,
+   "target": [
+    0.683,
+    -0.13,
+    0.04
+   ],
+   "at": [
+    0.6231,
+    -0.1128,
+    0.0738
+   ],
+   "blocked": true,
+   "moved": true,
+   "err_mm": 70.9,
+   "ok": false,
+   "line": "Move: BLOCKED - at (0.623, -0.113, 0.074) pitch 3 yaw -92 roll -145, 71 mm / 55° from (0.683, -0.130, 0.040) pitch 0 yaw -90 roll -90  58 steps  [83 steps left]"
+  },
+  {
+   "turn": 7,
+   "cell": 7,
+   "step": 261,
+   "target": [
+    0.683,
+    -0.13,
+    0.04
+   ],
+   "at": [
+    0.6226,
+    -0.1136,
+    0.0939
+   ],
+   "blocked": true,
+   "moved": true,
+   "err_mm": 82.5,
+   "ok": false,
+   "line": "Move: BLOCKED - at (0.623, -0.114, 0.094) pitch 1 yaw -93 roll 145, 82 mm / 55° from (0.683, -0.130, 0.040) pitch 0 yaw -90 roll 90  44 steps  [39 steps left]"
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "digest": "36911406b63e48f818672020bacc22637fa2bc405284f3bc53fbada74ccf040b",
+   "mode": "live"
+  },
+  {
+   "turn": 2,
+   "digest": "e491b91b67af728c532ff9eb8a319894767eafda7ba57992d3936e4aa7e9c7bd",
+   "mode": "live"
+  },
+  {
+   "turn": 3,
+   "digest": "649285b2d18333806f467c4dc0c55f70643e172840a635afc0c10e01f86b471c",
+   "mode": "live"
+  },
+  {
+   "turn": 4,
+   "digest": "fe18edcc981b465b92322a50fab218da91bef490129a70b6326792043733502a",
+   "mode": "live"
+  },
+  {
+   "turn": 5,
+   "digest": "71ad6842f7e5a759c7555919cbb3fbe579e0c4263fb8c4429c2ff7f08a02edf5",
+   "mode": "live"
+  },
+  {
+   "turn": 6,
+   "digest": "f717191269d49db3d30d2aa13ebb2e54dff5aea637bd1dd85d558a72114d2f0d",
+   "mode": "live"
+  },
+  {
+   "turn": 7,
+   "digest": "f374195100bfb4bde41e19a945cba39ef639f357bf5a05de1fa8c035c85e9a48",
+   "mode": "live"
+  },
+  {
+   "turn": 8,
+   "digest": "7be90cb4bda0e82f6924533e361e84e7836426104e6385bbb0439d028167b6e9",
+   "mode": "live"
+  }
+ ],
+ "first": 2,
+ "decision": {
+  "step": 159,
+  "cell": 5,
+  "turn": 5,
+  "request": "f717191269d49db3d30d2aa13ebb2e54dff5aea637bd1dd85d558a72114d2f0d",
+  "code": "print(robot.goto((0.6830,-0.0250,0.0650),pitch=20,yaw=-90,roll=-90,grip='open'))\nfix=robot.goto((0.6830,-0.1300,0.0400),pitch=20,yaw=-90,roll=-90)\nprint(fix)\nif fix.err_mm<=15:\n    print(robot.gripper('close'))\nrobot.look('all',tile=True)",
+  "physics": "88c2bff449407e4e6a04cf300c9eab2115c2b2e7ecb090efd010ee1d794e4427"
+ }
+}

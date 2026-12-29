@@ -1,0 +1,129 @@
+{
+ "arm": "A",
+ "moves": [
+  {
+   "turn": 3,
+   "cell": 3,
+   "step": 47,
+   "target": [
+    0.695,
+    -0.045,
+    0.107
+   ],
+   "at": [
+    0.7002,
+    -0.0373,
+    0.1033
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 10.0,
+   "ok": true,
+   "line": "Move: at (0.700, -0.037, 0.103) pitch -1 yaw -92 roll -90  ±10 mm 2°  47 steps  [253 steps left]"
+  },
+  {
+   "turn": 5,
+   "cell": 5,
+   "step": 101,
+   "target": [
+    0.695,
+    -0.148,
+    0.107
+   ],
+   "at": [
+    0.6976,
+    -0.1459,
+    0.1107
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 5.0,
+   "ok": true,
+   "line": "Move: at (0.698, -0.146, 0.111) pitch 0 yaw -90 roll -90  ±5 mm 0°  54 steps  [199 steps left]"
+  },
+  {
+   "turn": 6,
+   "cell": 6,
+   "step": 132,
+   "target": [
+    0.6977,
+    -0.0923,
+    0.11
+   ],
+   "at": [
+    0.6977,
+    -0.0925,
+    0.107
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.9,
+   "ok": true,
+   "line": "Move: at (0.698, -0.092, 0.107) pitch 0 yaw -90 roll -90  ±3 mm 0°  19 steps  [168 steps left]"
+  },
+  {
+   "turn": 7,
+   "cell": 7,
+   "step": 148,
+   "target": [
+    0.6977,
+    -0.0375,
+    0.107
+   ],
+   "at": [
+    0.6977,
+    -0.0394,
+    0.1054
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.5,
+   "ok": true,
+   "line": "Move: at (0.698, -0.039, 0.105) pitch 0 yaw -90 roll -90  ±2 mm 0°  16 steps  [152 steps left]"
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "digest": "5104de8cca42828ba3263db8d7a57002538f4fe88104a6776d62d51c5addb294",
+   "mode": "live"
+  },
+  {
+   "turn": 2,
+   "digest": "4a9fa48d2c693672b503d201b7d797cd2342d7f180f7a79eb6ff55c17d047170",
+   "mode": "live"
+  },
+  {
+   "turn": 3,
+   "digest": "c984d55257504d8b677ed60ee244ad4678368de685cb85e82fd9a798589d1d5f",
+   "mode": "live"
+  },
+  {
+   "turn": 4,
+   "digest": "37b63c971ab1cf3a1e44721e86a4aaf55b2150d499e99b282ce2ea6c1fb34bbb",
+   "mode": "live"
+  },
+  {
+   "turn": 5,
+   "digest": "1d92c73fdfab041cd2e223a5f26eecfd3fb8a02ff15e7e06b2f6f4bf277a75c8",
+   "mode": "live"
+  },
+  {
+   "turn": 6,
+   "digest": "f6630f154dcd40f9c41030f9d805c4214128b033571704feec7f5b58c1cba556",
+   "mode": "live"
+  },
+  {
+   "turn": 7,
+   "digest": "d850b8ea53255f6ed9a93942a665d10a2e967e11c2cf796ce32fb1a8b7caa5f6",
+   "mode": "live"
+  },
+  {
+   "turn": 8,
+   "digest": "3fe685359031661bb5a64e350a67c57c5b2ce5b2c72ad320c0ad0c634f42129c",
+   "mode": "live"
+  }
+ ],
+ "first": null,
+ "decision": null
+}

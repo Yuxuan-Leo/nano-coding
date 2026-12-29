@@ -1,0 +1,30 @@
+[
+  {
+    "tag": "Lt3s3",
+    "arm": "B",
+    "error": "Traceback (cell lines):\n  line 1:  print(robot.goto(by=(-0.025,0,0),gentle=True))\nTypeError: Robot.goto() got an unexpected keyword argument 'gentle'",
+    "cell": 10,
+    "code": "print(robot.goto(by=(-0.025,0,0),gentle=True))\nprint(robot.state())\nrobot.look('all',tile=True)"
+  },
+  {
+    "tag": "Lt4s0",
+    "arm": "B",
+    "error": "Traceback (cell lines):\n  line 1:  print(robot.goto(by=(-0.025,0,0),gentle=True))\nTypeError: Robot.goto() got an unexpected keyword argument 'gentle'",
+    "cell": 8,
+    "code": "print(robot.goto(by=(-0.025,0,0),gentle=True))\nprint(robot.state())\nrobot.look('all',tile=True)"
+  },
+  {
+    "tag": "Lt9s0",
+    "arm": "B",
+    "error": "Traceback (cell lines):\n  line 1:  print(robot.goto(by=(-0.025,0,0),gentle=True))\nTypeError: Robot.goto() got an unexpected keyword argument 'gentle'",
+    "cell": 8,
+    "code": "print(robot.goto(by=(-0.025,0,0),gentle=True))\nprint(robot.state())\nrobot.look('all',tile=True)"
+  },
+  {
+    "tag": "Lt9s2",
+    "arm": "B",
+    "error": "Traceback (cell lines):\n  line 1:  print(robot.goto(by=(-0.025,0,0),gentle=True))\nTypeError: Robot.goto() got an unexpected keyword argument 'gentle'",
+    "cell": 8,
+    "code": "print(robot.goto(by=(-0.025,0,0),gentle=True))\nprint(robot.state())\nrobot.look('all',tile=True)"
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "tag": "Lt3s3",
+    "turns": 1,
+    "step": 0,
+    "errors": [
+      "perception unavailable: the SAM3 service at http://127.0.0.1:29301 is not answering (SAM3 service at http://127.0.0.1:29301 is not reachable (ConnectError: [Errno 111] Connection refused); start it with scripts/sam3_service.sh start GPU PORT)",
+      "AssertionError: ('different prompt', 1)"
+    ]
+  },
+  {
+    "tag": "Lt9s2",
+    "turns": 2,
+    "step": 0,
+    "errors": [
+      "AssertionError: ('different prompt', 2)"
+    ]
+  }
+]

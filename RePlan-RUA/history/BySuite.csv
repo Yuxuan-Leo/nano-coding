@@ -1,0 +1,4 @@
+﻿code,task,n,success,failed,rate,avg_steps,prior_trigger_fail,prior_trigger_success,left60_fail,left60_success,left100_fail,left100_success,left150_fail,left150_success
+G,Goal,50,38,12,0.76,172.4,6,5,10,20,10,20,9,20
+L,Long,50,29,21,0.58,364.6,4,1,17,20,17,20,17,20
+S,Spatial,50,38,12,0.76,163.4,2,0,5,14,4,7,2,0

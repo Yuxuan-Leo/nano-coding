@@ -1,0 +1,464 @@
+{
+ "arm": "A",
+ "moves": [
+  {
+   "turn": 3,
+   "cell": 3,
+   "step": 44,
+   "target": [
+    0.695,
+    -0.045,
+    0.18
+   ],
+   "at": [
+    0.6993,
+    -0.0378,
+    0.1766
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 9.1,
+   "ok": true,
+   "line": "Move: at (0.699, -0.038, 0.177) pitch 0 yaw -92 roll -90  ±9 mm 2°  44 steps  [256 steps left]"
+  },
+  {
+   "turn": 4,
+   "cell": 4,
+   "step": 62,
+   "target": [
+    0.695,
+    -0.13,
+    0.18
+   ],
+   "at": [
+    0.693,
+    -0.1298,
+    0.1811
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.2,
+   "ok": true,
+   "line": "Move: at (0.693, -0.130, 0.181) pitch 0 yaw -90 roll -90  ±2 mm 1°  18 steps  [238 steps left]"
+  },
+  {
+   "turn": 5,
+   "cell": 5,
+   "step": 85,
+   "target": [
+    0.6947,
+    -0.0802,
+    0.1792
+   ],
+   "at": [
+    0.6947,
+    -0.0828,
+    0.1784
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.6,
+   "ok": true,
+   "line": "Move: at (0.695, -0.083, 0.178) pitch 0 yaw -90 roll -90  ±3 mm 0°  13 steps  [215 steps left]"
+  },
+  {
+   "turn": 6,
+   "cell": 6,
+   "step": 100,
+   "target": [
+    0.6947,
+    -0.0278,
+    0.1784
+   ],
+   "at": [
+    0.6946,
+    -0.0298,
+    0.1779
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.1,
+   "ok": true,
+   "line": "Move: at (0.695, -0.030, 0.178) pitch 0 yaw -90 roll -90  ±2 mm 0°  15 steps  [200 steps left]"
+  },
+  {
+   "turn": 7,
+   "cell": 7,
+   "step": 117,
+   "target": [
+    0.6946,
+    0.0252,
+    0.1779
+   ],
+   "at": [
+    0.6945,
+    0.0238,
+    0.1775
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.4,
+   "ok": true,
+   "line": "Move: at (0.695, 0.024, 0.177) pitch 0 yaw -90 roll -90  ±1 mm 0°  17 steps  [183 steps left]"
+  },
+  {
+   "turn": 8,
+   "cell": 8,
+   "step": 141,
+   "target": [
+    0.6945,
+    0.0788,
+    0.1775
+   ],
+   "at": [
+    0.6951,
+    0.0778,
+    0.1771
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.3,
+   "ok": true,
+   "line": "Move: at (0.695, 0.078, 0.177) pitch 0 yaw -90 roll -90  ±1 mm 0°  24 steps  [159 steps left]"
+  },
+  {
+   "turn": 10,
+   "cell": 10,
+   "step": 167,
+   "target": [
+    0.695,
+    -0.025,
+    0.18
+   ],
+   "at": [
+    0.6932,
+    -0.0247,
+    0.1808
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.0,
+   "ok": true,
+   "line": "Move: at (0.693, -0.025, 0.181) pitch 0 yaw -89 roll -90  ±2 mm 1°  26 steps  [133 steps left]"
+  },
+  {
+   "turn": 12,
+   "cell": 12,
+   "step": 181,
+   "target": [
+    0.695,
+    0.006,
+    0.18
+   ],
+   "at": [
+    0.6953,
+    0.0054,
+    0.1797
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 0.7,
+   "ok": true,
+   "line": "Move: at (0.695, 0.005, 0.180) pitch 0 yaw -90 roll -90  ±1 mm 0°  14 steps  [119 steps left]"
+  },
+  {
+   "turn": 12,
+   "cell": 12,
+   "step": 214,
+   "target": [
+    0.6954,
+    0.0616,
+    0.1792
+   ],
+   "at": [
+    0.6963,
+    0.0601,
+    0.1787
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.8,
+   "ok": true,
+   "line": "Move: at (0.696, 0.060, 0.179) pitch 0 yaw -90 roll -90  ±2 mm 0°  23 steps  [86 steps left]"
+  },
+  {
+   "turn": 13,
+   "cell": 13,
+   "step": 234,
+   "target": [
+    0.695,
+    0.006,
+    0.18
+   ],
+   "at": [
+    0.694,
+    0.006,
+    0.1806
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.2,
+   "ok": true,
+   "line": "Move: at (0.694, 0.006, 0.181) pitch 0 yaw -90 roll -90  ±1 mm 0°  20 steps  [66 steps left]"
+  },
+  {
+   "turn": 15,
+   "cell": 15,
+   "step": 236,
+   "target": [
+    0.695,
+    0.006,
+    0.18
+   ],
+   "at": [
+    0.6939,
+    0.0052,
+    0.1806
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.5,
+   "ok": true,
+   "line": "Move: at (0.694, 0.005, 0.181) pitch 0 yaw -90 roll -90  ±2 mm 0°  2 steps  [64 steps left]"
+  },
+  {
+   "turn": 15,
+   "cell": 15,
+   "step": 258,
+   "target": [
+    0.6939,
+    0.0608,
+    0.1792
+   ],
+   "at": [
+    0.6939,
+    0.0068,
+    0.1817
+   ],
+   "blocked": true,
+   "moved": true,
+   "err_mm": 54.1,
+   "ok": false,
+   "line": "Move: BLOCKED - at (0.694, 0.007, 0.182) pitch 0 yaw -90 roll -90, 54 mm / 0° from (0.694, 0.061, 0.179) pitch 0 yaw -90 roll -90  12 steps  [42 steps left]"
+  },
+  {
+   "turn": 16,
+   "cell": 16,
+   "step": 291,
+   "target": [
+    0.6939,
+    0.0616,
+    0.181
+   ],
+   "at": [
+    0.6947,
+    0.0614,
+    0.1805
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.0,
+   "ok": true,
+   "line": "Move: at (0.695, 0.061, 0.180) pitch 0 yaw -90 roll -90  ±1 mm 0°  21 steps  [9 steps left]"
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "digest": "f64fa6157edc7cf0f0d50ad1c58eb613da5e2475446a6053d413bbc205a923c8",
+   "mode": "live"
+  },
+  {
+   "turn": 2,
+   "digest": "e8010d2adc54af55562a12a6ec0dd0d09ca2e48b6dc4959926d486847bd55192",
+   "mode": "live"
+  },
+  {
+   "turn": 3,
+   "digest": "77f273aa49e2ed6fdb5d10e7b53fbdbbd3aa92fe5e5082c5c5e4fda53b48dd9b",
+   "mode": "live"
+  },
+  {
+   "turn": 4,
+   "digest": "1260d47a144587855e78b8fe61f7668298c09c340491c5580e7498edd86193a1",
+   "mode": "live"
+  },
+  {
+   "turn": 5,
+   "digest": "4038bf18030f54129f2ffcef96ce24ae595dddd1295e013b06af4718993bc333",
+   "mode": "live"
+  },
+  {
+   "turn": 6,
+   "digest": "411d2cb53b9cba3959dc2a62dfca1b8eecf7b15efc9baef54cd2726af801ca34",
+   "mode": "live"
+  },
+  {
+   "turn": 7,
+   "digest": "74387f6ff21f65815bc007e0268cb8cb9730e5b4ad977995a5de02633f60d794",
+   "mode": "live"
+  },
+  {
+   "turn": 8,
+   "digest": "e9e22652eb79e0f13b75b08ca1f81919999a394d0f0a972d35834ec9c83d5a60",
+   "mode": "live"
+  },
+  {
+   "turn": 9,
+   "digest": "18eef439d73fa891ce90495b5aa767db58786dce7cf9ad91f53f9374baf814e0",
+   "mode": "live"
+  },
+  {
+   "turn": 10,
+   "digest": "37954a716863eb9e9de5dd0b1ae94dd09a41e372d60f13ce1d818185bb5ff55c",
+   "mode": "live"
+  },
+  {
+   "turn": 11,
+   "digest": "5730acf50f829448280fab02ee090a1af2a4b4d059d0426666d5218c2580ec0a",
+   "mode": "live"
+  },
+  {
+   "turn": 12,
+   "digest": "ad47d544cf1fa21de931f4d5c498719b6134a56fc5efd8fb857111fcb6a1e0cd",
+   "mode": "live"
+  },
+  {
+   "turn": 13,
+   "digest": "349587862f902c58596bdfdf2aa24e7f570f2b96994ac458ff398aa871953053",
+   "mode": "live"
+  },
+  {
+   "turn": 14,
+   "digest": "d826ea9e4d588e47d8a54c91fe80ae0c5974af2e21998d5043d76c6aeed990b5",
+   "mode": "live"
+  },
+  {
+   "turn": 15,
+   "digest": "94d658050b37805e15c1695a808b59b398500795a24c76a3bdf07566805cd3e5",
+   "mode": "live"
+  },
+  {
+   "turn": 16,
+   "digest": "4750ab3113f1dba525348a747e763bb6ced36371de6f628f71b2d7357a432241",
+   "mode": "live"
+  },
+  {
+   "turn": 17,
+   "digest": "37f309bee5884aa2789533afaf618a95c63f952ea343fc4ebf3368e8b339f7e5",
+   "mode": "live"
+  },
+  {
+   "turn": 18,
+   "digest": "2b4431e4e4ca7cdf0cd768c76caca93dfc4ad71930f984b6a747091869814229",
+   "mode": "live"
+  }
+ ],
+ "first": null,
+ "decision": null,
+ "events": [
+  {
+   "turn": 1,
+   "step": 0,
+   "raw": [
+    [
+     164,
+     344,
+     29,
+     52,
+     633,
+     0.88
+    ],
+    [
+     153,
+     267,
+     32,
+     54,
+     858,
+     0.86
+    ],
+    [
+     159,
+     309,
+     30,
+     52,
+     696,
+     0.86
+    ]
+   ],
+   "ids": [
+    1,
+    2,
+    3
+   ],
+   "learned": [
+    1,
+    2,
+    0
+   ],
+   "geometry": [
+    1,
+    2,
+    0
+   ],
+   "order": [
+    0,
+    1,
+    2
+   ],
+   "loss": 0.031843295416752834
+  },
+  {
+   "turn": 2,
+   "step": 0,
+   "raw": [
+    [
+     164,
+     344,
+     29,
+     52,
+     633,
+     0.88
+    ],
+    [
+     153,
+     267,
+     32,
+     54,
+     858,
+     0.86
+    ],
+    [
+     159,
+     309,
+     30,
+     52,
+     696,
+     0.86
+    ]
+   ],
+   "ids": [
+    4,
+    5,
+    6
+   ],
+   "learned": [
+    1,
+    2,
+    0
+   ],
+   "geometry": [
+    1,
+    2,
+    0
+   ],
+   "order": [
+    0,
+    1,
+    2
+   ],
+   "loss": 0.031843295416752834
+  }
+ ],
+ "changed": null
+}

@@ -1,0 +1,275 @@
+{
+ "arm": "B",
+ "moves": [
+  {
+   "turn": 4,
+   "cell": 4,
+   "step": 45,
+   "target": [
+    0.691,
+    -0.045,
+    0.107
+   ],
+   "at": [
+    0.6963,
+    -0.0369,
+    0.103
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 10.5,
+   "ok": false,
+   "line": "Move: short of target - at (0.696, -0.037, 0.103) pitch -1 yaw -92 roll -90, 10 mm / 2° from (0.691, -0.045, 0.107) pitch 0 yaw -90 roll -90  45 steps  [255 steps left]"
+  },
+  {
+   "turn": 6,
+   "cell": 6,
+   "step": 100,
+   "target": [
+    0.692,
+    -0.151,
+    0.104
+   ],
+   "at": [
+    0.6959,
+    -0.1474,
+    0.1095
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 7.7,
+   "ok": true,
+   "line": "Move: at (0.696, -0.147, 0.110) pitch 0 yaw -90 roll -90  ±8 mm 0°  55 steps  [200 steps left]"
+  },
+  {
+   "turn": 7,
+   "cell": 7,
+   "step": 129,
+   "target": [
+    0.6959,
+    -0.0939,
+    0.1098
+   ],
+   "at": [
+    0.6959,
+    -0.0947,
+    0.107
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 3.0,
+   "ok": true,
+   "line": "Move: at (0.696, -0.095, 0.107) pitch 0 yaw -90 roll -90  ±3 mm 0°  17 steps  [171 steps left]"
+  },
+  {
+   "turn": 8,
+   "cell": 8,
+   "step": 145,
+   "target": [
+    0.6959,
+    -0.0397,
+    0.107
+   ],
+   "at": [
+    0.6959,
+    -0.0417,
+    0.1054
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.5,
+   "ok": true,
+   "line": "Move: at (0.696, -0.042, 0.105) pitch 0 yaw -90 roll -90  ±2 mm 0°  16 steps  [155 steps left]"
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "digest": "650375c1f592691b9d23192df2effdbcbd81a4393f282fc9a67ab0794d8a94ea",
+   "mode": "replay"
+  },
+  {
+   "turn": 2,
+   "digest": "30a5a1ccd98abc56b54bc48b19d7b591698bade46ea43da312c57742d8d6e5be",
+   "mode": "live"
+  },
+  {
+   "turn": 3,
+   "digest": "ea56af764db2c4a776bbd9536be82bcde51d3bcd65bce6b3ef6c3e06ddfba577",
+   "mode": "live"
+  },
+  {
+   "turn": 4,
+   "digest": "657b5fc84ad6b3248674e8d2a6229e10d44b6d3380da0a67d39bd30ff9d29532",
+   "mode": "live"
+  },
+  {
+   "turn": 5,
+   "digest": "2ccfdd84e3a21c43b647b29fe4b0ddf075bd0b697aa1d98a4ed99b7037dfba58",
+   "mode": "live"
+  },
+  {
+   "turn": 6,
+   "digest": "deb99af6286eb38ec3613818d7df9f146870452243c2b02bf315d43b0cbcdeb0",
+   "mode": "live"
+  },
+  {
+   "turn": 7,
+   "digest": "f2a498b2311e1243d5bacc1010fdfe5b42c6397bc07a35da0c062c9503e35e16",
+   "mode": "live"
+  },
+  {
+   "turn": 8,
+   "digest": "10beb79954d6a174c2456775e9b5c31cda3aa98e58f4b9d70ac75dacac93c7f9",
+   "mode": "live"
+  },
+  {
+   "turn": 9,
+   "digest": "7c59cf740d71f8ee9ee24c60a6006d13409274de71e1500c20d7fdd8458f6fb0",
+   "mode": "live"
+  }
+ ],
+ "first": null,
+ "decision": null,
+ "events": [
+  {
+   "turn": 1,
+   "step": 0,
+   "raw": [
+    [
+     162,
+     263,
+     27,
+     44,
+     567,
+     0.74
+    ],
+    [
+     172,
+     324,
+     23,
+     42,
+     428,
+     0.67
+    ],
+    [
+     170,
+     310,
+     29,
+     70,
+     875,
+     0.64
+    ],
+    [
+     168,
+     297,
+     26,
+     43,
+     447,
+     0.59
+    ],
+    [
+     167,
+     292,
+     35,
+     103,
+     1443,
+     0.25
+    ]
+   ],
+   "ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "learned": [
+    0,
+    3,
+    1,
+    2,
+    4
+   ],
+   "geometry": null,
+   "order": [
+    0,
+    3,
+    1,
+    2,
+    4
+   ],
+   "loss": 0.10878132794409882
+  },
+  {
+   "turn": 2,
+   "step": 0,
+   "raw": [
+    [
+     162,
+     263,
+     27,
+     44,
+     567,
+     0.74
+    ],
+    [
+     172,
+     324,
+     23,
+     42,
+     428,
+     0.67
+    ],
+    [
+     170,
+     310,
+     29,
+     70,
+     875,
+     0.64
+    ],
+    [
+     168,
+     297,
+     26,
+     43,
+     447,
+     0.59
+    ],
+    [
+     167,
+     292,
+     35,
+     103,
+     1443,
+     0.25
+    ]
+   ],
+   "ids": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "learned": [
+    0,
+    3,
+    1,
+    2,
+    4
+   ],
+   "geometry": null,
+   "order": [
+    0,
+    3,
+    1,
+    2,
+    4
+   ],
+   "loss": 0.10878132794409882
+  }
+ ],
+ "changed": 1
+}

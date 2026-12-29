@@ -1,0 +1,72 @@
+{
+  "base": {
+    "n": 100,
+    "triggered": 100,
+    "reused": 0,
+    "original_success": 92,
+    "original_failure": 8,
+    "successes": 92,
+    "rate": 0.92,
+    "rescues": [],
+    "harms": [],
+    "delta_pp": 0.0,
+    "mean_steps": 164.33,
+    "mean_turns": 7.85,
+    "paired_step_diff": 0,
+    "paired_round_diff": 0
+  },
+  "early": {
+    "n": 100,
+    "triggered": 11,
+    "reused": 89,
+    "original_success": 10,
+    "original_failure": 1,
+    "successes": 92,
+    "rate": 0.92,
+    "rescues": [
+      "t1s14"
+    ],
+    "harms": [
+      "t7s12"
+    ],
+    "delta_pp": 0.0,
+    "mean_steps": 165.13,
+    "mean_turns": 7.96,
+    "paired_step_diff": 7.273,
+    "paired_round_diff": 1
+  },
+  "repair": {
+    "n": 100,
+    "triggered": 7,
+    "reused": 93,
+    "original_success": 6,
+    "original_failure": 1,
+    "successes": 93,
+    "rate": 0.93,
+    "rescues": [
+      "t1s14"
+    ],
+    "harms": [],
+    "delta_pp": 1.0,
+    "mean_steps": 163.99,
+    "mean_turns": 7.76,
+    "paired_step_diff": -4.857,
+    "paired_round_diff": -1.286
+  },
+  "sham": {
+    "n": 100,
+    "triggered": 7,
+    "reused": 93,
+    "original_success": 6,
+    "original_failure": 1,
+    "successes": 92,
+    "rate": 0.92,
+    "rescues": [],
+    "harms": [],
+    "delta_pp": 0.0,
+    "mean_steps": 164.33,
+    "mean_turns": 7.85,
+    "paired_step_diff": 0,
+    "paired_round_diff": 0
+  }
+}

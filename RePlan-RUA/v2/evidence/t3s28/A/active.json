@@ -1,0 +1,19 @@
+{
+  "path": "1797700046580934045/libero_goal_t3_s28-20261220T010726",
+  "gpu": 3,
+  "task": "libero_goal_t3",
+  "seed": 28,
+  "arm": "A",
+  "success": 0,
+  "step": 300,
+  "turns": 13,
+  "changed": null,
+  "repair_step": null,
+  "top": 106,
+  "middle": 0,
+  "bottom": 0,
+  "blocked": 0,
+  "events": 2,
+  "end": "episode_over",
+  "first_z": 180
+}

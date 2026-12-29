@@ -1,0 +1,234 @@
+{
+ "arm": "B",
+ "moves": [
+  {
+   "turn": 3,
+   "cell": 3,
+   "step": 47,
+   "target": [
+    0.695,
+    -0.045,
+    0.107
+   ],
+   "at": [
+    0.7001,
+    -0.0375,
+    0.1033
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 9.8,
+   "ok": true,
+   "line": "Move: at (0.700, -0.037, 0.103) pitch -1 yaw -92 roll -90  ±10 mm 2°  47 steps  [253 steps left]"
+  },
+  {
+   "turn": 5,
+   "cell": 5,
+   "step": 108,
+   "target": [
+    0.698,
+    -0.143,
+    0.104
+   ],
+   "at": [
+    0.7006,
+    -0.1415,
+    0.1089
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 5.7,
+   "ok": true,
+   "line": "Move: at (0.701, -0.141, 0.109) pitch 0 yaw -90 roll -90  ±6 mm 0°  61 steps  [192 steps left]"
+  },
+  {
+   "turn": 6,
+   "cell": 6,
+   "step": 134,
+   "target": [
+    0.7003,
+    -0.088,
+    0.1085
+   ],
+   "at": [
+    0.7003,
+    -0.0897,
+    0.1063
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.8,
+   "ok": true,
+   "line": "Move: at (0.700, -0.090, 0.106) pitch 0 yaw -90 roll -90  ±3 mm 0°  15 steps  [166 steps left]"
+  },
+  {
+   "turn": 7,
+   "cell": 7,
+   "step": 151,
+   "target": [
+    0.7003,
+    -0.0347,
+    0.1063
+   ],
+   "at": [
+    0.7003,
+    -0.0366,
+    0.1051
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.2,
+   "ok": true,
+   "line": "Move: at (0.700, -0.037, 0.105) pitch 0 yaw -90 roll -90  ±2 mm 0°  17 steps  [149 steps left]"
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "digest": "cf000c9a80ee1e4107760082633459090847096cc69a8089864b76c6d77254af",
+   "mode": "replay"
+  },
+  {
+   "turn": 2,
+   "digest": "494628ccb3da02a6050986f5c5204216226d4bce947490df137448a45370b222",
+   "mode": "live"
+  },
+  {
+   "turn": 3,
+   "digest": "d530fcb1db1bdfd5a638e662e9c39239f3ed0cbdef55e0e75e9df109a00608fc",
+   "mode": "live"
+  },
+  {
+   "turn": 4,
+   "digest": "d2a7bbf43fa3d191e05e9a28bef8097c29291058f88f1ac9f1c90375c34ff027",
+   "mode": "live"
+  },
+  {
+   "turn": 5,
+   "digest": "93172752daa2fa0f5319d6046b66761c9897d8e269f4ab6451f418cbb197a974",
+   "mode": "live"
+  },
+  {
+   "turn": 6,
+   "digest": "1b1c7ecbec48aeee7b309687ab99b2c644c202d5e9b304986117fe17685682e2",
+   "mode": "live"
+  },
+  {
+   "turn": 7,
+   "digest": "e8493f1406a84c84c3d9b04a05ed2b7a44a6dbeade0ffce86b201817677bfaa9",
+   "mode": "live"
+  },
+  {
+   "turn": 8,
+   "digest": "cb9aa4f347c7c4a90e2cb5b0499101676217caf41c51c125785822e84e719eda",
+   "mode": "live"
+  }
+ ],
+ "first": null,
+ "decision": null,
+ "events": [
+  {
+   "turn": 1,
+   "step": 0,
+   "raw": [
+    [
+     158,
+     345,
+     29,
+     52,
+     653,
+     0.82
+    ],
+    [
+     153,
+     311,
+     31,
+     53,
+     702,
+     0.79
+    ],
+    [
+     146,
+     269,
+     34,
+     55,
+     879,
+     0.78
+    ]
+   ],
+   "ids": [
+    1,
+    2,
+    3
+   ],
+   "learned": [
+    2,
+    1,
+    0
+   ],
+   "geometry": [
+    2,
+    1,
+    0
+   ],
+   "order": [
+    2,
+    1,
+    0
+   ],
+   "loss": 0.03400483236505827
+  },
+  {
+   "turn": 2,
+   "step": 0,
+   "raw": [
+    [
+     158,
+     345,
+     29,
+     52,
+     653,
+     0.82
+    ],
+    [
+     153,
+     311,
+     31,
+     53,
+     702,
+     0.79
+    ],
+    [
+     146,
+     269,
+     34,
+     55,
+     879,
+     0.78
+    ]
+   ],
+   "ids": [
+    4,
+    5,
+    6
+   ],
+   "learned": [
+    2,
+    1,
+    0
+   ],
+   "geometry": [
+    2,
+    1,
+    0
+   ],
+   "order": [
+    2,
+    1,
+    0
+   ],
+   "loss": 0.03400483236505827
+  }
+ ],
+ "changed": 1
+}

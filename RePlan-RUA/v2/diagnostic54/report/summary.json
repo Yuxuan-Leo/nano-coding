@@ -1,0 +1,35 @@
+{
+  "0": {
+    "n": 3,
+    "control": 3,
+    "success": 3,
+    "saved": [],
+    "harmed": [],
+    "delta_pp": 0.0,
+    "p": 1.0,
+    "A": {
+      "step": 481,
+      "turns": 27,
+      "blocked": 2,
+      "ordered": 0,
+      "wrong_top": 0,
+      "repairs": 0,
+      "changed": 0,
+      "count_with_find": 3,
+      "top100": 0,
+      "mid100": 3
+    },
+    "B": {
+      "step": 582,
+      "turns": 29,
+      "blocked": 5,
+      "ordered": 3,
+      "wrong_top": 0,
+      "repairs": 1,
+      "changed": 3,
+      "count_with_find": 3,
+      "top100": 0,
+      "mid100": 3
+    }
+  }
+}

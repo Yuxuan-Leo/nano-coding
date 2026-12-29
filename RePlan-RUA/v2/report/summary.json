@@ -1,0 +1,140 @@
+{
+  "0": {
+    "n": 20,
+    "control": 8,
+    "success": 20,
+    "saved": [
+      26,
+      28,
+      29,
+      30,
+      34,
+      35,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "harmed": [],
+    "delta_pp": 60.0,
+    "p": 0.00048828125,
+    "vs_geometry": {
+      "n": 20,
+      "control": 20,
+      "success": 20,
+      "saved": [],
+      "harmed": [],
+      "delta_pp": 0.0,
+      "p": 1.0
+    },
+    "geometry_vs_A": {
+      "n": 20,
+      "control": 8,
+      "success": 20,
+      "saved": [
+        26,
+        28,
+        29,
+        30,
+        34,
+        35,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "harmed": [],
+      "delta_pp": 60.0,
+      "p": 0.00048828125
+    },
+    "c_source": {
+      "A": 0,
+      "B": 20,
+      "C": 0
+    },
+    "A": {
+      "step": 4721,
+      "turns": 269,
+      "blocked": 47,
+      "ordered": 0,
+      "wrong_top": 8,
+      "repairs": 6,
+      "changed": 0,
+      "count_with_find": 20,
+      "top100": 8,
+      "mid100": 8
+    },
+    "B": {
+      "step": 3023,
+      "turns": 165,
+      "blocked": 16,
+      "ordered": 20,
+      "wrong_top": 0,
+      "repairs": 6,
+      "changed": 20,
+      "count_with_find": 20,
+      "top100": 0,
+      "mid100": 20
+    }
+  },
+  "3": {
+    "n": 10,
+    "control": 0,
+    "success": 0,
+    "saved": [],
+    "harmed": [],
+    "delta_pp": 0.0,
+    "p": 1.0,
+    "vs_geometry": {
+      "n": 10,
+      "control": 0,
+      "success": 0,
+      "saved": [],
+      "harmed": [],
+      "delta_pp": 0.0,
+      "p": 1.0
+    },
+    "geometry_vs_A": {
+      "n": 10,
+      "control": 0,
+      "success": 0,
+      "saved": [],
+      "harmed": [],
+      "delta_pp": 0.0,
+      "p": 1.0
+    },
+    "c_source": {
+      "A": 0,
+      "B": 10,
+      "C": 0
+    },
+    "A": {
+      "step": 3000,
+      "turns": 101,
+      "blocked": 5,
+      "ordered": 0,
+      "wrong_top": 0,
+      "repairs": 0,
+      "changed": 0,
+      "count_with_find": 10,
+      "top100": 4,
+      "mid100": 4
+    },
+    "B": {
+      "step": 3000,
+      "turns": 108,
+      "blocked": 11,
+      "ordered": 10,
+      "wrong_top": 0,
+      "repairs": 0,
+      "changed": 10,
+      "count_with_find": 10,
+      "top100": 9,
+      "mid100": 0
+    }
+  }
+}

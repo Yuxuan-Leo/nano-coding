@@ -1,0 +1,649 @@
+{
+ "arm": "A",
+ "moves": [
+  {
+   "turn": 3,
+   "cell": 3,
+   "step": 52,
+   "target": [
+    0.704,
+    -0.137,
+    0.179
+   ],
+   "at": [
+    0.7049,
+    -0.1354,
+    0.1783
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.0,
+   "ok": true,
+   "line": "Move: at (0.705, -0.135, 0.178) pitch 0 yaw -90 roll -90  ±2 mm 0°  52 steps  [248 steps left]"
+  },
+  {
+   "turn": 4,
+   "cell": 4,
+   "step": 54,
+   "target": [
+    0.704,
+    -0.137,
+    0.179
+   ],
+   "at": [
+    0.7044,
+    -0.1363,
+    0.1787
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 0.9,
+   "ok": true,
+   "line": "Move: at (0.704, -0.136, 0.179) pitch 0 yaw -90 roll -90  ±1 mm 0°  2 steps  [246 steps left]"
+  },
+  {
+   "turn": 5,
+   "cell": 5,
+   "step": 68,
+   "target": [
+    0.704,
+    -0.087,
+    0.179
+   ],
+   "at": [
+    0.7039,
+    -0.0886,
+    0.1788
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.6,
+   "ok": true,
+   "line": "Move: at (0.704, -0.089, 0.179) pitch 0 yaw -90 roll -90  ±2 mm 0°  14 steps  [232 steps left]"
+  },
+  {
+   "turn": 6,
+   "cell": 6,
+   "step": 81,
+   "target": [
+    0.704,
+    -0.047,
+    0.179
+   ],
+   "at": [
+    0.7041,
+    -0.0484,
+    0.1787
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.4,
+   "ok": true,
+   "line": "Move: at (0.704, -0.048, 0.179) pitch 0 yaw -90 roll -90  ±1 mm 0°  13 steps  [219 steps left]"
+  },
+  {
+   "turn": 7,
+   "cell": 7,
+   "step": 92,
+   "target": [
+    0.704,
+    -0.017,
+    0.179
+   ],
+   "at": [
+    0.7039,
+    -0.0185,
+    0.1788
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.6,
+   "ok": true,
+   "line": "Move: at (0.704, -0.018, 0.179) pitch 0 yaw -90 roll -90  ±2 mm 0°  11 steps  [208 steps left]"
+  },
+  {
+   "turn": 8,
+   "cell": 8,
+   "step": 105,
+   "target": [
+    0.704,
+    0.013,
+    0.179
+   ],
+   "at": [
+    0.704,
+    0.0118,
+    0.1788
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.2,
+   "ok": true,
+   "line": "Move: at (0.704, 0.012, 0.179) pitch 0 yaw -90 roll -90  ±1 mm 0°  13 steps  [195 steps left]"
+  },
+  {
+   "turn": 9,
+   "cell": 9,
+   "step": 119,
+   "target": [
+    0.704,
+    0.043,
+    0.179
+   ],
+   "at": [
+    0.7038,
+    0.0416,
+    0.1789
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.4,
+   "ok": true,
+   "line": "Move: at (0.704, 0.042, 0.179) pitch 0 yaw -90 roll -90  ±1 mm 0°  14 steps  [181 steps left]"
+  },
+  {
+   "turn": 10,
+   "cell": 10,
+   "step": 134,
+   "target": [
+    0.704,
+    0.073,
+    0.179
+   ],
+   "at": [
+    0.7039,
+    0.0718,
+    0.1789
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.2,
+   "ok": true,
+   "line": "Move: at (0.704, 0.072, 0.179) pitch 0 yaw -90 roll -90  ±1 mm 0°  15 steps  [166 steps left]"
+  },
+  {
+   "turn": 12,
+   "cell": 12,
+   "step": 158,
+   "target": [
+    0.704,
+    0.073,
+    0.179
+   ],
+   "at": [
+    0.7034,
+    0.072,
+    0.1794
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.2,
+   "ok": true,
+   "line": "Move: at (0.703, 0.072, 0.179) pitch 15 yaw -90 roll -90  ±1 mm 0°  24 steps  [142 steps left]"
+  },
+  {
+   "turn": 13,
+   "cell": 13,
+   "step": 177,
+   "target": [
+    0.704,
+    0.103,
+    0.179
+   ],
+   "at": [
+    0.7039,
+    0.1025,
+    0.1788
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 0.6,
+   "ok": true,
+   "line": "Move: at (0.704, 0.102, 0.179) pitch 15 yaw -90 roll -90  ±1 mm 0°  19 steps  [123 steps left]"
+  },
+  {
+   "turn": 15,
+   "cell": 15,
+   "step": 191,
+   "target": [
+    0.704,
+    0.133,
+    0.179
+   ],
+   "at": [
+    0.7053,
+    0.1325,
+    0.1792
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.4,
+   "ok": true,
+   "line": "Move: at (0.705, 0.133, 0.179) pitch 24 yaw -90 roll -90  ±1 mm 1°  14 steps  [109 steps left]"
+  },
+  {
+   "turn": 19,
+   "cell": 19,
+   "step": 212,
+   "target": [
+    0.704,
+    0.163,
+    0.179
+   ],
+   "at": [
+    0.7049,
+    0.1624,
+    0.1796
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 1.2,
+   "ok": true,
+   "line": "Move: at (0.705, 0.162, 0.180) pitch 39 yaw -90 roll -90  ±1 mm 1°  21 steps  [88 steps left]"
+  },
+  {
+   "turn": 22,
+   "cell": 22,
+   "step": 226,
+   "target": [
+    0.704,
+    0.193,
+    0.179
+   ],
+   "at": [
+    0.7039,
+    0.1907,
+    0.1792
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.4,
+   "ok": true,
+   "line": "Move: at (0.704, 0.191, 0.179) pitch 49 yaw -90 roll -90  ±2 mm 1°  14 steps  [74 steps left]"
+  },
+  {
+   "turn": 25,
+   "cell": 25,
+   "step": 240,
+   "target": [
+    0.704,
+    0.223,
+    0.179
+   ],
+   "at": [
+    0.7043,
+    0.221,
+    0.1793
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.0,
+   "ok": true,
+   "line": "Move: at (0.704, 0.221, 0.179) pitch 59 yaw -90 roll -90  ±2 mm 1°  14 steps  [60 steps left]"
+  },
+  {
+   "turn": 28,
+   "cell": 28,
+   "step": 254,
+   "target": [
+    0.704,
+    0.253,
+    0.179
+   ],
+   "at": [
+    0.7048,
+    0.2512,
+    0.1796
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.0,
+   "ok": true,
+   "line": "Move: at (0.705, 0.251, 0.180) pitch 69 yaw -91 roll -91  ±2 mm 1°  14 steps  [46 steps left]"
+  },
+  {
+   "turn": 30,
+   "cell": 30,
+   "step": 267,
+   "target": [
+    0.704,
+    0.283,
+    0.179
+   ],
+   "at": [
+    0.7032,
+    0.2805,
+    0.1783
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.8,
+   "ok": true,
+   "line": "Move: at (0.703, 0.281, 0.178) pitch 75 yaw -89 roll -89  ±3 mm 0°  13 steps  [33 steps left]"
+  },
+  {
+   "turn": 33,
+   "cell": 33,
+   "step": 281,
+   "target": [
+    0.704,
+    0.313,
+    0.179
+   ],
+   "at": [
+    0.7048,
+    0.3111,
+    0.1796
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.1,
+   "ok": true,
+   "line": "Move: at (0.705, 0.311, 0.180) pitch 84 yaw 0 roll 0  ±2 mm 1°  14 steps  [19 steps left]"
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "digest": "b077bd708e0909fb37c707dce4ba0bf8e84b758eef275cdc7dd62aa2b9a4c7f1",
+   "mode": "live"
+  },
+  {
+   "turn": 2,
+   "digest": "cf70c8895daa10106fefbd7d413f95049cec8cc4bbca0f95d06074e9f72c493e",
+   "mode": "live"
+  },
+  {
+   "turn": 3,
+   "digest": "92b35e114f43a662723d5f7da7155dc194b0c41a0c9429eb16aeed2ae9e6f4ac",
+   "mode": "live"
+  },
+  {
+   "turn": 4,
+   "digest": "b513075e3661054caf1d03ce1ba903c8292e4e8188504536c35931bf38b1a80d",
+   "mode": "live"
+  },
+  {
+   "turn": 5,
+   "digest": "b3a98fd3874a5da3186ffecfe1f90bb40e960f780042a6eec99c4f9f4af4e996",
+   "mode": "live"
+  },
+  {
+   "turn": 6,
+   "digest": "7984710ca36806d682a37cd8fbf63d39348ee25a311416a13e9940e031d8c491",
+   "mode": "live"
+  },
+  {
+   "turn": 7,
+   "digest": "8aa45d904109f5f6a5dad3f327e281fe64d1beeb33d763dc5c9535efa39ecff0",
+   "mode": "live"
+  },
+  {
+   "turn": 8,
+   "digest": "9e41b1ca3d74522ed1695dac966afe1a3918a8fc8c80190feffa8ec12f3e4462",
+   "mode": "live"
+  },
+  {
+   "turn": 9,
+   "digest": "f5b488d77062a1922e3ca03c1dbf1ab67577b6d15742da0e676c3b76e14b5cbd",
+   "mode": "live"
+  },
+  {
+   "turn": 10,
+   "digest": "6e5ac1e7769a85dbd75739b1d9294cbe8fe9ea83e058b23afd1865f9d6dc3cbd",
+   "mode": "live"
+  },
+  {
+   "turn": 11,
+   "digest": "7575177c88e0a142424a087fed8f31aeade7396db106e52bdc3716a235b73322",
+   "mode": "live"
+  },
+  {
+   "turn": 12,
+   "digest": "ebc5fe511ba4618cc550bd8600788f6dc261123b9026c8462f1e0083378d3694",
+   "mode": "live"
+  },
+  {
+   "turn": 13,
+   "digest": "881290e77d6c5a6143654877e79e80b44529d418ba2b84f04c43244990eae8d9",
+   "mode": "live"
+  },
+  {
+   "turn": 14,
+   "digest": "d64acc05bd8962ddab7442943d7503ac61d20b2a1301f50389ab992a4351bd9c",
+   "mode": "live"
+  },
+  {
+   "turn": 15,
+   "digest": "f7b301782665c54766225b13e6fef726360b098de01f95b75162a520c117a706",
+   "mode": "live"
+  },
+  {
+   "turn": 16,
+   "digest": "8cc5f15464ef62bbfe4950afee58c17cbec5ddb82e75329b1df35898ff2c1a4f",
+   "mode": "live"
+  },
+  {
+   "turn": 17,
+   "digest": "b790ed9f66105db9e3f7ed712e848bc8d4e9baa1dc23328d3867f7de474ae57d",
+   "mode": "live"
+  },
+  {
+   "turn": 18,
+   "digest": "b293d2021d56d3a3b4548a2d94e62606ad857da90ad58ac9dbdeb62ca32a09e1",
+   "mode": "live"
+  },
+  {
+   "turn": 19,
+   "digest": "6969f2c1164370510e6d96fa6e9f0a911b1170d41bd97c0d4105c82437fea457",
+   "mode": "live"
+  },
+  {
+   "turn": 20,
+   "digest": "a19803b1d667501402b70c07b55863e9041fffd309b244ec1c1d3534e24c3592",
+   "mode": "live"
+  },
+  {
+   "turn": 21,
+   "digest": "cdafa8b2ea598c84faf7346fcf2368433c02f141b1caad093d7faa21330476e7",
+   "mode": "live"
+  },
+  {
+   "turn": 22,
+   "digest": "30c4720d3b900b1e58a586825bcbe360538604e2f92eec45a3e18313bc3e7e71",
+   "mode": "live"
+  },
+  {
+   "turn": 23,
+   "digest": "b199f68bbcae034185e80e9a67851044a11f6da4a014b3b21a80d90a933aa4d2",
+   "mode": "live"
+  },
+  {
+   "turn": 24,
+   "digest": "1cbc702b87101b243f49133296d575a86ca14c8959c6d1c7614deacd873e15fd",
+   "mode": "live"
+  },
+  {
+   "turn": 25,
+   "digest": "746bf413d22f926195e12df2a91ee218a3a6076e804a14c36bd3459c542dceca",
+   "mode": "live"
+  },
+  {
+   "turn": 26,
+   "digest": "5e08e5abf9b1b57b879ce014be6f6bb4a42034d2c46d2c1ddab3a907bd3328ec",
+   "mode": "live"
+  },
+  {
+   "turn": 27,
+   "digest": "976374bd6148a9703b7d28917f0c65ebf3b8e2845ef20e15961d89ad954c2616",
+   "mode": "live"
+  },
+  {
+   "turn": 28,
+   "digest": "eaf2b718dc7f832e124f29321582c231c27bc55e42ed169b372e4a232e3138ee",
+   "mode": "live"
+  },
+  {
+   "turn": 29,
+   "digest": "a7bfbbb2a39ed691deafa41cce589b8c402cb0f525dcaebd4d9a769c4cb5f161",
+   "mode": "live"
+  },
+  {
+   "turn": 30,
+   "digest": "305d854d6d72306f37d6d92f6f95a525e773f4b6a40bdb1313b257a94c052bb3",
+   "mode": "live"
+  },
+  {
+   "turn": 31,
+   "digest": "73b6ed80bb0cb3c9619d86740f09696a0f914a0c8cd60153632c56ad9c67defd",
+   "mode": "live"
+  },
+  {
+   "turn": 32,
+   "digest": "323c77152abda0d3ed775e70baa9dd2c8e5004bb1dddf20d8f613ac7dcb784da",
+   "mode": "live"
+  },
+  {
+   "turn": 33,
+   "digest": "98f28650fa4053526595eae76e379205c2d1f22ca600448fff0fb3734539b17c",
+   "mode": "live"
+  },
+  {
+   "turn": 34,
+   "digest": "133ab7ee6d91039c84eea8ecfda26ef34b5b510f5204eae542f0365f74ae37b3",
+   "mode": "live"
+  },
+  {
+   "turn": 35,
+   "digest": "d2d794ba77e2bc9ddbae7acc39813727d1052db62a5a136ad716749941cc254e",
+   "mode": "live"
+  },
+  {
+   "turn": 36,
+   "digest": "2d4dc3501d3ccb8549be5c21d4db7dd134398ef3ab42946a5fc3b8475be1461c",
+   "mode": "live"
+  },
+  {
+   "turn": 37,
+   "digest": "02bf2d768fe93853d8f6d9c1f4b54a2c8affd0daf2694a2aa34b6b7245c41ea4",
+   "mode": "live"
+  },
+  {
+   "turn": 38,
+   "digest": "466daee5a908f1342fb85ddeede0ba8c107e30341ccbff8a31863e58882b5d9b",
+   "mode": "live"
+  },
+  {
+   "turn": 39,
+   "digest": "d4526eb0b622fd052cb4655a76127efb9e5c15e20d777d0cd26dc426ef0d591d",
+   "mode": "live"
+  },
+  {
+   "turn": 40,
+   "digest": "cc76ef7279dbd109cdd4a49011f11c6eb6a7332635d8d6f9e5d0c7724e8a9903",
+   "mode": "live"
+  },
+  {
+   "turn": 41,
+   "digest": "0fc3e864ff50be5777b3485cc1d1e8f23d34b29b7983c66e5ec2b51e945dac6f",
+   "mode": "live"
+  },
+  {
+   "turn": 42,
+   "digest": "bc1eedbd7a7c772b448b030b5f1bf64ee3008fd7127b37dbd0d6b2dcbeb094a4",
+   "mode": "live"
+  },
+  {
+   "turn": 43,
+   "digest": "bc76b8d39c2eb8f6860d06ec46de549912cf175cadabb1210701dee36e6d268d",
+   "mode": "live"
+  },
+  {
+   "turn": 44,
+   "digest": "783bbe830bebb9e8d8015fd009d5f8694da37cdaf4a88d6ec4cd237024cc41e7",
+   "mode": "live"
+  },
+  {
+   "turn": 45,
+   "digest": "053992a29659be9f1439cfe76d133f87484f164b7980df8de4b467dfdac2f3a3",
+   "mode": "live"
+  },
+  {
+   "turn": 46,
+   "digest": "8ac8a93693eb077e3a1fd4076518d595ded611a0b82a8e7c99471c5c52f08c71",
+   "mode": "live"
+  },
+  {
+   "turn": 47,
+   "digest": "c07c18922a04ac3a93a6c60da1951552d9cd1540754661a16e1e58c214d67631",
+   "mode": "live"
+  },
+  {
+   "turn": 48,
+   "digest": "a089a69791b96ece92aa62a6e4e6a78a56733c74faa561a0c8f14cd51a3a6a08",
+   "mode": "live"
+  },
+  {
+   "turn": 49,
+   "digest": "a3195b04ead304a4560c9ef296dc221748e1ca26093b8b2c460eea29f3a8d87f",
+   "mode": "live"
+  },
+  {
+   "turn": 50,
+   "digest": "b2911d22f68b71bb1340e5f354796b382873ac99a30bb4e6176ef265dd7cdb18",
+   "mode": "live"
+  },
+  {
+   "turn": 51,
+   "digest": "129b5ba6e3f09056baa58588eb210a4e68dcd3941a94dd7507f42f3dadfc3755",
+   "mode": "live"
+  },
+  {
+   "turn": 52,
+   "digest": "72aac351c62de93f4cff622f7805489b14817e21c8defa974fc8b16926b65119",
+   "mode": "live"
+  },
+  {
+   "turn": 53,
+   "digest": "9d3bea286fe6e19d93b6048e265a690dbef01e4ce064682cdae53924c9e3bb7c",
+   "mode": "live"
+  },
+  {
+   "turn": 54,
+   "digest": "23e253066fb96a8b603a7beb8fd7a377f820b23349f8425534f55f2ffab1a879",
+   "mode": "live"
+  },
+  {
+   "turn": 55,
+   "digest": "b248cb7ebd9357646517af4e7e34681f707cdf03dfafacfbd763b8243ad6ebf4",
+   "mode": "live"
+  },
+  {
+   "turn": 56,
+   "digest": "5c50813cd64d6c47c29c2fb29012de85b93fc32da9d10dbd74a7f2310c3bb6af",
+   "mode": "live"
+  },
+  {
+   "turn": 57,
+   "digest": "93781a338b03981e3227565e194404d6b65dbaa117eac050e4329e5bcd3a09b6",
+   "mode": "live"
+  },
+  {
+   "turn": 58,
+   "digest": "306a5704eee2d9d47135a14e7c4f0cbe2102c3a64556c1d0034613dba96c8941",
+   "mode": "live"
+  },
+  {
+   "turn": 59,
+   "digest": "d3d57336f2c14ee5f32097e4d4d1b0bdd70987a6ed64de1153c74bb23db21825",
+   "mode": "live"
+  },
+  {
+   "turn": 60,
+   "digest": "f0dfcc079868d34197f3bd5524a18c0b39d71396b4e362afdec496f3ec1e9b5d",
+   "mode": "live"
+  }
+ ],
+ "first": null,
+ "decision": null
+}

@@ -1,0 +1,124 @@
+{
+ "arm": "A",
+ "moves": [
+  {
+   "turn": 3,
+   "cell": 3,
+   "step": 52,
+   "target": [
+    0.7,
+    -0.035,
+    0.107
+   ],
+   "at": [
+    0.7046,
+    -0.0285,
+    0.104
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 8.5,
+   "ok": true,
+   "line": "Move: at (0.705, -0.029, 0.104) pitch -1 yaw -92 roll -90  ±8 mm 2°  52 steps  [248 steps left]"
+  },
+  {
+   "turn": 4,
+   "cell": 4,
+   "step": 101,
+   "target": [
+    0.7,
+    -0.134,
+    0.107
+   ],
+   "at": [
+    0.7022,
+    -0.1316,
+    0.1105
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 4.8,
+   "ok": true,
+   "line": "Move: at (0.702, -0.132, 0.111) pitch 0 yaw -90 roll -90  ±5 mm 0°  49 steps  [199 steps left]"
+  },
+  {
+   "turn": 5,
+   "cell": 5,
+   "step": 129,
+   "target": [
+    0.7024,
+    -0.0828,
+    0.1096
+   ],
+   "at": [
+    0.7024,
+    -0.0838,
+    0.1068
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.9,
+   "ok": true,
+   "line": "Move: at (0.702, -0.084, 0.107) pitch 0 yaw -90 roll -90  ±3 mm 0°  16 steps  [171 steps left]"
+  },
+  {
+   "turn": 6,
+   "cell": 6,
+   "step": 147,
+   "target": [
+    0.7024,
+    -0.0288,
+    0.1068
+   ],
+   "at": [
+    0.7024,
+    -0.0304,
+    0.1053
+   ],
+   "blocked": false,
+   "moved": true,
+   "err_mm": 2.2,
+   "ok": true,
+   "line": "Move: at (0.702, -0.030, 0.105) pitch 0 yaw -90 roll -90  ±2 mm 0°  18 steps  [153 steps left]"
+  }
+ ],
+ "requests": [
+  {
+   "turn": 1,
+   "digest": "d12da8cdac9f3129472cd9258527e26b34c8465b186233c5d40d7a418b484611",
+   "mode": "live"
+  },
+  {
+   "turn": 2,
+   "digest": "dd0cd46480ea26fc6dd3f17986edaadaefbbc248e55f207ff04742759010ca5b",
+   "mode": "live"
+  },
+  {
+   "turn": 3,
+   "digest": "7949864258738a6187005c24b85f78f09e0a10bb95367e727f7f9e64ff180f8d",
+   "mode": "live"
+  },
+  {
+   "turn": 4,
+   "digest": "97d4000d1bd4808b9d47259c57c7ad3d1a5dafefad1528b467503442319db7ef",
+   "mode": "live"
+  },
+  {
+   "turn": 5,
+   "digest": "351f31b5ec911ee5eb54f0cae813208834d6a18b0e24a99aa872c02375777484",
+   "mode": "live"
+  },
+  {
+   "turn": 6,
+   "digest": "72fc34a4e0343f3adff2417609ba048dd65675ccbeeab729d5afcdd5b55b74ca",
+   "mode": "live"
+  },
+  {
+   "turn": 7,
+   "digest": "ca71d5c2a86eb26cd34639fa830d9c46fece4e7c6a34b70d9f40fbfb3bd256cc",
+   "mode": "live"
+  }
+ ],
+ "first": null,
+ "decision": null
+}

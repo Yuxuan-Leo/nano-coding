@@ -1,0 +1,48 @@
+{
+  "study": "Drawer ordering v2, 2026-12-20",
+  "primary": "libero_goal_t0",
+  "transfer": "libero_goal_t3",
+  "groups": {
+    "0": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "3": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ]
+  },
+  "A": "V1",
+  "B": "V1+learned structured template order",
+  "C": "V1+sort vertically exactly three else original. Reuse A or B if identical throughout that trajectory, execute only if neither equivalent.",
+  "change": "All step zero agentview drawer handle finds. No new instructions or actions. Same V1 repair in all arms. Match A requests and replay A replies until the first changed ordering. Then live.",
+  "metrics": "Environment success paired B-A each task separately; two-sided exact McNemar. Secondary comparisons C-A and B-C. Wrong layer for t0: max top>=100mm and max middle<10mm. Also report max openings, selected order, cost, failures. Never replace valid failures.",
+  "training": "Projected drawer handle centers Goal t0 seeds 0-14, skip any with non-unique mask within 12px. Dev 15-24. No test data for fitting. Joint ten-dimensional diagonal Gaussian. Limit 3..8, reject cost >9 or gap <1.",
+  "budget": "300 steps 60 replies 1800s t=0; no external API. Hold out seeds 45..49."
+}

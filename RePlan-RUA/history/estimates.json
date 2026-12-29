@@ -1,0 +1,65 @@
+{
+  "A": {
+    "triggered": 50,
+    "rescues": [],
+    "harms": [],
+    "successes": 43,
+    "rate": 0.86,
+    "delta_pp": 0,
+    "steps": 170.12,
+    "turns": 8.02
+  },
+  "B": {
+    "triggered": 50,
+    "rescues": [],
+    "harms": [
+      "t5s0",
+      "t5s3",
+      "t9s4"
+    ],
+    "successes": 40,
+    "rate": 0.8,
+    "delta_pp": -6,
+    "steps": 173.5,
+    "turns": 9.62
+  },
+  "early": {
+    "triggered": 8,
+    "rescues": [
+      "t1s1",
+      "t1s3",
+      "t7s3"
+    ],
+    "harms": [],
+    "successes": 46,
+    "rate": 0.92,
+    "delta_pp": 6,
+    "steps": 164.48,
+    "turns": 7.86
+  },
+  "repair": {
+    "triggered": 5,
+    "rescues": [
+      "t7s0",
+      "t1s1",
+      "t1s3",
+      "t7s3"
+    ],
+    "harms": [],
+    "successes": 47,
+    "rate": 0.94,
+    "delta_pp": 8,
+    "steps": 163.32,
+    "turns": 7.7
+  },
+  "sham": {
+    "triggered": 5,
+    "rescues": [],
+    "harms": [],
+    "successes": 43,
+    "rate": 0.86,
+    "delta_pp": 0,
+    "steps": 170.12,
+    "turns": 8.04
+  }
+}

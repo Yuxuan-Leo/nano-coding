@@ -222,6 +222,10 @@
         <p class="lede">可以看到：用参考策略 $\theta'$ 进行数据采样、计算优势函数，然后用训练策略 $\theta$ 做某个动作的概率除以参考策略 $\theta'$ 做该动作的概率，来调整优势函数。这样既可以用参考策略采样，采样的数据还能多次训练 policy 网络，解决了 on-policy 训练效率太低的问题。</p>
         <p class="lede"><strong>限制新旧策略的差距</strong>。但有一个限制：参考策略不能和训练策略在同一状态下给出的动作概率分布差别太大。还是用老师教育学生举例：老师对和你差不多的学生的教育和批评，对你是最有价值的；如果你是一个优秀学生，老师对一个坏学生的批评对你的意义就不大。比如一个坏学生每次考试都交白卷，老师批评他不该交白卷，这个批评对你没有参考意义，因为你交白卷的概率为零，已经没什么可调整的了；老师表扬这个差学生“这节课虽然没听课，但也没骂老师”，这个表扬对你也没有参考意义，因为你从来不会骂老师。</p>
         <p class="lede">怎么给 loss 增加“训练策略不能和参考策略分布相差太大”这个约束？一种办法是加上 <strong>KL 散度</strong>的约束。KL 散度是描述两个概率分布相似程度的量化指标：两个概率分布完全一致，KL 散度为 0；分布越不一致，KL 散度值越大。通过系数 $\beta$ 来调整 KL 散度约束的大小。</p>
+        <p class="lede"><strong>PPO（KL 惩罚版）</strong>：</p>
+        <div class="formula" data-tex="\text{Loss}_{ppo} = -\frac{1}{N}\sum_{n=1}^{N}\sum_{t=1}^{T_n} A_{\theta'}^{GAE}(s_n^t, a_n^t)\frac{P_\theta(a_n^t \mid s_n^t)}{P_{\theta'}(a_n^t \mid s_n^t)} + \beta\,KL(P_\theta, P_{\theta'})"></div>
+        <p class="lede"><strong>PPO2（Clip 截断版）</strong>：</p>
+        <div class="formula" data-tex="\text{Loss}_{ppo2} = -\frac{1}{N}\sum_{n=1}^{N}\sum_{t=1}^{T_n} \min\left(\textcolor{#b91c1c}{A_{\theta'}^{GAE}(s_n^t, a_n^t)\frac{P_\theta(a_n^t \mid s_n^t)}{P_{\theta'}(a_n^t \mid s_n^t)}}, \textcolor{#0369a1}{\operatorname{clip}\left(\frac{P_\theta(a_n^t \mid s_n^t)}{P_{\theta'}(a_n^t \mid s_n^t)}\right.}, 1-\varepsilon, 1+\varepsilon)\textcolor{#0369a1}{A_{\theta'}^{GAE}(s_n^t, a_n^t)}\right)"></div>
         <p class="lede">PPO 还有另一种实现：用 <strong>截断（clip）函数</strong>替代 KL 散度，防止训练策略和参考策略偏差过大。这个 loss 由两部分构成（分别对应红色部分和蓝色部分），最后取这两部分中较小的那个值：</p>
         <ul>
           <li>红色部分是原始公式：$r_t(\theta)\cdot A_t$</li>

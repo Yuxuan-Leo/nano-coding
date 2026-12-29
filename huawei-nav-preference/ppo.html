@@ -413,6 +413,9 @@ trainer.save_model("./reward_model")</pre>
         <p class="lede">第三个模型是 <strong>Reward 模型</strong>。它来对一个问答序列进行评分，输出一个分数，它的输出是通过一个 Score Head，输入维度是 Token 的 Hidden Size，输出维度是 1。问答对序列的最后一个 Token 的输出，通过 Score Head 计算后，得到的就是这个问答序列的得分。</p>
         <p class="lede">第四个模型是<strong>状态价值模型</strong>，它会对每个状态评估它的价值。也就是根据截止到目前的 Token 序列，预测到序列生成结束后，这个问答序列它的期望回报是多少。它的输出是通过一个 Value Head，输入维度是 Token 的 Hidden Size，输出维度是 1。和 Reward 模型不同的是，它需要对每个 Token 都输出，截止到当前 Token，期望的回报是多少。每个输出的 Token 都共享这个 Value Head 的权重。</p>
         <p class="lede">这四个模型除了各自最后一层的 Head 不同，底层都是大模型。如果训练时同时加载四个大模型，那显存占用就太大。</p>
+        <p class="lede">我们之前讲过 LoRA 训练，它并不改变原始大模型权重，只是改变少量的 LoRA 参数来达到对模型的微调。</p>
+        <p class="lede">每个 LoRA 模型都可以称为是原始大模型的一个 <strong>Adapter</strong>。这里可以通过只加载一个大模型、多个 Adapter 的技术，大大减少训练时对显存的占用，并且可以将训练的模型和状态价值模型合并，共用一套 Adapter 的 LoRA 参数。它同时有两个头，分别是 <strong>LM Head</strong> 和 <strong>Value Head</strong>。</p>
+        <p class="lede">通过这样的精简就达到只需要在显存里加载一个大模型和两个 LoRA 参数的 Adapter 来训练 PPO 算法。</p>
       </div>
     </section>
 

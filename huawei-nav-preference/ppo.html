@@ -145,6 +145,32 @@
       </div>
     </section>
 
+    <section class="block" id="value-gae">
+      <div class="sec-head"><h2 style="white-space:normal">6. 价值函数、优势函数与 GAE</h2><span class="rule"></span></div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/gae_derivation_diagram_v3.html" title="GAE（广义优势估计）标准记号推导与多步望远镜相消图解" scrolling="no"></iframe>
+          <figcaption>GAE 推导图解（可按 r / V / 基线筛选）：从 $A=Q-V$ 出发，用贝尔曼采样近似得到 1 步优势估计 $r_t+\gamma V_\theta(s_{t+1})-V_\theta(s_t)$，定义 TD 误差 $\delta_t^V$，多步展开并望远镜相消，导出 GAE 加权平均与 $O(T)$ 递推</figcaption>
+        </figure>
+      </div>
+      <div class="paper">
+        <h3>6.1 动作价值、状态价值、优势函数</h3>
+        <p class="lede">前面每一步 action 的 return，都是累加它后面的 reward 并逐步衰减，但这也是通过具体采样得到的值。具体采样有个问题：需要无限多次才能准确反映当前 action 的好坏；如果只采样一条 trajectory，方差很大，训练不稳定。能不能有一个函数帮我们估计这个 action 可以得到 return 的期望？这就是<strong>动作价值函数</strong>（action value function）：</p>
+        <div class="formula" data-tex="Q_\theta(s,a) = \mathbb{E}\left[\,\text{return}\mid s_t=s,\ a_t=a\,\right]"></div>
+        <p class="lede">它反映一个动作的价值。另一个是<strong>状态价值函数</strong>（state value function）：</p>
+        <div class="formula" data-tex="V_\theta(s) = \mathbb{E}\left[\,\text{return}\mid s_t=s\,\right]"></div>
+        <p class="lede">它表示在状态 $s$ 下，不论做任何动作，得到的 return 的期望值，反映这个状态的价值。</p>
+        <p class="lede">最后一个概念是<strong>优势函数</strong>（advantage function）：在状态 $s$ 下做出动作 $a$，比其他动作能带来多少优势，公式就是动作价值函数减去状态价值函数：</p>
+        <div class="formula" data-tex="A_\theta(s,a) = Q_\theta(s,a) - V_\theta(s)"></div>
+        <p class="lede">这很好理解：做出某一个具体动作得到的回报，比这个状态的期望回报多出的差值，就是这个动作相对其他动作的优势。原来公式里“当前动作带来的 return 减去 baseline”，实际上就是想表达优势函数的意思。有了优势函数的定义，就可以进一步替换之前公式里的 $\text{return}-\text{baseline}$。</p>
+        <h3>6.2 多步优势估计与 $\delta_t$</h3>
+        <p class="lede">下面看怎么计算优势函数。由定义它是动作价值函数减去状态价值函数，所以先看 $Q$ 和 $V$ 的关系。这个等式也很好理解：</p>
+        <div class="formula" data-tex="Q(s_t,a_t) = r_t + \gamma\,V(s_{t+1})"></div>
+        <p class="lede">在 $s_t$ 时刻做出动作 $a_t$，期望得到的 return 等于这一步得到的 reward $r_t$，加上衰减系数 $\gamma$ 乘以下一个状态 $s_{t+1}$ 的状态价值。把它代入优势函数：</p>
+        <div class="formula" data-tex="\begin{aligned} A(s_t,a_t) &= Q(s_t,a_t) - V(s_t) \\ &= r_t + \gamma\,V(s_{t+1}) - V(s_t) \end{aligned}"></div>
+      </div>
+    </section>
+
     <section class="block" id="notes" hidden>
       <div class="sec-head"><h2>讲解</h2><span class="rule"></span></div>
       <div class="anim-row">

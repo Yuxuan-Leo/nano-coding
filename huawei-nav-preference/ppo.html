@@ -168,6 +168,18 @@
         <div class="formula" data-tex="Q(s_t,a_t) = r_t + \gamma\,V(s_{t+1})"></div>
         <p class="lede">在 $s_t$ 时刻做出动作 $a_t$，期望得到的 return 等于这一步得到的 reward $r_t$，加上衰减系数 $\gamma$ 乘以下一个状态 $s_{t+1}$ 的状态价值。把它代入优势函数：</p>
         <div class="formula" data-tex="\begin{aligned} A(s_t,a_t) &= Q(s_t,a_t) - V(s_t) \\ &= r_t + \gamma\,V(s_{t+1}) - V(s_t) \end{aligned}"></div>
+        <h3>6.3 GAE：小孩子才做选择，我全都要</h3>
+        <p class="lede">那么计算优势函数时，应该采样几步呢？<strong>GAE</strong> 的答案是：“小孩子才做选择，我全都要。”它给一步采样、两步采样、三步采样分配不同的权重，然后把它们加和，来表示最终的 GAE 优势函数。比如 $\lambda$ 取 $0.9$ 时，一步采样的权重为 $0.1$，两步采样为 $0.09$，三步采样为 $0.081$（即权重 $(1-\lambda)\cdot\lambda^{k-1}$）。把 $\delta_t$ 表达式代入 GAE，整理时会发现其中有等比数列，用等比数列求和公式后得到：</p>
+        <div class="formula" data-tex="A^{\mathrm{GAE}(\gamma,\lambda)}_t = \sum_{l=0}^{\infty} (\gamma\lambda)^l\,\delta_{t+l}"></div>
+        <p class="lede">它表示在状态 $s_t$ 时做动作 $a_t$ 的优势，并平衡了采样不同步数带来的方差与偏差问题。</p>
+        <h3>6.4 来之不易的几个公式与价值网络</h3>
+        <p class="lede">到这里，几个核心公式：</p>
+        <ol>
+          <li>$\delta_t$：$\delta_t = r_t + \gamma\,V(s_{t+1}) - V(s_t)$</li>
+          <li>GAE 优势函数：$A_t = \sum_{l=0}^{\infty} (\gamma\lambda)^l\,\delta_{t+l}$</li>
+          <li>策略梯度的优化目标：$J(\theta) \approx \mathbb{E}\left[\sum_t A_t \log \pi_\theta(a_t\mid s_t)\right]$（让这个函数值越大越好）</li>
+        </ol>
+        <p class="lede">状态价值函数用一个神经网络来拟合，一般它可以和策略函数共用网络参数，只是最后一层不同：状态价值函数的最后一层只要输出一个单一的值，代表当前状态的价值即可。怎么训练价值网络？统计从当前步到 trajectory 结束的所有 reward 的衰减加和作为 label，衰减系数由 $\gamma$ 控制，让价值网络去拟合这个 return 值即可。</p>
       </div>
     </section>
 

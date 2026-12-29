@@ -268,6 +268,12 @@
         <p class="lede">虽然我们训练采用的是偏好数据，但是对于 Reward 模型来说，最终它需要能针对一个问答序列给出明确的得分。Reward 模型可以是多样的，只要它能接受一个问答对序列，输出一个得分值就可以。你可以使用 BERT 或者采用大模型，因为在强化学习里，<strong>奖励信号</strong>是非常重要的。</p>
         <p class="lede">它决定着模型的改进方向，可以认为 Reward 模型就是当前大模型的老师。因此，你不可能采用一个能力比当前大模型弱很多的模型来指导当前大模型该怎么改进。一般都采用和当前大模型差不多，或者比当前大模型能力更高的大模型来训练 Reward 模型。</p>
       </div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/fused_llm_rm_latex_stepper.html" title="共享主干融合结构：标准大模型 LM Head 与 Reward 模型 Score Head" loading="lazy" scrolling="no"></iframe>
+          <figcaption>共享主干融合结构（4 步分步演示）：同一 LLM 主干 → 左路 LM Head 输出词表概率，右路 Score Head 只取末位 Token 输出 1 个评分（含 2 个回答示例）</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="block" id="notes" hidden>

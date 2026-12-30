@@ -15,6 +15,7 @@
 .summary-box strong{color:var(--gold-soft)}
 html[data-theme="day"] .summary-box{background:rgba(160,124,44,.07)}
 @media (max-width: 760px){ .paper .formula{font-size:16px;padding:10px 10px;} }
+.paper .anim-card{margin:18px 0}
 </style>
 </head>
 <body>
@@ -96,6 +97,10 @@ html[data-theme="day"] .summary-box{background:rgba(160,124,44,.07)}
       <div class="paper">
         <h3 id="reward-dilemma">2.1 大模型生成场景中的 Reward 困境</h3>
         <p class="lede">现在我们回到大模型生成场景下的强化学习，来看一下 GAE 优势函数的计算。比如，用户问了一个问题：“什么是数据库？”大模型生成了两个回答，并且我们用训练好的 reward 模型给这两个回答不同的打分。Reward 模型只能对整个回答给出一个得分，而大模型是逐个生成 token 的，它以当前已经生成的序列作为当前状态，生成下一个 token 作为 action。Reward 模型不能给每个 action（也就是每个 token）给出 reward 值，它只能把回答作为一个整体给出一个打分，但是在训练状态价值网络时是需要每一步的 reward 的，这该怎么办呢？</p>
+        <figure class="anim-card">
+          <iframe src="assets/animations/ppo_token_reward_kl_exact.html" title="计算每个 Token 的 Reward：最后一个 token 的得分与逐 token KL 惩罚" loading="lazy" scrolling="no"></iframe>
+          <figcaption>图：reward 模型只在最后一个 token 给出得分，其余 token 的奖励来自逐 token 的 KL 惩罚</figcaption>
+        </figure>
         <p class="lede">之前我们在 PPO 代码实现的视频里讲过：reward 模型给出的得分只放在最后一个 token 那里，其他 token 的得分都为零，然后在此基础上加上当前训练模型和参考模型之间的 KL 散度乘以一个负值，这样我们就得到每个 token 对应的 reward 值了。很明显，只有最后一个 token 的 reward 值是有意义的，其他 token 的 reward 值只是用来限制新模型不能和原模型差别太大的 KL 散度。这些用 KL 散度生成的 reward 值虽然有一些作用，但是作用有限。Reward 值最好是能直接评价这个动作对整个 trajectory 带来的是正面影响还是负面影响，比如玩游戏时某一步你吃到金币，reward 值就为正，你掉血，reward 值就为负；但是在大模型生成时，我们都是以整体回答作为评判标准的，很难给每个 token 生成 reward 值，这里用 KL 散度实在是有些牵强。</p>
 
         <h3 id="gae-not-optimal">2.2 为什么 PPO 的 GAE 在大模型上不是最优的</h3>
@@ -163,6 +168,41 @@ html[data-theme="day"] .summary-box{background:rgba(160,124,44,.07)}
       });
     } catch (e) {}
   }
+})();
+</script>
+<script>
+(function () {
+  var frames = Array.prototype.slice.call(document.querySelectorAll('.anim-card iframe'));
+  if (!frames.length) return;
+  function syncTheme() {
+    var day = document.documentElement.hasAttribute('data-theme');
+    frames.forEach(function (f) {
+      try {
+        var d = f.contentDocument;
+        if (d && d.documentElement) d.documentElement.setAttribute('data-theme', day ? 'light' : 'dark');
+      } catch (e) {}
+    });
+  }
+  function fit(f) {
+    try {
+      var d = f.contentDocument;
+      if (!d) return;
+      var root = d.getElementById('widget-root') || d.body;
+      var h = Math.ceil(root.getBoundingClientRect().height + 8);
+      if (h > 60) f.style.height = h + 'px';
+    } catch (e) {}
+  }
+  function report() { frames.forEach(fit); }
+  frames.forEach(function (f) {
+    f.addEventListener('load', function () {
+      setTimeout(function () { syncTheme(); report(); }, 60);
+      setTimeout(function () { syncTheme(); report(); }, 500);
+    });
+  });
+  window.addEventListener('resize', report);
+  new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  setTimeout(function () { syncTheme(); report(); }, 400);
+  setInterval(report, 1000);
 })();
 </script>
 </body>

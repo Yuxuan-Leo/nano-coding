@@ -65,6 +65,7 @@ html[data-theme="day"] .side-toggle{background:rgba(160,124,44,.08);border-color
       <a href="#gae"><span class="num">4.</span>优势函数的计算</a>
       <a href="#gae-loss"><span class="num">5.</span>GAE Loss：Critic 的 Value Loss</a>
       <a href="#ppo-loss"><span class="num">6.</span>PPO loss：Actor 的 Policy Loss</a>
+      <a href="#ppo-summary"><span class="num">7.</span>总结 PPO 流程</a>
     </nav>
     <div class="side-foot">
       <a href="index.html#rl">← 返回强化学习</a>
@@ -654,6 +655,10 @@ for batch in ppo_trainer.dataloader:
     stats = ppo_trainer.step(query_tensors, response_tensors, scores)
 ppo_trainer.save_pretrained("./rl_model")</pre>
       </div>
+    </section>
+
+    <section class="block" id="ppo-summary">
+      <div class="sec-head"><h2 style="white-space:normal">7. 总结 PPO 流程</h2><span class="rule"></span></div>
     </section>
 
     <section class="block" id="notes" hidden>

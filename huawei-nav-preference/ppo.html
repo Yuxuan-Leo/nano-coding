@@ -659,6 +659,12 @@ ppo_trainer.save_pretrained("./rl_model")</pre>
 
     <section class="block" id="ppo-summary">
       <div class="sec-head"><h2 style="white-space:normal">7. 总结 PPO 流程</h2><span class="rule"></span></div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/ppo_rlhf_vivid_cards.html" title="PPO RLHF 全流程生动图解：三色视角、词卡显微镜与 7 步闭环" loading="lazy" scrolling="no"></iframe>
+          <figcaption>PPO RLHF 全流程生动图解：θ′ 裁判 / θ 演员 / θ″ 快照三色视角与「因为光的散射。」4 个词卡显微镜，步骤 0 与 ①–⑥ 走完记录快照 → KL 奖励 → GAE 逆推 → Actor Clip → Critic Clip → 权重同步，底部对照 train_ppo.py 第 68–80 行</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="block" id="notes" hidden>

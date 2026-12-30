@@ -38,6 +38,7 @@
       <a href="#four-models"><span class="num">3.</span>PPO 四个模型</a>
       <a href="#gae"><span class="num">4.</span>优势函数的计算</a>
       <a href="#gae-loss"><span class="num">5.</span>GAE Loss</a>
+      <a href="#ppo-loss"><span class="num">6.</span>PPO loss</a>
     </nav>
     <div class="side-foot">
       <a href="index.html#rl">← 返回强化学习</a>
@@ -491,6 +492,14 @@ vf_loss = 0.5 * masked_mean(torch.max(vf_losses1, vf_losses2), mask)</pre>
           <iframe src="assets/animations/state_value_loss_labels.html" title="State Value Loss 与 Value Head Label 三种计算方法" loading="lazy" scrolling="no"></iframe>
           <figcaption>State Value Loss 与 Value Head Label 的三种计算方式：上方是同一段问答的 Token（天空 为什么 是 蓝色 ？ 因为 光 的 散射 。）、每步 Reward 与状态价值预测值；下方对比蒙特卡洛法（方差太大）、时序差分法（偏差太大）、广义优势法（平衡方差和偏差，TRL 采用）。</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="block" id="ppo-loss">
+      <div class="sec-head"><h2>6. PPO loss</h2><span class="rule"></span></div>
+      <div class="paper">
+        <p class="lede">下面讨论一下 <strong>PPO 的 Loss</strong>。这是我们之前讲解 PPO 算法时的 Loss 的公式，但实际代码实现里有两点不同：第一点，进行重要性采样的模型可以和参考模型不一样；第二点，KL 散度已经在 Reward 里体现了，它已经通过 reward 进入了 loss 函数，所以可以去掉 loss 函数里面最后关于 KL 的这一项。所以，最终代码里的 PPO Loss 的公式如下。这里需要注意几个记号：$\theta$ 表示我们正在训练的网络模型；$\theta_{\text{ref}}$ 是我们的基准模型，训练的模型输出概率分布不能和基准模型输出的概率分布相差太大；$\theta'$ 是进行重要性采样的模型，它会在训练过程中逐步更新，一直保持和训练模型相差不大，这样才能更有效地训练我们的模型。我们之前讲 PPO 时讲过，重要性采样的模型不能和训练模型相差太大，否则训练网络就没有什么可以学习的。</p>
+        <p class="lede">最后看一下 <strong>PPO Loss 的实现</strong>。首先，计算训练网络与重要性采样网络输出概率的比值，然后乘以负的优势值，这就是 <strong>PPO Loss1</strong> 的值。同样，为了训练的稳定，训练网络和重要性采样网络输出的概率比值不能相差太大，否则就进行裁剪，作为 <strong>PPO Loss2</strong>。最后按位取 PPO Loss1 和 PPO Loss2 中较大的值，计算均值作为最后的 PPO Loss。总的 Loss 等于 PPO Loss 加上状态价值网络的 Loss 乘以一个调节系数。最后，我们通过一个 PPO 的训练循环的伪代码再来梳理一下思路；为了伪代码看起来更简单，这里对 Loss 部分做了简化。</p>
       </div>
     </section>
 

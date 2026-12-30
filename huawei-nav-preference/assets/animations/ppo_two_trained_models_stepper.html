@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPO 同时训练的两个模型与联合 Loss 架构</title>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --panel: #162032;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --primary: #93c5fd;
+      --primary-fg: #0f172a;
+      --success: #86efac;
+      --warning: #fcd34d;
+      --error: #fca5a5;
+      --error-fg: #0f172a;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --panel: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #334155;
+      --primary: #1d4ed8;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #92400e;
+      --error: #b91c1c;
+      --error-fg: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { opacity: 0.88; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .step-dot {
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-dot.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .svg-scroll {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .caption {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .tex {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+      font-style: italic;
+    }
+    .tex-rm {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+      font-style: normal;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-group { transition: opacity 0.26s ease; }
+    .dim { opacity: 0.24; }
+    .soft-dim { opacity: 0.44; }
+
+    @keyframes flowForward { to { stroke-dashoffset: -18; } }
+    @keyframes flowBackward { to { stroke-dashoffset: 18; } }
+    .flow-fwd { stroke-dasharray: 5 4; animation: flowForward 0.85s linear infinite; }
+    .flow-bwd { stroke-dasharray: 5 4; animation: flowBackward 0.75s linear infinite; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="btn-group">
+        <button id="btnPrev" class="btn">← 上一步</button>
+        <button id="btnNext" class="btn btn-primary">下一步 →</button>
+        <button id="btnAuto" class="btn">▶ 自动演示</button>
+        <button data-step="1" class="step-dot active">1</button>
+        <button data-step="2" class="step-dot">2</button>
+        <button data-step="3" class="step-dot">3</button>
+        <button data-step="4" class="step-dot">4</button>
+      </div>
+
+      <div class="btn-group">
+        <button id="archLora" class="btn btn-primary">LoRA 合并双头 ★</button>
+        <button id="archSplit" class="btn">传统独立双模型</button>
+        <button id="btnTheme" class="btn" title="切换浅色/深色主题">☀️ 浅色</button>
+      </div>
+    </div>
+
+    <div class="svg-scroll">
+      <svg id="diagram" viewBox="0 0 920 364" role="img" aria-label="PPO 同时训练的两个模型（Actor 与 Critic）及联合 Loss 反向传播架构图">
+        <defs>
+          <marker id="arrPrimary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="var(--primary)" />
+          </marker>
+          <marker id="arrSuccess" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="var(--success)" />
+          </marker>
+          <marker id="arrError" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="var(--error)" />
+          </marker>
+          <marker id="arrMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="var(--muted)" />
+          </marker>
+        </defs>
+
+        <!-- LEFT ZONE: 2 Frozen Models -->
+        <g id="grpFrozen" class="stage-group">
+          <rect x="6" y="6" width="208" height="352" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-dasharray="4 3" stroke-width="1.2" />
+          <text x="110" y="25" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--muted)">🔒 2 个冻结模型（不训练）</text>
+
+          <rect x="16" y="36" width="188" height="90" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.1" />
+          <g transform="translate(24, 45)">
+            <circle cx="7" cy="3" r="1.8" fill="none" stroke="var(--muted)" stroke-width="1.4"/>
+            <path d="M7,5 V12.5 M3.5,8.5 H10.5 M2.5,10 C2.5,12.4 4.5,13.5 7,13.5 C9.5,13.5 11.5,12.4 11.5,10" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round"/>
+          </g>
+          <text x="42" y="56" font-size="11.5" font-weight="700" fill="var(--text)">基准模型 <tspan class="tex">π</tspan><tspan dy="1.8" font-size="8" class="tex-rm">ref</tspan></text>
+          <text x="196" y="56" text-anchor="end" font-size="9.5" fill="var(--muted)">🔒 冻结</text>
+          <text x="26" y="77" font-size="10.2" fill="var(--muted)">LM Head → 输出基准词表分布</text>
+          <rect x="24" y="88" width="172" height="28" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="0.9" />
+          <text x="110" y="106" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--muted)">只用来算 KL 散度（防跑偏）</text>
+
+          <rect x="16" y="136" width="188" height="90" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.1" />
+          <g transform="translate(24, 145)">
+            <path d="M3,2 H11 V6 C11,8.5 9.2,10 7,10 C4.8,10 3,8.5 3,6 Z M3,3.5 H1 V5.5 C1,6.8 2,7.5 3,7.5 M11,3.5 H13 V5.5 C13,6.8 12,7.5 11,7.5 M7,10 V12.5 M4.5,12.5 H9.5" fill="none" stroke="var(--warning)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text x="42" y="156" font-size="11.5" font-weight="700" fill="var(--text)">Reward 模型 <tspan class="tex">r</tspan><tspan dy="1.8" font-size="8" class="tex">φ</tspan></text>
+          <text x="196" y="156" text-anchor="end" font-size="9.5" fill="var(--muted)">🔒 冻结</text>
+          <text x="26" y="177" font-size="10.2" fill="var(--muted)">Score Head → 整句打一个分</text>
+          <rect x="24" y="188" width="172" height="28" rx="5" fill="var(--warning)" fill-opacity="0.12" stroke="var(--warning)" stroke-opacity="0.5" stroke-width="0.9" />
+          <text x="110" y="206" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--warning)">仅末位「。」给总分 3.8</text>
+
+          <rect x="16" y="240" width="188" height="106" rx="8" fill="var(--card)" stroke="var(--primary)" stroke-opacity="0.55" stroke-width="1.1" />
+          <text x="110" y="259" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--primary)">产出监督信号（喂给右侧）</text>
+          <rect x="24" y="269" width="172" height="28" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="0.9" />
+          <text x="110" y="287" text-anchor="middle" font-size="10.2" fill="var(--text)">
+            <tspan class="tex">r</tspan><tspan dy="1.8" font-size="7.5" class="tex">t</tspan><tspan dy="-1.8"> = −0.2·</tspan><tspan class="tex">D</tspan><tspan dy="1.8" font-size="7.5" class="tex-rm">KL</tspan><tspan dy="-1.8"> + Score</tspan>
+          </text>
+          <rect x="24" y="305" width="172" height="30" rx="5" fill="var(--primary)" fill-opacity="0.12" stroke="var(--primary)" stroke-opacity="0.5" stroke-width="0.9" />
+          <text x="110" y="324" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--primary)">
+            GAE → <tspan class="tex">A</tspan><tspan dy="1.8" font-size="7.5" class="tex">t</tspan><tspan dy="-1.8"> 与 Label(</tspan><tspan class="tex">A</tspan><tspan dy="1.8" font-size="7.5" class="tex">t</tspan><tspan dy="-1.8">+</tspan><tspan class="tex">V</tspan><tspan dy="1.8" font-size="7.5" class="tex-rm">old</tspan><tspan dy="-1.8">)</tspan>
+          </text>
+        </g>
+
+        <line x1="204" y1="295" x2="232" y2="295" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrMuted)" />
+
+        <!-- RIGHT MAIN ZONE -->
+        <rect x="228" y="6" width="686" height="352" rx="10" fill="var(--panel)" stroke="var(--primary)" stroke-opacity="0.5" stroke-width="1.4" />
+
+        <g id="grpJointLoss" class="stage-group">
+          <rect x="240" y="15" width="662" height="33" rx="7" fill="var(--error)" fill-opacity="0.12" stroke="var(--error)" stroke-width="1.5" />
+          <text x="571" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">
+            <tspan fill="var(--error)">联合总损失 </tspan>
+            <tspan class="tex" fill="var(--error)">L</tspan><tspan dy="2" font-size="8.5" class="tex-rm" fill="var(--error)">total</tspan><tspan dy="-2" class="tex-rm"> = </tspan>
+            <tspan class="tex" fill="var(--primary)">L</tspan><tspan dy="2" font-size="8.5" class="tex-rm" fill="var(--primary)">Policy</tspan><tspan dy="-2" class="tex-rm"> + </tspan>
+            <tspan class="tex">c</tspan><tspan class="tex-rm"> · </tspan>
+            <tspan class="tex" fill="var(--success)">L</tspan><tspan dy="2" font-size="8.5" class="tex-rm" fill="var(--success)">Value</tspan>
+            <tspan dy="-2" font-size="11" fill="var(--muted)">   → 一次 loss.backward() 同时更新两个模型！</tspan>
+          </text>
+        </g>
+
+        <g id="grpDualLosses" class="stage-group">
+          <rect x="240" y="62" width="320" height="72" rx="8" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5" />
+          <text x="252" y="80" font-size="11.5" font-weight="700" fill="var(--primary)">① Policy Loss（策略损失 · 训 Actor）</text>
+          <text x="252" y="102" font-size="11.5" fill="var(--text)">
+            <tspan class="tex" font-weight="700" fill="var(--primary)">L</tspan><tspan dy="1.8" font-size="8" class="tex-rm" fill="var(--primary)">Policy</tspan>
+            <tspan dy="-1.8" class="tex-rm"> = −min(</tspan><tspan class="tex">r</tspan><tspan dy="1.8" font-size="8" class="tex">t</tspan><tspan dy="-1.8" class="tex">A</tspan><tspan dy="1.8" font-size="8" class="tex">t</tspan><tspan dy="-1.8" class="tex-rm">, clip(</tspan><tspan class="tex">r</tspan><tspan dy="1.8" font-size="8" class="tex">t</tspan><tspan dy="-1.8" class="tex-rm">, 1±ε)</tspan><tspan class="tex">A</tspan><tspan dy="1.8" font-size="8" class="tex">t</tspan><tspan dy="-1.8" class="tex-rm">)</tspan>
+          </text>
+          <text x="252" y="123" font-size="10.2" fill="var(--muted)">吃进优势 <tspan class="tex" fill="var(--primary)">A</tspan><tspan dy="1.5" font-size="7.5" class="tex" fill="var(--primary)">t</tspan><tspan dy="-1.5">：好词提高概率 ↑，差词压低概率 ↓</tspan></text>
+
+          <rect x="582" y="62" width="320" height="72" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" />
+          <text x="594" y="80" font-size="11.5" font-weight="700" fill="var(--success)">② Value Loss（状态价值损失 · 训 Critic）</text>
+          <text x="594" y="102" font-size="11.5" fill="var(--text)">
+            <tspan class="tex" font-weight="700" fill="var(--success)">L</tspan><tspan dy="1.8" font-size="8" class="tex-rm" fill="var(--success)">Value</tspan>
+            <tspan dy="-1.8" class="tex-rm"> = 0.5 · mean( max(</tspan><tspan class="tex">L</tspan><tspan dy="1.8" font-size="8" class="tex-rm">1</tspan><tspan dy="-1.8" class="tex-rm">, </tspan><tspan class="tex">L</tspan><tspan dy="1.8" font-size="8" class="tex-rm">2</tspan><tspan dy="-1.8" class="tex-rm">) )</tspan>
+          </text>
+          <text x="594" y="123" font-size="10.2" fill="var(--muted)">拟合 Label = <tspan class="tex" fill="var(--success)">A</tspan><tspan dy="1.5" font-size="7.5" class="tex" fill="var(--success)">t</tspan><tspan dy="-1.5"> + </tspan><tspan class="tex" fill="var(--warning)">V</tspan><tspan dy="1.5" font-size="7.5" class="tex-rm" fill="var(--warning)">old</tspan><tspan dy="-1.5">：让每词估分越来越准</tspan></text>
+
+          <line x1="400" y1="62" x2="400" y2="51" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arrPrimary)" />
+          <line x1="742" y1="62" x2="742" y2="51" stroke="var(--success)" stroke-width="1.8" marker-end="url(#arrSuccess)" />
+        </g>
+
+        <g id="grpFwdArrows" class="stage-group">
+          <line id="fwdActor" x1="400" y1="150" x2="400" y2="137" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrPrimary)" />
+          <line id="fwdCritic" x1="742" y1="150" x2="742" y2="137" stroke="var(--success)" stroke-width="2" marker-end="url(#arrSuccess)" />
+        </g>
+
+        <g id="grpTwoModels" class="stage-group">
+          <rect x="240" y="150" width="320" height="86" rx="8" fill="var(--card)" stroke="var(--primary)" stroke-width="1.7" />
+          <g transform="translate(250, 159)">
+            <path d="M8,1 C11,2 12,5 10,9 L6,13 L5,10 L2,9 L6,5 C7,3 7.5,2 8,1 Z" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linejoin="round"/>
+          </g>
+          <text x="268" y="170" font-size="11.8" font-weight="700" fill="var(--primary)">模型 1：文本输出大模型 (Actor <tspan class="tex">π</tspan><tspan dy="1.8" font-size="8.5" class="tex">θ</tspan><tspan dy="-1.8">)</tspan></text>
+          <text x="551" y="170" text-anchor="end" font-size="9.8" font-weight="700" fill="var(--primary)">🔓 训练</text>
+
+          <rect x="250" y="178" width="300" height="22" rx="4" fill="var(--primary)" fill-opacity="0.14" stroke="var(--primary)" stroke-opacity="0.5" stroke-width="0.9" />
+          <text x="400" y="193" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--primary)">LM Head（Hidden 4096 → 词表 15 万词）</text>
+
+          <text x="252" y="216" font-size="10.2" fill="var(--text)">前向输出：看「因为光的」→ 预测词表概率分布</text>
+          <text x="252" y="230" font-size="10" class="mono" fill="var(--muted)">散射:0.91 · 瑞利:0.03 · 折射:0.02 … (抽样出词)</text>
+
+          <rect x="582" y="150" width="320" height="86" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.7" />
+          <g transform="translate(592, 159)">
+            <path d="M1,11 L5,7 L8,9 L13,3 M10,3 H13 V6" fill="none" stroke="var(--success)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text x="610" y="170" font-size="11.8" font-weight="700" fill="var(--success)">模型 2：状态价值模型 (Critic <tspan class="tex">V</tspan><tspan dy="1.8" font-size="8.5" class="tex">ψ</tspan><tspan dy="-1.8">)</tspan></text>
+          <text x="893" y="170" text-anchor="end" font-size="9.8" font-weight="700" fill="var(--success)">🔓 训练</text>
+
+          <rect x="592" y="178" width="300" height="22" rx="4" fill="var(--success)" fill-opacity="0.14" stroke="var(--success)" stroke-opacity="0.5" stroke-width="0.9" />
+          <text x="742" y="193" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--success)">Value Head（Hidden 4096 → 1 · 每词共享）</text>
+
+          <text x="594" y="216" font-size="10.2" fill="var(--text)">前向输出：为每个 Token 预测到句末的期望总回报</text>
+          <text x="594" y="230" font-size="10" class="mono" fill="var(--muted)">State Value: [-0.84, -0.91, …, 2.2, 3.25]</text>
+        </g>
+
+        <g id="grpBaseArrows" class="stage-group">
+          <line id="baseToActor" x1="400" y1="252" x2="400" y2="239" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arrPrimary)" />
+          <line id="baseToCritic" x1="742" y1="252" x2="742" y2="239" stroke="var(--success)" stroke-width="1.8" marker-end="url(#arrSuccess)" />
+        </g>
+
+        <g id="backboneContainer" class="stage-group"></g>
+
+        <g id="grpBackward" class="stage-group">
+          <path id="bwdTrunk" d="M 571,48 L 571,273" fill="none" stroke="var(--error)" stroke-width="2.4" class="flow-bwd" />
+          <path d="M 571,189 L 563,189" fill="none" stroke="var(--error)" stroke-width="2" marker-end="url(#arrError)" />
+          <path d="M 571,189 L 579,189" fill="none" stroke="var(--error)" stroke-width="2" marker-end="url(#arrError)" />
+          <path id="bwdBaseLeft" d="M 571,273 L 552,273" fill="none" stroke="var(--error)" stroke-width="2.2" marker-end="url(#arrError)" />
+          <path id="bwdBaseRight" d="M 571,273 L 590,273" fill="none" stroke="var(--error)" stroke-width="2.2" marker-end="url(#arrError)" />
+          <rect x="543" y="132" width="56" height="17" rx="4" fill="var(--error)" />
+          <text x="571" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--error-fg)">∇ 反向更新</text>
+        </g>
+      </svg>
+    </div>
+
+    <div id="captionBar" class="caption"></div>
+  </div>
+
+  <script>
+    let step = 1;
+    let arch = "lora";
+    let autoTimer = null;
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    function el(tag, attrs = {}, text = null) {
+      const node = document.createElementNS(svgNS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      if (text !== null) node.textContent = text;
+      return node;
+    }
+
+    function renderBackbone() {
+      const box = document.getElementById("backboneContainer");
+      box.innerHTML = "";
+
+      if (arch === "lora") {
+        box.appendChild(el("rect", {
+          x: 240, y: 252, width: 662, height: 42, rx: 7,
+          fill: "var(--primary)", "fill-opacity": step === 4 ? "0.2" : "0.12",
+          stroke: step === 4 ? "var(--error)" : "var(--primary)",
+          "stroke-width": step === 4 ? "2" : "1.5"
+        }));
+        const loraTxt = el("text", { x: 571, y: 270, "text-anchor": "middle", "font-size": "11.5", "font-weight": "700", fill: "var(--text)" });
+        loraTxt.appendChild(el("tspan", { fill: "var(--primary)" }, "🔓 共用 1 套可训练 LoRA Adapter（"));
+        loraTxt.appendChild(el("tspan", { class: "tex", fill: "var(--primary)" }, "ΔW = BA"));
+        loraTxt.appendChild(el("tspan", { fill: "var(--primary)" }, "，仅 ~0.1 GB）"));
+        box.appendChild(loraTxt);
+
+        box.appendChild(el("text", {
+          x: 571, y: 287, "text-anchor": "middle", "font-size": "10",
+          fill: step === 4 ? "var(--error)" : "var(--muted)",
+          "font-weight": step === 4 ? "700" : "500"
+        }, step === 4
+          ? "⚡ 同时接收 Policy Loss + Value Loss 两路梯度，联合微调！"
+          : "Actor 与 Critic 共用同一套 LoRA 旁路参数，顶层分别接 LM Head 与 Value Head"
+        ));
+
+        box.appendChild(el("rect", {
+          x: 240, y: 301, width: 662, height: 46, rx: 7,
+          fill: "var(--card)", stroke: "var(--border)", "stroke-dasharray": "4 3", "stroke-width": "1.2"
+        }));
+        box.appendChild(el("text", {
+          x: 571, y: 320, "text-anchor": "middle", "font-size": "11.5", "font-weight": "700", fill: "var(--muted)"
+        }, "🔒 唯一共享冻结底层大模型底座（7B ≈ 14 GB · 梯度止步，原权重不动）"));
+        box.appendChild(el("text", {
+          x: 571, y: 338, "text-anchor": "middle", "font-size": "10", fill: "var(--muted)"
+        }, "输入：「天空 为什么 是 蓝色 ？ 因为 光 的 散射 。」 → 提取每个 Token 的 4096 维隐藏特征"));
+      } else {
+        box.appendChild(el("rect", {
+          x: 240, y: 252, width: 320, height: 95, rx: 8,
+          fill: "var(--card)",
+          stroke: step === 4 ? "var(--error)" : "var(--primary)",
+          "stroke-width": step === 4 ? "1.9" : "1.4"
+        }));
+        box.appendChild(el("text", {
+          x: 400, y: 278, "text-anchor": "middle", "font-size": "11.5", "font-weight": "700", fill: "var(--primary)"
+        }, "🔓 Actor 独立 7B 大模型主干"));
+        box.appendChild(el("text", {
+          x: 400, y: 300, "text-anchor": "middle", "font-size": "10.2", fill: "var(--muted)"
+        }, "FP16 权重 ~14 GB + 梯度 + 优化器状态"));
+        box.appendChild(el("text", {
+          x: 400, y: 324, "text-anchor": "middle", "font-size": "10.2",
+          fill: step === 4 ? "var(--error)" : "var(--text)",
+          "font-weight": step === 4 ? "700" : "500"
+        }, step === 4 ? "⚡ 仅由 Policy Loss 反向更新全量参数" : "独立提取策略特征，避免被 Value 梯度干扰"));
+
+        box.appendChild(el("rect", {
+          x: 582, y: 252, width: 320, height: 95, rx: 8,
+          fill: "var(--card)",
+          stroke: step === 4 ? "var(--error)" : "var(--success)",
+          "stroke-width": step === 4 ? "1.9" : "1.4"
+        }));
+        box.appendChild(el("text", {
+          x: 742, y: 278, "text-anchor": "middle", "font-size": "11.5", "font-weight": "700", fill: "var(--success)"
+        }, "🔓 Critic 独立 7B 大模型主干"));
+        box.appendChild(el("text", {
+          x: 742, y: 300, "text-anchor": "middle", "font-size": "10.2", fill: "var(--muted)"
+        }, "FP16 权重 ~14 GB + 梯度 + 优化器状态"));
+        box.appendChild(el("text", {
+          x: 742, y: 324, "text-anchor": "middle", "font-size": "10.2",
+          fill: step === 4 ? "var(--error)" : "var(--text)",
+          "font-weight": step === 4 ? "700" : "500"
+        }, step === 4 ? "⚡ 仅由 Value Loss 反向更新全量参数" : "独立提取估值特征（显存占用翻倍）"));
+      }
+    }
+
+    function render() {
+      renderBackbone();
+
+      document.getElementById("grpFrozen").classList.toggle("soft-dim", step >= 3);
+      document.getElementById("grpBaseArrows").classList.toggle("dim", step < 2);
+      document.getElementById("grpFwdArrows").classList.toggle("dim", step < 2);
+      document.getElementById("grpDualLosses").classList.toggle("dim", step < 3);
+      document.getElementById("grpJointLoss").classList.toggle("dim", step < 3);
+      document.getElementById("grpBackward").style.opacity = step === 4 ? "1" : "0";
+
+      const fwdOn = step === 2 || step === 3;
+      document.getElementById("baseToActor").classList.toggle("flow-fwd", fwdOn);
+      document.getElementById("baseToCritic").classList.toggle("flow-fwd", fwdOn);
+      document.getElementById("fwdActor").classList.toggle("flow-fwd", fwdOn);
+      document.getElementById("fwdCritic").classList.toggle("flow-fwd", fwdOn);
+
+      document.getElementById("archLora").className = arch === "lora" ? "btn btn-primary" : "btn";
+      document.getElementById("archSplit").className = arch === "split" ? "btn btn-primary" : "btn";
+
+      const captions = {
+        1: `<strong>① 先分清 4 个模型（2 冻结 vs 2 训练）</strong>：左侧 <strong>基准模型 <span class="tex">π</span><sub>ref</sub></strong> 和 <strong>Reward 模型 <span class="tex">r</span><sub>φ</sub></strong> 永远冻结，只负责提供 KL 与总分；右侧真正要训练的只有 <strong>Actor（文本输出大模型）</strong> 和 <strong>Critic（状态价值模型）</strong>！`,
+        2: `<strong>② 前向传播：一个管「说词」，一个管「估分」</strong>：输入同一句 Token 特征，Actor 经 <strong>LM Head</strong> 输出 15 万词概率并抽样出词；Critic 经 <strong>Value Head</strong> 给每个 Token 预测期望总回报（<span class="mono">-0.84 … 3.25</span>）。`,
+        3: `<strong>③ 各自算 Loss 再合并为联合总损失</strong>：Actor 用优势 <span class="tex">A</span><sub>t</sub> 算 <strong>Policy Loss</strong>，Critic 用 Label（<span class="tex">A</span><sub>t</sub>+<span class="tex">V</span><sub>old</sub>）算 <strong>Value Loss</strong>，两者加权相加得到 <span class="tex">L</span><sub>total</sub> = <span class="tex">L</span><sub>Policy</sub> + <span class="tex">c</span>·<span class="tex">L</span><sub>Value</sub>。`,
+        4: arch === "lora"
+          ? `<strong>④ 一次反向传播同时更新（LoRA 合并双头）</strong>：梯度沿中间红色通道回流，同时更新 <strong>LM Head</strong>、<strong>Value Head</strong> 和 <strong>共用 LoRA Adapter</strong>；底层 7B 原权重与左侧两模型始终冻结不动！`
+          : `<strong>④ 反向传播分别更新两套独立 7B 主干</strong>：Policy Loss 更新左侧 Actor 7B + LM Head，Value Loss 更新右侧 Critic 7B + Value Head，互不干扰但显存占用翻倍。`
+      };
+      document.getElementById("captionBar").innerHTML = captions[step];
+
+      document.getElementById("btnPrev").disabled = step === 1;
+      document.getElementById("btnNext").disabled = step === 4;
+      document.querySelectorAll(".step-dot").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.step) === step);
+      });
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        document.getElementById("btnAuto").textContent = "▶ 自动演示";
+      }
+    }
+
+    document.getElementById("btnPrev").addEventListener("click", () => { stopAuto(); if (step > 1) { step--; render(); } });
+    document.getElementById("btnNext").addEventListener("click", () => { stopAuto(); if (step < 4) { step++; render(); } });
+    document.querySelectorAll(".step-dot").forEach((btn) => {
+      btn.addEventListener("click", () => { stopAuto(); step = Number(btn.dataset.step); render(); });
+    });
+    document.getElementById("archLora").addEventListener("click", () => { arch = "lora"; render(); });
+    document.getElementById("archSplit").addEventListener("click", () => { arch = "split"; render(); });
+    document.getElementById("btnAuto").addEventListener("click", () => {
+      if (autoTimer) { stopAuto(); return; }
+      document.getElementById("btnAuto").textContent = "⏸ 暂停";
+      if (step === 4) { step = 1; render(); }
+      autoTimer = setInterval(() => {
+        if (step < 4) { step++; render(); } else { stopAuto(); }
+      }, 2400);
+    });
+
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("btnTheme").textContent = isDark ? "🌙 深色" : "☀️ 浅色";
+    });
+
+    render();
+  </script>
+</body>
+</html>

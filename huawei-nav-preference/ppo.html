@@ -468,8 +468,8 @@ trainer.save_model("./reward_model")</pre>
       <div class="sec-head"><h2>5. GAE Loss</h2><span class="rule"></span></div>
       <div class="anim-row">
         <figure class="anim-card">
-          <iframe src="assets/animations/state_value_loss_labels.html" title="State Value Loss 与 Value Head Label 三种计算方法" loading="lazy" scrolling="no"></iframe>
-          <figcaption>State Value Loss 与 Value Head Label 的三种计算方式：上方是同一段问答的 Token（天空 为什么 是 蓝色 ？ 因为 光 的 散射 。）、每步 Reward 与状态价值预测值；下方对比蒙特卡洛法（方差太大）、时序差分法（偏差太大）、广义优势法（平衡方差和偏差，TRL 采用）。</figcaption>
+          <iframe src="assets/animations/ppo_two_trained_models_stepper.html" title="PPO 同时训练的两个模型与联合 Loss 架构分步演示" loading="lazy" scrolling="no"></iframe>
+          <figcaption>PPO 同时训练的两个模型与联合 Loss 架构（4 步 + LoRA / 独立双主干切换）：① 先分清 4 个模型，基准模型 $\pi_{\text{ref}}$ 与 Reward 模型 $r_{\phi}$ 冻结，只训练 Actor（文本输出大模型）与 Critic（状态价值模型）；② 前向传播：Actor 经 LM Head 输出词概率并抽样，Critic 经 Value Head 给每个 Token 预测期望总回报；③ Actor 用 $A_t$ 算 Policy Loss、Critic 用 $A_t+V_{\text{old}}$ 算 Value Loss，加权合并 $L_{\text{total}} = L_{\text{Policy}} + c\cdot L_{\text{Value}}$；④ 反向传播：LoRA 合并双头时同时更新 LM Head、Value Head 与共用 Adapter，独立双主干时分别更新 Actor 7B+LM Head 与 Critic 7B+Value Head。</figcaption>
         </figure>
       </div>
       <div class="paper">
@@ -485,6 +485,12 @@ vf_losses1 = (vpreds - returns) ** 2
 vf_losses2 = (vpredclipped - returns) ** 2
 vf_loss = 0.5 * masked_mean(torch.max(vf_losses1, vf_losses2), mask)</pre>
         <p class="lede">我们看一下具体的代码实现。首先，计算每一步的期望回报，等于 <strong>Advantage</strong> 加上<strong>状态价值</strong>，用它作为每一步状态价值的 Label。再看 <strong>VF Loss1</strong>，它就是状态价值网络的预测值与 Label 之间误差的平方。另外，为了让训练稳定，引入了一个 <strong>Clip</strong> 的值，就是预测状态价值不能和重要性采样网络预测的状态价值变化太大，变动必须在一个范围内，超过这个范围就截断，然后计算出 <strong>VF Loss2</strong> 值。最终，状态价值网络的 Loss 就是 Loss1 和 Loss2 里按位取最大计算均值，再乘以 $0.5$。这里乘以 $0.5$ 是为了求导时和平方项的 $2$ 约掉。</p>
+      </div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/state_value_loss_labels.html" title="State Value Loss 与 Value Head Label 三种计算方法" loading="lazy" scrolling="no"></iframe>
+          <figcaption>State Value Loss 与 Value Head Label 的三种计算方式：上方是同一段问答的 Token（天空 为什么 是 蓝色 ？ 因为 光 的 散射 。）、每步 Reward 与状态价值预测值；下方对比蒙特卡洛法（方差太大）、时序差分法（偏差太大）、广义优势法（平衡方差和偏差，TRL 采用）。</figcaption>
+        </figure>
       </div>
     </section>
 

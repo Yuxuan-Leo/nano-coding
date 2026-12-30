@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoRA 原理与张量形状流转详解</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card: #f8fafc;
+      --border: rgba(15, 23, 42, 0.14);
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --error: #b91c1c;
+      --warning: #92400e;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: rgba(248, 250, 252, 0.16);
+      --fg: #f8fafc;
+      --muted: #cbd5e1;
+      --primary: #93c5fd;
+      --primary-fg: #0f172a;
+      --success: #86efac;
+      --error: #fca5a5;
+      --warning: #fcd34d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --border: rgba(248, 250, 252, 0.16);
+        --fg: #f8fafc;
+        --muted: #cbd5e1;
+        --primary: #93c5fd;
+        --primary-fg: #0f172a;
+        --success: #86efac;
+        --error: #fca5a5;
+        --warning: #fcd34d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 12px;
+    }
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--fg);
+      font: inherit;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    button:hover:not(:disabled) { opacity: 0.82; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .step-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .svg-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .svg-inner {
+      min-width: 720px;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .caption {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 12.5px;
+      color: var(--muted);
+      min-height: 38px;
+    }
+    .tex {
+      font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times New Roman", Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+    .tex i { font-style: italic; }
+    .tex sub { font-size: 0.72em; vertical-align: -0.22em; font-style: italic; }
+    .svg-math {
+      font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times New Roman", Georgia, serif;
+    }
+    .flow-dash {
+      stroke-dasharray: 6 4;
+      animation: dashMove 0.85s linear infinite;
+    }
+    @keyframes dashMove {
+      from { stroke-dashoffset: 20; }
+      to { stroke-dashoffset: 0; }
+    }
+    .fade-dim { opacity: 0.25; transition: opacity 0.25s ease; }
+    .fade-on { opacity: 1; transition: opacity 0.25s ease; }
+    .card-click { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="btn-group">
+        <button id="btn-prev">← 上一步</button>
+        <button id="btn-next" class="primary">下一步 →</button>
+        <button id="btn-auto">▶ 自动演示</button>
+        <span id="step-badge" class="step-badge">1 / 4</span>
+      </div>
+      <div class="btn-group">
+        <span style="color:var(--muted)">插槽切换：</span>
+        <button data-slot="none" class="slot-btn">拔掉(基准)</button>
+        <button data-slot="ppo" class="slot-btn">Adapter #1(训练+价值)</button>
+        <button data-slot="rm" class="slot-btn">Adapter #2(Reward)</button>
+        <button id="btn-theme" title="切换浅色/深色主题">☀/☾</button>
+      </div>
+    </div>
+
+    <div class="svg-scroll">
+      <div class="svg-inner">
+        <svg id="diagram" viewBox="0 0 860 318">
+          <defs>
+            <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--muted)" />
+            </marker>
+            <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--primary)" />
+            </marker>
+            <marker id="arr-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--warning)" />
+            </marker>
+          </defs>
+
+          <rect x="10" y="8" width="554" height="302" rx="10" fill="none" stroke="var(--border)" stroke-width="1" />
+          <text x="22" y="27" font-size="12" font-weight="700" fill="var(--fg)">
+            核心公式：<tspan class="svg-math" font-style="italic" font-size="14">h</tspan><tspan class="svg-math" font-size="13.5"> = </tspan><tspan class="svg-math" font-style="italic" font-size="14">W</tspan><tspan class="svg-math" font-style="italic" font-size="10" dy="2.5">0</tspan><tspan class="svg-math" font-style="italic" font-size="14" dy="-2.5">x</tspan><tspan class="svg-math" font-size="13.5"> + </tspan><tspan class="svg-math" font-style="italic" font-size="14" fill="var(--primary)">BA</tspan><tspan class="svg-math" font-style="italic" font-size="14">x</tspan>
+            <tspan fill="var(--muted)" font-weight="400"> （</tspan><tspan class="svg-math" font-style="italic" font-size="13" fill="var(--muted)">B</tspan><tspan fill="var(--muted)" font-weight="400">=2, 长度=128, </tspan><tspan class="svg-math" font-style="italic" font-size="13" fill="var(--muted)">d</tspan><tspan fill="var(--muted)" font-weight="400">=4096, </tspan><tspan class="svg-math" font-style="italic" font-size="13" fill="var(--muted)">r</tspan><tspan fill="var(--muted)" font-weight="400">=8）</tspan>
+          </text>
+
+          <rect x="166" y="266" width="242" height="36" rx="8" fill="rgba(148,163,184,0.14)" stroke="var(--muted)" stroke-width="1.4" />
+          <text x="287" y="289" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">
+            输入 <tspan class="svg-math" font-style="italic" font-size="13.5">x</tspan>：<tspan font-family="monospace" fill="var(--primary)">[2, 128, 4096]</tspan>
+          </text>
+
+          <path id="p-left-in" d="M 225 266 L 225 252 L 122 252 L 122 214" fill="none" stroke="var(--muted)" stroke-width="2" class="flow-dash" marker-end="url(#arr-m)" />
+          <path id="p-right-in" d="M 349 266 L 349 252 L 434 252 L 434 218" fill="none" stroke="var(--primary)" stroke-width="2" class="flow-dash" marker-end="url(#arr-p)" />
+
+          <g id="g-w0" class="fade-on">
+            <rect x="24" y="102" width="196" height="106" rx="10" fill="rgba(148,163,184,0.14)" stroke="var(--muted)" stroke-width="1.8" />
+            <text x="122" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">
+              🔒 冻结权重 <tspan class="svg-math" font-style="italic" font-size="13.5">W</tspan><tspan class="svg-math" font-style="italic" font-size="10" dy="2.5">0</tspan>
+            </text>
+            <text x="122" y="145" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--fg)">形状: [4096, 4096]</text>
+            <text x="122" y="166" text-anchor="middle" font-size="12" fill="var(--muted)">参数 ≈ 1,678 万</text>
+            <text x="122" y="186" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted)">输出: [2, 128, 4096]</text>
+          </g>
+
+          <g id="g-lora" class="fade-on">
+            <rect id="lora-frame" x="314" y="92" width="238" height="122" rx="10" fill="rgba(59,130,246,0.08)" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="5 3" />
+            <text id="lora-title" x="433" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">🔌 插槽：Adapter #1</text>
+
+            <polygon points="378,144 488,144 534,116 332,116" fill="rgba(34,197,94,0.18)" stroke="var(--success)" stroke-width="1.4" />
+            <text x="433" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">
+              <tspan class="svg-math" font-style="italic" font-size="13">B</tspan> <tspan font-family="monospace">[8, 4096]</tspan> 升维
+            </text>
+
+            <rect x="342" y="147" width="182" height="20" rx="5" fill="var(--card)" stroke="var(--primary)" stroke-width="1.3" />
+            <text x="433" y="161" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">
+              中间态: <tspan font-family="monospace">[2, 128, 8]</tspan>
+            </text>
+
+            <polygon points="332,199 534,199 488,170 378,170" fill="rgba(59,130,246,0.20)" stroke="var(--primary)" stroke-width="1.4" />
+            <text x="433" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">
+              <tspan class="svg-math" font-style="italic" font-size="13">A</tspan> <tspan font-family="monospace">[4096, 8]</tspan> 降维
+            </text>
+
+            <rect x="326" y="222" width="214" height="22" rx="11" fill="var(--card)" stroke="var(--border)" stroke-width="1" />
+            <text id="lora-param-txt" x="433" y="237" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">3.28万+3.28万=6.55万参 (B=0)</text>
+          </g>
+
+          <path id="p-left-out" d="M 122 102 L 122 68 L 264 68" fill="none" stroke="var(--muted)" stroke-width="2" class="flow-dash" marker-end="url(#arr-m)" />
+          <path id="p-right-out" d="M 433 92 L 433 68 L 310 68" fill="none" stroke="var(--primary)" stroke-width="2" class="flow-dash" marker-end="url(#arr-p)" />
+
+          <text x="192" y="61" text-anchor="middle" font-size="12" fill="var(--muted)">
+            <tspan class="svg-math" font-style="italic" font-size="13" font-weight="700" fill="var(--fg)">W</tspan><tspan class="svg-math" font-style="italic" font-size="9.5" dy="2.5" fill="var(--fg)">0</tspan><tspan class="svg-math" font-style="italic" font-size="13" dy="-2.5" fill="var(--fg)">x</tspan> <tspan font-family="monospace">[2,128,4096]</tspan>
+          </text>
+          <text id="txt-right-out" x="374" y="61" text-anchor="middle" font-size="12" fill="var(--primary)">
+            <tspan class="svg-math" font-style="italic" font-size="13" font-weight="700">BAx</tspan> <tspan font-family="monospace">[2,128,4096]</tspan>
+          </text>
+
+          <circle cx="287" cy="68" r="15" fill="var(--card)" stroke="var(--fg)" stroke-width="1.8" />
+          <text x="287" y="73" text-anchor="middle" font-size="16" font-weight="700" fill="var(--fg)">+</text>
+
+          <path d="M 287 53 L 287 40" fill="none" stroke="var(--fg)" stroke-width="2" />
+          <text x="298" y="46" font-size="12" font-weight="700" fill="var(--fg)">
+            <tspan class="svg-math" font-style="italic" font-size="13.5">h</tspan>=<tspan class="svg-math" font-style="italic" font-size="13">W</tspan><tspan class="svg-math" font-style="italic" font-size="9.5" dy="2">0</tspan><tspan class="svg-math" font-style="italic" font-size="13" dy="-2">x</tspan>+<tspan class="svg-math" font-style="italic" font-size="13" fill="var(--primary)">BAx</tspan> <tspan font-family="monospace" fill="var(--success)">[2,128,4096]</tspan>
+          </text>
+
+          <rect x="574" y="8" width="276" height="302" rx="10" fill="none" stroke="var(--border)" stroke-width="1" />
+          <text x="586" y="27" font-size="12" font-weight="700" fill="var(--fg)">多 Adapter 热插拔架（1 基座变多模型）</text>
+
+          <g id="card-none" class="card-click" data-slot="none">
+            <rect id="box-none" x="588" y="46" width="248" height="72" rx="8" fill="rgba(148,163,184,0.10)" stroke="var(--muted)" stroke-width="1.4" />
+            <text x="600" y="67" font-size="12" font-weight="700" fill="var(--fg)">⚓ 拔掉 Adapter（基准模型）</text>
+            <text x="600" y="87" font-size="12" fill="var(--muted)">
+              仅走左路 <tspan class="svg-math" font-style="italic" font-size="13">W</tspan><tspan class="svg-math" font-style="italic" font-size="9.5" dy="2.5">0</tspan><tspan class="svg-math" font-style="italic" font-size="13" dy="-2.5"> x</tspan>，旁路增量 = 0
+            </text>
+            <text x="600" y="106" font-size="12" font-weight="600" fill="var(--muted)">输出: [2, 128, 4096] · 0 额外参</text>
+          </g>
+
+          <g id="card-ppo" class="card-click" data-slot="ppo">
+            <rect id="box-ppo" x="588" y="130" width="248" height="82" rx="8" fill="rgba(59,130,246,0.14)" stroke="var(--primary)" stroke-width="2" />
+            <text x="600" y="151" font-size="12" font-weight="700" fill="var(--primary)">🚀+📈 Adapter #1（可训练）</text>
+            <text x="600" y="171" font-size="12" fill="var(--fg)">训练+价值共用，输出 <tspan font-family="monospace">[2,128,4096]</tspan></text>
+            <text x="600" y="191" font-size="12" font-weight="600" fill="var(--success)">🔓 再接 LM [→15万] &amp; Value [→1]</text>
+          </g>
+
+          <g id="card-rm" class="card-click" data-slot="rm">
+            <rect id="box-rm" x="588" y="224" width="248" height="74" rx="8" fill="rgba(245,158,11,0.10)" stroke="var(--warning)" stroke-width="1.4" />
+            <text x="600" y="245" font-size="12" font-weight="700" fill="var(--warning)">🏆 Adapter #2（Reward 冻结）</text>
+            <text x="600" y="265" font-size="12" fill="var(--fg)">取末位 <tspan font-family="monospace">[2, 4096]</tspan> → Score <tspan font-family="monospace">[2, 1]</tspan></text>
+            <text x="600" y="284" font-size="12" font-weight="600" fill="var(--muted)">🔒 旁路已训好，只做打分推理</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div id="caption" class="caption"></div>
+  </div>
+
+  <script>
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnAuto = document.getElementById('btn-auto');
+    const btnTheme = document.getElementById('btn-theme');
+    const stepBadge = document.getElementById('step-badge');
+    const captionEl = document.getElementById('caption');
+    const slotBtns = Array.from(document.querySelectorAll('.slot-btn'));
+
+    const gLora = document.getElementById('g-lora');
+    const loraFrame = document.getElementById('lora-frame');
+    const loraTitle = document.getElementById('lora-title');
+    const loraParamTxt = document.getElementById('lora-param-txt');
+    const txtRightOut = document.getElementById('txt-right-out');
+    const pRightIn = document.getElementById('p-right-in');
+    const pRightOut = document.getElementById('p-right-out');
+
+    const cardNone = document.getElementById('card-none');
+    const cardPpo = document.getElementById('card-ppo');
+    const cardRm = document.getElementById('card-rm');
+    const boxNone = document.getElementById('box-none');
+    const boxPpo = document.getElementById('box-ppo');
+    const boxRm = document.getElementById('box-rm');
+
+    btnTheme.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    const STEPS = [
+      {
+        slot: 'ppo',
+        caption: '<strong style="color:var(--fg)">① 输入与左路主干：</strong>输入张量 <code>x</code> 形状为 <code>[2, 128, 4096]</code>（2 条对话、各 128 Token、4096 维）。左路乘以冻结大矩阵 <code>W0 [4096, 4096]</code>，直接输出 <code>[2, 128, 4096]</code>。',
+      },
+      {
+        slot: 'ppo',
+        caption: '<strong style="color:var(--primary)">② 右路中间态先压扁再还原：</strong>右路先乘 <code>A [4096, 8]</code>，把张量压缩成纤细的中间态 <code>[2, 128, 8]</code>；再乘 <code>B [8, 4096]</code> 还原回 <code>[2, 128, 4096]</code>，与左路逐元素相加！',
+      },
+      {
+        slot: 'none',
+        caption: '<strong style="color:var(--muted)">③ 拔掉 Adapter（基准模型）：</strong>断开右路后增量为 <code>0</code>，输出就是纯粹的 <code>W0·x [2, 128, 4096]</code>，零额外参数即可充当基准模型 <span class="tex"><i>π</i><sub>ref</sub></span>。',
+      },
+      {
+        slot: 'rm',
+        caption: '<strong style="color:var(--warning)">④ 输出接入不同 Head（试试点击切换插槽）：</strong>Adapter #1 输出 <code>[2, 128, 4096]</code> 送给 <strong>LM Head → <code>[2, 128, 15万]</code></strong> 和 <strong>Value Head → <code>[2, 128, 1]</code></strong>；Adapter #2 只取末位 <code>[2, 4096]</code> 过 Score Head 得 <code>[2, 1]</code>！',
+      },
+    ];
+
+    let step = 0;
+    let autoPlay = false;
+    let autoTimer = null;
+
+    function applySlot(slot) {
+      slotBtns.forEach(b => {
+        b.classList.toggle('primary', b.dataset.slot === slot);
+      });
+
+      cardNone.style.opacity = slot === 'none' ? '1' : '0.45';
+      cardPpo.style.opacity = slot === 'ppo' ? '1' : '0.45';
+      cardRm.style.opacity = slot === 'rm' ? '1' : '0.45';
+      boxNone.setAttribute('stroke-width', slot === 'none' ? '2.2' : '1.2');
+      boxPpo.setAttribute('stroke-width', slot === 'ppo' ? '2.2' : '1.2');
+      boxRm.setAttribute('stroke-width', slot === 'rm' ? '2.2' : '1.2');
+
+      if (slot === 'none') {
+        gLora.setAttribute('class', 'fade-dim');
+        loraFrame.setAttribute('stroke', 'var(--muted)');
+        loraFrame.setAttribute('fill', 'transparent');
+        loraTitle.textContent = '⭕ 旁路已断开（仅走左路 W₀）';
+        loraTitle.setAttribute('fill', 'var(--muted)');
+        loraParamTxt.textContent = '增量 = 0（基准模式）';
+        loraParamTxt.setAttribute('fill', 'var(--muted)');
+        txtRightOut.textContent = 'BAx = 0';
+        txtRightOut.setAttribute('fill', 'var(--muted)');
+        pRightIn.classList.remove('flow-dash');
+        pRightOut.classList.remove('flow-dash');
+        pRightIn.setAttribute('opacity', '0.2');
+        pRightOut.setAttribute('opacity', '0.2');
+      } else if (slot === 'ppo') {
+        gLora.setAttribute('class', 'fade-on');
+        loraFrame.setAttribute('stroke', 'var(--primary)');
+        loraFrame.setAttribute('fill', 'rgba(59,130,246,0.08)');
+        loraTitle.textContent = '🔌 插槽：Adapter #1 (训练+价值)';
+        loraTitle.setAttribute('fill', 'var(--primary)');
+        loraParamTxt.textContent = '3.28万+3.28万=6.55万参 (可训)';
+        loraParamTxt.setAttribute('fill', 'var(--primary)');
+        txtRightOut.innerHTML = '<tspan class="svg-math" font-style="italic" font-size="13" font-weight="700">BAx</tspan> <tspan font-family="monospace">[2,128,4096]</tspan>';
+        txtRightOut.setAttribute('fill', 'var(--primary)');
+        pRightIn.classList.add('flow-dash');
+        pRightOut.classList.add('flow-dash');
+        pRightIn.setAttribute('stroke', 'var(--primary)');
+        pRightOut.setAttribute('stroke', 'var(--primary)');
+        pRightIn.setAttribute('opacity', '1');
+        pRightOut.setAttribute('opacity', '1');
+      } else {
+        gLora.setAttribute('class', 'fade-on');
+        loraFrame.setAttribute('stroke', 'var(--warning)');
+        loraFrame.setAttribute('fill', 'rgba(245,158,11,0.09)');
+        loraTitle.textContent = '🔌 插槽：Adapter #2 (Reward)';
+        loraTitle.setAttribute('fill', 'var(--warning)');
+        loraParamTxt.textContent = '3.28万+3.28万=6.55万参 (冻结)';
+        loraParamTxt.setAttribute('fill', 'var(--warning)');
+        txtRightOut.innerHTML = '<tspan class="svg-math" font-style="italic" font-size="13" font-weight="700">BAx</tspan> <tspan font-family="monospace">[2,128,4096]</tspan>';
+        txtRightOut.setAttribute('fill', 'var(--warning)');
+        pRightIn.classList.add('flow-dash');
+        pRightOut.classList.add('flow-dash');
+        pRightIn.setAttribute('stroke', 'var(--warning)');
+        pRightOut.setAttribute('stroke', 'var(--warning)');
+        pRightIn.setAttribute('opacity', '1');
+        pRightOut.setAttribute('opacity', '1');
+      }
+    }
+
+    function render() {
+      const s = STEPS[step];
+      stepBadge.textContent = `${step + 1} / ${STEPS.length}`;
+      captionEl.innerHTML = s.caption;
+      btnPrev.disabled = step === 0;
+      btnNext.disabled = step === STEPS.length - 1;
+      btnAuto.textContent = autoPlay ? '⏸ 暂停' : '▶ 自动演示';
+      btnAuto.classList.toggle('primary', autoPlay);
+      applySlot(s.slot);
+    }
+
+    function setStep(n) {
+      step = Math.max(0, Math.min(STEPS.length - 1, n));
+      render();
+    }
+
+    slotBtns.forEach(b => b.addEventListener('click', () => {
+      autoPlay = false;
+      clearInterval(autoTimer);
+      applySlot(b.dataset.slot);
+    }));
+
+    [cardNone, cardPpo, cardRm].forEach(el => {
+      el.addEventListener('click', () => {
+        autoPlay = false;
+        clearInterval(autoTimer);
+        applySlot(el.dataset.slot);
+      });
+    });
+
+    btnPrev.addEventListener('click', () => { autoPlay = false; clearInterval(autoTimer); setStep(step - 1); });
+    btnNext.addEventListener('click', () => { autoPlay = false; clearInterval(autoTimer); setStep(step + 1); });
+    btnAuto.addEventListener('click', () => {
+      autoPlay = !autoPlay;
+      clearInterval(autoTimer);
+      if (autoPlay) {
+        if (step === STEPS.length - 1) setStep(0);
+        autoTimer = setInterval(() => setStep(step < STEPS.length - 1 ? step + 1 : 0), 3400);
+      }
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

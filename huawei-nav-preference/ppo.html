@@ -306,7 +306,7 @@
         <p class="lede">最后定义一个训练 Reward 模型的 Config，这里可以指定模型输出的位置、训练的 epoch 数、每个 GPU 上的 Batch Size；然后定义一个 Reward Trainer，传入模型、Tokenizer、Reward Config 和训练数据集，就可以调用 <code>Trainer.train</code> 进行训练了。</p>
         <h3>数据集文件 <code>preference.json</code></h3>
         <p class="lede" style="font-size:13px;color:var(--muted)">注：第 1 行末尾 <code>数据。"}</code> 被右上角水印遮挡，已按前后行句式补全。</p>
-        <pre>{"question":"Python中的字典是什么？", "chosen":"Python中的字典是一种无序的可变容器，允许使用键-值对来存储数据。", "rejected":"Python中的字典用于存储数据。"}
+        <pre data-lang="json">{"question":"Python中的字典是什么？", "chosen":"Python中的字典是一种无序的可变容器，允许使用键-值对来存储数据。", "rejected":"Python中的字典用于存储数据。"}
 {"question":"什么是回归分析？", "chosen":"回归分析是一种统计方法，用于确定变量之间的关系，通常用于预测和模型拟合。", "rejected":"回归分析是一种数据分析方法。"}
 {"question":"如何优化机器学习模型？", "chosen":"优化机器学习模型可以通过调节超参数、选择合适的模型和特征工程来实现。", "rejected":"优化模型可以提高性能。"}
 {"question":"什么是机器学习？", "chosen":"机器学习是一种人工智能方法，通过算法和统计模型使计算机系统能够执行特定任务，而无需明确编程指令。", "rejected":"机器学习是计算机科学的一个领域。"}
@@ -318,7 +318,7 @@
 {"question":"什么是自然语言处理？", "chosen":"自然语言处理是计算机科学与人工智能的一个子领域，专注于机器与人类语言的交互。", "rejected":"自然语言处理是计算机科学的一部分。"}</pre>
         <h3>训练脚本 <code>train_reward.py</code></h3>
         <p class="lede" style="font-size:13px;color:var(--muted)">注：原代码第 40～49 行在图 3 与图 4 之间未拍到；结合开头 <code>import json</code>、<code>from datasets import Dataset</code> 以及第 65 行的 <code>dataset.map(...)</code>，该段为读取 <code>preference.json</code> 并构建 <code>dataset</code> 的代码，已在注释标出处按原逻辑补齐。</p>
-        <pre>import torch
+        <pre data-lang="python">import torch
 from datasets import Dataset
 import json
 
@@ -413,8 +413,13 @@ trainer.save_model("./reward_model")</pre>
         <p class="lede">第三个模型是 <strong>Reward 模型</strong>。它来对一个问答序列进行评分，输出一个分数，它的输出是通过一个 Score Head，输入维度是 Token 的 Hidden Size，输出维度是 1。问答对序列的最后一个 Token 的输出，通过 Score Head 计算后，得到的就是这个问答序列的得分。</p>
         <p class="lede">第四个模型是<strong>状态价值模型</strong>，它会对每个状态评估它的价值。也就是根据截止到目前的 Token 序列，预测到序列生成结束后，这个问答序列它的期望回报是多少。它的输出是通过一个 Value Head，输入维度是 Token 的 Hidden Size，输出维度是 1。和 Reward 模型不同的是，它需要对每个 Token 都输出，截止到当前 Token，期望的回报是多少。每个输出的 Token 都共享这个 Value Head 的权重。</p>
         <p class="lede">这四个模型除了各自最后一层的 Head 不同，底层都是大模型。如果训练时同时加载四个大模型，那显存占用就太大。</p>
-        <p class="lede">我们之前讲过 LoRA 训练，它并不改变原始大模型权重，只是改变少量的 LoRA 参数来达到对模型的微调。</p>
-        <p class="lede">每个 LoRA 模型都可以称为是原始大模型的一个 <strong>Adapter</strong>。这里可以通过只加载一个大模型、多个 Adapter 的技术，大大减少训练时对显存的占用，并且可以将训练的模型和状态价值模型合并，共用一套 Adapter 的 LoRA 参数。它同时有两个头，分别是 <strong>LM Head</strong> 和 <strong>Value Head</strong>。</p>
+        <div class="anim-row">
+          <figure class="anim-card">
+            <iframe src="assets/animations/lora_adapter_internals_stepper.html" title="LoRA 原理与张量形状流转详解" loading="lazy" scrolling="no"></iframe>
+            <figcaption>LoRA 原理与张量形状流转（4 步分步演示）：输入 [2, 128, 4096] 的左路主干 W0 → 右路 A[4096, 8]、B[8, 4096] 压缩再还原后相加 → 拔掉 Adapter 即基准模型 → 不同 Adapter 输出接入 LM Head / Value Head / Score Head</figcaption>
+          </figure>
+        </div>
+        <p class="lede">我们之前讲过 LoRA 训练，它并不改变原始大模型权重，只是改变少量的 LoRA 参数来达到对模型的微调。每个 LoRA 模型都可以称为是原始大模型的一个 <strong>Adapter</strong>。这里可以通过只加载一个大模型、多个 Adapter 的技术，大大减少训练时对显存的占用，并且可以将训练的模型和状态价值模型合并，共用一套 Adapter 的 LoRA 参数。它同时有两个头，分别是 <strong>LM Head</strong> 和 <strong>Value Head</strong>。</p>
         <p class="lede">通过这样的精简就达到只需要在显存里加载一个大模型和两个 LoRA 参数的 Adapter 来训练 PPO 算法。</p>
       </div>
     </section>
@@ -433,7 +438,7 @@ trainer.save_model("./reward_model")</pre>
       <div class="sec-head"><h2>代码</h2><span class="rule"></span></div>
       <div class="paper">
         <p class="lede">完整可运行示例：Gymnasium CartPole-v1 上的 PPO-Clip 实现。Actor 与 Critic 使用独立网络，每批数据按回合计算 GAE，再经优势标准化后做多轮小批量更新；下面代码块与脚本逐行对应，可直接复制运行。</p>
-        <pre class="code-scroll"><code>import gymnasium as gym
+        <pre class="code-scroll" data-lang="python"><code>import gymnasium as gym
 import numpy as np
 import torch
 import torch.nn as nn
@@ -839,6 +844,42 @@ if __name__ == "__main__":
         ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
       });
     } catch (e) {}
+  }
+})();
+</script>
+<script>
+(function () {
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  var pyRe = /(#[^\n]*)|((?:[rRbBuUfF]{0,2})(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(^\s*@[\w.]+)|(\b(?:import|from|def|return|if|elif|else|for|while|in|not|and|or|is|None|True|False|with|as|class|try|except|finally|raise|pass|lambda|break|continue|global|nonlocal|assert|yield|del|async|await)\b)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*(?=\s*\())|(\bself\b)/gm;
+  var jsonRe = /("(?:\\.|[^"\\\n])*")|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|([{}\[\],:])/g;
+  var pres = document.querySelectorAll('pre[data-lang]');
+  for (var i = 0; i < pres.length; i++) {
+    var pre = pres[i], lang = pre.getAttribute('data-lang'), src = pre.textContent;
+    var re = lang === 'json' ? jsonRe : pyRe;
+    var out = '', last = 0, m;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      var cls = '';
+      if (lang === 'json') {
+        if (m[1]) cls = /^\s*:/.test(src.slice(re.lastIndex)) ? 'tok-k' : 'tok-s';
+        else if (m[2]) cls = 'tok-n';
+      } else {
+        if (m[1]) cls = 'tok-c';
+        else if (m[2]) cls = 'tok-s';
+        else if (m[3]) cls = 'tok-p';
+        else if (m[4]) cls = 'tok-k';
+        else if (m[5]) cls = 'tok-n';
+        else if (m[6]) cls = 'tok-f';
+        else if (m[7]) cls = 'tok-p';
+      }
+      out += cls ? '<span class="' + cls + '">' + esc(m[0]) + '</span>' : esc(m[0]);
+      last = re.lastIndex;
+      if (m[0].length === 0) re.lastIndex++;
+    }
+    out += esc(src.slice(last));
+    pre.innerHTML = out;
   }
 })();
 </script>

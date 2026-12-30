@@ -455,6 +455,12 @@ trainer.save_model("./reward_model")</pre>
       <div class="paper">
         <p class="lede">接下来看一下 <strong>GAE 优势函数</strong>如何计算。这是我们在之前 PPO 视频里讲过的 GAE 函数的计算公式。它还有一种<strong>迭代表达方式</strong>，当前步的 GAE 等于当前步的 <strong>$\delta_t$</strong> 加上 <strong>$\gamma\lambda$</strong> 乘以下一步的 GAE。这种迭代表达方式和上面的公式是完全等价的，但是更适合编程实现。下面就是 Hugging Face TRL 库里计算 GAE 优势函数的代码。可以看到，它是<strong>从后向前计算</strong>，计算每一步的 $\delta_t$，然后计算当前步的优势函数。它等于当前步的 $\delta_t$ 加上 $\gamma\lambda$ 乘以下一步的 GAE。再来看训练的 <strong>Loss</strong>。要知道我们现在在<strong>同时训练两个模型</strong>，一个是做文本输出的大模型，一个是输出每个 Token 状态价值的模型。</p>
       </div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/ppo_gae_reverse_loss_stepper.html" title="PPO 逆序计算 GAE 优势与双模型 Loss 分步演示" loading="lazy" scrolling="no"></iframe>
+          <figcaption>PPO 逆序计算 GAE 优势与双模型 Loss（6 步分步）：① 逆序起点 t=4「。」，nextvalues = 0.0、lastgaelam = 0.0，直接得 $A_4$；②–⑤ 从 t=3 逐词递推回 t=0，先算 $\delta_t$ 并把后一位优势 $A_{t+1}$ 乘以 $\gamma\lambda=0.95$ 回传叠加；⑥ 用 <code>advantages_reversed[::-1]</code> 翻回正序，同时驱动两个模型训练——文本输出大模型（Actor）用 $A_t$ 算 Policy Loss，状态价值模型（Critic）用 $A_t+V_t$ 算 Value Loss。</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="block" id="notes" hidden>

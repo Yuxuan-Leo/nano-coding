@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPO 逆序计算 GAE 优势与双模型 Loss 演示</title>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --panel: #162032;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --primary: #93c5fd;
+      --primary-fg: #0f172a;
+      --success: #86efac;
+      --warning: #fcd34d;
+      --error: #fca5a5;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --panel: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #334155;
+      --primary: #1d4ed8;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #92400e;
+      --error: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { opacity: 0.88; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .step-dot {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-dot.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .svg-scroll {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .caption {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .tex {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+      font-style: italic;
+    }
+    .tex-rm {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+      font-style: normal;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-group { transition: opacity 0.25s ease; }
+    .dim { opacity: 0.3; }
+    .col-hit { cursor: pointer; }
+    .col-hit:hover .col-hover-box { stroke-opacity: 0.75; }
+    .pillar-anim { transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease; }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -18; }
+    }
+    .flow-active {
+      stroke-dasharray: 5 4;
+      animation: flowDash 0.85s linear infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="btn-group">
+        <button id="btnPrev" class="btn">← 上一步</button>
+        <button id="btnNext" class="btn btn-primary">下一步 →</button>
+        <button id="btnAuto" class="btn">▶ 自动演示</button>
+        <button data-step="1" class="step-dot active">t=4</button>
+        <button data-step="2" class="step-dot">t=3</button>
+        <button data-step="3" class="step-dot">t=2</button>
+        <button data-step="4" class="step-dot">t=1</button>
+        <button data-step="5" class="step-dot">t=0</button>
+        <button data-step="6" class="step-dot">Loss</button>
+      </div>
+
+      <div class="btn-group">
+        <span class="pill">γ=1.0 · λ=0.95</span>
+        <button id="btnTheme" class="btn" title="切换浅色/深色主题">☀️ 浅色</button>
+      </div>
+    </div>
+
+    <div class="svg-scroll">
+      <svg id="diagram" viewBox="0 0 920 364" role="img" aria-label="PPO 逆序计算 GAE 优势与双模型 Loss 流程图">
+        <defs>
+          <marker id="arrPrimary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="var(--primary)" />
+          </marker>
+          <marker id="arrWarning" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="var(--warning)" />
+          </marker>
+          <marker id="arrSuccess" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="var(--success)" />
+          </marker>
+        </defs>
+
+        <!-- TOP-LEFT PANEL -->
+        <rect x="6" y="6" width="514" height="238" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="1.2" />
+        <text x="16" y="22" font-size="11.5" font-weight="700" fill="var(--text)">Response 5 Token 逆序算 GAE（← 从后向前递推）</text>
+        <text x="510" y="22" text-anchor="end" font-size="10.5" fill="var(--primary)">点击任意列查看该步</text>
+
+        <text x="82" y="48" text-anchor="end" font-size="11" font-weight="700" fill="var(--text)">Token</text>
+        <text x="82" y="80" text-anchor="end" font-size="11" font-weight="700" fill="var(--success)">
+          <tspan>Reward </tspan><tspan class="tex">r</tspan><tspan dy="2" font-size="8" class="tex">t</tspan>
+        </text>
+        <text x="82" y="112" text-anchor="end" font-size="11" font-weight="700" fill="var(--warning)">
+          <tspan>Value </tspan><tspan class="tex">V</tspan><tspan dy="2" font-size="8" class="tex">t</tspan>
+        </text>
+        <text x="82" y="151" text-anchor="end" font-size="11" font-weight="700" fill="var(--primary)">
+          <tspan>TD 误差 </tspan><tspan class="tex">δ</tspan><tspan dy="2" font-size="8" class="tex">t</tspan>
+        </text>
+        <text x="82" y="192" text-anchor="end" font-size="11" font-weight="700" fill="var(--primary)">
+          <tspan>优势 </tspan><tspan class="tex">A</tspan><tspan dy="2" font-size="8" class="tex">t</tspan>
+        </text>
+
+        <g id="colSpotlight" class="pillar-anim">
+          <rect id="pillarRect" x="0" y="28" width="74" height="182" rx="8" fill="var(--primary)" fill-opacity="0.11" stroke="var(--primary)" stroke-width="1.9" />
+        </g>
+
+        <g id="tokenColumns"></g>
+
+        <g id="seedCol">
+          <text x="492" y="48" text-anchor="middle" font-size="9.5" fill="var(--muted)">边界</text>
+          <rect id="seedVRect" x="473" y="94" width="38" height="26" rx="5" fill="var(--card)" stroke="var(--warning)" stroke-dasharray="3 2" stroke-width="1.1" />
+          <text x="492" y="111" text-anchor="middle" font-size="11" class="mono" font-weight="600" fill="var(--warning)">0.0</text>
+
+          <rect id="seedARect" x="473" y="173" width="38" height="30" rx="5" fill="var(--card)" stroke="var(--primary)" stroke-dasharray="3 2" stroke-width="1.1" />
+          <text x="492" y="192" text-anchor="middle" font-size="11" class="mono" font-weight="600" fill="var(--primary)">0.0</text>
+        </g>
+
+        <g id="depArrows"></g>
+
+        <!-- TOP-RIGHT PANEL -->
+        <rect x="528" y="6" width="386" height="238" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="1.2" />
+
+        <rect x="536" y="13" width="370" height="98" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1" />
+
+        <text x="546" y="32" font-size="12" class="tex" font-weight="700" fill="var(--primary)">δ</text>
+        <text x="553" y="26" font-size="7.5" class="tex" font-weight="700" fill="var(--primary)">V</text>
+        <text x="553" y="35" font-size="8" class="tex" font-weight="700" fill="var(--primary)">t</text>
+        <text x="562" y="32" font-size="11.8" fill="var(--text)">
+          <tspan class="tex-rm">= </tspan>
+          <tspan class="tex" fill="var(--success)">r</tspan><tspan dy="2" font-size="8.5" class="tex" fill="var(--success)">t</tspan><tspan dy="-2" class="tex-rm"> + </tspan>
+          <tspan class="tex">γ</tspan><tspan class="tex-rm"> · </tspan>
+          <tspan class="tex" fill="var(--warning)">V</tspan><tspan dy="2" font-size="8.5" class="tex" fill="var(--warning)">θ</tspan><tspan dy="-2" class="tex-rm">(</tspan><tspan class="tex">s</tspan><tspan dy="2" font-size="8" class="tex">t+1</tspan><tspan dy="-2" class="tex-rm">) − </tspan>
+          <tspan class="tex" fill="var(--warning)">V</tspan><tspan dy="2" font-size="8.5" class="tex" fill="var(--warning)">θ</tspan><tspan dy="-2" class="tex-rm">(</tspan><tspan class="tex">s</tspan><tspan dy="2" font-size="8" class="tex">t</tspan><tspan dy="-2" class="tex-rm">)</tspan>
+        </text>
+        <text x="898" y="32" text-anchor="end" font-size="10" fill="var(--muted)">① 单步惊喜</text>
+
+        <text x="546" y="61" font-size="11.5" class="tex" fill="var(--muted)">A</text>
+        <text x="554" y="55" font-size="7" class="tex-rm" fill="var(--muted)">GAE</text>
+        <text x="554" y="64" font-size="7.8" class="tex" fill="var(--muted)">t</text>
+        <text x="572" y="61" font-size="11.5" class="tex-rm" fill="var(--muted)">=</text>
+        <text x="593" y="62" text-anchor="middle" font-size="15" class="tex-rm" fill="var(--muted)">∑</text>
+        <text x="593" y="71" text-anchor="middle" font-size="7.5" fill="var(--muted)"><tspan class="tex">b</tspan><tspan class="tex-rm">=0</tspan></text>
+        <text x="593" y="48" text-anchor="middle" font-size="8" class="tex-rm" fill="var(--muted)">∞</text>
+        <text x="605" y="61" font-size="11.3" fill="var(--muted)">
+          <tspan class="tex-rm">(</tspan><tspan class="tex">γλ</tspan><tspan class="tex-rm">)</tspan><tspan dy="-3.5" font-size="8" class="tex">b</tspan><tspan dy="3.5"> </tspan>
+          <tspan class="tex">δ</tspan><tspan dy="2" font-size="8" class="tex">t+b</tspan><tspan dy="-2" font-size="10">（展开形式）</tspan>
+        </text>
+
+        <rect x="542" y="77" width="358" height="27" rx="5" fill="var(--primary)" fill-opacity="0.14" stroke="var(--primary)" stroke-width="1.2" />
+        <text x="549" y="95" font-size="12" class="tex-rm" font-weight="700" fill="var(--primary)">≡</text>
+        <text x="562" y="95" font-size="12" class="tex" font-weight="700" fill="var(--primary)">A</text>
+        <text x="571" y="89" font-size="7" class="tex-rm" font-weight="700" fill="var(--primary)">GAE</text>
+        <text x="571" y="98" font-size="8" class="tex" font-weight="700" fill="var(--primary)">t</text>
+        <text x="591" y="95" font-size="12" font-weight="700" fill="var(--text)">
+          <tspan class="tex-rm">= </tspan>
+          <tspan class="tex" fill="var(--primary)">δ</tspan><tspan dy="2" font-size="8.5" class="tex" fill="var(--primary)">t</tspan><tspan dy="-2" class="tex-rm"> + </tspan>
+          <tspan class="tex">γλ</tspan><tspan class="tex-rm"> ·</tspan>
+        </text>
+        <text x="649" y="95" font-size="12" class="tex" font-weight="700" fill="var(--primary)">A</text>
+        <text x="658" y="89" font-size="7" class="tex-rm" font-weight="700" fill="var(--primary)">GAE</text>
+        <text x="658" y="98" font-size="8" class="tex" font-weight="700" fill="var(--primary)">t+1</text>
+        <text x="893" y="95" text-anchor="end" font-size="10" font-weight="600" fill="var(--primary)">② 逆序递推</text>
+
+        <!-- Sub-box 2: TRL Code -->
+        <rect x="536" y="117" width="370" height="120" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1" />
+        <text x="546" y="131" font-size="10" font-weight="700" fill="var(--muted)">Hugging Face TRL 源码实现（reversed 逆序循环）</text>
+
+        <rect id="codeHiLoop" x="541" y="136" width="360" height="74" rx="4" fill="var(--primary)" fill-opacity="0.1" stroke="var(--primary)" stroke-opacity="0.45" stroke-width="1" />
+        <rect id="codeHiStack" x="541" y="214" width="360" height="18" rx="4" fill="var(--success)" fill-opacity="0.16" stroke="var(--success)" stroke-opacity="0.6" stroke-width="1" />
+
+        <text x="547" y="148" font-size="9.5" class="mono" fill="var(--warning)">for t in reversed(range(5)):<tspan id="codeLoopTag" fill="var(--primary)" font-weight="700">  # 当前 t=4</tspan></text>
+        <text x="547" y="162" font-size="9.3" class="mono" fill="var(--text)">  nextvalues = values[:, t+1] if t &lt; 4 else 0.0</text>
+        <text x="547" y="176" font-size="9.3" class="mono" fill="var(--text)">  delta = rewards[:, t] + γ * nextvalues - values[:, t]</text>
+        <text x="547" y="190" font-size="9.3" class="mono" fill="var(--primary)" font-weight="700">  lastgaelam = delta + γ * λ * lastgaelam</text>
+        <text x="547" y="204" font-size="9.2" class="mono" fill="var(--muted)">  advantages_reversed.append(lastgaelam)</text>
+        <text x="547" y="226" font-size="9.3" class="mono" fill="var(--success)" font-weight="700">advantages = torch.stack(advantages_reversed[::-1])</text>
+
+        <!-- BOTTOM STRIP -->
+        <rect x="6" y="252" width="460" height="106" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="1.2" />
+        <text id="calcHeader" x="18" y="270" font-size="11.5" font-weight="700" fill="var(--text)"></text>
+        <g id="calcBody"></g>
+
+        <g id="grpLossBridge" class="stage-group">
+          <line id="wireToLoss" x1="466" y1="305" x2="480" y2="305" stroke="var(--success)" stroke-width="2" marker-end="url(#arrSuccess)" />
+        </g>
+
+        <g id="grpDualLoss" class="stage-group">
+          <rect x="484" y="252" width="430" height="106" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="1.2" />
+          <text x="496" y="270" font-size="11.5" font-weight="700" fill="var(--text)">接下来 → 同时训练两个模型的 Loss</text>
+          <text x="904" y="270" text-anchor="end" font-size="10" fill="var(--muted)">点击可跳至第 6 步</text>
+
+          <rect x="494" y="279" width="201" height="71" rx="7" fill="var(--card)" stroke="var(--primary)" stroke-width="1.4" />
+          <g transform="translate(503, 287)">
+            <path d="M8,1 C11,2 12,5 10,9 L6,13 L5,10 L2,9 L6,5 C7,3 7.5,2 8,1 Z" fill="none" stroke="var(--primary)" stroke-width="1.4" stroke-linejoin="round"/>
+          </g>
+          <text x="520" y="298" font-size="11.2" font-weight="700" fill="var(--primary)">文本输出大模型 (Actor)</text>
+          <text x="504" y="317" font-size="10.4" fill="var(--text)">
+            输入优势 <tspan class="tex" font-weight="700" fill="var(--primary)">A</tspan><tspan dy="2" font-size="8" class="tex" fill="var(--primary)">t</tspan><tspan dy="-2">：正推高、负压低</tspan>
+          </text>
+          <rect x="504" y="326" width="181" height="18" rx="4" fill="var(--primary)" fill-opacity="0.14" />
+          <text x="594.5" y="339" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary)">Policy Loss (PPO-Clip)</text>
+
+          <rect x="703" y="279" width="201" height="71" rx="7" fill="var(--card)" stroke="var(--success)" stroke-width="1.4" />
+          <g transform="translate(712, 287)">
+            <path d="M1,11 L5,7 L8,9 L13,3 M10,3 H13 V6" fill="none" stroke="var(--success)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text x="730" y="298" font-size="11.2" font-weight="700" fill="var(--success)">状态价值模型 (Critic)</text>
+          <text x="713" y="317" font-size="10.4" fill="var(--text)">
+            目标 <tspan class="tex" font-weight="700" fill="var(--success)">G</tspan><tspan dy="1.8" font-size="8" class="tex" fill="var(--success)">t</tspan><tspan dy="-1.8"> = </tspan><tspan class="tex">A</tspan><tspan dy="1.8" font-size="8" class="tex">t</tspan><tspan dy="-1.8"> + </tspan><tspan class="tex">V</tspan><tspan dy="1.8" font-size="8" class="tex">t</tspan><tspan dy="-1.8">（拟合估值）</tspan>
+          </text>
+          <rect x="713" y="326" width="181" height="18" rx="4" fill="var(--success)" fill-opacity="0.14" />
+          <text x="803.5" y="339" text-anchor="middle" font-size="10" font-weight="700" fill="var(--success)">Value Loss (MSE 损失)</text>
+        </g>
+      </svg>
+    </div>
+
+    <div id="captionBar" class="caption"></div>
+  </div>
+
+  <script>
+    const GAMMA = 1.0;
+    const LAM = 0.95;
+
+    const TOKENS = [
+      { t: 0, tok: "因为", r: -0.30, v: 0.80 },
+      { t: 1, tok: "光",   r: -0.90, v: 1.50 },
+      { t: 2, tok: "的",   r: -0.20, v: 2.00 },
+      { t: 3, tok: "散射", r: -1.06, v: 2.50 },
+      { t: 4, tok: "「。」", r: 3.38, v: 3.00 }
+    ];
+
+    const N = TOKENS.length;
+    let lastgaelam = 0.0;
+    for (let t = N - 1; t >= 0; t--) {
+      const nextV = t < N - 1 ? TOKENS[t + 1].v : 0.0;
+      const delta = TOKENS[t].r + GAMMA * nextV - TOKENS[t].v;
+      const prevA = lastgaelam;
+      lastgaelam = delta + GAMMA * LAM * lastgaelam;
+      TOKENS[t].nextV = nextV;
+      TOKENS[t].delta = delta;
+      TOKENS[t].prevA = prevA;
+      TOKENS[t].adv = lastgaelam;
+      TOKENS[t].ret = lastgaelam + TOKENS[t].v;
+    }
+
+    const COL_X = [90, 166, 242, 318, 394];
+    const COL_W = 68;
+
+    let step = 1;
+    let autoTimer = null;
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    function el(tag, attrs = {}, text = null) {
+      const node = document.createElementNS(svgNS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      if (text !== null) node.textContent = text;
+      return node;
+    }
+
+    function addMathSub(parent, base, sub, baseCls = "tex", subCls = "tex-rm") {
+      parent.appendChild(el("tspan", { class: baseCls }, base));
+      parent.appendChild(el("tspan", { dy: "2", "font-size": "8.5", class: subCls }, sub));
+      parent.appendChild(el("tspan", { dy: "-2" }, ""));
+    }
+
+    function fmt(v, digits = 2, showPlus = true) {
+      const r = Math.round(v * Math.pow(10, digits)) / Math.pow(10, digits);
+      const s = Math.abs(r).toFixed(digits);
+      if (r < 0) return "−" + s;
+      return (showPlus ? "+" : "") + s;
+    }
+
+    function render() {
+      const isFinalLossStep = step === 6;
+      const activeT = isFinalLossStep ? -1 : (N - step);
+
+      const pillar = document.getElementById("colSpotlight");
+      if (isFinalLossStep) {
+        pillar.setAttribute("opacity", "0");
+      } else {
+        pillar.setAttribute("opacity", "1");
+        pillar.setAttribute("transform", `translate(${COL_X[activeT] - 3}, 0)`);
+      }
+
+      const container = document.getElementById("tokenColumns");
+      container.innerHTML = "";
+
+      TOKENS.forEach((tk, i) => {
+        const x = COL_X[i];
+        const cx = x + COL_W / 2;
+        const computed = isFinalLossStep || i >= activeT;
+        const isActive = i === activeT;
+
+        const colG = el("g", { class: "col-hit stage-group" });
+        colG.addEventListener("click", () => { stopAuto(); step = N - i; render(); });
+
+        colG.appendChild(el("rect", {
+          x: x - 2, y: 29, width: COL_W + 4, height: 180, rx: 7,
+          fill: "transparent", stroke: "var(--primary)", "stroke-opacity": "0", "stroke-width": "1.2",
+          class: "col-hover-box"
+        }));
+
+        colG.appendChild(el("rect", {
+          x, y: 31, width: COL_W, height: 26, rx: 6,
+          fill: isActive ? "var(--card)" : "var(--panel)",
+          stroke: isActive ? "var(--primary)" : "var(--border)",
+          "stroke-width": isActive ? "1.8" : "1"
+        }));
+        colG.appendChild(el("text", {
+          x: cx, y: 48, "text-anchor": "middle", "font-size": "11.5", "font-weight": "700",
+          fill: "var(--text)"
+        }, i === 4 ? "t=4「。」" : `t=${tk.t} ${tk.tok}`));
+
+        colG.appendChild(el("rect", {
+          x, y: 63, width: COL_W, height: 26, rx: 6,
+          fill: tk.r > 0 ? "var(--success)" : "var(--card)",
+          "fill-opacity": tk.r > 0 ? "0.18" : "0.95",
+          stroke: isActive ? "var(--success)" : "var(--border)",
+          "stroke-width": isActive ? "1.5" : "0.9"
+        }));
+        colG.appendChild(el("text", {
+          x: cx, y: 80, "text-anchor": "middle", "font-size": "11.5", "font-weight": "700",
+          class: "mono", fill: tk.r > 0 ? "var(--success)" : "var(--text)"
+        }, fmt(tk.r, 2)));
+
+        const isNextValSource = !isFinalLossStep && i === activeT + 1;
+        colG.appendChild(el("rect", {
+          x, y: 94, width: COL_W, height: 26, rx: 6,
+          fill: isNextValSource || isActive ? "var(--warning)" : "var(--card)",
+          "fill-opacity": isNextValSource ? "0.24" : (isActive ? "0.16" : "0.95"),
+          stroke: isNextValSource || isActive ? "var(--warning)" : "var(--border)",
+          "stroke-width": isNextValSource || isActive ? "1.6" : "0.9"
+        }));
+        colG.appendChild(el("text", {
+          x: cx, y: 111, "text-anchor": "middle", "font-size": "11.5", "font-weight": "700",
+          class: "mono", fill: isNextValSource || isActive ? "var(--warning)" : "var(--muted)"
+        }, fmt(tk.v, 2, false)));
+
+        const dColor = tk.delta >= 0 ? "var(--success)" : "var(--error)";
+        colG.appendChild(el("rect", {
+          x, y: 132, width: COL_W, height: 28, rx: 6,
+          fill: computed ? dColor : "var(--card)",
+          "fill-opacity": computed ? (isActive ? "0.22" : "0.11") : "0.6",
+          stroke: computed ? dColor : "var(--border)",
+          "stroke-dasharray": computed ? "none" : "3 2",
+          "stroke-width": isActive ? "1.8" : "1"
+        }));
+        colG.appendChild(el("text", {
+          x: cx, y: 150, "text-anchor": "middle", "font-size": "11.5", "font-weight": "700",
+          class: "mono", fill: computed ? dColor : "var(--muted)",
+          opacity: computed ? "1" : "0.4"
+        }, computed ? fmt(tk.delta, 2) : "?"));
+
+        const isNextAdvSource = !isFinalLossStep && i === activeT + 1;
+        const aColor = tk.adv >= 0 ? "var(--primary)" : "var(--error)";
+        colG.appendChild(el("rect", {
+          x, y: 173, width: COL_W, height: 30, rx: 6,
+          fill: computed ? aColor : "var(--card)",
+          "fill-opacity": computed ? (isActive ? "0.26" : (isNextAdvSource ? "0.2" : "0.12")) : "0.6",
+          stroke: computed ? aColor : "var(--border)",
+          "stroke-dasharray": computed ? "none" : "3 2",
+          "stroke-width": isActive || isNextAdvSource ? "1.9" : "1"
+        }));
+        colG.appendChild(el("text", {
+          x: cx, y: 192, "text-anchor": "middle", "font-size": "12", "font-weight": "700",
+          class: "mono", fill: computed ? aColor : "var(--muted)",
+          opacity: computed ? "1" : "0.4"
+        }, computed ? fmt(tk.adv, 2) : "?"));
+
+        container.appendChild(colG);
+      });
+
+      document.getElementById("seedVRect").setAttribute("stroke-width", activeT === 4 ? "2" : "1");
+      document.getElementById("seedARect").setAttribute("stroke-width", activeT === 4 ? "2" : "1");
+      document.getElementById("seedCol").setAttribute("opacity", activeT === 4 ? "1" : "0.45");
+
+      const arrows = document.getElementById("depArrows");
+      arrows.innerHTML = "";
+
+      if (!isFinalLossStep) {
+        const curCx = COL_X[activeT] + COL_W / 2;
+        const nextCx = activeT < N - 1 ? (COL_X[activeT + 1] + COL_W / 2) : 492;
+
+        const pathV = `M ${nextCx},120 C ${nextCx},128 ${curCx + 16},124 ${curCx + 12},131`;
+        arrows.appendChild(el("path", {
+          d: pathV, fill: "none", stroke: "var(--warning)", "stroke-width": "1.7",
+          class: "flow-active", "marker-end": "url(#arrWarning)"
+        }));
+
+        const midX = (nextCx + curCx) / 2;
+        const pathA = `M ${nextCx},203 Q ${midX},224 ${curCx + 4},206`;
+        arrows.appendChild(el("path", {
+          d: pathA, fill: "none", stroke: "var(--primary)", "stroke-width": "2",
+          class: "flow-active", "marker-end": "url(#arrPrimary)"
+        }));
+
+        arrows.appendChild(el("rect", {
+          x: midX - 21, y: 215, width: 42, height: 16, rx: 4,
+          fill: "var(--card)", stroke: "var(--primary)", "stroke-width": "1.1"
+        }));
+        arrows.appendChild(el("text", {
+          x: midX, y: 226.5, "text-anchor": "middle", "font-size": "9.8",
+          class: "mono", "font-weight": "700", fill: "var(--primary)"
+        }, "×0.95"));
+      }
+
+      document.getElementById("codeHiLoop").setAttribute("opacity", isFinalLossStep ? "0.18" : "1");
+      document.getElementById("codeHiStack").setAttribute("opacity", isFinalLossStep ? "1" : "0.18");
+      document.getElementById("codeLoopTag").textContent = isFinalLossStep
+        ? "  # 循环结束 ✓"
+        : `  # 当前 t=${activeT}${activeT === 4 ? "「。」" : `「${TOKENS[activeT].tok}」`}`;
+
+      const calcHeader = document.getElementById("calcHeader");
+      const calcBody = document.getElementById("calcBody");
+      calcBody.innerHTML = "";
+
+      if (!isFinalLossStep) {
+        const tk = TOKENS[activeT];
+        const tokLabel = activeT === 4 ? "「。」" : `「${tk.tok}」`;
+        calcHeader.textContent = `当前迭代 t = ${tk.t} ${tokLabel} · 逆序代入计算（第 ${step} / 5 轮循环）`;
+
+        const dCol = tk.delta >= 0 ? "var(--success)" : "var(--error)";
+        calcBody.appendChild(el("rect", {
+          x: 16, y: 279, width: 440, height: 32, rx: 6,
+          fill: "var(--card)", stroke: dCol, "stroke-width": "1.2"
+        }));
+        const t1 = el("text", { x: 26, y: 299, "font-size": "11.5", "font-weight": "700", fill: "var(--text)" });
+        t1.appendChild(el("tspan", { fill: dCol }, "① "));
+        addMathSub(t1, "δ", String(tk.t), "tex", "tex-rm");
+        t1.appendChild(el("tspan", { class: "mono" },
+          ` = (${fmt(tk.r, 2)}) + 1.0 × ${fmt(tk.nextV, 2, false)} − ${fmt(tk.v, 2, false)} = `
+        ));
+        t1.appendChild(el("tspan", { class: "mono", fill: dCol }, fmt(tk.delta, 2)));
+        calcBody.appendChild(t1);
+
+        const aCol = tk.adv >= 0 ? "var(--primary)" : "var(--error)";
+        calcBody.appendChild(el("rect", {
+          x: 16, y: 317, width: 440, height: 32, rx: 6,
+          fill: "var(--card)", stroke: aCol, "stroke-width": "1.4"
+        }));
+        const t2 = el("text", { x: 26, y: 337, "font-size": "11.5", "font-weight": "700", fill: "var(--text)" });
+        t2.appendChild(el("tspan", { fill: aCol }, "② "));
+        addMathSub(t2, "A", String(tk.t), "tex", "tex-rm");
+        const prevTag = activeT === 4 ? "0.00 (初值)" : `${fmt(tk.prevA, 2)}`;
+        t2.appendChild(el("tspan", { class: "mono" },
+          ` = (${fmt(tk.delta, 2)}) + 0.95 × (${prevTag}) = `
+        ));
+        t2.appendChild(el("tspan", { class: "mono", fill: aCol }, fmt(tk.adv, 2)));
+        calcBody.appendChild(t2);
+      } else {
+        calcHeader.textContent = "逆序结束 → [::-1] 翻回正序（t=0..4），送入右侧双模型 Loss";
+
+        calcBody.appendChild(el("rect", {
+          x: 16, y: 279, width: 440, height: 32, rx: 6,
+          fill: "var(--primary)", "fill-opacity": "0.12", stroke: "var(--primary)", "stroke-width": "1.3"
+        }));
+        const t1 = el("text", { x: 26, y: 299, "font-size": "11.2", "font-weight": "700", fill: "var(--primary)" });
+        t1.appendChild(el("tspan", {}, "Advantages (正序): "));
+        t1.appendChild(el("tspan", { class: "mono", fill: "var(--text)" },
+          `[${TOKENS.map(x => fmt(x.adv, 2)).join(", ")}]`
+        ));
+        calcBody.appendChild(t1);
+
+        calcBody.appendChild(el("rect", {
+          x: 16, y: 317, width: 440, height: 32, rx: 6,
+          fill: "var(--success)", "fill-opacity": "0.12", stroke: "var(--success)", "stroke-width": "1.3"
+        }));
+        const t2 = el("text", { x: 26, y: 337, "font-size": "11.2", "font-weight": "700", fill: "var(--success)" });
+        t2.appendChild(el("tspan", {}, "Returns (A + V): "));
+        t2.appendChild(el("tspan", { class: "mono", fill: "var(--text)" },
+          `[${TOKENS.map(x => fmt(x.ret, 2, false)).join(", ")}]`
+        ));
+        calcBody.appendChild(t2);
+      }
+
+      document.getElementById("grpDualLoss").classList.toggle("dim", !isFinalLossStep);
+      document.getElementById("grpLossBridge").classList.toggle("dim", !isFinalLossStep);
+      document.getElementById("wireToLoss").classList.toggle("flow-active", isFinalLossStep);
+
+      const captionBar = document.getElementById("captionBar");
+      if (!isFinalLossStep) {
+        const tk = TOKENS[activeT];
+        if (activeT === 4) {
+          captionBar.innerHTML = `<strong>① 逆序起点 t=4「。」</strong>：末位之后无状态，所以 <span class="mono">nextvalues = 0.0</span>、初值 <span class="mono">lastgaelam = 0.0</span>；算出 <span class="tex">δ</span><sub>4</sub> = <span class="mono">${fmt(tk.delta, 2)}</span>，直接得 <span class="tex">A</span><sub>4</sub> = <span class="mono">${fmt(tk.adv, 2)}</span>。`;
+        } else {
+          captionBar.innerHTML = `<strong>② 逆序递推 t=${tk.t}「${tk.tok}」</strong>：先向后看一位 <span class="tex">V</span><sub>${tk.t+1}</sub>=<span class="mono">${fmt(tk.nextV, 2, false)}</span> 算出 <span class="tex">δ</span><sub>${tk.t}</sub>=<span class="mono">${fmt(tk.delta, 2)}</span>；再把后一位优势 <span class="tex">A</span><sub>${tk.t+1}</sub>=<span class="mono">${fmt(tk.prevA, 2)}</span> 乘以 <span class="mono">γλ=0.95</span> 回传叠加，得 <span class="tex">A</span><sub>${tk.t}</sub>=<span class="mono">${fmt(tk.adv, 2)}</span>！`;
+        }
+      } else {
+        captionBar.innerHTML = `<strong>⑥ 翻转对齐并送入双模型 Loss</strong>：TRL 用 <span class="mono">advantages_reversed[::-1]</span> 把逆序结果翻回正序，同时驱动两个模型训练——<strong>文本输出大模型（Actor）</strong>用 <span class="tex">A</span><sub>t</sub> 算 Policy Loss，<strong>状态价值模型（Critic）</strong>用 <span class="tex">A</span><sub>t</sub>+<span class="tex">V</span><sub>t</sub> 算 Value Loss！`;
+      }
+
+      document.getElementById("btnPrev").disabled = step === 1;
+      document.getElementById("btnNext").disabled = step === 6;
+      document.querySelectorAll(".step-dot").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.step) === step);
+      });
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        document.getElementById("btnAuto").textContent = "▶ 自动演示";
+      }
+    }
+
+    document.getElementById("btnPrev").addEventListener("click", () => { stopAuto(); if (step > 1) { step--; render(); } });
+    document.getElementById("btnNext").addEventListener("click", () => { stopAuto(); if (step < 6) { step++; render(); } });
+    document.querySelectorAll(".step-dot").forEach((btn) => {
+      btn.addEventListener("click", () => { stopAuto(); step = Number(btn.dataset.step); render(); });
+    });
+    document.getElementById("grpDualLoss").style.cursor = "pointer";
+    document.getElementById("grpDualLoss").addEventListener("click", () => { stopAuto(); step = 6; render(); });
+    document.getElementById("btnAuto").addEventListener("click", () => {
+      if (autoTimer) { stopAuto(); return; }
+      document.getElementById("btnAuto").textContent = "⏸ 暂停";
+      if (step === 6) { step = 1; render(); }
+      autoTimer = setInterval(() => {
+        if (step < 6) { step++; render(); } else { stopAuto(); }
+      }, 2200);
+    });
+
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("btnTheme").textContent = isDark ? "🌙 深色" : "☀️ 浅色";
+    });
+
+    render();
+  </script>
+</body>
+</html>

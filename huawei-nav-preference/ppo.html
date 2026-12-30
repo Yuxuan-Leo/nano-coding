@@ -37,6 +37,7 @@
       <a href="#trl-reward"><span class="num">2.</span>用 Hugging Face TRL 训练 Reward 模型</a>
       <a href="#four-models"><span class="num">3.</span>PPO 四个模型</a>
       <a href="#gae"><span class="num">4.</span>优势函数的计算</a>
+      <a href="#gae-loss"><span class="num">5.</span>GAE Loss</a>
     </nav>
     <div class="side-foot">
       <a href="index.html#rl">← 返回强化学习</a>
@@ -459,6 +460,16 @@ trainer.save_model("./reward_model")</pre>
         <figure class="anim-card">
           <iframe src="assets/animations/ppo_gae_reverse_loss_stepper.html" title="PPO 逆序计算 GAE 优势与双模型 Loss 分步演示" loading="lazy" scrolling="no"></iframe>
           <figcaption>PPO 逆序计算 GAE 优势与双模型 Loss（6 步分步）：① 逆序起点 t=4「。」，nextvalues = 0.0、lastgaelam = 0.0，直接得 $A_4$；②–⑤ 从 t=3 逐词递推回 t=0，先算 $\delta_t$ 并把后一位优势 $A_{t+1}$ 乘以 $\gamma\lambda=0.95$ 回传叠加；⑥ 用 <code>advantages_reversed[::-1]</code> 翻回正序，同时驱动两个模型训练——文本输出大模型（Actor）用 $A_t$ 算 Policy Loss，状态价值模型（Critic）用 $A_t+V_t$ 算 Value Loss。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="gae-loss">
+      <div class="sec-head"><h2>5. GAE Loss</h2><span class="rule"></span></div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/state_value_loss_labels.html" title="State Value Loss 与 Value Head Label 三种计算方法" loading="lazy" scrolling="no"></iframe>
+          <figcaption>State Value Loss 与 Value Head Label 的三种计算方式：上方是同一段问答的 Token（天空 为什么 是 蓝色 ？ 因为 光 的 散射 。）、每步 Reward 与状态价值预测值；下方对比蒙特卡洛法（方差太大）、时序差分法（偏差太大）、广义优势法（平衡方差和偏差，TRL 采用）。</figcaption>
         </figure>
       </div>
       <div class="paper">

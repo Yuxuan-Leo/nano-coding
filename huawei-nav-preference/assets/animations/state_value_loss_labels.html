@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loss — State Value Loss</title>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --panel: #162032;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --primary: #93c5fd;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --panel: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #334155;
+      --primary: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .svg-scroll {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .tex {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+      font-style: italic;
+    }
+    .tex-rm {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+      font-style: normal;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <button id="btnTheme" class="btn" title="切换浅色/深色主题">☀️ 浅色</button>
+    </div>
+
+    <div class="svg-scroll">
+      <svg viewBox="0 0 880 348" role="img" aria-label="State Value Loss 与 Value Head Label 三种计算方法">
+        <text x="440" y="24" text-anchor="middle" font-size="18" font-weight="700" fill="var(--text)">Loss</text>
+        <text x="440" y="45" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--muted)">State Value Loss</text>
+
+        <text x="112" y="76" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--text)">Prompt+</text>
+        <text x="112" y="92" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--text)">Response</text>
+
+        <text x="112" y="131" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--text)">Reward</text>
+
+        <text x="112" y="170" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--text)">State Value</text>
+        <text x="112" y="186" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--text)">Predicted</text>
+
+        <g id="tableRows"></g>
+
+        <text x="20" y="226" font-size="14" font-weight="700" fill="var(--text)">Value Head Label：</text>
+
+        <text x="36" y="258" font-size="13.5" fill="var(--text)">蒙特卡洛法：</text>
+        <text x="132" y="258" font-size="14" fill="var(--text)">
+          <tspan class="tex">V</tspan><tspan dy="2.5" font-size="9.5" class="tex">label</tspan><tspan dy="-2.5" class="tex-rm">(</tspan><tspan class="tex">s</tspan><tspan dy="2.5" font-size="9.5" class="tex">t</tspan><tspan dy="-2.5" class="tex-rm">) = </tspan>
+          <tspan class="tex">r</tspan><tspan dy="2.5" font-size="9.5" class="tex">t</tspan><tspan dy="-2.5" class="tex-rm"> + </tspan>
+          <tspan class="tex">γr</tspan><tspan dy="2.5" font-size="9.5" class="tex">t+1</tspan><tspan dy="-2.5" class="tex-rm"> + </tspan>
+          <tspan class="tex">γ</tspan><tspan dy="-4" font-size="9.5" class="tex-rm">2</tspan><tspan dy="4" class="tex">r</tspan><tspan dy="2.5" font-size="9.5" class="tex">t+2</tspan><tspan dy="-2.5" class="tex-rm"> + … + </tspan>
+          <tspan class="tex">γ</tspan><tspan dy="-4" font-size="9.5" class="tex">T−t</tspan><tspan dy="4" class="tex">r</tspan><tspan dy="2.5" font-size="9.5" class="tex">T</tspan>
+        </text>
+        <text x="530" y="258" font-size="13.5" font-weight="600" fill="var(--primary)">方差太大</text>
+
+        <text x="36" y="294" font-size="13.5" fill="var(--text)">时序差分法：</text>
+        <text x="132" y="294" font-size="14" fill="var(--text)">
+          <tspan class="tex">V</tspan><tspan dy="2.5" font-size="9.5" class="tex">label</tspan><tspan dy="-2.5" class="tex-rm">(</tspan><tspan class="tex">s</tspan><tspan dy="2.5" font-size="9.5" class="tex">t</tspan><tspan dy="-2.5" class="tex-rm">) = </tspan>
+          <tspan class="tex">r</tspan><tspan dy="2.5" font-size="9.5" class="tex">t</tspan><tspan dy="-2.5" class="tex-rm"> + </tspan>
+          <tspan class="tex">γV</tspan><tspan class="tex-rm">(</tspan><tspan class="tex">s</tspan><tspan dy="2.5" font-size="9.5" class="tex">t+1</tspan><tspan dy="-2.5" class="tex-rm">)</tspan>
+        </text>
+        <text x="530" y="294" font-size="13.5" font-weight="600" fill="var(--primary)">偏差太大</text>
+
+        <text x="36" y="330" font-size="13.5" fill="var(--text)">广义优势法：</text>
+        <text x="132" y="330" font-size="14" fill="var(--text)">
+          <tspan class="tex">V</tspan><tspan dy="2.5" font-size="9.5" class="tex">label</tspan><tspan dy="-2.5" class="tex-rm">(</tspan><tspan class="tex">s</tspan><tspan dy="2.5" font-size="9.5" class="tex">t</tspan><tspan dy="-2.5" class="tex-rm">) = </tspan>
+          <tspan class="tex">A</tspan><tspan dy="-4.5" font-size="9" class="tex">GAE</tspan><tspan dy="7" dx="-18" font-size="9.5" class="tex">t</tspan><tspan dy="-2.5" dx="12" class="tex-rm"> + </tspan>
+          <tspan class="tex">V</tspan><tspan class="tex-rm">(</tspan><tspan class="tex">s</tspan><tspan dy="2.5" font-size="9.5" class="tex">t</tspan><tspan dy="-2.5" class="tex-rm">)</tspan>
+        </text>
+        <text x="530" y="330" font-size="13.5" font-weight="600" fill="var(--primary)">平衡方差和偏差</text>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const TOKENS = ["天空", "为什么", "是", "蓝色", "？", "因为", "光", "的", "散射", "。"];
+    const REWARDS = ["-0.24", "-0.1", "-0.46", "-0.72", "-0.96", "-0.3", "-0.9", "-0.2", "-0.106", "3.38"];
+    const VALUES = ["-0.84", "-0.91", "-0.8", "-0.76", "-0.58", "0.1", "0.3", "1.2", "2.2", "3.25"];
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    function el(tag, attrs = {}, text = null) {
+      const node = document.createElementNS(svgNS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      if (text !== null) node.textContent = text;
+      return node;
+    }
+
+    const container = document.getElementById("tableRows");
+    const startX = 128;
+    const colW = 73;
+
+    function drawRow(y, items, isMono) {
+      container.appendChild(el("rect", {
+        x: startX, y, width: colW * 10, height: 32,
+        fill: "var(--panel)",
+        stroke: "var(--primary)", "stroke-width": "1.2"
+      }));
+      for (let i = 0; i < 10; i++) {
+        if (i > 0) {
+          container.appendChild(el("line", {
+            x1: startX + i * colW, y1: y, x2: startX + i * colW, y2: y + 32,
+            stroke: "var(--primary)", "stroke-width": "1"
+          }));
+        }
+        container.appendChild(el("text", {
+          x: startX + i * colW + colW / 2,
+          y: y + 21,
+          "text-anchor": "middle",
+          "font-size": isMono ? "12.5" : "13",
+          "font-weight": "500",
+          class: isMono ? "mono" : "",
+          fill: "var(--text)"
+        }, items[i]));
+      }
+    }
+
+    drawRow(64, TOKENS, false);
+    drawRow(110, REWARDS, true);
+    drawRow(156, VALUES, true);
+
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("btnTheme").textContent = isDark ? "🌙 深色" : "☀️ 浅色";
+    });
+  </script>
+</body>
+</html>

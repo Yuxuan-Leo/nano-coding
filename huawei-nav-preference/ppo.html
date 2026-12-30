@@ -15,6 +15,21 @@
 .code-fold:not([open]) .fold-tri{transform:rotate(-90deg)}
 .paper .code-fold>pre{margin:6px 0 0}
 html[data-theme="day"] .code-fold>summary{background:rgba(160,124,44,.08);border-color:rgba(120,95,40,.2)}
+.side-head{justify-content:space-between;align-items:center}
+.side-toggle{flex:none;width:26px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;color:var(--cream-2);background:rgba(232,220,196,.06);border:1px solid rgba(232,220,196,.14);border-radius:6px;cursor:pointer}
+.side-toggle:hover{color:var(--gold-soft);border-color:rgba(232,220,196,.3)}
+.side-tri{display:inline-block;transition:transform .2s ease}
+.shell.side-collapsed{grid-template-columns:48px minmax(0,1fr)}
+.shell.side-collapsed .side{padding:14px 6px;overflow:visible;align-items:center}
+.shell.side-collapsed .side > *:not(.side-head){display:none}
+.shell.side-collapsed .side-head{justify-content:center}
+.shell.side-collapsed .brand{display:none}
+.shell.side-collapsed .side-toggle{margin:0}
+html[data-theme="day"] .side-toggle{background:rgba(160,124,44,.08);border-color:rgba(120,95,40,.2)}
+@media(max-width:900px){
+  .shell.side-collapsed .side{padding:10px 18px;height:auto}
+  .shell.side-collapsed .side-head{justify-content:flex-end}
+}
 </style>
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 <script src="assets/js/site.js" defer></script>
@@ -26,6 +41,7 @@ html[data-theme="day"] .code-fold>summary{background:rgba(160,124,44,.08);border
   <aside class="side">
     <div class="side-head">
       <a class="brand" href="../" aria-label="nano-coding"><img class="hw-logo" src="assets/img/huawei-logo.svg" alt="Huawei" width="64" height="41"></a>
+      <button class="side-toggle" id="sideToggle" type="button" aria-label="折叠侧边栏" aria-expanded="true" title="折叠侧边栏"><span class="side-tri">◀</span></button>
     </div>
     <nav class="toc" aria-label="页面目录">
       <a href="index.html#rl"><span class="num">1.</span>强化学习</a>
@@ -1110,6 +1126,21 @@ if __name__ == "__main__":
     d.appendChild(s);
     d.appendChild(p);
   }
+})();
+(function () {
+  var btn = document.getElementById('sideToggle');
+  var shell = document.querySelector('.shell');
+  if (!btn || !shell) return;
+  function setCollapsed(collapsed) {
+    shell.classList.toggle('side-collapsed', collapsed);
+    btn.setAttribute('aria-expanded', String(!collapsed));
+    btn.setAttribute('aria-label', collapsed ? '展开侧边栏' : '折叠侧边栏');
+    btn.setAttribute('title', collapsed ? '展开侧边栏' : '折叠侧边栏');
+    btn.querySelector('.side-tri').textContent = collapsed ? '▶' : '◀';
+  }
+  btn.addEventListener('click', function () {
+    setCollapsed(!shell.classList.contains('side-collapsed'));
+  });
 })();
 </script>
 </body>

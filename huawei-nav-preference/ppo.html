@@ -435,6 +435,12 @@ trainer.save_model("./reward_model")</pre>
           <figcaption>PPO 逐 Token KL 奖励构造（4 步分步演示，另有「正常微调 / 分布跑偏」两种模式）：① 稀疏 Score 困境——Reward 模型只针对完整输出打总分，只有末位 [EOS] 有 Score = +3.80，前 4 个词 Score 全为 0；② 同 State 下训练模型 π_θ 与冻结基准 π_ref 经 LM Head 输出 15 万词概率分布；③ 全词表 KL 散度 D_KL 乘以调整系数 −0.2 施加惩罚，分布越不一致惩罚越大；④ 最终逐 Token Reward R_t = −0.2·D_KL + Score：前 4 个词 Score 为 0，末位 [EOS] 叠加总分，逐词送入 GAE</figcaption>
         </figure>
       </div>
+      <div class="anim-row">
+        <figure class="anim-card">
+          <iframe src="assets/animations/ppo_sky_reward_kl_stepper.html" title="PPO 逐 Token Reward 构造详解（天空为什么是蓝色？）" loading="lazy" scrolling="no"></iframe>
+          <figcaption>PPO 逐 Token Reward 构造详解（4 步分步演示，示例问题「天空为什么是蓝色？」）：① 稀疏 Score——Reward 模型只对完整问答打总分，仅末尾「。」为 3.8，前 9 词全为 0；② 同 State 下训练模型 π_θ 与基准模型 π_ref 输出全词表概率分布；③ 右侧汇入算出逐词 KL 散度 D_KL；④ 左侧 KL 乘以调整系数 −0.2 再加 Score，合成每个 Token 的最终 Reward R_t</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="block" id="notes" hidden>

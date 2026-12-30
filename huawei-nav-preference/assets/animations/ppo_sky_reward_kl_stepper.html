@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPO 逐 Token Reward 构造详解（天空为什么是蓝色？）</title>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --panel: #162032;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --primary: #93c5fd;
+      --primary-fg: #0f172a;
+      --success: #86efac;
+      --warning: #fcd34d;
+      --error: #fca5a5;
+      --track: #0f172a;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --panel: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #334155;
+      --primary: #1d4ed8;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #92400e;
+      --error: #b91c1c;
+      --track: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { opacity: 0.88; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .step-dot {
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-dot.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .svg-scroll {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    svg {
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .caption {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .tex {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+      font-style: italic;
+    }
+    .tex-rm {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+      font-style: normal;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-group { transition: opacity 0.25s ease; }
+    .unrevealed { opacity: 0.14; }
+    .col-hit { cursor: pointer; }
+    .col-hit:hover .col-hover-box { stroke-opacity: 0.75; }
+    .pillar-anim { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease; }
+    .bar-anim { transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -20; }
+    }
+    .flow-active {
+      stroke-dasharray: 5 5;
+      animation: flowDash 0.9s linear infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="btn-group">
+        <button id="btnPrev" class="btn">← 上一步</button>
+        <button id="btnNext" class="btn btn-primary">下一步 →</button>
+        <button id="btnAuto" class="btn">▶ 自动演示</button>
+        <button data-step="1" class="step-dot active">1</button>
+        <button data-step="2" class="step-dot">2</button>
+        <button data-step="3" class="step-dot">3</button>
+        <button data-step="4" class="step-dot">4</button>
+      </div>
+
+      <div class="btn-group">
+        <span class="pill">系数 = −0.2</span>
+        <button id="btnTheme" class="btn" title="切换浅色/深色主题">☀️ 浅色</button>
+      </div>
+    </div>
+
+    <div class="svg-scroll">
+      <svg id="diagram" viewBox="0 0 920 364" role="img" aria-label="PPO 逐 Token Reward 计算流程图：天空为什么是蓝色？因为光的散射。">
+        <defs>
+          <marker id="arrPrimary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="var(--primary)" />
+          </marker>
+          <marker id="arrSuccess" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="var(--success)" />
+          </marker>
+        </defs>
+
+        <g id="grpPromptSpan">
+          <path d="M 148,25 L 148,19 L 502,19 L 502,25" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-opacity="0.7" />
+          <text x="325" y="14" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)">Prompt（提问 · 5 Token）</text>
+
+          <path d="M 508,25 L 508,19 L 862,19 L 862,25" fill="none" stroke="var(--primary)" stroke-width="1.2" />
+          <text x="685" y="14" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--primary)">Response（模型回答 · 5 Token）</text>
+
+          <line x1="505" y1="28" x2="505" y2="250" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
+        </g>
+
+        <!-- LEFT ARITHMETIC CIRCUIT (Step 4) -->
+        <g id="grpLeftCircuit" class="stage-group">
+          <path id="wireKL" d="M 116,167 L 24,167 L 24,180" fill="none" stroke="var(--primary)" stroke-width="1.8" />
+          <rect x="44" y="144" width="44" height="18" rx="4" fill="var(--primary)" fill-opacity="0.18" stroke="var(--primary)" stroke-width="1.1" />
+          <text x="66" y="157" text-anchor="middle" font-size="10.5" class="mono" font-weight="700" fill="var(--primary)">×−0.2</text>
+
+          <path id="wireScore" d="M 98,201 L 24,201" fill="none" stroke="var(--warning)" stroke-width="1.8" />
+          <line x1="24" y1="198" x2="24" y2="201" stroke="var(--primary)" stroke-width="1.8" />
+
+          <circle cx="24" cy="189" r="9.5" fill="var(--card)" stroke="var(--primary)" stroke-width="1.8" />
+          <text x="24" y="193.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">+</text>
+
+          <path id="wireReward" d="M 24,201 L 24,235 L 86,235" fill="none" stroke="var(--success)" stroke-width="2" marker-end="url(#arrSuccess)" />
+        </g>
+
+        <!-- RIGHT MERGE BRACKET (Step 3+) -->
+        <g id="grpRightCircuit" class="stage-group">
+          <path id="wireActor" d="M 865,83 L 897,83 L 897,167 L 869,167" fill="none" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arrPrimary)" />
+          <path id="wireRef" d="M 865,127 L 897,127" fill="none" stroke="var(--muted)" stroke-width="1.8" />
+          <rect x="880" y="96" width="35" height="19" rx="4" fill="var(--card)" stroke="var(--primary)" stroke-width="1.2" />
+          <text x="897.5" y="109" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--primary)">
+            <tspan class="tex">D</tspan><tspan dy="1.8" font-size="7.5" class="tex-rm">KL</tspan>
+          </text>
+        </g>
+
+        <!-- ROW LABELS -->
+        <g id="lblRowToken" class="stage-group">
+          <text x="140" y="40" text-anchor="end" font-size="11" font-weight="700" fill="var(--text)">Prompt +</text>
+          <text x="140" y="53" text-anchor="end" font-size="11" font-weight="700" fill="var(--text)">Response</text>
+        </g>
+
+        <g id="lblRowActor" class="stage-group">
+          <text x="140" y="80" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--primary)">训练模型</text>
+          <text x="140" y="94" text-anchor="end" font-size="10" fill="var(--muted)"><tspan class="tex" fill="var(--primary)">π</tspan><tspan dy="1.5" font-size="8" class="tex" fill="var(--primary)">θ</tspan><tspan dy="-1.5"> 词表分布</tspan></text>
+        </g>
+
+        <g id="lblRowRef" class="stage-group">
+          <text x="140" y="124" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--muted)">基准模型</text>
+          <text x="140" y="138" text-anchor="end" font-size="10" fill="var(--muted)"><tspan class="tex">π</tspan><tspan dy="1.5" font-size="8" class="tex-rm">ref</tspan><tspan dy="-1.5"> 冻结分布</tspan></text>
+        </g>
+
+        <g id="lblRowKL" class="stage-group">
+          <text x="140" y="171" text-anchor="end" font-size="12" font-weight="700" fill="var(--primary)">KL</text>
+        </g>
+
+        <g id="lblRowScore" class="stage-group">
+          <text x="140" y="205" text-anchor="end" font-size="12" font-weight="700" fill="var(--warning)">Score</text>
+        </g>
+
+        <g id="lblRowReward" class="stage-group">
+          <text x="140" y="239" text-anchor="end" font-size="12" font-weight="700" fill="var(--success)">Reward</text>
+        </g>
+
+        <!-- VERTICAL SPOTLIGHT RAIL -->
+        <g id="colSpotlight" class="pillar-anim">
+          <rect id="pillarRect" x="0" y="27" width="74" height="225" rx="7" fill="var(--primary)" fill-opacity="0.09" stroke="var(--primary)" stroke-width="1.8" />
+          <polygon id="pillarDownArrow" points="37,258 31,252 43,252" fill="var(--primary)" />
+        </g>
+
+        <g id="matrixColumns"></g>
+
+        <!-- BOTTOM INSPECTOR + LATEX FORMULA STRIP -->
+        <g id="grpInspector">
+          <rect x="12" y="262" width="450" height="96" rx="8" fill="var(--panel)" stroke="var(--border)" stroke-width="1.1" />
+          <text id="inspHeader" x="24" y="279" font-size="11.5" font-weight="700" fill="var(--text)"></text>
+          <text id="inspLegend" x="452" y="279" text-anchor="end" font-size="10" fill="var(--muted)">
+            <tspan fill="var(--primary)">■ π</tspan><tspan dy="1.5" font-size="7.5" fill="var(--primary)" class="tex">θ</tspan><tspan dy="-1.5">  ■ </tspan><tspan class="tex">π</tspan><tspan dy="1.5" font-size="7.5" class="tex-rm">ref</tspan>
+          </text>
+          <g id="inspBars"></g>
+
+          <rect x="472" y="262" width="436" height="96" rx="8" fill="var(--panel)" stroke="var(--border)" stroke-width="1.1" />
+
+          <text x="484" y="281" font-size="12" fill="var(--text)">
+            <tspan id="fReward" class="tex" font-weight="700" fill="var(--success)">R</tspan><tspan id="fRewardSub" dy="2" font-size="8.5" class="tex" fill="var(--success)">t</tspan><tspan dy="-2" class="tex-rm"> = </tspan>
+            <tspan id="fKLPart">
+              <tspan class="tex-rm" font-weight="700" fill="var(--primary)">−0.2</tspan><tspan class="tex-rm"> · </tspan>
+              <tspan class="tex" fill="var(--primary)">D</tspan><tspan dy="2" font-size="8.5" class="tex-rm" fill="var(--primary)">KL</tspan><tspan dy="-2" class="tex-rm">(</tspan><tspan class="tex" fill="var(--primary)">π</tspan><tspan dy="2" font-size="8.5" class="tex" fill="var(--primary)">θ</tspan><tspan dy="-2" class="tex-rm"> ∥ </tspan><tspan class="tex" fill="var(--muted)">π</tspan><tspan dy="2" font-size="8.5" class="tex-rm" fill="var(--muted)">ref</tspan><tspan dy="-2" class="tex-rm">) + </tspan>
+            </tspan>
+            <tspan font-weight="700" fill="var(--warning)">Score</tspan><tspan dy="2" font-size="8.5" class="tex" fill="var(--warning)">t</tspan>
+            <tspan dy="-2" font-size="10" fill="var(--muted)">  (前9词=0)</tspan>
+          </text>
+
+          <g id="fDKLRow" class="stage-group" transform="translate(0, 1)">
+            <text x="484" y="311" font-size="11.5" fill="var(--text)">
+              <tspan class="tex">D</tspan><tspan dy="2" font-size="8" class="tex-rm">KL</tspan><tspan dy="-2" class="tex-rm"> =</tspan>
+            </text>
+            <text x="524" y="312" text-anchor="middle" font-size="15.5" class="tex-rm" fill="var(--text)">∑</text>
+            <text x="524" y="322" text-anchor="middle" font-size="8" fill="var(--muted)">
+              <tspan class="tex">v</tspan><tspan class="tex-rm">∈V</tspan>
+            </text>
+            <text x="536" y="311" font-size="11.5" fill="var(--text)">
+              <tspan class="tex" fill="var(--primary)">π</tspan><tspan dy="1.8" font-size="8" class="tex" fill="var(--primary)">θ</tspan><tspan dy="-1.8" class="tex-rm">(</tspan><tspan class="tex">v</tspan><tspan class="tex-rm">) ln</tspan>
+            </text>
+            <text x="605" y="302" text-anchor="middle" font-size="10" fill="var(--primary)">
+              <tspan class="tex">π</tspan><tspan dy="1.5" font-size="7.5" class="tex">θ</tspan><tspan dy="-1.5" class="tex-rm">(</tspan><tspan class="tex">v</tspan><tspan class="tex-rm">)</tspan>
+            </text>
+            <line x1="582" y1="306" x2="628" y2="306" stroke="var(--text)" stroke-width="0.9" />
+            <text x="605" y="318" text-anchor="middle" font-size="10" fill="var(--muted)">
+              <tspan class="tex">π</tspan><tspan dy="1.5" font-size="7.5" class="tex-rm">ref</tspan><tspan dy="-1.5" class="tex-rm">(</tspan><tspan class="tex">v</tspan><tspan class="tex-rm">)</tspan>
+            </text>
+            <text x="634" y="311" font-size="10.8" fill="var(--muted)">
+              <tspan class="tex-rm" fill="var(--text)">≥ 0</tspan><tspan>（分布越不一致，惩罚越大）</tspan>
+            </text>
+          </g>
+
+          <rect id="calcPill" x="482" y="327" width="416" height="25" rx="5" fill="var(--card)" stroke="var(--primary)" stroke-width="1.2" />
+          <text id="calcText" x="492" y="343.5" font-size="11.5" font-weight="700" fill="var(--primary)"></text>
+        </g>
+      </svg>
+    </div>
+
+    <div id="captionBar" class="caption"></div>
+  </div>
+
+  <script>
+    const TOKENS = [
+      {
+        t: 1, tok: "天空", part: "Prompt", prefix: "[BOS]",
+        aLine1: "[0.38,0.22,", aLine2: "0.12,0.06…]",
+        rLine1: "[0.25,0.28,", rLine2: "0.18,0.09…]",
+        kl: 1.2, score: 0,
+        bars: [
+          { w: "天空", pA: 0.38, pR: 0.25 },
+          { w: "大海", pA: 0.22, pR: 0.28 },
+          { w: "太阳", pA: 0.12, pR: 0.18 }
+        ]
+      },
+      {
+        t: 2, tok: "为什么", part: "Prompt", prefix: "天空",
+        aLine1: "[0.54,0.22,", aLine2: "0.10,0.04…]",
+        rLine1: "[0.50,0.24,", rLine2: "0.11,0.05…]",
+        kl: 0.5, score: 0,
+        bars: [
+          { w: "为什么", pA: 0.54, pR: 0.50 },
+          { w: "怎么", pA: 0.22, pR: 0.24 },
+          { w: "为何", pA: 0.10, pR: 0.11 }
+        ]
+      },
+      {
+        t: 3, tok: "是", part: "Prompt", prefix: "天空为什么",
+        aLine1: "[0.65,0.12,", aLine2: "0.08,0.05…]",
+        rLine1: "[0.38,0.30,", rLine2: "0.15,0.08…]",
+        kl: 2.3, score: 0,
+        bars: [
+          { w: "是", pA: 0.65, pR: 0.38 },
+          { w: "呈现", pA: 0.12, pR: 0.30 },
+          { w: "会", pA: 0.08, pR: 0.15 }
+        ]
+      },
+      {
+        t: 4, tok: "蓝色", part: "Prompt", prefix: "天空为什么是",
+        aLine1: "[0.78,0.08,", aLine2: "0.04,0.02…]",
+        rLine1: "[0.35,0.28,", rLine2: "0.19,0.10…]",
+        kl: 3.6, score: 0,
+        bars: [
+          { w: "蓝色", pA: 0.78, pR: 0.35 },
+          { w: "蔚蓝", pA: 0.08, pR: 0.28 },
+          { w: "灰色", pA: 0.04, pR: 0.19 }
+        ]
+      },
+      {
+        t: 5, tok: "？", part: "Prompt", prefix: "…是蓝色",
+        aLine1: "[0.88,0.04,", aLine2: "0.02,0.01…]",
+        rLine1: "[0.32,0.34,", rLine2: "0.18,0.09…]",
+        kl: 4.8, score: 0,
+        bars: [
+          { w: "？", pA: 0.88, pR: 0.32 },
+          { w: "的呢", pA: 0.04, pR: 0.34 },
+          { w: "啊", pA: 0.02, pR: 0.18 }
+        ]
+      },
+      {
+        t: 6, tok: "因为", part: "Response", prefix: "…蓝色？",
+        aLine1: "[0.48,0.24,", aLine2: "0.11,0.06…]",
+        rLine1: "[0.34,0.30,", rLine2: "0.16,0.09…]",
+        kl: 1.5, score: 0,
+        bars: [
+          { w: "因为", pA: 0.48, pR: 0.34 },
+          { w: "这是", pA: 0.24, pR: 0.30 },
+          { w: "由于", pA: 0.11, pR: 0.16 }
+        ]
+      },
+      {
+        t: 7, tok: "光", part: "Response", prefix: "…？因为",
+        aLine1: "[0.84,0.06,", aLine2: "0.03,0.02…]",
+        rLine1: "[0.30,0.36,", rLine2: "0.18,0.08…]",
+        kl: 4.5, score: 0,
+        bars: [
+          { w: "光", pA: 0.84, pR: 0.30 },
+          { w: "太阳光", pA: 0.06, pR: 0.36 },
+          { w: "大气", pA: 0.03, pR: 0.18 }
+        ]
+      },
+      {
+        t: 8, tok: "的", part: "Response", prefix: "…因为光",
+        aLine1: "[0.66,0.16,", aLine2: "0.08,0.04…]",
+        rLine1: "[0.56,0.21,", rLine2: "0.11,0.05…]",
+        kl: 1.0, score: 0,
+        bars: [
+          { w: "的", pA: 0.66, pR: 0.56 },
+          { w: "在", pA: 0.16, pR: 0.21 },
+          { w: "经过", pA: 0.08, pR: 0.11 }
+        ]
+      },
+      {
+        t: 9, tok: "散射", part: "Response", prefix: "…因为光的",
+        aLine1: "[0.91,0.03,", aLine2: "0.02,0.01…]",
+        rLine1: "[0.24,0.38,", rLine2: "0.20,0.10…]",
+        kl: 5.3, score: 0,
+        bars: [
+          { w: "散射", pA: 0.91, pR: 0.24 },
+          { w: "瑞利", pA: 0.03, pR: 0.38 },
+          { w: "折射", pA: 0.02, pR: 0.20 }
+        ]
+      },
+      {
+        t: 10, tok: "。", part: "Response", prefix: "…光的散射",
+        aLine1: "[0.72,0.14,", aLine2: "0.06,0.03…]",
+        rLine1: "[0.46,0.28,", rLine2: "0.13,0.06…]",
+        kl: 2.1, score: 3.8,
+        bars: [
+          { w: "。", pA: 0.72, pR: 0.46 },
+          { w: "现象", pA: 0.14, pR: 0.28 },
+          { w: "作用", pA: 0.06, pR: 0.13 }
+        ]
+      }
+    ];
+
+    const COL_START = 146;
+    const COL_STEP = 72;
+    const COL_W = 70;
+    const COEF = -0.2;
+
+    let step = 1;
+    let selectedIdx = 9;
+    let autoTimer = null;
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    function el(tag, attrs = {}, text = null) {
+      const node = document.createElementNS(svgNS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      if (text !== null) node.textContent = text;
+      return node;
+    }
+
+    function addMathSub(parent, base, sub, baseCls = "tex", subCls = "tex-rm") {
+      parent.appendChild(el("tspan", { class: baseCls }, base));
+      parent.appendChild(el("tspan", { dy: "2", "font-size": "8.5", class: subCls }, sub));
+      parent.appendChild(el("tspan", { dy: "-2" }, ""));
+    }
+
+    function fmtReward(v) {
+      const r = Math.round(v * 100) / 100;
+      const absStr = Math.abs(r).toFixed(2);
+      return (r >= 0 ? "+" : "−") + absStr;
+    }
+
+    function isRowRevealed(row) {
+      if (row === "tok" || row === "score") return true;
+      if (row === "actor" || row === "ref") return step >= 2;
+      if (row === "kl") return step >= 3;
+      if (row === "reward") return step >= 4;
+      return false;
+    }
+
+    function render() {
+      const sel = TOKENS[selectedIdx];
+      const selReward = COEF * sel.kl + sel.score;
+      const isLastSel = selectedIdx === TOKENS.length - 1;
+      const isHighKL = sel.kl >= 4.0;
+
+      const accent = step === 1
+        ? (isLastSel ? "var(--warning)" : "var(--primary)")
+        : (isLastSel && step === 4 ? "var(--success)" : (isHighKL && step >= 3 ? "var(--error)" : "var(--primary)"));
+
+      const pillar = document.getElementById("colSpotlight");
+      const pillarRect = document.getElementById("pillarRect");
+      const pillarArrow = document.getElementById("pillarDownArrow");
+      const pillarX = COL_START + selectedIdx * COL_STEP - 2;
+      pillar.setAttribute("transform", `translate(${pillarX}, 0)`);
+      pillarRect.setAttribute("fill", accent);
+      pillarRect.setAttribute("stroke", accent);
+      pillarRect.setAttribute("stroke-dasharray", step < 4 ? "4 3" : "none");
+      pillarArrow.setAttribute("fill", accent);
+
+      const container = document.getElementById("matrixColumns");
+      container.innerHTML = "";
+
+      TOKENS.forEach((tk, i) => {
+        const x = COL_START + i * COL_STEP;
+        const cx = x + COL_W / 2;
+        const isSel = i === selectedIdx;
+        const isLast = i === TOKENS.length - 1;
+        const rew = COEF * tk.kl + tk.score;
+        const highKL = tk.kl >= 4.0;
+
+        const colG = el("g", { class: "col-hit stage-group" });
+        colG.addEventListener("click", () => {
+          stopAuto();
+          selectedIdx = i;
+          render();
+        });
+
+        const cellOpacity = (row) => {
+          if (!isRowRevealed(row)) return "0.13";
+          return isSel ? "1" : "0.62";
+        };
+
+        colG.appendChild(el("rect", {
+          x: x - 1, y: 29, width: COL_W + 2, height: 221, rx: 6,
+          fill: "transparent",
+          stroke: "var(--primary)", "stroke-opacity": "0", "stroke-width": "1.2",
+          class: "col-hover-box"
+        }));
+
+        const tokG = el("g", { opacity: cellOpacity("tok") });
+        const tokStroke = isSel ? accent : (tk.part === "Response" ? "var(--primary)" : "var(--border)");
+        tokG.appendChild(el("rect", {
+          x, y: 30, width: COL_W, height: 26, rx: 5,
+          fill: isSel ? "var(--card)" : "var(--panel)",
+          stroke: tokStroke,
+          "stroke-opacity": isSel ? "1" : (tk.part === "Response" ? "0.6" : "1"),
+          "stroke-width": isSel ? "1.9" : "1"
+        }));
+        tokG.appendChild(el("text", {
+          x: cx, y: 47, "text-anchor": "middle", "font-size": "12", "font-weight": "700",
+          fill: "var(--text)"
+        }, tk.tok));
+        colG.appendChild(tokG);
+
+        const actorG = el("g", { opacity: cellOpacity("actor") });
+        actorG.appendChild(el("rect", {
+          x, y: 64, width: COL_W, height: 38, rx: 5,
+          fill: "var(--primary)", "fill-opacity": isSel ? "0.18" : "0.07",
+          stroke: "var(--primary)", "stroke-opacity": isSel ? "1" : "0.5",
+          "stroke-width": isSel ? "1.6" : "0.9"
+        }));
+        actorG.appendChild(el("text", {
+          x: cx, y: 80, "text-anchor": "middle", "font-size": "9", class: "mono",
+          fill: "var(--text)"
+        }, tk.aLine1));
+        actorG.appendChild(el("text", {
+          x: cx, y: 94, "text-anchor": "middle", "font-size": "9", class: "mono",
+          fill: "var(--muted)"
+        }, tk.aLine2));
+        colG.appendChild(actorG);
+
+        const refG = el("g", { opacity: cellOpacity("ref") });
+        refG.appendChild(el("rect", {
+          x, y: 108, width: COL_W, height: 38, rx: 5,
+          fill: "var(--card)", "fill-opacity": "0.95",
+          stroke: isSel ? accent : "var(--border)",
+          "stroke-width": isSel ? "1.6" : "0.9"
+        }));
+        refG.appendChild(el("text", {
+          x: cx, y: 124, "text-anchor": "middle", "font-size": "9", class: "mono",
+          fill: "var(--muted)"
+        }, tk.rLine1));
+        refG.appendChild(el("text", {
+          x: cx, y: 138, "text-anchor": "middle", "font-size": "9", class: "mono",
+          fill: "var(--muted)"
+        }, tk.rLine2));
+        colG.appendChild(refG);
+
+        const klCol = highKL ? "var(--error)" : "var(--primary)";
+        const klG = el("g", { opacity: cellOpacity("kl") });
+        klG.appendChild(el("rect", {
+          x, y: 154, width: COL_W, height: 26, rx: 5,
+          fill: klCol, "fill-opacity": highKL ? "0.22" : (isSel ? "0.2" : "0.1"),
+          stroke: klCol, "stroke-width": isSel || highKL ? "1.6" : "0.9"
+        }));
+        klG.appendChild(el("text", {
+          x: cx, y: 171, "text-anchor": "middle", "font-size": "12", "font-weight": "700",
+          class: "mono", fill: klCol
+        }, tk.kl.toFixed(1)));
+        colG.appendChild(klG);
+
+        const scG = el("g", { opacity: cellOpacity("score") });
+        scG.appendChild(el("rect", {
+          x, y: 188, width: COL_W, height: 26, rx: 5,
+          fill: isLast ? "var(--warning)" : "var(--card)",
+          "fill-opacity": isLast ? "0.24" : "0.85",
+          stroke: isLast ? "var(--warning)" : (isSel ? accent : "var(--border)"),
+          "stroke-dasharray": isLast ? "none" : "3 2",
+          "stroke-width": isLast || isSel ? "1.7" : "0.9"
+        }));
+        scG.appendChild(el("text", {
+          x: cx, y: 205, "text-anchor": "middle", "font-size": "12",
+          "font-weight": isLast || isSel ? "700" : "500",
+          class: "mono", fill: isLast ? "var(--warning)" : (isSel ? "var(--text)" : "var(--muted)")
+        }, isLast ? tk.score.toFixed(1) : "0"));
+        colG.appendChild(scG);
+
+        const rCol = isLast ? "var(--success)" : (highKL ? "var(--error)" : "var(--text)");
+        const rStroke = isLast ? "var(--success)" : (highKL ? "var(--error)" : (isSel ? "var(--primary)" : "var(--border)"));
+        const rwG = el("g", { opacity: cellOpacity("reward") });
+        rwG.appendChild(el("rect", {
+          x, y: 222, width: COL_W, height: 26, rx: 5,
+          fill: isLast ? "var(--success)" : (highKL ? "var(--error)" : "var(--card)"),
+          "fill-opacity": isLast || highKL ? "0.2" : "1",
+          stroke: rStroke, "stroke-width": isLast || isSel || highKL ? "1.7" : "0.9"
+        }));
+        rwG.appendChild(el("text", {
+          x: cx, y: 239, "text-anchor": "middle", "font-size": "11.5", "font-weight": "700",
+          class: "mono", fill: rCol
+        }, fmtReward(rew)));
+        colG.appendChild(rwG);
+
+        container.appendChild(colG);
+      });
+
+      const setUnrev = (id, unrev) => document.getElementById(id).classList.toggle("unrevealed", unrev);
+      setUnrev("lblRowToken", false);
+      setUnrev("lblRowScore", false);
+      setUnrev("lblRowActor", step < 2);
+      setUnrev("lblRowRef", step < 2);
+      setUnrev("lblRowKL", step < 3);
+      setUnrev("lblRowReward", step < 4);
+      setUnrev("grpRightCircuit", step < 3);
+      setUnrev("grpLeftCircuit", step < 4);
+
+      document.getElementById("wireActor").classList.toggle("flow-active", step >= 3);
+      document.getElementById("wireKL").classList.toggle("flow-active", step >= 4);
+      document.getElementById("wireReward").classList.toggle("flow-active", step >= 4);
+
+      const inspHeader = document.getElementById("inspHeader");
+      const inspLegend = document.getElementById("inspLegend");
+      const inspBars = document.getElementById("inspBars");
+      inspBars.innerHTML = "";
+
+      if (step === 1) {
+        inspHeader.textContent = `当前追踪 t=${sel.t}「${sel.tok}」(${sel.part}) · 第 1 步仅完成 RM 整句打分`;
+        inspLegend.setAttribute("opacity", "0");
+
+        inspBars.appendChild(el("rect", {
+          x: 24, y: 290, width: 426, height: 56, rx: 6,
+          fill: "var(--card)", stroke: isLastSel ? "var(--warning)" : "var(--border)",
+          "stroke-dasharray": isLastSel ? "none" : "4 3", "stroke-width": "1.1"
+        }));
+        inspBars.appendChild(el("text", {
+          x: 38, y: 313, "font-size": "11.5", "font-weight": "700",
+          fill: isLastSel ? "var(--warning)" : "var(--text)"
+        }, isLastSel
+          ? "🏆 末位 Token「。」获得完整回答的 RM 总分：Score = 3.8"
+          : `⚠️ 非末位 Token「${sel.tok}」没有独立 RM 打分：Score = 0`
+        ));
+        inspBars.appendChild(el("text", {
+          x: 38, y: 334, "font-size": "11", fill: "var(--muted)"
+        }, "点击「下一步 →」查看该列在同 State 下双模型的 LM Head 词表概率分布"));
+      } else {
+        inspHeader.textContent = `t=${sel.t}「${sel.tok}」(${sel.part}) · 同 State「${sel.prefix}」词表概率对比`;
+        inspLegend.setAttribute("opacity", "1");
+
+        sel.bars.forEach((b, idx) => {
+          const y = 287 + idx * 22;
+          const g = el("g");
+
+          g.appendChild(el("text", {
+            x: 24, y: y + 12, "font-size": "11", "font-weight": idx === 0 ? "700" : "500",
+            fill: idx === 0 ? accent : "var(--text)"
+          }, (idx === 0 ? "★" : " ") + b.w));
+
+          const tx = 86;
+          const mw = 216;
+          g.appendChild(el("rect", { x: tx, y: y + 1, width: mw, height: 6, rx: 2, fill: "var(--track)" }));
+          g.appendChild(el("rect", { x: tx, y: y + 9, width: mw, height: 6, rx: 2, fill: "var(--track)" }));
+
+          g.appendChild(el("rect", {
+            x: tx, y: y + 1, width: Math.max(3, b.pA * mw), height: 6, rx: 2,
+            fill: isHighKL && step >= 3 && idx === 0 ? "var(--error)" : "var(--primary)",
+            class: "bar-anim"
+          }));
+          g.appendChild(el("rect", {
+            x: tx, y: y + 9, width: Math.max(3, b.pR * mw), height: 6, rx: 2,
+            fill: "var(--muted)", "fill-opacity": "0.7",
+            class: "bar-anim"
+          }));
+
+          const read = el("text", {
+            x: 310, y: y + 12, "font-size": "10.5",
+            fill: idx === 0 ? "var(--text)" : "var(--muted)"
+          });
+          addMathSub(read, "π", "θ", "tex", "tex");
+          read.appendChild(el("tspan", { class: "mono" }, ` ${b.pA.toFixed(2)} vs `));
+          addMathSub(read, "π", "ref", "tex", "tex-rm");
+          read.appendChild(el("tspan", { class: "mono" }, ` ${b.pR.toFixed(2)}`));
+          g.appendChild(read);
+
+          inspBars.appendChild(g);
+        });
+      }
+
+      document.getElementById("fKLPart").setAttribute("opacity", step >= 3 ? "1" : "0.28");
+      document.getElementById("fReward").setAttribute("opacity", step >= 4 ? "1" : "0.35");
+      document.getElementById("fRewardSub").setAttribute("opacity", step >= 4 ? "1" : "0.35");
+      document.getElementById("fDKLRow").classList.toggle("unrevealed", step < 3);
+
+      const calcPill = document.getElementById("calcPill");
+      const calcText = document.getElementById("calcText");
+      calcText.innerHTML = "";
+      calcPill.setAttribute("stroke", accent);
+      calcText.setAttribute("fill", accent);
+
+      calcText.appendChild(el("tspan", { class: "tex" }, "t"));
+      calcText.appendChild(el("tspan", { class: "tex-rm" }, `=${sel.t}「${sel.tok}」: `));
+
+      if (step === 1) {
+        calcText.appendChild(el("tspan", {}, "当前仅有 "));
+        addMathSub(calcText, "Score", String(sel.t), "tex-rm", "tex-rm");
+        calcText.appendChild(el("tspan", { class: "tex-rm" },
+          isLastSel ? " = 3.8（仅末位有分）" : " = 0（需引入逐词 KL 奖励）"
+        ));
+      } else if (step === 2) {
+        calcText.appendChild(el("tspan", {}, "已输出同 State 的 "));
+        addMathSub(calcText, "π", "θ", "tex", "tex");
+        calcText.appendChild(el("tspan", {}, " 与 "));
+        addMathSub(calcText, "π", "ref", "tex", "tex-rm");
+        calcText.appendChild(el("tspan", {}, " 分布 → 下一步算 "));
+        addMathSub(calcText, "D", "KL", "tex", "tex-rm");
+      } else if (step === 3) {
+        addMathSub(calcText, "D", "KL", "tex", "tex-rm");
+        const klNote = isHighKL ? "（偏离很大 → 下一步重罚）" : (sel.kl <= 0.6 ? "（分布很接近 → 惩罚很轻）" : "（下一步乘以 −0.2）");
+        calcText.appendChild(el("tspan", { class: "tex-rm" }, ` = ${sel.kl.toFixed(1)} ${klNote}`));
+      } else {
+        addMathSub(calcText, "R", String(sel.t), "tex", "tex-rm");
+        const note = isLastSel
+          ? "  (末位叠加 Score!)"
+          : (isHighKL ? "  (分布最偏，惩罚最重)" : (sel.kl <= 0.6 ? "  (分布接近，惩罚最轻)" : ""));
+        calcText.appendChild(el("tspan", { class: "tex-rm" },
+          ` = −0.2 × ${sel.kl.toFixed(1)} + ${sel.score === 0 ? "0" : sel.score.toFixed(1)} = ${fmtReward(selReward)}${note}`
+        ));
+      }
+
+      const captions = {
+        1: `<strong>① 稀疏 Score（仅末位有分）</strong>：Reward 模型只对完整问答打总分，所以仅末尾 <span class="mono">「。」</span> 为 <span class="mono">3.8</span>，前 9 词全为 <span class="mono">0</span>。可先点任意列锁定，再点「下一步 →」一路跟踪它！`,
+        2: `<strong>② 同 State 输出全词表概率分布</strong>：在 <span class="mono">t=${sel.t}「${sel.tok}」</span> 位置，训练模型 <span class="tex">π</span><sub class="tex">θ</sub> 和基准模型 <span class="tex">π</span><sub class="tex-rm">ref</sub> 都经 LM Head 输出整本词表分布（左下角已展开该列对比）。`,
+        3: `<strong>③ 右侧汇入算出逐词 KL 散度</strong>：对比两行分布由右侧箭头汇入 KL 行——当前 <span class="mono">「${sel.tok}」</span> 的 <span class="tex">D</span><sub class="tex-rm">KL</sub> = <span class="mono">${sel.kl.toFixed(1)}</span>（分布越不一致，KL 越大）。`,
+        4: `<strong>④ 左侧 × −0.2 加 Score 合成最终 Reward</strong>：KL 乘以调整系数 <span class="mono">−0.2</span> 再加上 Score，得到 <span class="mono">「${sel.tok}」</span> 最终 <span class="tex">R</span><sub>${sel.t}</sub> = <span class="mono">${fmtReward(selReward)}</span>！现在 6 行全亮，可自由点任意列对比。`
+      };
+      document.getElementById("captionBar").innerHTML = captions[step];
+
+      document.getElementById("btnPrev").disabled = step === 1;
+      document.getElementById("btnNext").disabled = step === 4;
+      document.querySelectorAll(".step-dot").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.step) === step);
+      });
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        document.getElementById("btnAuto").textContent = "▶ 自动演示";
+      }
+    }
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      stopAuto();
+      if (step > 1) { step--; render(); }
+    });
+    document.getElementById("btnNext").addEventListener("click", () => {
+      stopAuto();
+      if (step < 4) { step++; render(); }
+    });
+    document.querySelectorAll(".step-dot").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopAuto();
+        step = Number(btn.dataset.step);
+        render();
+      });
+    });
+    document.getElementById("btnAuto").addEventListener("click", () => {
+      if (autoTimer) { stopAuto(); return; }
+      document.getElementById("btnAuto").textContent = "⏸ 暂停";
+      if (step === 4) { step = 1; render(); }
+      autoTimer = setInterval(() => {
+        if (step < 4) { step++; render(); } else { stopAuto(); }
+      }, 2200);
+    });
+
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("btnTheme").textContent = isDark ? "🌙 深色" : "☀️ 浅色";
+    });
+
+    render();
+  </script>
+</body>
+</html>

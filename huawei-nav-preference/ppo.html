@@ -853,7 +853,7 @@ if __name__ == "__main__":
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
   var pyRe = /(#[^\n]*)|((?:[rRbBuUfF]{0,2})(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(^\s*@[\w.]+)|(\b(?:import|from|def|return|if|elif|else|for|while|in|not|and|or|is|None|True|False|with|as|class|try|except|finally|raise|pass|lambda|break|continue|global|nonlocal|assert|yield|del|async|await)\b)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*(?=\s*\())|(\bself\b)/gm;
-  var jsonRe = /("(?:\\.|[^"\\\n])*")|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|([{}\[\],:])/g;
+  var jsonRe = /("(?:\\.|[^"\\\n])*")|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|([{}\[\],:])|(\b(?:true|false|null)\b)/g;
   var pres = document.querySelectorAll('pre[data-lang]');
   for (var i = 0; i < pres.length; i++) {
     var pre = pres[i], lang = pre.getAttribute('data-lang'), src = pre.textContent;
@@ -863,8 +863,10 @@ if __name__ == "__main__":
       out += esc(src.slice(last, m.index));
       var cls = '';
       if (lang === 'json') {
-        if (m[1]) cls = /^\s*:/.test(src.slice(re.lastIndex)) ? 'tok-k' : 'tok-s';
+        if (m[1]) cls = /^\s*:/.test(src.slice(re.lastIndex)) ? 'tok-jk' : 'tok-s';
         else if (m[2]) cls = 'tok-n';
+        else if (m[3]) cls = 'tok-o';
+        else if (m[4]) cls = 'tok-k';
       } else {
         if (m[1]) cls = 'tok-c';
         else if (m[2]) cls = 'tok-s';

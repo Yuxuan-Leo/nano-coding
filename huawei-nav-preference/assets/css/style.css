@@ -214,6 +214,8 @@ html[data-theme="day"] .paper h3{border-bottom-color:rgba(120,95,40,.16)}
 .paper pre[data-lang] .tok-n{color:#c9a3e0}
 .paper pre[data-lang] .tok-f{color:#8ec7e8}
 .paper pre[data-lang] .tok-p{color:#d6b25e}
+.paper pre[data-lang="json"] .tok-jk{color:#8ec7e8;font-weight:600}
+.paper pre[data-lang="json"] .tok-o{color:#8a877f}
 .paper pre code{background:none;padding:0;border-radius:0;color:inherit;font-size:inherit}
 html[data-theme="day"] .paper pre[data-lang] .tok-c{color:#66785f}
 html[data-theme="day"] .paper pre[data-lang] .tok-s{color:#8a5a0c}
@@ -221,6 +223,8 @@ html[data-theme="day"] .paper pre[data-lang] .tok-k{color:#7a5a10}
 html[data-theme="day"] .paper pre[data-lang] .tok-n{color:#7b3f9e}
 html[data-theme="day"] .paper pre[data-lang] .tok-f{color:#145a86}
 html[data-theme="day"] .paper pre[data-lang] .tok-p{color:#a07818}
+html[data-theme="day"] .paper pre[data-lang="json"] .tok-jk{color:#145a86}
+html[data-theme="day"] .paper pre[data-lang="json"] .tok-o{color:#6b6a63}
 
 .paper .formula .katex{font-size:1.02em}
 .paper .formula .katex-display{margin:0}

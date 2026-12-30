@@ -453,13 +453,17 @@ trainer.save_model("./reward_model")</pre>
         </figure>
       </div>
       <div class="paper">
-        <p class="lede">接下来看一下 <strong>GAE 优势函数</strong>如何计算。这是我们在之前 PPO 视频里讲过的 GAE 函数的计算公式。它还有一种<strong>迭代表达方式</strong>，当前步的 GAE 等于当前步的 <strong>$\delta_t$</strong> 加上 <strong>$\gamma\lambda$</strong> 乘以下一步的 GAE。这种迭代表达方式和上面的公式是完全等价的，但是更适合编程实现。下面就是 Hugging Face TRL 库里计算 GAE 优势函数的代码。可以看到，它是<strong>从后向前计算</strong>，计算每一步的 $\delta_t$，然后计算当前步的优势函数。它等于当前步的 $\delta_t$ 加上 $\gamma\lambda$ 乘以下一步的 GAE。再来看训练的 <strong>Loss</strong>。要知道我们现在在<strong>同时训练两个模型</strong>，一个是做文本输出的大模型，一个是输出每个 Token 状态价值的模型。</p>
+        <p class="lede">接下来看一下 <strong>GAE 优势函数</strong>如何计算。这是我们在之前 PPO 视频里讲过的 GAE 函数的计算公式。它还有一种<strong>迭代表达方式</strong>，当前步的 GAE 等于当前步的 <strong>$\delta_t$</strong> 加上 <strong>$\gamma\lambda$</strong> 乘以下一步的 GAE。这种迭代表达方式和上面的公式是完全等价的，但是更适合编程实现。下面就是 Hugging Face TRL 库里计算 GAE 优势函数的代码。可以看到，它是<strong>从后向前计算</strong>，计算每一步的 $\delta_t$，然后计算当前步的优势函数。它等于当前步的 $\delta_t$ 加上 $\gamma\lambda$ 乘以下一步的 GAE。</p>
       </div>
       <div class="anim-row">
         <figure class="anim-card">
           <iframe src="assets/animations/ppo_gae_reverse_loss_stepper.html" title="PPO 逆序计算 GAE 优势与双模型 Loss 分步演示" loading="lazy" scrolling="no"></iframe>
           <figcaption>PPO 逆序计算 GAE 优势与双模型 Loss（6 步分步）：① 逆序起点 t=4「。」，nextvalues = 0.0、lastgaelam = 0.0，直接得 $A_4$；②–⑤ 从 t=3 逐词递推回 t=0，先算 $\delta_t$ 并把后一位优势 $A_{t+1}$ 乘以 $\gamma\lambda=0.95$ 回传叠加；⑥ 用 <code>advantages_reversed[::-1]</code> 翻回正序，同时驱动两个模型训练——文本输出大模型（Actor）用 $A_t$ 算 Policy Loss，状态价值模型（Critic）用 $A_t+V_t$ 算 Value Loss。</figcaption>
         </figure>
+      </div>
+      <div class="paper">
+        <p class="lede">再来看训练的 <strong>Loss</strong>。要知道我们现在在<strong>同时训练两个模型</strong>，一个是做文本输出的大模型，一个是输出每个 Token 状态价值的模型。首先，我们来看<strong>状态价值网络的 Loss</strong>。要计算状态价值网络的 Loss，首先需要知道状态价值的 <strong>Label</strong> 是什么。生成每个 Token 状态价值的 Label 有三种方式：第一种是<strong>蒙特卡洛法</strong>，它认为整个问答序列是一次随机采样，然后统计当前 Token 后面序列的 Reward 的衰减累积值作为 Label，因为这个序列是一次随机采样得到的，所以 Label 值的方差很大；第二种方法是<strong>时序差分法</strong>，它只采样一步，当前步状态的价值函数等于采样一步得到的 reward，加上衰减因子乘以下一步的状态价值，因为增加了一步采样的事实部分，所以它可以提供监督学习的信号，采样一步的好处是减少了 Label 的方差，但是依赖于当前状态价值网络的估计，会带来大的偏差；第三种方法就是<strong>广义优势法</strong>，它就是我们在讲 PPO 算法时讲到的 GAE 优势函数，加上当前步的状态价值估计值，GAE 优势函数表示当前这一步做出当前动作的期望回报减去当前状态的期望回报，所以 GAE 加上当前步的状态价值就等于当前步采样当前动作的期望回报，因为 GAE 计算当前动作的期望回报时考虑了一步采样、两步采样到多步采样，所以它平衡了方差和偏差。Hugging Face TRL 库里对于状态价值网络的 Label 值的计算采用的就是广义优势法。</p>
+        <p class="lede">我们看一下具体的代码实现。首先，计算每一步的期望回报，等于 <strong>Advantage</strong> 加上<strong>状态价值</strong>，用它作为每一步状态价值的 Label。再看 <strong>VF Loss1</strong>，它就是状态价值网络的预测值与 Label 之间误差的平方。另外，为了让训练稳定，引入了一个 <strong>Clip</strong> 的值，就是预测状态价值不能和重要性采样网络预测的状态价值变化太大，变动必须在一个范围内，超过这个范围就截断，然后计算出 <strong>VF Loss2</strong> 值。最终，状态价值网络的 Loss 就是 Loss1 和 Loss2 里按位取最大计算均值，再乘以 $0.5$。这里乘以 $0.5$ 是为了求导时和平方项的 $2$ 约掉。</p>
       </div>
     </section>
 

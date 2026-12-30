@@ -431,8 +431,8 @@ trainer.save_model("./reward_model")</pre>
       </div>
       <div class="anim-row">
         <figure class="anim-card">
-          <iframe src="assets/animations/ppo_token_kl_reward_stepper.html" title="PPO 逐 Token KL 奖励构造交互演示" loading="lazy" scrolling="no"></iframe>
-          <figcaption>PPO 逐 Token KL 奖励构造（4 步分步演示，另有「正常微调 / 分布跑偏」两种模式）：① 稀疏奖励困境——Reward 模型只给末位 [EOS] 打总分 +3.80，前 4 词 Score 全为 0；② 每个 Token 经 LM Head 输出全词表概率分布（π_θ 对比 π_ref）；③ 逐 Token 引入 KL 奖励项 −β·log(π_θ/π_ref)（跑偏模式下 t=3「冰」由 0.02→0.86，立刻罚 −0.376）；④ 合成最终稠密 Reward R_t：前 4 列走 t&lt;T 上支、末位 [EOS] 走 t=T 下支（叠加总分），全部送入 GAE</figcaption>
+          <iframe src="assets/animations/ppo_token_kl_reward_stepper.html?v=20261230a" title="PPO 逐 Token KL 奖励构造交互演示" loading="lazy" scrolling="no"></iframe>
+          <figcaption>PPO 逐 Token KL 奖励构造（4 步分步演示，另有「正常微调 / 分布跑偏」两种模式）：① 稀疏 Score 困境——Reward 模型只针对完整输出打总分，只有末位 [EOS] 有 Score = +3.80，前 4 个词 Score 全为 0；② 同 State 下训练模型 π_θ 与冻结基准 π_ref 经 LM Head 输出 15 万词概率分布；③ 全词表 KL 散度 D_KL 乘以调整系数 −0.2 施加惩罚，分布越不一致惩罚越大；④ 最终逐 Token Reward R_t = −0.2·D_KL + Score：前 4 个词 Score 为 0，末位 [EOS] 叠加总分，逐词送入 GAE</figcaption>
         </figure>
       </div>
     </section>

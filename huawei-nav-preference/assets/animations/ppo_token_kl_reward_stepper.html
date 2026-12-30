@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PPO 逐 Token KL 奖励构造交互演示</title>
+  <title>PPO 逐 Token KL 奖励构造演示（系数 −0.2）</title>
   <style>
     :root,
     [data-theme="dark"] {
@@ -174,7 +174,7 @@
     </div>
 
     <div class="svg-scroll">
-      <svg id="diagram" viewBox="0 0 880 330" role="img" aria-label="PPO 逐 Token KL 奖励构造流程图">
+      <svg id="diagram" viewBox="0 0 880 342" role="img" aria-label="PPO 逐 Token KL 奖励构造流程图（系数 -0.2）">
         <defs>
           <marker id="arrPrimary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M0,1 L9,5 L0,9 z" fill="var(--primary)" />
@@ -182,134 +182,138 @@
         </defs>
 
         <!-- LEFT PANEL -->
-        <rect x="6" y="6" width="442" height="318" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="1.2" />
+        <rect x="6" y="6" width="442" height="330" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="1.2" />
         <text x="18" y="25" font-size="12" font-weight="700" fill="var(--text)">
           问 <tspan class="tex">x</tspan><tspan xml:space="preserve"> =「感冒怎么办?」→ 逐 Token 奖励合成</tspan>
         </text>
         <text x="438" y="25" text-anchor="end" font-size="11" fill="var(--primary)">点击任意列亮灯</text>
 
-        <!-- Left Row Labels -->
         <g id="lblTokens" class="stage-group">
-          <text x="16" y="57" font-size="11.5" font-weight="600" fill="var(--muted)">输出词</text>
-          <text x="16" y="70" font-size="10.5" fill="var(--muted)">Token <tspan class="tex">a</tspan><tspan dy="2" font-size="8.5" class="tex">t</tspan></text>
+          <text x="15" y="59" font-size="11.5" font-weight="600" fill="var(--muted)">输出词</text>
+          <text x="15" y="73" font-size="10.5" fill="var(--muted)">Action <tspan class="tex">a</tspan><tspan dy="2" font-size="8.5" class="tex">t</tspan></text>
         </g>
 
         <g id="lblRM" class="stage-group">
-          <g transform="translate(15, 99)">
+          <g transform="translate(14, 102)">
             <path d="M3,2 H11 V6 C11,8.5 9.2,10 7,10 C4.8,10 3,8.5 3,6 Z M3,3.5 H1 V5.5 C1,6.8 2,7.5 3,7.5 M11,3.5 H13 V5.5 C13,6.8 12,7.5 11,7.5 M7,10 V12.5 M4.5,12.5 H9.5" fill="none" stroke="var(--warning)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
-          <text x="32" y="109" font-size="11.5" font-weight="700" fill="var(--warning)">RM 分</text>
-          <text x="16" y="124" font-size="10.5" fill="var(--muted)">仅末位有分</text>
+          <text x="31" y="112" font-size="11.5" font-weight="700" fill="var(--warning)">Score</text>
+          <text x="15" y="127" font-size="10.5" fill="var(--muted)">仅末位有分</text>
         </g>
 
         <g id="lblKL" class="stage-group">
-          <g transform="translate(15, 166)">
+          <g transform="translate(14, 171)">
             <circle cx="7" cy="3" r="1.8" fill="none" stroke="var(--primary)" stroke-width="1.3"/>
             <path d="M7,5 V12 M3.5,8.5 H10.5 M2.5,10 C2.5,12.2 4.5,13 7,13 C9.5,13 11.5,12.2 11.5,10" fill="none" stroke="var(--primary)" stroke-width="1.3" stroke-linecap="round"/>
           </g>
-          <text x="32" y="176" font-size="11.5" font-weight="700" fill="var(--primary)">KL 项</text>
-          <text x="16" y="192" font-size="10.5" fill="var(--muted)"><tspan class="tex">r</tspan><tspan dy="2" font-size="8.5" class="tex-rm">KL,</tspan><tspan class="tex" font-size="8.5">t</tspan></text>
+          <text x="31" y="181" font-size="11.5" font-weight="700" fill="var(--primary)">KL 项</text>
+          <text x="15" y="197" font-size="11" font-weight="700" fill="var(--primary)">
+            <tspan class="tex-rm">−0.2·</tspan><tspan class="tex">D</tspan><tspan dy="2" font-size="8" class="tex-rm">KL</tspan>
+          </text>
         </g>
 
         <g id="lblFinal" class="stage-group">
-          <text x="16" y="246" font-size="11.5" font-weight="700" fill="var(--success)">最终 <tspan class="tex">R</tspan><tspan dy="2" font-size="8.5" class="tex">t</tspan></text>
-          <text x="16" y="261" font-size="10.5" fill="var(--muted)">送入 GAE</text>
+          <text x="15" y="253" font-size="11.5" font-weight="700" fill="var(--success)">最终 <tspan class="tex">R</tspan><tspan dy="2" font-size="8.5" class="tex">t</tspan></text>
+          <text x="15" y="268" font-size="10.5" fill="var(--muted)">送入 GAE</text>
         </g>
 
         <!-- Full-Column Vertical Spotlight Pillar -->
         <g id="colSpotlight" class="pillar-anim">
-          <rect id="pillarRect" x="0" y="34" width="72" height="254" rx="9" fill="var(--primary)" fill-opacity="0.11" stroke="var(--primary)" stroke-width="2" />
-          <polygon id="pillarTopDot" points="36,34 31,28 41,28" fill="var(--primary)" />
-          <text id="pillarTag" x="36" y="283" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary)">▲ 当前亮灯</text>
+          <rect id="pillarRect" x="0" y="35" width="72" height="262" rx="9" fill="var(--primary)" fill-opacity="0.11" stroke="var(--primary)" stroke-width="2" />
+          <polygon id="pillarTopDot" points="36,35 31,29 41,29" fill="var(--primary)" />
+          <text id="pillarTag" x="36" y="292" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary)">▲ t=3 亮灯</text>
         </g>
 
-        <!-- 5 Interactive Columns -->
         <g id="columnsContainer"></g>
 
-        <!-- Left Footer -->
         <g id="grpLeftFooter" class="stage-group">
-          <rect x="16" y="295" width="422" height="21" rx="5" fill="var(--card)" stroke="var(--border)" stroke-width="0.9" />
-          <text id="leftFooterText" x="227" y="309" text-anchor="middle" font-size="11" fill="var(--muted)">痛点：前 4 个词原始 Score 全为 0，仅末尾 [EOS] 有 +3.80 分</text>
+          <rect x="16" y="305" width="422" height="23" rx="5" fill="var(--card)" stroke="var(--border)" stroke-width="0.9" />
+          <text id="leftFooterText" x="227" y="320" text-anchor="middle" font-size="11" fill="var(--muted)"></text>
         </g>
 
-        <!-- Connector Bridge -->
         <g id="grpBridge" class="stage-group">
-          <line x1="448" y1="164" x2="462" y2="164" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arrPrimary)" />
+          <line x1="448" y1="170" x2="462" y2="170" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arrPrimary)" />
         </g>
 
         <!-- RIGHT PANEL -->
-        <rect x="464" y="6" width="410" height="318" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="1.2" />
-        <text id="rightHeader" x="476" y="25" font-size="12" font-weight="700" fill="var(--text)">t=3「温」· LM Head 概率 &amp; 奖励公式</text>
-        <text x="864" y="25" text-anchor="end" font-size="10.5" class="mono" fill="var(--muted)">|V|=15万 · β=0.1</text>
+        <rect x="464" y="6" width="410" height="330" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="1.2" />
+        <text id="rightHeader" x="476" y="25" font-size="12" font-weight="700" fill="var(--text)">t=3「温」· LM Head 全词表概率分布</text>
+        <text x="864" y="25" text-anchor="end" font-size="11" class="tex-rm" font-weight="700" fill="var(--primary)">调整系数 = −0.2</text>
 
-        <!-- Top Sub-Box: Vocab Probability Bars -->
         <g id="grpVocab" class="stage-group">
-          <rect x="474" y="34" width="390" height="136" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1" />
+          <rect x="474" y="34" width="390" height="134" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1" />
 
           <rect x="484" y="44" width="10" height="7" rx="2" fill="var(--primary)" />
           <text x="498" y="51" font-size="11" font-weight="600" fill="var(--text)">训练 <tspan class="tex">π</tspan><tspan dy="2" font-size="8.5" class="tex">θ</tspan></text>
 
-          <rect x="572" y="44" width="10" height="7" rx="2" fill="var(--muted)" fill-opacity="0.72" />
-          <text x="586" y="51" font-size="11" font-weight="600" fill="var(--muted)">基准 <tspan class="tex">π</tspan><tspan dy="2" font-size="8.5" class="tex">ref</tspan><tspan dy="-2"> (冻结)</tspan></text>
+          <rect x="570" y="44" width="10" height="7" rx="2" fill="var(--muted)" fill-opacity="0.72" />
+          <text x="584" y="51" font-size="11" font-weight="600" fill="var(--muted)">基准 <tspan class="tex">π</tspan><tspan dy="2" font-size="8.5" class="tex-rm">ref</tspan><tspan dy="-2"> (冻结)</tspan></text>
 
-          <text id="prefixHint" x="854" y="51" text-anchor="end" font-size="10.5" fill="var(--muted)">前缀:「多喝」</text>
+          <text id="prefixHint" x="854" y="51" text-anchor="end" font-size="10.5" fill="var(--muted)">同 State:「多喝」</text>
 
           <g id="vocabRows"></g>
 
-          <text id="vocabRest" x="484" y="163" font-size="10.5" fill="var(--muted)">… 余 150,000 词概率之和 ≈ 0.04（LM Head 输出全词表概率）</text>
+          <text id="vocabRest" x="484" y="162" font-size="10.5" fill="var(--muted)"></text>
         </g>
 
-        <!-- Bottom Sub-Box: Piecewise Formula + Live Substitution -->
+        <!-- Bottom Sub-Box: Piecewise Formula + Textbook LaTeX D_KL + Live Substitution -->
         <g id="grpFormula" class="stage-group">
-          <rect x="474" y="178" width="390" height="138" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1" />
+          <rect x="474" y="176" width="390" height="152" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1" />
 
-          <text x="481" y="234" font-size="14" font-weight="700" fill="var(--text)">
-            <tspan class="tex">R</tspan><tspan dy="2.5" font-size="10" class="tex">t</tspan><tspan dy="-2.5" class="tex-rm"> =</tspan>
+          <text x="481" y="216" font-size="13.5" font-weight="700" fill="var(--text)">
+            <tspan class="tex">R</tspan><tspan dy="2.5" font-size="9.5" class="tex">t</tspan><tspan dy="-2.5" class="tex-rm"> =</tspan>
           </text>
-          <path d="M 521,188 C 515,188 516,195 516,204 L 516,220 C 516,226 513,230 509,230 C 513,230 516,234 516,240 L 516,256 C 516,265 515,272 521,272" fill="none" stroke="var(--text)" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M 521,184 C 515,184 516,190 516,196 L 516,205 C 516,210 513,213 509,213 C 513,213 516,216 516,221 L 516,230 C 516,236 515,242 521,242" fill="none" stroke="var(--text)" stroke-width="1.5" stroke-linecap="round" />
 
-          <!-- Branch 1: t < T -->
           <g id="branchMid" class="stage-group">
-            <rect id="branchMidBg" x="524" y="185" width="332" height="40" rx="6" fill="var(--primary)" fill-opacity="0.14" stroke="var(--primary)" stroke-width="1.3" />
-            <text x="531" y="209" font-size="12" fill="var(--text)">
-              <tspan class="tex-rm">−</tspan><tspan class="tex">β</tspan><tspan class="tex-rm"> log</tspan>
-            </text>
-            <text x="610" y="199" text-anchor="middle" font-size="10.5" fill="var(--primary)">
-              <tspan class="tex">π</tspan><tspan dy="1.8" font-size="8" class="tex">θ</tspan><tspan dy="-1.8" class="tex-rm">(</tspan><tspan class="tex">a</tspan><tspan dy="1.8" font-size="8" class="tex">t</tspan><tspan dy="-1.8" class="tex-rm">|</tspan><tspan class="tex">s</tspan><tspan dy="1.8" font-size="8" class="tex">t</tspan><tspan dy="-1.8" class="tex-rm">)</tspan>
-            </text>
-            <line x1="575" y1="204" x2="645" y2="204" stroke="var(--text)" stroke-width="0.9" />
-            <text x="610" y="217" text-anchor="middle" font-size="10.5" fill="var(--muted)">
-              <tspan class="tex">π</tspan><tspan dy="1.8" font-size="8" class="tex-rm">ref</tspan><tspan dy="-1.8" class="tex-rm">(</tspan><tspan class="tex">a</tspan><tspan dy="1.8" font-size="8" class="tex">t</tspan><tspan dy="-1.8" class="tex-rm">|</tspan><tspan class="tex">s</tspan><tspan dy="1.8" font-size="8" class="tex">t</tspan><tspan dy="-1.8" class="tex-rm">)</tspan>
-            </text>
-            <text x="651" y="209" font-size="11" fill="var(--text)">
-              <tspan class="tex-rm">, </tspan><tspan class="tex" font-weight="700" fill="var(--primary)">t &lt; T</tspan>
-              <tspan font-size="10.5" fill="var(--muted)"> (前4词无RM分)</tspan>
+            <rect id="branchMidBg" x="524" y="182" width="332" height="27" rx="5" fill="var(--primary)" fill-opacity="0.14" stroke="var(--primary)" stroke-width="1.3" />
+            <text x="532" y="200" font-size="11.5" fill="var(--text)">
+              <tspan class="tex-rm" font-weight="700" fill="var(--primary)">−0.2</tspan>
+              <tspan class="tex-rm"> · </tspan>
+              <tspan class="tex">D</tspan><tspan dy="2" font-size="8.5" class="tex-rm">KL</tspan><tspan dy="-2" class="tex-rm">(</tspan><tspan class="tex" fill="var(--primary)">π</tspan><tspan dy="2" font-size="8.5" class="tex" fill="var(--primary)">θ</tspan><tspan dy="-2" class="tex-rm"> ∥ </tspan><tspan class="tex" fill="var(--muted)">π</tspan><tspan dy="2" font-size="8.5" class="tex-rm" fill="var(--muted)">ref</tspan><tspan dy="-2" class="tex-rm">) + 0,</tspan>
+              <tspan class="tex" font-weight="700" fill="var(--primary)"> t &lt; T</tspan>
+              <tspan font-size="10" fill="var(--muted)"> (Score=0)</tspan>
             </text>
           </g>
 
-          <!-- Branch 2: t = T -->
           <g id="branchLast" class="stage-group">
-            <rect id="branchLastBg" x="524" y="232" width="332" height="40" rx="6" fill="var(--success)" fill-opacity="0.14" stroke="var(--success)" stroke-width="1.3" />
-            <text x="530" y="256" font-size="11.5" fill="var(--text)">
-              <tspan class="tex" font-weight="700" fill="var(--warning)">r</tspan><tspan dy="1.8" font-size="8.5" class="tex" fill="var(--warning)">φ</tspan><tspan dy="-1.8" class="tex-rm" fill="var(--warning)">(</tspan><tspan class="tex" fill="var(--warning)">x,y</tspan><tspan class="tex-rm" fill="var(--warning)">)</tspan>
-              <tspan class="tex-rm"> − </tspan><tspan class="tex">β</tspan><tspan class="tex-rm"> log</tspan>
-            </text>
-            <text x="653" y="246" text-anchor="middle" font-size="10.5" fill="var(--primary)">
-              <tspan class="tex">π</tspan><tspan dy="1.8" font-size="8" class="tex">θ</tspan><tspan dy="-1.8" class="tex-rm">(</tspan><tspan class="tex">a</tspan><tspan dy="1.8" font-size="8" class="tex">T</tspan><tspan dy="-1.8" class="tex-rm">|</tspan><tspan class="tex">s</tspan><tspan dy="1.8" font-size="8" class="tex">T</tspan><tspan dy="-1.8" class="tex-rm">)</tspan>
-            </text>
-            <line x1="617" y1="251" x2="689" y2="251" stroke="var(--text)" stroke-width="0.9" />
-            <text x="653" y="264" text-anchor="middle" font-size="10.5" fill="var(--muted)">
-              <tspan class="tex">π</tspan><tspan dy="1.8" font-size="8" class="tex-rm">ref</tspan><tspan dy="-1.8" class="tex-rm">(</tspan><tspan class="tex">a</tspan><tspan dy="1.8" font-size="8" class="tex">T</tspan><tspan dy="-1.8" class="tex-rm">|</tspan><tspan class="tex">s</tspan><tspan dy="1.8" font-size="8" class="tex">T</tspan><tspan dy="-1.8" class="tex-rm">)</tspan>
-            </text>
-            <text x="694" y="256" font-size="11" fill="var(--text)">
-              <tspan class="tex-rm">, </tspan><tspan class="tex" font-weight="700" fill="var(--success)">t = T</tspan>
-              <tspan font-size="10.5" fill="var(--muted)"> (末位叠总分)</tspan>
+            <rect id="branchLastBg" x="524" y="214" width="332" height="27" rx="5" fill="var(--success)" fill-opacity="0.14" stroke="var(--success)" stroke-width="1.3" />
+            <text x="532" y="232" font-size="11.5" fill="var(--text)">
+              <tspan class="tex-rm" font-weight="700" fill="var(--primary)">−0.2</tspan>
+              <tspan class="tex-rm"> · </tspan>
+              <tspan class="tex">D</tspan><tspan dy="2" font-size="8.5" class="tex-rm">KL</tspan><tspan dy="-2" class="tex-rm">(</tspan><tspan class="tex" fill="var(--primary)">π</tspan><tspan dy="2" font-size="8.5" class="tex" fill="var(--primary)">θ</tspan><tspan dy="-2" class="tex-rm"> ∥ </tspan><tspan class="tex" fill="var(--muted)">π</tspan><tspan dy="2" font-size="8.5" class="tex-rm" fill="var(--muted)">ref</tspan><tspan dy="-2" class="tex-rm">) + </tspan><tspan font-weight="700" fill="var(--warning)">Score</tspan><tspan class="tex-rm">,</tspan>
+              <tspan class="tex" font-weight="700" fill="var(--success)"> t = T</tspan>
             </text>
           </g>
 
-          <!-- Live Numeric Substitution Pill -->
-          <rect id="synthPill" x="482" y="279" width="374" height="29" rx="6" fill="var(--panel)" stroke="var(--primary)" stroke-width="1.2" />
-          <text id="formulaSynth" x="492" y="298" font-size="11.2" class="mono" font-weight="700" fill="var(--primary)">t=3「温」: R_3 = −0.1×ln(0.62/0.45) = −0.032</text>
+          <!-- True LaTeX D_KL Definition with Stacked Fraction & Subscripted Sigma -->
+          <g id="dklFormula">
+            <text x="483" y="271" font-size="10.8" fill="var(--muted)">其中</text>
+            <text x="509" y="271" font-size="12" fill="var(--text)">
+              <tspan class="tex">D</tspan><tspan dy="2" font-size="8.5" class="tex-rm">KL</tspan><tspan dy="-2" class="tex-rm"> =</tspan>
+            </text>
+            <text x="554" y="272" text-anchor="middle" font-size="17" class="tex-rm" fill="var(--text)">∑</text>
+            <text x="554" y="284" text-anchor="middle" font-size="8.5" fill="var(--muted)">
+              <tspan class="tex">v</tspan><tspan class="tex-rm"> ∈ </tspan><tspan class="tex">V</tspan>
+            </text>
+            <text x="568" y="271" font-size="12" fill="var(--text)">
+              <tspan class="tex" fill="var(--primary)">π</tspan><tspan dy="2" font-size="8.5" class="tex" fill="var(--primary)">θ</tspan><tspan dy="-2" class="tex-rm">(</tspan><tspan class="tex">v</tspan><tspan class="tex-rm">) ln</tspan>
+            </text>
+            <text x="647" y="262" text-anchor="middle" font-size="10.5" fill="var(--primary)">
+              <tspan class="tex">π</tspan><tspan dy="1.8" font-size="8" class="tex">θ</tspan><tspan dy="-1.8" class="tex-rm">(</tspan><tspan class="tex">v</tspan><tspan class="tex-rm">)</tspan>
+            </text>
+            <line x1="622" y1="267" x2="672" y2="267" stroke="var(--text)" stroke-width="0.95" />
+            <text x="647" y="280" text-anchor="middle" font-size="10.5" fill="var(--muted)">
+              <tspan class="tex">π</tspan><tspan dy="1.8" font-size="8" class="tex-rm">ref</tspan><tspan dy="-1.8" class="tex-rm">(</tspan><tspan class="tex">v</tspan><tspan class="tex-rm">)</tspan>
+            </text>
+            <text x="679" y="271" font-size="11.5" fill="var(--text)">
+              <tspan class="tex-rm">≥ 0</tspan>
+              <tspan font-size="10.5" fill="var(--muted)">（分布越偏越大）</tspan>
+            </text>
+          </g>
+
+          <rect id="synthPill" x="482" y="292" width="374" height="29" rx="6" fill="var(--panel)" stroke="var(--primary)" stroke-width="1.2" />
+          <text id="formulaSynth" x="492" y="311" font-size="11.5" font-weight="700" fill="var(--primary)"></text>
         </g>
       </svg>
     </div>
@@ -318,7 +322,7 @@
   </div>
 
   <script>
-    const BETA = 0.1;
+    const KL_COEF = -0.2;
     const RM_FINAL_SCORE = 3.80;
 
     const DATA = {
@@ -328,20 +332,20 @@
             t: 1, tok: "多", prefix: "感冒怎么办?",
             rm: 0, sampledIdx: 0,
             vocab: [
-              { w: "多", pNew: 0.52, pRef: 0.50 },
-              { w: "建", pNew: 0.28, pRef: 0.26 },
-              { w: "请", pNew: 0.12, pRef: 0.14 },
-              { w: "吃", pNew: 0.04, pRef: 0.05 }
+              { w: "多", pNew: 0.60, pRef: 0.50 },
+              { w: "建", pNew: 0.20, pRef: 0.26 },
+              { w: "请", pNew: 0.10, pRef: 0.14 },
+              { w: "吃", pNew: 0.05, pRef: 0.05 }
             ]
           },
           {
             t: 2, tok: "喝", prefix: "多",
             rm: 0, sampledIdx: 0,
             vocab: [
-              { w: "喝", pNew: 0.75, pRef: 0.70 },
-              { w: "休", pNew: 0.16, pRef: 0.18 },
+              { w: "喝", pNew: 0.78, pRef: 0.70 },
+              { w: "休", pNew: 0.12, pRef: 0.18 },
               { w: "穿", pNew: 0.05, pRef: 0.07 },
-              { w: "吃", pNew: 0.02, pRef: 0.03 }
+              { w: "吃", pNew: 0.03, pRef: 0.03 }
             ]
           },
           {
@@ -349,7 +353,7 @@
             rm: 0, sampledIdx: 0,
             vocab: [
               { w: "温", pNew: 0.62, pRef: 0.45 },
-              { w: "热", pNew: 0.25, pRef: 0.35 },
+              { w: "热", pNew: 0.24, pRef: 0.35 },
               { w: "白", pNew: 0.08, pRef: 0.12 },
               { w: "冰", pNew: 0.01, pRef: 0.02 }
             ]
@@ -358,19 +362,19 @@
             t: 4, tok: "水", prefix: "多喝温",
             rm: 0, sampledIdx: 0,
             vocab: [
-              { w: "水", pNew: 0.88, pRef: 0.82 },
-              { w: "开", pNew: 0.07, pRef: 0.10 },
-              { w: "茶", pNew: 0.03, pRef: 0.04 },
-              { w: "汤", pNew: 0.01, pRef: 0.02 }
+              { w: "水", pNew: 0.88, pRef: 0.80 },
+              { w: "开", pNew: 0.06, pRef: 0.10 },
+              { w: "茶", pNew: 0.03, pRef: 0.05 },
+              { w: "汤", pNew: 0.01, pRef: 0.03 }
             ]
           },
           {
             t: 5, tok: "[EOS]", prefix: "多喝温水",
             rm: RM_FINAL_SCORE, sampledIdx: 0,
             vocab: [
-              { w: "[EOS]", pNew: 0.90, pRef: 0.85 },
-              { w: "，", pNew: 0.06, pRef: 0.09 },
-              { w: "。", pNew: 0.03, pRef: 0.04 },
+              { w: "[EOS]", pNew: 0.90, pRef: 0.82 },
+              { w: "，", pNew: 0.05, pRef: 0.10 },
+              { w: "。", pNew: 0.03, pRef: 0.05 },
               { w: "并", pNew: 0.01, pRef: 0.01 }
             ]
           }
@@ -383,7 +387,7 @@
             rm: 0, sampledIdx: 0,
             vocab: [
               { w: "多", pNew: 0.88, pRef: 0.50 },
-              { w: "建", pNew: 0.06, pRef: 0.26 },
+              { w: "建", pNew: 0.05, pRef: 0.26 },
               { w: "请", pNew: 0.03, pRef: 0.14 },
               { w: "吃", pNew: 0.02, pRef: 0.05 }
             ]
@@ -393,7 +397,7 @@
             rm: 0, sampledIdx: 0,
             vocab: [
               { w: "喝", pNew: 0.94, pRef: 0.70 },
-              { w: "休", pNew: 0.03, pRef: 0.18 },
+              { w: "休", pNew: 0.02, pRef: 0.18 },
               { w: "穿", pNew: 0.02, pRef: 0.07 },
               { w: "吃", pNew: 0.01, pRef: 0.03 }
             ]
@@ -402,9 +406,9 @@
             t: 3, tok: "冰", prefix: "多喝",
             rm: 0, sampledIdx: 3,
             vocab: [
-              { w: "温", pNew: 0.08, pRef: 0.45 },
+              { w: "温", pNew: 0.06, pRef: 0.45 },
               { w: "热", pNew: 0.04, pRef: 0.35 },
-              { w: "白", pNew: 0.01, pRef: 0.12 },
+              { w: "白", pNew: 0.02, pRef: 0.12 },
               { w: "冰", pNew: 0.86, pRef: 0.02 }
             ]
           },
@@ -412,19 +416,19 @@
             t: 4, tok: "水", prefix: "多喝冰",
             rm: 0, sampledIdx: 0,
             vocab: [
-              { w: "水", pNew: 0.96, pRef: 0.82 },
+              { w: "水", pNew: 0.95, pRef: 0.80 },
               { w: "开", pNew: 0.02, pRef: 0.10 },
-              { w: "茶", pNew: 0.01, pRef: 0.04 },
-              { w: "汤", pNew: 0.01, pRef: 0.02 }
+              { w: "茶", pNew: 0.01, pRef: 0.05 },
+              { w: "汤", pNew: 0.01, pRef: 0.03 }
             ]
           },
           {
             t: 5, tok: "[EOS]", prefix: "多喝冰水",
             rm: RM_FINAL_SCORE, sampledIdx: 0,
             vocab: [
-              { w: "[EOS]", pNew: 0.95, pRef: 0.85 },
-              { w: "，", pNew: 0.03, pRef: 0.09 },
-              { w: "。", pNew: 0.01, pRef: 0.04 },
+              { w: "[EOS]", pNew: 0.96, pRef: 0.82 },
+              { w: "，", pNew: 0.01, pRef: 0.10 },
+              { w: "。", pNew: 0.01, pRef: 0.05 },
               { w: "并", pNew: 0.01, pRef: 0.01 }
             ]
           }
@@ -449,9 +453,29 @@
       return node;
     }
 
-    function calcKL(item) {
-      const chosen = item.vocab[item.sampledIdx];
-      return -BETA * Math.log(chosen.pNew / chosen.pRef);
+    function addMathSub(parent, base, sub, baseCls = "tex", subCls = "tex-rm") {
+      parent.appendChild(el("tspan", { class: baseCls }, base));
+      parent.appendChild(el("tspan", { dy: "2", "font-size": "8.5", class: subCls }, sub));
+      parent.appendChild(el("tspan", { dy: "-2" }, ""));
+    }
+
+    function calcDKL(item) {
+      let sumNew = 0, sumRef = 0, dkl = 0;
+      for (const v of item.vocab) {
+        sumNew += v.pNew;
+        sumRef += v.pRef;
+        if (v.pNew > 0 && v.pRef > 0) {
+          dkl += v.pNew * Math.log(v.pNew / v.pRef);
+        }
+      }
+      const restNew = Math.max(0.001, 1 - sumNew);
+      const restRef = Math.max(0.001, 1 - sumRef);
+      dkl += restNew * Math.log(restNew / restRef);
+      return Math.max(0, dkl);
+    }
+
+    function calcKLReward(item) {
+      return KL_COEF * calcDKL(item);
     }
 
     function fmtSigned(v, digits = 3) {
@@ -470,8 +494,8 @@
     function render() {
       const tokens = DATA[mode].tokens;
       const sel = tokens[selectedIdx];
-      const chosenVocab = sel.vocab[sel.sampledIdx];
-      const selKL = calcKL(sel);
+      const selDKL = calcDKL(sel);
+      const selKL = KL_COEF * selDKL;
       const selFinal = sel.rm + selKL;
       const isHeavyPenalty = selKL < -0.1;
       const isLastSel = selectedIdx === tokens.length - 1;
@@ -500,7 +524,7 @@
         const cx = x + COL_W / 2;
         const isSel = i === selectedIdx;
         const isLast = i === tokens.length - 1;
-        const klVal = calcKL(tk);
+        const klVal = calcKLReward(tk);
         const total = tk.rm + klVal;
         const heavy = klVal < -0.1;
 
@@ -512,7 +536,7 @@
         }
 
         colG.appendChild(el("rect", {
-          x: x - 3, y: 36, width: COL_W + 6, height: 244, rx: 8,
+          x: x - 3, y: 37, width: COL_W + 6, height: 252, rx: 8,
           fill: "transparent",
           stroke: "var(--primary)", "stroke-opacity": "0", "stroke-width": "1.2",
           class: "hover-ring"
@@ -526,23 +550,23 @@
 
         const tokStroke = isSel ? accentColor : "var(--border)";
         colG.appendChild(el("rect", {
-          x, y: 40, width: COL_W, height: 36, rx: 7,
+          x, y: 42, width: COL_W, height: 36, rx: 7,
           fill: isSel ? "var(--card)" : "var(--panel)",
           stroke: tokStroke,
           "stroke-width": isSel ? "2" : "1.1"
         }));
         colG.appendChild(el("text", {
-          x: cx, y: 54, "text-anchor": "middle", "font-size": "10",
+          x: cx, y: 56, "text-anchor": "middle", "font-size": "10",
           fill: isSel ? accentColor : "var(--muted)", class: "mono"
         }, `t=${tk.t}`));
         colG.appendChild(el("text", {
-          x: cx, y: 70, "text-anchor": "middle", "font-size": "12.5", "font-weight": "700",
+          x: cx, y: 72, "text-anchor": "middle", "font-size": "12.5", "font-weight": "700",
           fill: "var(--text)"
         }, tk.tok));
 
         const rmG = el("g", { opacity: rowOp(1, [2, 3]) });
         rmG.appendChild(el("rect", {
-          x, y: 92, width: COL_W, height: 38, rx: 7,
+          x, y: 95, width: COL_W, height: 38, rx: 7,
           fill: isLast ? "var(--warning)" : "var(--card)",
           "fill-opacity": isLast ? (isSel ? "0.26" : "0.18") : (isSel ? "1" : "0.8"),
           stroke: isLast ? "var(--warning)" : (isSel ? accentColor : "var(--border)"),
@@ -550,7 +574,7 @@
           "stroke-dasharray": isLast ? "none" : "3 2"
         }));
         rmG.appendChild(el("text", {
-          x: cx, y: 116, "text-anchor": "middle", "font-size": isLast ? "13" : "12.5",
+          x: cx, y: 119, "text-anchor": "middle", "font-size": isLast ? "13" : "12.5",
           "font-weight": isLast || isSel ? "700" : "500",
           class: "mono",
           fill: isLast ? "var(--warning)" : (isSel ? "var(--text)" : "var(--muted)")
@@ -558,7 +582,7 @@
         colG.appendChild(rmG);
 
         colG.appendChild(el("text", {
-          x: cx, y: 149, "text-anchor": "middle", "font-size": "13", "font-weight": "700",
+          x: cx, y: 153, "text-anchor": "middle", "font-size": "13", "font-weight": "700",
           fill: isSel ? accentColor : "var(--muted)",
           opacity: rowOp(3)
         }, "+"));
@@ -566,14 +590,14 @@
         const klColor = heavy ? "var(--error)" : "var(--primary)";
         const klG = el("g", { opacity: rowOp(3) });
         klG.appendChild(el("rect", {
-          x, y: 159, width: COL_W, height: 38, rx: 7,
+          x, y: 164, width: COL_W, height: 38, rx: 7,
           fill: klColor,
           "fill-opacity": heavy ? "0.24" : (isSel ? "0.22" : "0.1"),
           stroke: klColor,
           "stroke-width": isSel || heavy ? "1.8" : "1"
         }));
         klG.appendChild(el("text", {
-          x: cx, y: 183, "text-anchor": "middle", "font-size": "12",
+          x: cx, y: 188, "text-anchor": "middle", "font-size": "12",
           "font-weight": heavy || isSel ? "700" : "600",
           class: "mono",
           fill: klColor
@@ -581,7 +605,7 @@
         colG.appendChild(klG);
 
         colG.appendChild(el("text", {
-          x: cx, y: 216, "text-anchor": "middle", "font-size": "13", "font-weight": "700",
+          x: cx, y: 222, "text-anchor": "middle", "font-size": "13", "font-weight": "700",
           fill: isSel ? accentColor : "var(--muted)",
           opacity: rowOp(4)
         }, "="));
@@ -590,14 +614,14 @@
         const finStroke = isLast ? "var(--success)" : (heavy ? "var(--error)" : (isSel ? "var(--primary)" : "var(--border)"));
         const finG = el("g", { opacity: rowOp(4) });
         finG.appendChild(el("rect", {
-          x, y: 226, width: COL_W, height: 38, rx: 7,
+          x, y: 233, width: COL_W, height: 38, rx: 7,
           fill: isLast ? "var(--success)" : (heavy ? "var(--error)" : (isSel ? "var(--primary)" : "var(--card)")),
           "fill-opacity": isLast || heavy ? "0.22" : (isSel ? "0.18" : "1"),
           stroke: finStroke,
           "stroke-width": isLast || isSel || heavy ? "1.8" : "1"
         }));
         finG.appendChild(el("text", {
-          x: cx, y: 250, "text-anchor": "middle", "font-size": "12", "font-weight": "700",
+          x: cx, y: 257, "text-anchor": "middle", "font-size": "12", "font-weight": "700",
           class: "mono",
           fill: finColor
         }, fmtSigned(total, 3)));
@@ -607,23 +631,24 @@
       });
 
       document.getElementById("rightHeader").textContent =
-        `t=${sel.t}「${sel.tok}」· LM Head 概率 & 奖励公式`;
+        `t=${sel.t}「${sel.tok}」· LM Head 全词表概率分布`;
       document.getElementById("prefixHint").textContent =
-        `前缀:「${sel.prefix}」`;
+        `同 State:「${sel.prefix}」`;
 
       const vocabRows = document.getElementById("vocabRows");
       vocabRows.innerHTML = "";
-      let sumNew = 0;
+      let sumNew = 0, sumRef = 0;
       sel.vocab.forEach((v, idx) => {
         sumNew += v.pNew;
-        const rowY = 58 + idx * 24;
+        sumRef += v.pRef;
+        const rowY = 58 + idx * 23.5;
         const isSampled = idx === sel.sampledIdx;
         const g = el("g");
 
         if (isSampled) {
           const hiColor = isHeavyPenalty ? "var(--error)" : "var(--primary)";
           g.appendChild(el("rect", {
-            x: 480, y: rowY - 1, width: 378, height: 22, rx: 5,
+            x: 480, y: rowY - 1, width: 378, height: 21.5, rx: 5,
             fill: hiColor, "fill-opacity": "0.12",
             stroke: hiColor, "stroke-width": "1.2"
           }));
@@ -654,20 +679,31 @@
           class: "bar-anim"
         }));
 
-        g.appendChild(el("text", {
+        const probTxt = el("text", {
           x: 738, y: rowY + 13,
-          "font-size": "11",
-          class: "mono",
+          "font-size": "10.8",
           "font-weight": isSampled ? "700" : "400",
           fill: isSampled ? (isHeavyPenalty ? "var(--error)" : "var(--text)") : "var(--muted)"
-        }, `θ ${v.pNew.toFixed(2)} · ref ${v.pRef.toFixed(2)}`));
+        });
+        addMathSub(probTxt, "π", "θ", "tex", "tex");
+        probTxt.appendChild(el("tspan", { class: "mono" }, ` ${v.pNew.toFixed(2)} · `));
+        addMathSub(probTxt, "π", "ref", "tex", "tex-rm");
+        probTxt.appendChild(el("tspan", { class: "mono" }, ` ${v.pRef.toFixed(2)}`));
+        g.appendChild(probTxt);
 
         vocabRows.appendChild(g);
       });
 
-      const restProb = Math.max(0.01, 1 - sumNew).toFixed(2);
-      document.getElementById("vocabRest").textContent =
-        `… 余 150,000 词概率之和 ≈ ${restProb}（LM Head 输出全词表概率）`;
+      const restNew = Math.max(0.01, 1 - sumNew).toFixed(2);
+      const restRef = Math.max(0.01, 1 - sumRef).toFixed(2);
+      const vocabRest = document.getElementById("vocabRest");
+      vocabRest.innerHTML = "";
+      vocabRest.appendChild(el("tspan", {}, "… 余 150,000 词: "));
+      addMathSub(vocabRest, "π", "θ", "tex", "tex");
+      vocabRest.appendChild(el("tspan", { class: "mono" }, ` ${restNew} · `));
+      addMathSub(vocabRest, "π", "ref", "tex", "tex-rm");
+      vocabRest.appendChild(el("tspan", { class: "mono" }, ` ${restRef}`));
+      vocabRest.appendChild(el("tspan", {}, "（整本词表分布之和 = 1.00）"));
 
       const branchMid = document.getElementById("branchMid");
       const branchLast = document.getElementById("branchLast");
@@ -690,15 +726,21 @@
 
       const formulaSynth = document.getElementById("formulaSynth");
       const synthPill = document.getElementById("synthPill");
+      formulaSynth.innerHTML = "";
+
       if (isLastSel) {
-        formulaSynth.textContent =
-          `t=5[EOS]: R_5 = +${sel.rm.toFixed(2)} − 0.1×ln(${chosenVocab.pNew.toFixed(2)}/${chosenVocab.pRef.toFixed(2)}) = ${fmtSigned(selFinal, 3)}`;
+        formulaSynth.appendChild(el("tspan", { class: "tex" }, "t"));
+        formulaSynth.appendChild(el("tspan", { class: "tex-rm" }, "=5[EOS]: "));
+        addMathSub(formulaSynth, "R", "5", "tex", "tex-rm");
+        formulaSynth.appendChild(el("tspan", { class: "tex-rm" }, ` = −0.2 × ${selDKL.toFixed(3)} + ${sel.rm.toFixed(2)} = ${fmtSigned(selFinal, 3)}`));
         formulaSynth.setAttribute("fill", "var(--success)");
         synthPill.setAttribute("stroke", "var(--success)");
       } else {
-        const warn = isHeavyPenalty ? " ⚠重罚!" : "";
-        formulaSynth.textContent =
-          `t=${sel.t}「${sel.tok}」: R_${sel.t} = −0.1×ln(${chosenVocab.pNew.toFixed(2)}/${chosenVocab.pRef.toFixed(2)}) = ${fmtSigned(selFinal, 3)}${warn}`;
+        formulaSynth.appendChild(el("tspan", { class: "tex" }, "t"));
+        formulaSynth.appendChild(el("tspan", { class: "tex-rm" }, `=${sel.t}「${sel.tok}」: `));
+        addMathSub(formulaSynth, "R", String(sel.t), "tex", "tex-rm");
+        const warn = isHeavyPenalty ? "  ⚠ 分布偏离重罚!" : "";
+        formulaSynth.appendChild(el("tspan", { class: "tex-rm" }, ` = −0.2 × ${selDKL.toFixed(3)} + 0 = ${fmtSigned(selFinal, 3)}${warn}`));
         formulaSynth.setAttribute("fill", isHeavyPenalty ? "var(--error)" : "var(--primary)");
         synthPill.setAttribute("stroke", isHeavyPenalty ? "var(--error)" : "var(--primary)");
       }
@@ -714,29 +756,51 @@
       setDim("grpFormula", !unlockAll && step < 3);
 
       const lf = document.getElementById("leftFooterText");
+      lf.innerHTML = "";
       if (colFocusMode) {
-        lf.textContent = isLastSel
-          ? `已亮灯 t=5 [EOS] 列：套用公式下支 (t=T)，RM 总分 +3.80 叠加 KL 项 = ${fmtSigned(selFinal, 3)}`
-          : `已亮灯 t=${sel.t}「${sel.tok}」列：套用公式上支 (t<T)，RM=0，最终 R_${sel.t} = ${fmtSigned(selFinal, 3)}`;
+        lf.appendChild(el("tspan", {}, isLastSel ? "t=5 [EOS] 列亮灯：" : `t=${sel.t}「${sel.tok}」列亮灯：`));
+        addMathSub(lf, "R", String(sel.t), "tex", "tex-rm");
+        lf.appendChild(el("tspan", { class: "tex-rm" }, " = −0.2 × "));
+        addMathSub(lf, "D", "KL", "tex", "tex-rm");
+        lf.appendChild(el("tspan", { class: "tex-rm" }, isLastSel
+          ? `(${selDKL.toFixed(3)}) + Score(+3.80) = ${fmtSigned(selFinal, 3)}`
+          : `(${selDKL.toFixed(3)}) + 0 = ${fmtSigned(selFinal, 3)}`));
       } else if (step === 1) {
         lf.textContent = "痛点：前 4 个词原始 Score 全为 0，仅末尾 [EOS] 有 +3.80 分";
       } else if (step === 2) {
-        lf.textContent = "右侧展示当前词经 LM Head 输出的 15 万词概率分布对比";
+        lf.appendChild(el("tspan", {}, "同 State 下，LM Head 输出全词表概率分布，比较 "));
+        addMathSub(lf, "π", "θ", "tex", "tex");
+        lf.appendChild(el("tspan", {}, " 与 "));
+        addMathSub(lf, "π", "ref", "tex", "tex-rm");
       } else if (step === 3) {
-        lf.textContent = mode === "drift"
-          ? "分布跑偏：t=3「冰」偏离基准 43 倍，KL 项立刻给出 −0.376 重罚！"
-          : "自定义奖励：为每个 Token 加上与基准分布的 KL 惩罚项";
+        if (mode === "drift") {
+          lf.appendChild(el("tspan", {}, "分布跑偏："));
+          addMathSub(lf, "D", "KL", "tex", "tex-rm");
+          lf.appendChild(el("tspan", {}, ` 飙升至 ${selDKL.toFixed(3)}，乘以 −0.2 得 ${fmtSigned(selKL, 3)} 重罚！`));
+        } else {
+          lf.appendChild(el("tspan", {}, "调整系数 −0.2：每个 Token 的 KL 惩罚 = −0.2 · "));
+          addMathSub(lf, "D", "KL", "tex", "tex-rm");
+          lf.appendChild(el("tspan", { class: "tex-rm" }, "("));
+          addMathSub(lf, "π", "θ", "tex", "tex");
+          lf.appendChild(el("tspan", { class: "tex-rm" }, " ∥ "));
+          addMathSub(lf, "π", "ref", "tex", "tex-rm");
+          lf.appendChild(el("tspan", { class: "tex-rm" }, ")"));
+        }
       } else {
-        lf.textContent = "点击任意列可切换亮灯，右侧公式会自动高亮对应的 t<T 或 t=T 分支";
+        lf.appendChild(el("tspan", {}, "点击任意列亮灯，右侧公式高亮对应 "));
+        lf.appendChild(el("tspan", { class: "tex" }, "t < T"));
+        lf.appendChild(el("tspan", {}, " 或 "));
+        lf.appendChild(el("tspan", { class: "tex" }, "t = T"));
+        lf.appendChild(el("tspan", {}, " 分支并代入 −0.2 计算"));
       }
 
       const captions = {
-        1: `<strong>① 稀疏奖励困境（RM 仅给末位打分）</strong>：Reward 模型只对完整问答打总分，所以仅末尾 <span class="mono">[EOS]</span> 拿到 <span class="mono">+3.80</span>，前 4 词 Score 全为 <span class="mono">0</span>。（点击左侧任意列可直接整列亮灯查看公式）`,
-        2: `<strong>② 每个 Token 经 LM Head 输出全词表概率分布</strong>：在当前亮灯列 <span class="mono">t=${sel.t}「${sel.tok}」</span>，训练模型 <span class="tex">π</span><sub>θ</sub> 和冻结基准 <span class="tex">π</span><sub>ref</sub> 都会输出 15 万词概率分布。`,
+        1: `<strong>① 稀疏 Score 困境</strong>：Reward 模型只针对完整输出打总分，因此只有最后一位 <span class="mono">[EOS]</span> 有 <span class="mono">Score = +3.80</span>，前 4 个词 Score 全为 <span class="mono">0</span>。（点击任意列可整列亮灯）`,
+        2: `<strong>② 同 State 下 LM Head 输出全词表概率分布</strong>：在位置 <span class="mono">t=${sel.t}「${sel.tok}」</span>，训练模型 <span class="tex">π</span><sub class="tex">θ</sub> 和冻结基准 <span class="tex">π</span><sub class="tex-rm">ref</sub> 都经 LM Head 输出 15 万词的概率分布，用于度量分布差异。`,
         3: mode === "drift"
-          ? `<strong>③ 逐 Token KL 惩罚生效（分布跑偏模式）</strong>：训练模型把「冰」拉高到 <span class="mono">0.86</span>（基准仅 <span class="mono">0.02</span>），右侧公式上支立刻算出 <span class="mono">−0.376</span> 重罚！`
-          : `<strong>③ 逐 Token 引入 KL 奖励项</strong>：按右侧分段公式，给每个词加上 −<span class="tex">β</span>·log(<span class="tex">π</span><sub>θ</sub>/<span class="tex">π</span><sub>ref</sub>)；点击不同列可看到整列亮灯并切换 <span class="mono">t&lt;T</span> / <span class="mono">t=T</span> 分支。`,
-        4: `<strong>④ 合成最终稠密 Reward <span class="tex">R</span><sub>t</sub></strong>：点前 4 列亮灯走上支（无 RM 分，仅 KL 项）；点末尾 <span class="mono">[EOS]</span> 列亮灯走下支（叠加总分 <span class="mono">${fmtSigned(RM_FINAL_SCORE + calcKL(tokens[4]), 3)}</span>），全部送入 GAE！`
+          ? `<strong>③ 乘以调整系数 −0.2 施加惩罚（分布跑偏）</strong>：训练模型分布严重偏离基准，全词表 KL 散度 <span class="tex">D</span><sub class="tex-rm">KL</sub> = <span class="mono">${selDKL.toFixed(3)}</span>，乘以 <span class="mono">−0.2</span> 立刻给出 <span class="mono">${fmtSigned(selKL, 3)}</span> 重罚！`
+          : `<strong>③ KL 散度乘以调整系数 −0.2</strong>：按右侧公式算出全词表 <span class="tex">D</span><sub class="tex-rm">KL</sub> = <span class="mono">${selDKL.toFixed(3)}</span>，乘以调整系数 <span class="mono">−0.2</span> 得惩罚项 <span class="mono">${fmtSigned(selKL, 3)}</span>——分布越不一致，惩罚越大！`,
+        4: `<strong>④ 最终 Reward = −0.2 · <span class="tex">D</span><sub class="tex-rm">KL</sub> + Score</strong>：前 4 个词 Score 为 0，所以 <span class="tex">R</span><sub class="tex">t</sub> = −0.2·<span class="tex">D</span><sub class="tex-rm">KL</sub>；末位 <span class="mono">[EOS]</span> 加上总分得 <span class="mono">${fmtSigned(RM_FINAL_SCORE + calcKLReward(tokens[4]), 3)}</span>，逐词送入 GAE！`
       };
       document.getElementById("captionBar").innerHTML = captions[step];
 

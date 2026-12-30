@@ -36,6 +36,7 @@
       <a href="#reward-model"><span class="num">1.</span>为什么用“偏好数据”训练 Reward 模型？</a>
       <a href="#trl-reward"><span class="num">2.</span>用 Hugging Face TRL 训练 Reward 模型</a>
       <a href="#four-models"><span class="num">3.</span>PPO 四个模型</a>
+      <a href="#gae"><span class="num">4.</span>优势函数的计算</a>
     </nav>
     <div class="side-foot">
       <a href="index.html#rl">← 返回强化学习</a>
@@ -444,6 +445,7 @@ trainer.save_model("./reward_model")</pre>
     </section>
 
     <section class="block" id="gae">
+      <div class="sec-head"><h2 style="white-space:normal">4. 优势函数的计算</h2><span class="rule"></span></div>
       <div class="paper">
         <p class="lede">接下来看一下 <strong>GAE 优势函数</strong>如何计算。这是我们在之前 PPO 视频里讲过的 GAE 函数的计算公式。它还有一种<strong>迭代表达方式</strong>，当前步的 GAE 等于当前步的 <strong>$\delta_t$</strong> 加上 <strong>$\gamma\lambda$</strong> 乘以下一步的 GAE。这种迭代表达方式和上面的公式是完全等价的，但是更适合编程实现。下面就是 Hugging Face TRL 库里计算 GAE 优势函数的代码。可以看到，它是<strong>从后向前计算</strong>，计算每一步的 $\delta_t$，然后计算当前步的优势函数。它等于当前步的 $\delta_t$ 加上 $\gamma\lambda$ 乘以下一步的 GAE。再来看训练的 <strong>Loss</strong>。要知道我们现在在<strong>同时训练两个模型</strong>，一个是做文本输出的大模型，一个是输出每个 Token 状态价值的模型。</p>
       </div>

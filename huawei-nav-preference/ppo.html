@@ -8,6 +8,13 @@
 <link rel="stylesheet" href="assets/css/style.css?v=20261229a">
 <style>
 @media (max-width: 720px){ .sec-head h2{white-space:normal; line-height:1.35; overflow-wrap:anywhere;} }
+.code-fold{margin:14px 0 16px}
+.code-fold>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:12.5px;font-weight:600;color:var(--cream-2);background:rgba(232,220,196,.06);border:1px solid rgba(232,220,196,.14);border-radius:8px;padding:6px 12px;user-select:none;text-indent:0}
+.code-fold>summary::-webkit-details-marker{display:none}
+.code-fold .fold-tri{display:inline-block;transition:transform .2s ease;font-size:11px}
+.code-fold:not([open]) .fold-tri{transform:rotate(-90deg)}
+.paper .code-fold>pre{margin:6px 0 0}
+html[data-theme="day"] .code-fold>summary{background:rgba(160,124,44,.08);border-color:rgba(120,95,40,.2)}
 </style>
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 <script src="assets/js/site.js" defer></script>
@@ -1091,6 +1098,17 @@ if __name__ == "__main__":
     }
     out += esc(src.slice(last));
     pre.innerHTML = out;
+  }
+  for (var j = 0; j < pres.length; j++) {
+    var p = pres[j];
+    var d = document.createElement('details');
+    d.className = 'code-fold';
+    d.open = true;
+    var s = document.createElement('summary');
+    s.innerHTML = '<span class="fold-tri">▾</span><span>' + (p.getAttribute('data-lang') === 'json' ? 'JSON' : 'Python') + '</span>';
+    p.parentNode.insertBefore(d, p);
+    d.appendChild(s);
+    d.appendChild(p);
   }
 })();
 </script>

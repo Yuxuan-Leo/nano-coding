@@ -3,20 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GRPO · 1.4 GRPO</title>
+<title>GRPO：群体相对策略优化 · 1.4 GRPO</title>
 <link rel="icon" type="image/png" href="assets/img/deepseek-favicon.png">
 <link rel="stylesheet" href="assets/css/style.css?v=20261229a">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 <script src="assets/js/site.js" defer></script>
 <style>
-html,body{height:100%}
-body{margin:0;display:flex;align-items:center;justify-content:center;background:transparent}
-.test-ok{margin:0;font-size:clamp(48px,10vw,104px);font-weight:800;letter-spacing:.12em;color:#f3ead6;text-shadow:0 2px 28px rgba(0,0,0,.6);line-height:1.15}
-html[data-theme="day"] .test-ok{color:#3a3220;text-shadow:none}
+@media (max-width: 720px){ .sec-head h2{white-space:normal; line-height:1.35; overflow-wrap:anywhere;} }
+.formula-cap{margin:16px 0 -6px;font-size:13.5px;font-weight:600;color:var(--gold-soft);text-indent:0}
+.summary-box{margin:18px 0 0;padding:12px 16px;border-left:3px solid var(--gold);background:rgba(233,214,164,.07);border-radius:0 10px 10px 0;font-size:15px;line-height:1.85;color:var(--cream-2)}
+.summary-box strong{color:var(--gold-soft)}
+html[data-theme="day"] .summary-box{background:rgba(160,124,44,.07)}
+@media (max-width: 760px){ .paper .formula{font-size:16px;padding:10px 10px;} }
 </style>
 </head>
 <body>
 <div class="page-bg" aria-hidden="true"></div>
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换白天/黑夜" title="切换白天/黑夜"><span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span></button>
-<h1 class="test-ok">测试通过</h1>
+<div class="shell">
+  <aside class="side">
+    <div class="side-head">
+      <a class="brand" href="../" aria-label="nano-coding"><img class="hw-logo" src="assets/img/huawei-logo.svg" alt="Huawei" width="64" height="41"></a>
+    </div>
+    <nav class="toc" aria-label="页面目录">
+      <a href="index.html#rl"><span class="num">1.</span>强化学习</a>
+      <a class="sub" href="model-free-prediction.html"><span class="num">1.1</span>无模型方法</a>
+      <a class="sub" href="ppo.html"><span class="num">1.3</span>PPO</a>
+      <a class="sub on" href="#top"><span class="num">1.4</span>GRPO</a>
+    </nav>
+    <nav class="side-pagetoc" aria-label="本页章节">
+      <p class="side-pagetoc-title">本页章节</p>
+      <a href="#ch1"><span class="num">一</span>前置知识回顾：从策略梯度到优势函数</a>
+      <a href="#pg"><span class="num">1.1</span>原始策略梯度算法</a>
+      <a href="#return-to-go"><span class="num">1.2</span>未来衰减累加回报</a>
+      <a href="#baseline"><span class="num">1.3</span>Baseline 与优势函数</a>
+      <a href="#gae-recap"><span class="num">1.4</span>GAE 优势函数的估算思路</a>
+      <a href="#ch2"><span class="num">二</span>PPO 在大模型场景下的痛点</a>
+      <a href="#reward-dilemma"><span class="num">2.1</span>大模型生成场景中的 Reward 困境</a>
+      <a href="#gae-not-optimal"><span class="num">2.2</span>PPO 的 GAE 为何不是最优</a>
+      <a href="#ch3"><span class="num">三</span>GRPO 核心原理解析</a>
+      <a href="#group-relative"><span class="num">3.1</span>群体相对优势</a>
+      <a href="#importance-sampling"><span class="num">3.2</span>重要性采样</a>
+      <a href="#objective-compare"><span class="num">3.3</span>PPO 与 GRPO 目标函数对比</a>
+      <a href="#grpo-formula"><span class="num">3.4</span>GRPO 论文原版公式拆解</a>
+      <a href="#ch4"><span class="num">四</span>代码实现解析（Transformers TRL 库）</a>
+      <a href="#prepare-inputs"><span class="num">4.1</span>prepare_inputs</a>
+      <a href="#compute-loss"><span class="num">4.2</span>compute_loss</a>
+    </nav>
+    <div class="side-foot">
+      <a href="index.html#rl">← 返回强化学习</a>
+      <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </aside>
+
+  <main>
+    <header class="hero" id="top">
+      <p class="eyebrow">1. 强化学习 · 1.4 GRPO</p>
+      <h1>GRPO：群体相对策略优化</h1>
+      <p class="sub">Group Relative Policy Optimization · 从策略梯度到 TRL 实现</p>
+    </header>
+
+    <section class="block" id="ch1">
+      <div class="sec-head"><h2>一、前置知识回顾：从策略梯度到优势函数</h2><span class="rule"></span></div>
+      <div class="paper">
+        <h3 id="pg">1.1 原始策略梯度算法（Policy Gradient）</h3>
+        <p class="lede">首先，我们快速回忆一下策略梯度算法，这就是策略梯度的公式。</p>
+        <div class="formula" data-tex="\nabla_\theta J(\theta) \approx \frac{1}{N}\sum_{n=1}^{N}\sum_{t=1}^{T_n} R(\tau_n)\,\nabla_\theta \log P_\theta(s_{n,t}, a_{n,t})"></div>
+        <p class="lede">这里 $N$ 代表 $N$ 个轨迹（trajectory），$t$ 代表 step，$T_n$ 代表第 $n$ 个 trajectory 一共有 $T_n$ 个 step；$R(\tau_n)$ 代表第 $n$ 个 trajectory 得到的回报；$P_\theta(s_{n,t}, a_{n,t})$ 代表在第 $n$ 个 trajectory 第 $t$ 个状态 $s$ 下，当前策略执行动作 $a_{n,t}$ 的概率。</p>
+        <p class="lede">策略梯度算法对策略的调整原则也很直观：如果这个 trajectory 得到的回报是正的，就增加这个 trajectory 里所有状态下执行当时动作的概率，回报越大，增加得越多；如果这个 trajectory 得到的回报是负的，那就减少这个 trajectory 里所有状态下执行当时动作的概率，回报越小，减少得越多。</p>
+
+        <h3 id="return-to-go">1.2 改进一：用未来衰减累加回报替代整体回报</h3>
+        <p class="lede">这里对于策略网络在给定一个状态下执行当时动作概率进行调整的信号，是以所在 trajectory 的整体回报作为指导信号的。但是这样对一个 trajectory 所有步骤的动作都统一做调整，有点不太精确。因为一个动作不会影响它之前的 reward，它只会影响它执行之后的 reward；另一点是一个动作虽然可以对它接下来的 reward 产生影响，但有可能只影响接下来的几步，而且影响会逐步衰减，后边的 reward 更多的是受当时后续动作影响的。</p>
+        <p class="lede">所以这里就将整个 trajectory 的回报，改为对每一个动作之后 reward 的逐步衰减累加值。通过这样的修改后，就能为调整每一个状态下执行当时动作提供更为精确的指导信号。</p>
+        <div class="formula" data-tex="R_t = \sum_{k=t}^{T} \gamma^{k-t} r_k"></div>
+
+        <h3 id="baseline">1.3 改进二：引入 Baseline 与优势函数（Advantage Function）</h3>
+        <p class="lede">更进一步，在一些坏的局势下，做什么动作你都会得到负的奖励，这时候需要策略网络不是根据每个动作产生回报的绝对值来调整，而是根据每个动作相比当前情况下其他动作的相对值来调整动作概率。所以引入了 baseline，就是用当前动作的回报减去当前状态的期望回报，也就是 baseline。</p>
+        <p class="lede">接着引入了优势函数的概念：$Q_\theta(s, a)$ 表示在状态 $s$ 下做出动作（action）$a$ 期望得到的回报，也叫做动作价值函数；$V_\theta(s)$ 表示在状态 $s$ 下，不论做任何动作期望得到的回报，叫做状态价值函数。$A_\theta(s, a) = Q_\theta(s, a) - V_\theta(s)$，它就是优势函数，表示在状态 $s$ 下做出动作 $a$ 比其他动作能带来多少相对优势。</p>
+        <div class="formula" data-tex="\begin{aligned} Q_\theta(s,a) &= \mathbb{E}\left[G_t \mid s_t=s,\ a_t=a\right] \\ V_\theta(s) &= \mathbb{E}\left[G_t \mid s_t=s\right] \\ A_\theta(s,a) &= Q_\theta(s,a) - V_\theta(s) \end{aligned}"></div>
+        <p class="lede">这样用优势函数代替之前的回报，就能为调整某一状态下执行当时动作的概率提供最精确的指导信号。如果在一个状态下，不论是好的状态还是坏的状态，执行当时动作比其他动作优势大，那就提升在当时状态下执行当时动作的概率；反之，就减少在当时状态下执行当时动作的概率。</p>
+
+        <h3 id="gae-recap">1.4 改进三：GAE 优势函数的估算思路</h3>
+        <p class="lede">可以看到，优势函数可以为策略网络的学习提供准确的监督信号，但随之而来的问题是：如何准确地评估在某一状态下采取某一动作的优势？在我之前讲 PPO 算法的视频里，我详细讲过 GAE 优势函数，如果你不了解细节，可以看我之前的视频。</p>
+        <p class="lede">这里我们快速再看一下：优势函数等于动作价值函数减去状态价值函数，然后动作价值函数可以表示为当前步的 reward 加上衰减因子 $\gamma$ 乘以下一步的状态价值函数。将动作价值函数的表达式代入优势函数里，就可以看到优势函数里就只有状态价值函数了。这样我们就只需要训练一个状态价值函数的网络，用来预测从一个状态到整个 trajectory 结束所获得回报的期望。而每一个状态价值函数都约等于采样当前步的真实 reward 值加上衰减因子乘以下一个状态的状态价值，这样可以按一步采样、两步采样、三步采样来估算优势函数。采样越少，大部分都是状态价值网络估计的值，越稳定，但系统偏差越大；采样越多，方差越大。GAE 优势函数就是给不同的采样步骤赋予不同的权重，加权求和得到的，从而得到一个不错的优势估计。</p>
+        <div class="formula" data-tex="\delta_t = r_t + \gamma V_\theta(s_{t+1}) - V_\theta(s_t), \qquad A^{\mathrm{GAE}(\gamma,\lambda)}_t = \sum_{l=0}^{\infty}(\gamma\lambda)^l \delta_{t+l}"></div>
+        <blockquote class="summary-box"><strong>小结：</strong> 可以看到，从最初原始的策略网络里用整个 trajectory 的回报值作为调整某一状态下做出当时动作概率的指导信号，到后来考虑 action 只影响自己后面 step 的 reward 并且会逐步衰减，再到后面考虑到每个 action 要减去当时状态的 baseline，再到最后定义出优势函数，我们做的努力，就是让对某个状态下做出当时动作概率的指导信号越来越精确化。</blockquote>
+      </div>
+    </section>
+
+    <section class="block" id="ch2">
+      <div class="sec-head"><h2>二、PPO 在大模型场景下的痛点</h2><span class="rule"></span></div>
+      <div class="paper">
+        <h3 id="reward-dilemma">2.1 大模型生成场景中的 Reward 困境</h3>
+        <p class="lede">现在我们回到大模型生成场景下的强化学习，来看一下 GAE 优势函数的计算。比如，用户问了一个问题：“什么是数据库？”大模型生成了两个回答，并且我们用训练好的 reward 模型给这两个回答不同的打分。Reward 模型只能对整个回答给出一个得分，而大模型是逐个生成 token 的，它以当前已经生成的序列作为当前状态，生成下一个 token 作为 action。Reward 模型不能给每个 action（也就是每个 token）给出 reward 值，它只能把回答作为一个整体给出一个打分，但是在训练状态价值网络时是需要每一步的 reward 的，这该怎么办呢？</p>
+        <p class="lede">之前我们在 PPO 代码实现的视频里讲过：reward 模型给出的得分只放在最后一个 token 那里，其他 token 的得分都为零，然后在此基础上加上当前训练模型和参考模型之间的 KL 散度乘以一个负值，这样我们就得到每个 token 对应的 reward 值了。很明显，只有最后一个 token 的 reward 值是有意义的，其他 token 的 reward 值只是用来限制新模型不能和原模型差别太大的 KL 散度。这些用 KL 散度生成的 reward 值虽然有一些作用，但是作用有限。Reward 值最好是能直接评价这个动作对整个 trajectory 带来的是正面影响还是负面影响，比如玩游戏时某一步你吃到金币，reward 值就为正，你掉血，reward 值就为负；但是在大模型生成时，我们都是以整体回答作为评判标准的，很难给每个 token 生成 reward 值，这里用 KL 散度实在是有些牵强。</p>
+
+        <h3 id="gae-not-optimal">2.2 为什么 PPO 的 GAE 在大模型上不是最优的</h3>
+        <p class="lede">我们再来回顾一下 PPO 算法里是怎么计算每个 token 的 GAE 优势值的：首先要为每个 token 生成 reward 值，然后用这些 reward 值训练状态价值网络，最终利用每个 token 的 reward 值和状态价值共同计算出 GAE 的值。不论是对状态价值网络的训练，还是计算 GAE 的优势值，其基础监督信号都来自每个 token 的 reward。</p>
+        <p class="lede">而我们之前说过，我们给每个 token 的 reward 值并不准确，所以这里的状态价值网络和 GAE 的优势计算并不是最优的。注意，我这里并不是说 PPO 算法的这一套做法不好，而是它不适合大模型生成的场景——因为我们只能对最终输出给出一个奖励值，而无法给其中每一步（也就是每一个 token）给出具有参考价值的奖励值，导致 PPO 在训练大模型时不是最优的。</p>
+      </div>
+    </section>
+
+    <section class="block" id="ch3">
+      <div class="sec-head"><h2>三、GRPO 核心原理解析</h2><span class="rule"></span></div>
+      <div class="paper">
+        <h3 id="group-relative">3.1 核心思想：群体相对优势（Group Relative Advantage）</h3>
+        <p class="lede">GRPO 是怎么解决这个问题的呢？首先，针对同一个 prompt，通过采样生成多个不同的回答，然后调用 reward 模型，或者基于规则的 reward 函数，只要能给出一个 reward 值表示这个回答的好坏就可以。GRPO 的思想是：既然 reward 是针对整个回答的，无法给出每个 token 具有意义的 reward 值，那就把一个回答序列看成一个整体——prompt 是当前的状态，那么一个回答序列就是一个 action；一个 prompt 下我们生成多个回答，就相当于在一个状态下采取了多个不同的 action。在大模型回答问题的场景下，整个 trajectory 就只有一个状态、一个 action：状态就是 prompt 序列，action 就是输出序列。</p>
+        <p class="lede">那么，根据前面我们讲的优势函数的思想，怎么体现不同回答（也就是不同 action）的优势呢？那就是用每个回答得到的 reward 值减去所有回答得到 reward 值的均值；同时，为了保证不同 prompt 和回答之间数据的一致性，在减去均值后，再除以这一组回答 reward 值的标准差，这样就得到了 GRPO 算法里每个回答的优势值。因为我们把整个回答的所有 token 都看成一个整体，所以就把这个优势值复制分配给每个 token。这就是 GRPO（Group Relative Policy Optimization，群体相对策略优化）。相比 PPO，它不用训练状态价值函数就可以直接得到优势值，简化了训练过程，并且这里的优势值在大模型场景下也更有意义一些。</p>
+        <div class="formula" data-tex="\hat{A}_{i,t} = \frac{r_i - \operatorname{mean}(\{r_1,\dots,r_G\})}{\operatorname{std}(\{r_1,\dots,r_G\})}\qquad(\text{同一回答内所有 token } t \text{ 共用})"></div>
+
+        <h3 id="importance-sampling">3.2 重要性采样（Importance Sampling）</h3>
+        <p class="lede">这是 PPO 算法里的重要性采样函数，如果你不清楚，可以看我之前的视频。这里引入了一个老的策略网络 $\theta'$，然后就可以用策略网络 $\theta'$ 采集的数据计算优势函数，再用当前策略网络的概率除以老的策略网络的概率，这样就可以重复利用数据多次训练当前的策略网络。</p>
+        <div class="formula" data-tex="r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta'}(a_t \mid s_t)}"></div>
+
+        <h3 id="objective-compare">3.3 PPO 与 GRPO 目标函数对比</h3>
+        <p class="lede">最后，我们来对比一下 PPO 和 GRPO 的公式。首先，这是 PPO 的目标函数，就是让这个值尽可能大。损失函数在之前 PPO 的视频里也详细讲过，它有两种方式：一种是增加 KL 散度，一种是采用截断函数的方式。为了和原始 GRPO 论文里的目标函数一致，这里 GRPO 的目标函数除了将优势函数替换为 GRPO 的优势函数外，还同时应用了截断函数和 KL 散度。</p>
+        <p class="formula-cap">PPO 目标函数（clip 版）：</p>
+        <div class="formula" data-tex="\max_\theta\ \mathbb{E}\left[\min\left(r_t(\theta)\,A_t,\ \operatorname{clip}\left(r_t(\theta),\,1-\epsilon,\,1+\epsilon\right)A_t\right)\right]"></div>
+        <p class="formula-cap">GRPO 目标函数（clip + KL 版）：</p>
+        <div class="formula" data-tex="\max_\theta\ \mathbb{E}\left[\min\left(r_{i,t}(\theta)\,\hat{A}_{i,t},\ \operatorname{clip}\left(r_{i,t}(\theta),\,1-\epsilon,\,1+\epsilon\right)\hat{A}_{i,t}\right) - \beta\,D_{\mathrm{KL}}\left(\pi_\theta \Vert \pi_{\mathrm{ref}}\right)\right]"></div>
+        <p class="lede">截断函数和 KL 散度都是为了约束当前训练的策略网络不能和参考网络差别太大，实际上只要一个就可以，没有必要两个都加——后边我们看 Transformers TRL 库里的 GRPOTrainer 实现时，就可以发现它只用了 KL 散度，没有用截断函数。所以 GRPO 的目标函数和 PPO 的唯一区别，就是将 PPO 里的 GAE 优势函数替换成了 GRPO 的优势函数，其他像增加 KL 散度和截断函数都是辅助项，而且在 PPO 里也都出现过。因此，GRPO 的贡献就是提出了一个不需要训练状态价值网络就能估算出每个 token 优势值的方法，而且这个方法更适合大模型生成强化学习这一场景。</p>
+
+        <h3 id="grpo-formula">3.4 GRPO 论文原版公式拆解</h3>
+        <p class="lede">到这里你应该理解了 GRPO 的原理，下边我们再看一下 GRPO 论文里给的这个公式。实际上，它和我上面的式子是完全一致的：前面这里大 $Q$ 表示问题集合，从问题集 $Q$ 里采集问题小 $q$，然后老的策略网络基于这个问题 $q$ 生成一组 output $o$，一共有 $G$ 个（其中 $i$ 表示第 $i$ 个输出），$|o_i|$ 表示每个输出序列的长度；这里的 $\pi_\theta$ 表示当前的训练网络，括号里表示第 $i$ 个输出序列里，根据 $t$ 位置之前的 token 预测出 $t$ 位置 token 的概率；这里是 $\pi_{\theta_{\text{old}}}$ 的概率；这是第 $i$ 个输出序列第 $t$ 个位置 token 的 GRPO 优势值；后边是截断函数和 KL 散度。另外一个小的细节是，这里不光对所有的输出序列求了平均，也对一个序列内所有的 token 求了平均。</p>
+        <div class="formula" data-tex="J_{\mathrm{GRPO}}(\theta) = \mathbb{E}_{q\sim P(Q),\,\{o_i\}_{i=1}^G\sim \pi_{\theta_{\mathrm{old}}}}\!\left[\frac{1}{G}\sum_{i=1}^{G}\frac{1}{|o_i|}\sum_{t=1}^{|o_i|}\left(\min\left(r_{i,t}(\theta)\hat{A}_{i,t},\ \operatorname{clip}\left(r_{i,t}(\theta),1-\epsilon,1+\epsilon\right)\hat{A}_{i,t}\right) - \beta\,D_{\mathrm{KL}}\left(\pi_\theta \Vert \pi_{\mathrm{ref}}\right)\right)\right]"></div>
+      </div>
+    </section>
+
+    <section class="block" id="ch4">
+      <div class="sec-head"><h2>四、代码实现解析（Transformers TRL 库）</h2><span class="rule"></span></div>
+      <div class="paper">
+        <h3 id="prepare-inputs">4.1 <code>prepare_inputs</code>：计算组内相对优势</h3>
+        <p class="lede">最后我们看一下 Transformers TRL 库里 GRPOTrainer 的代码实现，主要在两个函数里。一个是 <code>prepare_inputs</code> 函数：这里求得一组 reward 的均值和标准差，然后用原始 reward 的值减去均值、除以标准差，就得到每个回答相对于这一组回答的优势值。</p>
+
+        <h3 id="compute-loss">4.2 <code>compute_loss</code>：重要性采样与 KL 散度</h3>
+        <p class="lede">第二个函数是 <code>compute_loss</code> 函数：这里用了一种简化的采样方式，计算当前训练网络与参考网络之间的 KL 散度。这里当前策略网络和老的策略网络的概率值都是 log probability，所以 <code>exp</code> 两个 log probability 相减就等于两个概率值相除，这就是在计算重要性采样。因为 GRPO 训练的代码里，老的策略网络和当前策略网络是同一个，也就是每次采样数据只用来训练一次，所以这里你可以看到重要性采样的分母部分本来应该是老的策略网络的概率值，但这里用的还是当前策略网络的概率值——需要注意的是，这里直接用当前策略网络概率值的 <code>detach</code> 方法返回一个不计算梯度的概率值，来表示老的策略网络的概率值。后边将每个回答序列的单个优势值扩展维度分配给每个 token，然后再增加 KL 散度部分。可以看到，这里代码实现在 loss 函数里并没有截断函数的部分，这也是可以的，因为截断函数和 KL 散度的作用是一样的。</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/auto-render.min.js"></script>
+<script>
+(function () {
+  if (!window.katex) return;
+  var nodes = document.querySelectorAll('.formula[data-tex]');
+  for (var i = 0; i < nodes.length; i++) {
+    var el = nodes[i], tex = el.getAttribute('data-tex');
+    try { katex.render(tex, el, { displayMode: true, throwOnError: false, strict: 'ignore' }); }
+    catch (e) { el.textContent = tex; }
+  }
+  if (window.renderMathInElement) {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{ left: '$', right: '$', display: false }],
+        throwOnError: false, strict: 'ignore',
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      });
+    } catch (e) {}
+  }
+})();
+</script>
 </body>
 </html>

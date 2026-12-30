@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPO 架构同屏对比：4 个独立大模型 vs 1 基座 + 2 LoRA Adapter</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card: #f8fafc;
+      --border: rgba(15, 23, 42, 0.14);
+      --fg: #0f172a;
+      --muted: #334155;
+      --primary: #1d4ed8;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --error: #b91c1c;
+      --warning: #92400e;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: rgba(248, 250, 252, 0.16);
+      --fg: #f8fafc;
+      --muted: #cbd5e1;
+      --primary: #93c5fd;
+      --primary-fg: #0f172a;
+      --success: #86efac;
+      --error: #fca5a5;
+      --warning: #fcd34d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --border: rgba(248, 250, 252, 0.16);
+        --fg: #f8fafc;
+        --muted: #cbd5e1;
+        --primary: #93c5fd;
+        --primary-fg: #0f172a;
+        --success: #86efac;
+        --error: #fca5a5;
+        --warning: #fcd34d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 12px;
+    }
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--fg);
+      font: inherit;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    button:hover:not(:disabled) { opacity: 0.82; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .step-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--success);
+      color: var(--success);
+    }
+    .svg-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .svg-inner {
+      min-width: 780px;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .caption {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 12.5px;
+      color: var(--muted);
+      min-height: 38px;
+    }
+    .tex {
+      font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times New Roman", Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+    .tex i { font-style: italic; }
+    .tex sub { font-size: 0.72em; vertical-align: -0.22em; font-style: italic; }
+    .svg-math {
+      font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times New Roman", Georgia, serif;
+    }
+    .flow-dash {
+      stroke-dasharray: 5 4;
+      animation: dashMove 0.85s linear infinite;
+    }
+    @keyframes dashMove {
+      from { stroke-dashoffset: 18; }
+      to { stroke-dashoffset: 0; }
+    }
+    .dim { opacity: 0.24; transition: opacity 0.25s ease; }
+    .on { opacity: 1; transition: opacity 0.25s ease; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="btn-group">
+        <button id="btn-prev">← 上一步</button>
+        <button id="btn-next" class="primary">下一步 →</button>
+        <button id="btn-auto">▶ 自动对比</button>
+        <span id="step-badge" class="step-badge">1 / 4</span>
+      </div>
+      <div class="btn-group">
+        <span style="color:var(--muted)">例句：「感冒怎么办？→ 多喝温水[EOS]」</span>
+        <span id="save-pill" class="pill">56G → 14.2G (省75%)</span>
+        <button id="btn-theme" title="切换浅色/深色主题">☀/☾</button>
+      </div>
+    </div>
+
+    <div class="svg-scroll">
+      <div class="svg-inner">
+        <svg id="diagram" viewBox="0 0 920 310">
+          <defs>
+            <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--muted)" />
+            </marker>
+            <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--primary)" />
+            </marker>
+            <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--success)" />
+            </marker>
+            <marker id="arr-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--warning)" />
+            </marker>
+          </defs>
+
+          <!-- LEFT HALF: Traditional 4 Independent 7B Models -->
+          <rect x="8" y="8" width="434" height="294" rx="10" fill="rgba(239,68,68,0.04)" stroke="var(--error)" stroke-width="1.4" />
+          <text x="20" y="28" font-size="12.5" font-weight="700" fill="var(--error)">方案 A：传统 4 个独立 7B 模型（显存极高）</text>
+
+          <g id="l-ref" class="on">
+            <rect x="16" y="40" width="98" height="206" rx="8" fill="rgba(148,163,184,0.10)" stroke="var(--muted)" stroke-width="1.4" />
+            <text x="65" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">⚓ 基准 <tspan class="svg-math" font-style="italic">π</tspan><tspan class="svg-math" font-style="italic" font-size="9" dy="2">ref</tspan></text>
+            <rect x="22" y="66" width="86" height="40" rx="5" fill="var(--card)" stroke="var(--border)" stroke-width="1" />
+            <text x="65" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">温: 0.45</text>
+            <text x="65" y="99" text-anchor="middle" font-size="12" fill="var(--muted)">LM→15万</text>
+            <rect x="22" y="114" width="86" height="124" rx="6" fill="rgba(239,68,68,0.14)" stroke="var(--error)" stroke-width="1.2" />
+            <text x="65" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">7B 主干 #1</text>
+            <text x="65" y="180" text-anchor="middle" font-size="12" fill="var(--error)">14 GB</text>
+            <text x="65" y="200" text-anchor="middle" font-size="12" fill="var(--muted)">🔒 冻结</text>
+          </g>
+
+          <g id="l-act" class="on">
+            <rect x="122" y="40" width="98" height="206" rx="8" fill="rgba(59,130,246,0.08)" stroke="var(--primary)" stroke-width="1.4" />
+            <text x="171" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">🚀 训练 <tspan class="svg-math" font-style="italic">π</tspan><tspan class="svg-math" font-style="italic" font-size="9" dy="2">θ</tspan></text>
+            <rect x="128" y="66" width="86" height="40" rx="5" fill="var(--card)" stroke="var(--primary)" stroke-width="1" />
+            <text x="171" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">温: 0.62↑</text>
+            <text x="171" y="99" text-anchor="middle" font-size="12" fill="var(--muted)">LM→15万</text>
+            <rect x="128" y="114" width="86" height="124" rx="6" fill="rgba(239,68,68,0.14)" stroke="var(--error)" stroke-width="1.2" />
+            <text x="171" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">7B 主干 #2</text>
+            <text x="171" y="180" text-anchor="middle" font-size="12" fill="var(--error)">14 GB+</text>
+            <text x="171" y="200" text-anchor="middle" font-size="12" fill="var(--success)">🔓 全参训</text>
+          </g>
+
+          <g id="l-val" class="on">
+            <rect x="228" y="40" width="98" height="206" rx="8" fill="rgba(34,197,94,0.08)" stroke="var(--success)" stroke-width="1.4" />
+            <text x="277" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">📈 价值 <tspan class="svg-math" font-style="italic">V</tspan><tspan class="svg-math" font-style="italic" font-size="9" dy="2">ψ</tspan></text>
+            <rect x="234" y="66" width="86" height="40" rx="5" fill="var(--card)" stroke="var(--success)" stroke-width="1" />
+            <text x="277" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success)">2.1…3.6</text>
+            <text x="277" y="99" text-anchor="middle" font-size="12" fill="var(--muted)">Val→全位</text>
+            <rect x="234" y="114" width="86" height="124" rx="6" fill="rgba(239,68,68,0.14)" stroke="var(--error)" stroke-width="1.2" />
+            <text x="277" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">7B 主干 #3</text>
+            <text x="277" y="180" text-anchor="middle" font-size="12" fill="var(--error)">14 GB+</text>
+            <text x="277" y="200" text-anchor="middle" font-size="12" fill="var(--success)">🔓 全参训</text>
+          </g>
+
+          <g id="l-rm" class="on">
+            <rect x="334" y="40" width="100" height="206" rx="8" fill="rgba(245,158,11,0.08)" stroke="var(--warning)" stroke-width="1.4" />
+            <text x="384" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">🏆 奖励 <tspan class="svg-math" font-style="italic">r</tspan><tspan class="svg-math" font-style="italic" font-size="9" dy="2">ϕ</tspan></text>
+            <rect x="340" y="66" width="88" height="40" rx="5" fill="var(--card)" stroke="var(--warning)" stroke-width="1" />
+            <text x="384" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">R = +3.8</text>
+            <text x="384" y="99" text-anchor="middle" font-size="12" fill="var(--muted)">仅末位→1</text>
+            <rect x="340" y="114" width="88" height="124" rx="6" fill="rgba(239,68,68,0.14)" stroke="var(--error)" stroke-width="1.2" />
+            <text x="384" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">7B 主干 #4</text>
+            <text x="384" y="180" text-anchor="middle" font-size="12" fill="var(--error)">14 GB</text>
+            <text x="384" y="200" text-anchor="middle" font-size="12" fill="var(--muted)">🔒 冻结</text>
+          </g>
+
+          <rect x="16" y="256" width="418" height="36" rx="7" fill="rgba(239,68,68,0.12)" stroke="var(--error)" stroke-width="1.2" />
+          <text x="225" y="279" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">
+            总计：4 份 7B 权重 = 56 GB（含梯度/Adam &gt;100 GB）
+          </text>
+
+          <!-- CENTER VS BADGE -->
+          <circle cx="460" cy="155" r="16" fill="var(--card)" stroke="var(--primary)" stroke-width="1.8" />
+          <text x="460" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary)">VS</text>
+
+          <!-- RIGHT HALF: LoRA 1 Base LLM + 2 Adapters -->
+          <rect x="478" y="8" width="434" height="294" rx="10" fill="rgba(34,197,94,0.04)" stroke="var(--success)" stroke-width="1.4" />
+          <text x="490" y="28" font-size="12.5" font-weight="700" fill="var(--success)">方案 B：1 个冻结 7B 基座 + 2 个 LoRA Adapter</text>
+
+          <g id="r-ref" class="on">
+            <rect x="486" y="40" width="112" height="66" rx="8" fill="rgba(148,163,184,0.10)" stroke="var(--muted)" stroke-width="1.4" />
+            <text x="542" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">⚓ 基准 <tspan class="svg-math" font-style="italic">π</tspan><tspan class="svg-math" font-style="italic" font-size="9" dy="2">ref</tspan></text>
+            <text x="542" y="76" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">温: 0.45</text>
+            <text x="542" y="95" text-anchor="middle" font-size="12" fill="var(--muted)">关 LoRA (0M)</text>
+
+            <path id="pr-ref" d="M 542 184 L 542 110" fill="none" stroke="var(--muted)" stroke-width="2" class="flow-dash" marker-end="url(#arr-m)" />
+            <rect x="490" y="132" width="104" height="32" rx="6" fill="var(--card)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3" />
+            <text x="542" y="152" text-anchor="middle" font-size="12" fill="var(--muted)">纯 W₀x 裸跑</text>
+          </g>
+
+          <g id="r-ppo" class="on">
+            <rect x="606" y="40" width="178" height="66" rx="8" fill="rgba(59,130,246,0.08)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="695" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">🚀+📈 合并双头 (1次前向)</text>
+            <rect x="612" y="63" width="80" height="37" rx="5" fill="var(--card)" stroke="var(--primary)" stroke-width="1.2" />
+            <text x="652" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">LM Head</text>
+            <text x="652" y="94" text-anchor="middle" font-size="12" fill="var(--fg)">温:0.62↑</text>
+            <rect x="698" y="63" width="80" height="37" rx="5" fill="var(--card)" stroke="var(--success)" stroke-width="1.2" />
+            <text x="738" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">Val Head</text>
+            <text x="738" y="94" text-anchor="middle" font-size="12" fill="var(--fg)">2.1…3.6</text>
+
+            <path id="pr-ppo-in" d="M 695 184 L 695 168" fill="none" stroke="var(--primary)" stroke-width="2" class="flow-dash" marker-end="url(#arr-p)" />
+            <path id="pr-ppo-lm" d="M 672 128 L 652 110" fill="none" stroke="var(--primary)" stroke-width="1.8" class="flow-dash" marker-end="url(#arr-p)" />
+            <path id="pr-ppo-val" d="M 718 128 L 738 110" fill="none" stroke="var(--success)" stroke-width="1.8" class="flow-dash" marker-end="url(#arr-g)" />
+
+            <rect x="606" y="128" width="178" height="38" rx="7" fill="rgba(59,130,246,0.14)" stroke="var(--primary)" stroke-width="1.6" />
+            <text x="695" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">🔌 Adapter #1 (🔓可训)</text>
+            <text x="695" y="160" text-anchor="middle" font-size="12" fill="var(--fg)">+B₁A₁x · 仅 ~0.1 GB</text>
+          </g>
+
+          <g id="r-rm" class="on">
+            <rect x="792" y="40" width="112" height="66" rx="8" fill="rgba(245,158,11,0.10)" stroke="var(--warning)" stroke-width="1.4" />
+            <text x="848" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">🏆 奖励 <tspan class="svg-math" font-style="italic">r</tspan><tspan class="svg-math" font-style="italic" font-size="9" dy="2">ϕ</tspan></text>
+            <text x="848" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">R = +3.8</text>
+            <text x="848" y="95" text-anchor="middle" font-size="12" fill="var(--muted)">仅末位→1</text>
+
+            <path id="pr-rm-in" d="M 848 184 L 848 168" fill="none" stroke="var(--warning)" stroke-width="2" class="flow-dash" marker-end="url(#arr-w)" />
+            <path id="pr-rm-out" d="M 848 128 L 848 110" fill="none" stroke="var(--warning)" stroke-width="1.8" class="flow-dash" marker-end="url(#arr-w)" />
+
+            <rect x="792" y="128" width="112" height="38" rx="7" fill="rgba(245,158,11,0.14)" stroke="var(--warning)" stroke-width="1.6" />
+            <text x="848" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">🔌 Adapter #2</text>
+            <text x="848" y="160" text-anchor="middle" font-size="12" fill="var(--fg)">🔒 ~0.1 GB</text>
+          </g>
+
+          <rect x="486" y="186" width="418" height="60" rx="9" fill="rgba(34,197,94,0.10)" stroke="var(--success)" stroke-width="1.8" />
+          <text x="695" y="210" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">
+            🔒 唯一共享 SFT 7B 底座（永久冻结 · 仅 14 GB）
+          </text>
+          <text x="695" y="232" text-anchor="middle" font-size="12" fill="var(--muted)">
+            分时切 3 档开关，产出与左边完全等价的 4 个模型输出！
+          </text>
+
+          <rect x="486" y="256" width="418" height="36" rx="7" fill="rgba(34,197,94,0.12)" stroke="var(--success)" stroke-width="1.2" />
+          <text x="695" y="279" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">
+            总计：14G + 0.1G + 0.1G ≈ 14.2 GB（省 75% 权重 + 99% 优化器）
+          </text>
+        </svg>
+      </div>
+    </div>
+
+    <div id="caption" class="caption"></div>
+  </div>
+
+  <script>
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnAuto = document.getElementById('btn-auto');
+    const btnTheme = document.getElementById('btn-theme');
+    const stepBadge = document.getElementById('step-badge');
+    const savePill = document.getElementById('save-pill');
+    const captionEl = document.getElementById('caption');
+
+    const lRef = document.getElementById('l-ref');
+    const lAct = document.getElementById('l-act');
+    const lVal = document.getElementById('l-val');
+    const lRm = document.getElementById('l-rm');
+
+    const rRef = document.getElementById('r-ref');
+    const rPpo = document.getElementById('r-ppo');
+    const rRm = document.getElementById('r-rm');
+
+    btnTheme.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    const STEPS = [
+      {
+        pill: '56G → 14.2G (省75%)',
+        hl: ['ref', 'ppo', 'rm'],
+        caption: '<strong style="color:var(--fg)">① 全景同屏对比：</strong>两边算出的结果完全一致，但左边要同时养 <strong>4 份独立 7B 主干（56 GB+）</strong>，右边只加载 <strong>1 份冻结底座 + 2 个轻量 Adapter（14.2 GB）</strong>！',
+      },
+      {
+        pill: '基准：14G → 0 MB',
+        hl: ['ref'],
+        caption: '<strong style="color:var(--fg)">② 对比 ⚓ 基准模型（<span class="tex"><i>π</i><sub>ref</sub></span>）：</strong>左边单独占 <code>14 GB</code> 显存；右边只需关闭 LoRA（<code>disable_adapter</code>）直接裸跑共享底座，<strong>额外显存 0 MB</strong>，同样输出基准概率 <code>温: 0.45</code>！',
+      },
+      {
+        pill: '训练+价值：28G+ → 0.1G',
+        hl: ['ppo'],
+        caption: '<strong style="color:var(--primary)">③ 对比 🚀 训练 + 📈 价值模型：</strong>左边要养 <strong>2 个全参训练的 7B 大模型</strong>（光权重 28 GB + 巨额梯度/Adam）；右边<strong>合并共用 1 个 ~0.1 GB 可训练 Adapter #1 + 双头</strong>，一次前向同时出概率和价值！',
+      },
+      {
+        pill: 'Reward：14G → 0.1G',
+        hl: ['rm'],
+        caption: '<strong style="color:var(--warning)">④ 对比 🏆 Reward 奖励模型（<span class="tex"><i>r</i><sub>ϕ</sub></span>）：</strong>左边单占 <code>14 GB</code>；右边只需切到已冻结的 <strong>~0.1 GB Adapter #2 + Score Head</strong>，同样在末位 <code>[EOS]</code> 打出整句总分 <code>+3.8</code>！',
+      },
+    ];
+
+    let step = 0;
+    let autoPlay = false;
+    let autoTimer = null;
+
+    function render() {
+      const s = STEPS[step];
+      stepBadge.textContent = `${step + 1} / ${STEPS.length}`;
+      savePill.textContent = s.pill;
+      captionEl.innerHTML = s.caption;
+      btnPrev.disabled = step === 0;
+      btnNext.disabled = step === STEPS.length - 1;
+      btnAuto.textContent = autoPlay ? '⏸ 暂停' : '▶ 自动对比';
+      btnAuto.classList.toggle('primary', autoPlay);
+
+      const onRef = s.hl.includes('ref');
+      const onPpo = s.hl.includes('ppo');
+      const onRm = s.hl.includes('rm');
+
+      lRef.setAttribute('class', onRef ? 'on' : 'dim');
+      rRef.setAttribute('class', onRef ? 'on' : 'dim');
+
+      lAct.setAttribute('class', onPpo ? 'on' : 'dim');
+      lVal.setAttribute('class', onPpo ? 'on' : 'dim');
+      rPpo.setAttribute('class', onPpo ? 'on' : 'dim');
+
+      lRm.setAttribute('class', onRm ? 'on' : 'dim');
+      rRm.setAttribute('class', onRm ? 'on' : 'dim');
+    }
+
+    function setStep(n) {
+      step = Math.max(0, Math.min(STEPS.length - 1, n));
+      render();
+    }
+
+    btnPrev.addEventListener('click', () => { autoPlay = false; clearInterval(autoTimer); setStep(step - 1); });
+    btnNext.addEventListener('click', () => { autoPlay = false; clearInterval(autoTimer); setStep(step + 1); });
+    btnAuto.addEventListener('click', () => {
+      autoPlay = !autoPlay;
+      clearInterval(autoTimer);
+      if (autoPlay) {
+        if (step === STEPS.length - 1) setStep(0);
+        autoTimer = setInterval(() => setStep(step < STEPS.length - 1 ? step + 1 : 0), 3400);
+      }
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

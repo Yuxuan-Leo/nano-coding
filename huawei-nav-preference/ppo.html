@@ -413,14 +413,20 @@ trainer.save_model("./reward_model")</pre>
         <p class="lede">第三个模型是 <strong>Reward 模型</strong>。它来对一个问答序列进行评分，输出一个分数，它的输出是通过一个 Score Head，输入维度是 Token 的 Hidden Size，输出维度是 1。问答对序列的最后一个 Token 的输出，通过 Score Head 计算后，得到的就是这个问答序列的得分。</p>
         <p class="lede">第四个模型是<strong>状态价值模型</strong>，它会对每个状态评估它的价值。也就是根据截止到目前的 Token 序列，预测到序列生成结束后，这个问答序列它的期望回报是多少。它的输出是通过一个 Value Head，输入维度是 Token 的 Hidden Size，输出维度是 1。和 Reward 模型不同的是，它需要对每个 Token 都输出，截止到当前 Token，期望的回报是多少。每个输出的 Token 都共享这个 Value Head 的权重。</p>
         <p class="lede">这四个模型除了各自最后一层的 Head 不同，底层都是大模型。如果训练时同时加载四个大模型，那显存占用就太大。</p>
+        <div class="anim-row">
+          <figure class="anim-card">
+            <iframe src="assets/animations/lora_adapter_internals_stepper.html" title="LoRA 原理与张量形状流转详解" loading="lazy" scrolling="no"></iframe>
+            <figcaption>LoRA 原理与张量形状流转（4 步分步演示）：输入 [2, 128, 4096] 的左路主干 W0 → 右路 A[4096, 8]、B[8, 4096] 压缩再还原后相加 → 拔掉 Adapter 即基准模型 → 不同 Adapter 输出接入 LM Head / Value Head / Score Head</figcaption>
+          </figure>
+        </div>
         <p class="lede">我们之前讲过 LoRA 训练，它并不改变原始大模型权重，只是改变少量的 LoRA 参数来达到对模型的微调。每个 LoRA 模型都可以称为是原始大模型的一个 <strong>Adapter</strong>。这里可以通过只加载一个大模型、多个 Adapter 的技术，大大减少训练时对显存的占用，并且可以将训练的模型和状态价值模型合并，共用一套 Adapter 的 LoRA 参数。它同时有两个头，分别是 <strong>LM Head</strong> 和 <strong>Value Head</strong>。</p>
         <p class="lede">通过这样的精简就达到只需要在显存里加载一个大模型和两个 LoRA 参数的 Adapter 来训练 PPO 算法。</p>
         <p class="lede">但是，Reward 的模型<strong>只针对完整输出</strong>，给出一个得分，并不是对每个 Token 都会给一个得分。所以，<strong>Score 只是给最后一个 Token 的</strong>，其他所有 Token 的 Score 都为 0。之前强化学习时我们讲过，Reward 是可以自己设定的。我们给每个 Token 可以增加一个奖励项，让它输出的概率分布和基准模型之间的 <strong>KL 散度</strong>相关。针对每个当前 Token，大模型通过 LM Head 会输出字典里每个 Token 作为输出的概率。在同样的 State 下，训练模型输出的 Action 的概率分布，如果和基准模型概率分布不一致，就会受到惩罚。分布越不一致，惩罚越大。这里有一个调整系数，我们设置为负的 $0.2$。所以，训练模型做出每一个 Action，也就是输出每一个 Token 的 Reward，就等于它输出的概率分布相对于基准模型输出的概率分布的 KL 散度乘以负的 $0.2$，再加上 Score 的值。</p>
       </div>
       <div class="anim-row">
         <figure class="anim-card">
-          <iframe src="assets/animations/lora_adapter_internals_stepper.html" title="LoRA 原理与张量形状流转详解" loading="lazy" scrolling="no"></iframe>
-          <figcaption>LoRA 原理与张量形状流转（4 步分步演示）：输入 [2, 128, 4096] 的左路主干 W0 → 右路 A[4096, 8]、B[8, 4096] 压缩再还原后相加 → 拔掉 Adapter 即基准模型 → 不同 Adapter 输出接入 LM Head / Value Head / Score Head</figcaption>
+          <iframe src="assets/animations/ppo_4models_vs_lora_compare.html" title="PPO 架构同屏对比：4 个独立大模型 vs 1 基座 + 2 LoRA Adapter" loading="lazy" scrolling="no"></iframe>
+          <figcaption>PPO 架构同屏对比（4 步分步演示）：① 全景对比——4 份独立 7B 主干（56 GB+）vs 1 份冻结底座 + 2 个轻量 Adapter（14.2 GB，省 75%）；② 基准模型 π_ref：14 GB vs disable_adapter 裸跑共享底座、额外 0 MB；③ 训练 + 价值模型：28 GB+ 全参两个模型 vs 共用 ~0.1 GB Adapter #1 + 双头；④ Reward 模型 r_φ：14 GB vs ~0.1 GB Adapter #2 + Score Head</figcaption>
         </figure>
       </div>
     </section>

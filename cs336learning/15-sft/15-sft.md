@@ -28,6 +28,10 @@ Tatsu 特别想强调的一点是：**指令遵循（instruction following）是
 
 ## 一个重要的前提：前沿后训练的信息相当稀少
 
+<figure class="embedded-slide">
+<iframe id="caveat-post-training-sparse-frame" src="caveat_post_training_sparse_zh.html" title="一个重要前提：前沿后训练的信息相当稀少" loading="lazy" data-autoheight></iframe>
+</figure>
+
 Tatsu 在讲正题前先给了一个免责声明：**关于前沿（frontier）后训练的信息，老实说在很多很多方面都非常稀少**。如果去看今天要引用的材料，你会发现很多其实相当"老"——它们是 ChatGPT 带来的竞争升温**之前**的东西。例如：
 
 - **RLHF 的原始论文**，也就是 *Learning to summarize from human feedback*（Stiennon et al.，2020），那篇论文其实极其详细。Tatsu 今天会专门点到它；如果你感兴趣，建议去读一读它的附录——里面包含非常细致的**标注指南（annotation guidelines）**，比如他们是怎么指导标注者给模型反馈的；

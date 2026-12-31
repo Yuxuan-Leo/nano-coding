@@ -91,6 +91,10 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-01">那么，要让指令遵循真正工作，你需要什么？<strong>预训练永远是重要的，它是我们在此之上构建一切的基础。</strong> 如果我们忽略预训练、只想着"靠后训练一路胜利"，那我们想要的东西一样都得不到，绝对一样都得不到。预训练之所以关键，是因为它以一种极其多样、极其宽广的方式缩放。但一旦我们有了预训练，我们还必须从预训练这片"原始汤（primordial soup）"中，把我们想要的行为<strong>提取</strong>出来。为此，我们需要做<strong>更显式的数据收集（explicit data collection）、更显式的"驾驭"（steering）</strong>，以及一大堆脏兮兮的工程——从某种意义上说，这些是前面几讲都不需要做的。你可能觉得架构相关的东西已经够乱了，但在 Tatsu 看来，它们跟真实世界的后训练比起来，根本不值一提。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">这一讲我们会"去收集一些数据"（至少是假装去收集），讨论这些数据长什么样、怎么用它们来训练、以及规模上需要做到什么程度。</p>
 <h2 id="s-02" data-searchable data-search-kind="章节">一个重要的前提：前沿后训练的信息相当稀少</h2>
+<figure class="embedded-slide">
+<iframe id="caveat-post-training-sparse-frame" src="caveat_post_training_sparse_zh.html" title="一个重要前提：前沿后训练的信息相当稀少" loading="lazy" data-autoheight></iframe>
+</figure>
+
 <p data-searchable data-search-kind="正文" data-search-target="s-02">Tatsu 在讲正题前先给了一个免责声明：<strong>关于前沿（frontier）后训练的信息，老实说在很多很多方面都非常稀少</strong>。如果去看今天要引用的材料，你会发现很多其实相当"老"——它们是 ChatGPT 带来的竞争升温<strong>之前</strong>的东西。例如：</p>
 <ul>
 <li><strong>RLHF 的原始论文</strong>，也就是 <em>Learning to summarize from human feedback</em>（Stiennon et al.，2020），那篇论文其实极其详细。Tatsu 今天会专门点到它；如果你感兴趣，建议去读一读它的附录——里面包含非常细致的<strong>标注指南（annotation guidelines）</strong>，比如他们是怎么指导标注者给模型反馈的；</li>

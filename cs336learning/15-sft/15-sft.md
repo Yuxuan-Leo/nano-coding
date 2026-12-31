@@ -34,7 +34,7 @@ Tatsu 还讲了一个 2023 年的轶事来佐证后训练的商业机密属性�
 1. **收集演示数据（demonstration data）**：对每个 prompt，让标注者提供一条"参考答案"，也就是监督微调（SFT）数据，然后做一轮微调；
 2. **做某种强化学习（RL）**：用 RL 塑造模型行为，让它更"对齐（aligned）"、更符合人类认为的"好回答"。
 
-![RLHF 的标准做法：先模仿（SFT），再做强化学习（RLHF）](/lectures/15/slide-06.png)
+![RLHF 的标准做法：先模仿（SFT），再做强化学习（RLHF）](slide-06.svg)
 
 这一讲我们先讲**第一个阶段：SFT**。这部分基本上完全由数据决定——我们大家都知道怎么 SFT 一个模型，那和预训练几乎一模一样，唯一的（除了些微差异之外的）真正区别就是**训练数据**。所以 Tatsu 会把几乎全部精力放在训练数据上，方法只带一小段。
 
@@ -44,7 +44,7 @@ Tatsu 还讲了一个 2023 年的轶事来佐证后训练的商业机密属性�
 
 Tatsu 按"左上到右下"的大致时间顺序，盘点了开源社区里 SFT 数据的演进。这么多年来，大家在开源语言模型圈子里尝试了各种花招，既要提升系统性能，也想搞明白"到底数据的哪些因素对训练模型有用"。
 
-![SFT 数据的演进（开源世界）：FLAN、Self-Instruct、Alpaca、ShareGPT/Vicuna、Open Assistant、WizardLM、Tulu3、Nemotron（工具使用等）](/lectures/15/slide-09.png)
+![SFT 数据的演进（开源世界）：FLAN、Self-Instruct、Alpaca、ShareGPT/Vicuna、Open Assistant、WizardLM、Tulu3、Nemotron（工具使用等）](slide-09.png)
 
 ### FLAN：把已有监督数据集全拿来
 

@@ -202,6 +202,11 @@ h1{font-size:36px;line-height:1.35;letter-spacing:-1px;font-weight:650;margin:0 
 .prose h3{font-size:18px;font-weight:600;line-height:1.55;letter-spacing:-.15px;margin:34px 0 14px;display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding-top:24px;scroll-margin-top:88px}
 .prose h3 .subnum{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-soft);padding:2px 6px;border-radius:4px;flex:none;font-weight:400}
 .prose h3 .h3-text{min-width:0}
+.prose h4{font-size:15.5px;font-weight:600;line-height:1.6;margin:24px 0 10px;padding-left:12px;border-left:2px solid var(--accent-soft);scroll-margin-top:88px}
+.prose blockquote{margin:0 0 22px;padding:14px 18px;border-left:2px solid var(--accent);background:var(--surface);color:var(--muted);font-size:13.5px;line-height:1.9;border-radius:0 4px 4px 0}
+.prose blockquote p{margin:0 0 10px}
+.prose blockquote p:last-child{margin-bottom:0}
+.prose mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .prose p{margin:0 0 20px}
 .prose .ts{display:inline-block;min-width:37px;text-align:center;font-family:var(--mono);font-size:10px;font-weight:400;line-height:1.5;letter-spacing:.02em;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:2px 5px;margin-right:9px;vertical-align:.14em;user-select:none}
 .prose strong{font-weight:650}

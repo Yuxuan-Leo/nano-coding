@@ -16,6 +16,10 @@
 - **知识（knowledge）**：回答里应该塞多少知识？以及**你需要多少条数据**？
 - **安全（safety）**：模型的安全怎么办？要收集什么样的安全数据？
 
+<figure class="embedded-slide">
+<iframe id="style-variations-data-models-frame" src="style_variations_data_models_zh.html" title="不同数据集在长度与风格上的差异" loading="lazy" data-autoheight></iframe>
+</figure>
+
 而 Tatsu 首先要强调的一点是：**长度与风格（length and style）的差异，是后训练过程中非常非常核心的一部分**。人们常说"Claude 和 ChatGPT 语气不一样""ChatGPT 太啰嗦了"云云——这些都是数据收集团队**有意识的决策**。而且如果我们去看各个数据集，会发现回答长度的差异极大。
 
 这些风格因素在评估时影响巨大。做评估的时候，人非常容易被"骗"到——倒不一定是"骗"，更准确的说法是：**人们常常会选中那些带要点列表（bullet-pointed lists）的回答，或者更长、更详细的回答**。这在一定程度上很自然，尤其是评估场景下把两个例子摆在你面前、问你哪个更好，更详细、更像列表的回答通常确实更好。但这会**给聊天机器人的语气引入非常显式的扭曲**。

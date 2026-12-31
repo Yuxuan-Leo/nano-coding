@@ -88,6 +88,10 @@
 <li><strong>知识（knowledge）</strong>：回答里应该塞多少知识？以及<strong>你需要多少条数据</strong>？</li>
 <li><strong>安全（safety）</strong>：模型的安全怎么办？要收集什么样的安全数据？</li>
 </ul>
+<figure class="embedded-slide">
+<iframe id="style-variations-data-models-frame" src="style_variations_data_models_zh.html" title="不同数据集在长度与风格上的差异" loading="lazy" data-autoheight></iframe>
+</figure>
+
 <p data-searchable data-search-kind="正文" data-search-target="s-01">而 Tatsu 首先要强调的一点是：<strong>长度与风格（length and style）的差异，是后训练过程中非常非常核心的一部分</strong>。人们常说"Claude 和 ChatGPT 语气不一样""ChatGPT 太啰嗦了"云云——这些都是数据收集团队<strong>有意识的决策</strong>。而且如果我们去看各个数据集，会发现回答长度的差异极大。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">这些风格因素在评估时影响巨大。做评估的时候，人非常容易被"骗"到——倒不一定是"骗"，更准确的说法是：<strong>人们常常会选中那些带要点列表（bullet-pointed lists）的回答，或者更长、更详细的回答</strong>。这在一定程度上很自然，尤其是评估场景下把两个例子摆在你面前、问你哪个更好，更详细、更像列表的回答通常确实更好。但这会<strong>给聊天机器人的语气引入非常显式的扭曲</strong>。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">课堂上有同学问：不同 SFT 数据集在长度、风格、复杂知识、安全等方面的这些复杂差异，到底会让最终训出来的模型产生什么不同的表现（模型差异）？Tatsu 说后面会讲；同时提醒：如果你像大多数公司那样盯着<strong>参与度信号</strong>（engagement signals）看，你非常容易自我欺骗，以为数据变好了，而实际上<strong>模型的能力根本没有变化</strong>。后面会看到，在这些后训练数据集上训练，偏好类指标（比如 AlpacaEval 那一列）会有很大起伏，但<strong>标准 benchmark 评估并不一定变化</strong>。也就是说，你的模型并不会因为训了某些后训练数据就变聪明（至少在这些数据上不会），但你完全可以大幅挪动参与度信号。这告诉你要把<strong>风格控制（style control）和能力控制（capabilities control）分开想</strong>。</p>

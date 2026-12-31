@@ -2,6 +2,10 @@
 
 ## 收集 SFT 数据时要考虑什么
 
+<figure class="embedded-slide">
+<iframe id="whats-varying-sft-frame" src="whats_varying_across_these_zh.html" title="这些数据集之间有哪些变化" loading="lazy" data-autoheight></iframe>
+</figure>
+
 假设现在派你来负责为 SFT 收集人类标注数据，你应该留心哪些事？大致有这几类：
 
 - **格式（formatting）**：一大堆排版方面的考虑；

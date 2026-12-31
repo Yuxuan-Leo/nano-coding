@@ -122,6 +122,11 @@ Alpaca 出现之后，当时存在一种巨大的乐观情绪：**只要我们�
 
 数据形态一定还会继续变，但以上这些高层次的因子，大致刻画了近些年 SFT 数据的变化。
 
+<figure class="embedded-slide">
+<iframe id="whats-varying-sft-frame" src="whats_varying_across_these_zh.html" title="这些数据集之间有哪些变化" loading="lazy" data-autoheight></iframe>
+</figure>
+
+
 ## 课堂问答：输入-输出对的正确性重要吗
 
 课堂上有同学问：做后训练需要输入-输出对，那么**这些输入-输出对的正确性有多重要？** 比如错误程度会传播多远？

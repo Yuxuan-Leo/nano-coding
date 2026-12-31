@@ -21,5 +21,4 @@
 
 ## 已做示例
 
-- GroundAgent 图 1：`huawei-nav-preference/assets/img/groundagent-figure-zh.jpg` —— 保留 5 张裁剪照片，英文换中文，用词「候选 0 / 候选 1」「最终答案」。
 - VLA-Harness 图 1：`huawei-nav-preference/assets/img/vla-harness-figure-zh.jpg` —— 保留 pipeline 色块与 3 个柱状图，动作序列 `VLA_ACT` / `MOVE_TO` / `SET_GRIPPER` 不译。

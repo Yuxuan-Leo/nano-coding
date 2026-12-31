@@ -34,12 +34,10 @@
 
 ## 其他论文
 
-- [Connecting the Dots: Training-Free Visual Grounding via Agentic Reasoning](groundagent.html) · DOI：[10.1609/aaai.v40i9.37709](https://doi.org/10.1609/aaai.v40i9.37709)
-  - 4.1 GroundAgent 论文讲解：[groundagent.html](groundagent.html)
 - [Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents](vla-harness.html) · 代码：[RLinf/RPent](https://github.com/RLinf/RPent)
-  - 4.2 VLA-Harness 论文讲解：[vla-harness.html](vla-harness.html)
+  - 4.1 VLA-Harness 论文讲解：[vla-harness.html](vla-harness.html)
 - [Fast-RUA: Post-Training a Real-Time Robot-Use Agent](https://arxiv.org/abs/2612.06021) · 项目页：[roboterax.github.io/Fast-RUA](https://roboterax.github.io/Fast-RUA) · 代码：[roboterax/Fast-RUA](https://github.com/roboterax/Fast-RUA)
-  - 4.3 Fast-RUA 论文讲解：[fast-rua.html](fast-rua.html)
+  - 4.2 Fast-RUA 论文讲解：[fast-rua.html](fast-rua.html)
 
 ## 目录说明
 
@@ -50,9 +48,8 @@
 | `ppo.html` | 1.3 PPO 页（PPO 统一调试器动图 + CartPole-v1 PPO-Clip 完整代码块） |
 | `pi-star-0.6.html` | 2.1 π*0.6 论文页（中文题名 + 论文链接） |
 | `recap-judge-v.html` | 裁判模型 V 训练过程详解页（四步文字 + 第 1 步可交互动图） |
-| `groundagent.html` | 4.1 GroundAgent 论文讲解页（摘要） |
-| `vla-harness.html` | 4.2 VLA-Harness 论文讲解页（摘要 / 引言 / 开源代码 / 附录） |
-| `fast-rua.html` | 4.3 Fast-RUA 论文讲解页（全文翻译 + 图 1–6 交互动图） |
+| `vla-harness.html` | 4.1 VLA-Harness 论文讲解页（摘要 / 引言 / 开源代码 / 附录） |
+| `fast-rua.html` | 4.2 Fast-RUA 论文讲解页（全文翻译 + 图 1–6 交互动图） |
 | `assets/css/style.css` | 页面样式（深色底 + 米白卡片 + 金色章节标题，左侧可点击目录） |
 | `assets/js/site.js` | 左侧目录的当前章节高亮 |
 | `assets/animations/` | 内嵌讲解 HTML（`model_free_prediction_uncertain_terms.html`、`ppo_unified_debugger.html` 等） |

@@ -58,11 +58,19 @@ FLAN 相当超前的一点是，它确立了"**多任务后训练**"这个思路
 
 但你会立刻注意到，比起 ChatGPT，这些摘要**非常短**；事实上，如果你仔细看，这些摘要**经常是幻觉出来的**——里面有一堆输入里没有的细节。从某种意义上说，这和后面的问题相关：**构建 FLAN 的那些原始 NLP 数据集本身质量就不高**，所以你在上面训练，也就继承了那些数据集的一大堆缺陷；这些数据集结构上的不自然，也会一路传导下去。所以 FLAN 是个非常聪明的想法——用现有 benchmark 拼出大数据集——但"不自然"这一点真的会坑你。
 
+<figure class="embedded-slide">
+<iframe id="flan-random-examples-frame" src="flan-random-examples-zh-v2.html" title="FLAN 随机示例" loading="lazy" data-autoheight></iframe>
+</figure>
+
 关于 FLAN 还有一点要提：当初构造它的时候，一部分"后训练应该如何工作"的理论认为**你需要规模（scale）**。预训练需要大量规模，你可能也会以为后训练需要海量规模才能解锁能力，于是他们拿了一大堆数据集、海量数据，搞出一个巨型数据集。后面我们会看到，后来的很多数据集规模小得多，却依然有效。所以从 FLAN 到后来数据集的变化，其实就包含了这样一个观察：**如果你有一个足够强的预训练大模型，只需要很少的高质量例子就够了**，因为预训练泛化（pre-training generalization）已经帮你走了一大半。从这个角度看，FLAN 在"质量-数量"权衡上选错了点——当然，在没有探索完整的数据集空间之前，你无从知晓。
 
 ### Self-Instruct 与蒸馏式方法：Alpaca、ShareGPT/Vicuna
 
 **Self-Instruct** 及其后续工作同样很有远见：它问的是——**为什么不用模型自己来生成数据？** 模型一直在变好，甚至可能比我们的一些标注者更强。为什么不叫模型给输入写出高质量的回答呢？
+
+<figure class="embedded-slide">
+<iframe id="alpaca-random-examples-frame" src="alpaca_random_examples_zh_serif.html" title="Alpaca 随机示例" loading="lazy" data-autoheight></iframe>
+</figure>
 
 之后出现了一批**蒸馏式**（distillation）的方法。ChatGPT 发布之后，Tatsu 的一些学生做了 **Alpaca**——他们蒸馏 ChatGPT 的对话记录，得到输入-输出对。这类数据的输出更自然、更长、更"聊天"，因为它本来就来自 ChatGPT。他们的发现是：这类例子现在能可靠地诱导出类似 ChatGPT 的行为——而且重要的是，**只有当用在原始 LLaMA 模型上时才奏效**。也就是说预训练、后训练都得做对才行。大家从这个时点意识到：**只要有了这种聊天风格的数据，构建一个 ChatGPT 风格的系统其实并不难**——把细节做对仍然难，但能拿到大部分收益。
 

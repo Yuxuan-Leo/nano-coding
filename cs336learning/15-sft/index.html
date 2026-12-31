@@ -97,7 +97,7 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-03">接下来的主线是：先逐个看这些数据集的例子，讲一些历史发展，以及至少在开源后训练数据圈里看到的一些趋势；然后讲一些<strong>陷阱（pitfalls）</strong>——收集这类数据比你想的要难得多。如果你上过 224N 之类的课，你会在这里发现很多与"从零搭经典监督式深度学习模型"时遇到的问题似曾相识的东西。</p>
 <h2 id="s-04" data-searchable data-search-kind="章节">SFT 数据的时间线：FLAN 到 Nemotron</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">Tatsu 按"左上到右下"的大致时间顺序，盘点了开源社区里 SFT 数据的演进。这么多年来，大家在开源语言模型圈子里尝试了各种花招，既要提升系统性能，也想搞明白"到底数据的哪些因素对训练模型有用"。</p>
-<figure class="embedded-animation"><iframe id="sft-timeline-animation" src="slide-09-animation.html" title="SFT 数据的演进（开源世界）：FLAN、Self-Instruct、Alpaca、ShareGPT/Vicuna、Open Assistant、WizardLM、Tulu3、Nemotron（工具使用等）" loading="lazy"></iframe><figcaption>SFT 数据的演进（开源世界）：FLAN、Self-Instruct、Alpaca、ShareGPT/Vicuna、Open Assistant、WizardLM、Tulu3、Nemotron（工具使用等）</figcaption></figure>
+<figure class="embedded-animation"><iframe id="sft-timeline-animation" src="slide-09-animation.html" title="SFT 数据的演进（开源世界）：FLAN、Self-Instruct、Alpaca、ShareGPT/Vicuna、Open Assistant、WizardLM、Tulu3、Nemotron（工具使用等）" loading="lazy" data-autoheight></iframe><figcaption>SFT 数据的演进（开源世界）：FLAN、Self-Instruct、Alpaca、ShareGPT/Vicuna、Open Assistant、WizardLM、Tulu3、Nemotron（工具使用等）</figcaption></figure>
 <h3 id="s-04-1" data-searchable data-search-kind="小节" data-search-target="s-04-1">FLAN：把已有监督数据集全拿来</h3>
 <p data-searchable data-search-kind="正文" data-search-target="s-04-1">最古老、从某种意义上也最有远见的当属 <strong>FLAN</strong>——它被用来训练 Google 的 T5 模型。他们的想法大致是：NLP 圈已经收集了一堆"输入-输出"的监督数据集，那我们就让模型<strong>在所有数据集上训练</strong>。听起来很合理。结果（出于各种原因）这其实不是正确的做法，我们后面会讲。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-04-1">FLAN 相当超前的一点是，它确立了"<strong>多任务后训练</strong>"这个思路：如果你要做下游任务，那就把所有下游任务都收集起来，直接在上面训练。这在当时是一个非常合理而聪明的想法。但如果我们看看 FLAN 里面到底装了什么，会发现它其实是个有点奇怪的数据集：</p>
@@ -107,9 +107,17 @@
 <li>还有摘要任务，大概取自 CNN/DailyMail 之类的大型摘要数据集："为这篇文章写亮点"，把文章部分放左边、摘要放右边。</li>
 </ul>
 <p data-searchable data-search-kind="正文" data-search-target="s-04-1">但你会立刻注意到，比起 ChatGPT，这些摘要<strong>非常短</strong>；事实上，如果你仔细看，这些摘要<strong>经常是幻觉出来的</strong>——里面有一堆输入里没有的细节。从某种意义上说，这和后面的问题相关：<strong>构建 FLAN 的那些原始 NLP 数据集本身质量就不高</strong>，所以你在上面训练，也就继承了那些数据集的一大堆缺陷；这些数据集结构上的不自然，也会一路传导下去。所以 FLAN 是个非常聪明的想法——用现有 benchmark 拼出大数据集——但"不自然"这一点真的会坑你。</p>
+<figure class="embedded-slide">
+<iframe id="flan-random-examples-frame" src="flan-random-examples-zh-v2.html" title="FLAN 随机示例" loading="lazy" data-autoheight></iframe>
+</figure>
+
 <p data-searchable data-search-kind="正文" data-search-target="s-04-1">关于 FLAN 还有一点要提：当初构造它的时候，一部分"后训练应该如何工作"的理论认为<strong>你需要规模（scale）</strong>。预训练需要大量规模，你可能也会以为后训练需要海量规模才能解锁能力，于是他们拿了一大堆数据集、海量数据，搞出一个巨型数据集。后面我们会看到，后来的很多数据集规模小得多，却依然有效。所以从 FLAN 到后来数据集的变化，其实就包含了这样一个观察：<strong>如果你有一个足够强的预训练大模型，只需要很少的高质量例子就够了</strong>，因为预训练泛化（pre-training generalization）已经帮你走了一大半。从这个角度看，FLAN 在"质量-数量"权衡上选错了点——当然，在没有探索完整的数据集空间之前，你无从知晓。</p>
 <h3 id="s-04-2" data-searchable data-search-kind="小节" data-search-target="s-04-2">Self-Instruct 与蒸馏式方法：Alpaca、ShareGPT/Vicuna</h3>
 <p data-searchable data-search-kind="正文" data-search-target="s-04-2"><strong>Self-Instruct</strong> 及其后续工作同样很有远见：它问的是——<strong>为什么不用模型自己来生成数据？</strong> 模型一直在变好，甚至可能比我们的一些标注者更强。为什么不叫模型给输入写出高质量的回答呢？</p>
+<figure class="embedded-slide">
+<iframe id="alpaca-random-examples-frame" src="alpaca_random_examples_zh_serif.html" title="Alpaca 随机示例" loading="lazy" data-autoheight></iframe>
+</figure>
+
 <p data-searchable data-search-kind="正文" data-search-target="s-04-2">之后出现了一批<strong>蒸馏式</strong>（distillation）的方法。ChatGPT 发布之后，Tatsu 的一些学生做了 <strong>Alpaca</strong>——他们蒸馏 ChatGPT 的对话记录，得到输入-输出对。这类数据的输出更自然、更长、更"聊天"，因为它本来就来自 ChatGPT。他们的发现是：这类例子现在能可靠地诱导出类似 ChatGPT 的行为——而且重要的是，<strong>只有当用在原始 LLaMA 模型上时才奏效</strong>。也就是说预训练、后训练都得做对才行。大家从这个时点意识到：<strong>只要有了这种聊天风格的数据，构建一个 ChatGPT 风格的系统其实并不难</strong>——把细节做对仍然难，但能拿到大部分收益。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-04-2"><strong>ShareGPT/Vicuna</strong> 则是 Berkeley 那伙人做的：他们用<strong>在线用户共享的 prompt</strong>（用户在 ShareGPT 上晒出来的真实对话）作为蒸馏的输入来源。而另一类完全由人驱动的努力，就是 <strong>Open Assistant</strong>。</p>
 <h3 id="s-04-3" data-searchable data-search-kind="小节" data-search-target="s-04-3">Open Assistant：众包版的"维基百科"</h3>
@@ -143,10 +151,9 @@
 </article>
 <script>
 (function () {
-  var frame = document.getElementById("sft-timeline-animation");
-  if (!frame) return;
+  var frames = document.querySelectorAll("iframe[data-autoheight]");
 
-  function syncTheme() {
+  function syncThemeTo(frame) {
     try {
       var d = frame.contentDocument;
       if (d && d.documentElement) {
@@ -158,7 +165,11 @@
     } catch (e) {}
   }
 
-  function fit() {
+  function syncAllThemes() {
+    Array.prototype.forEach.call(frames, syncThemeTo);
+  }
+
+  function fit(frame) {
     try {
       var d = frame.contentDocument;
       if (!d || !d.documentElement) return;
@@ -167,21 +178,28 @@
     } catch (e) {}
   }
 
-  frame.addEventListener("load", function () {
-    syncTheme();
-    fit();
+  function init(frame) {
+    syncThemeTo(frame);
+    fit(frame);
     try {
       var d = frame.contentDocument;
       if (window.ResizeObserver && d && d.body) {
-        new ResizeObserver(fit).observe(d.body);
+        new ResizeObserver(function () { fit(frame); }).observe(d.body);
       }
     } catch (e) {}
+  }
+
+  Array.prototype.forEach.call(frames, function (frame) {
+    frame.addEventListener("load", function () { init(frame); });
   });
-  window.addEventListener("resize", fit);
-  new MutationObserver(syncTheme).observe(document.documentElement, {
+  window.addEventListener("resize", function () {
+    Array.prototype.forEach.call(frames, fit);
+  });
+  new MutationObserver(syncAllThemes).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-theme"]
   });
+  syncAllThemes();
 })();
 </script>
     </div>

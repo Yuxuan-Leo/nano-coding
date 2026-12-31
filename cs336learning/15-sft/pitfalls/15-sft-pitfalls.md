@@ -22,6 +22,10 @@
 
 而 Tatsu 首先要强调的一点是：**长度与风格（length and style）的差异，是后训练过程中非常非常核心的一部分**。人们常说"Claude 和 ChatGPT 语气不一样""ChatGPT 太啰嗦了"云云——这些都是数据收集团队**有意识的决策**。而且如果我们去看各个数据集，会发现回答长度的差异极大。
 
+<figure class="embedded-slide">
+<iframe id="alpacafarm-style-pref-frame" src="alpacafarm_style_preference_html_render.html" title="按偏好进行评估时，回答风格至关重要：AlpacaFarm 风格偏好与缩写说明" loading="lazy" data-autoheight></iframe>
+</figure>
+
 这些风格因素在评估时影响巨大。做评估的时候，人非常容易被"骗"到——倒不一定是"骗"，更准确的说法是：**人们常常会选中那些带要点列表（bullet-pointed lists）的回答，或者更长、更详细的回答**。这在一定程度上很自然，尤其是评估场景下把两个例子摆在你面前、问你哪个更好，更详细、更像列表的回答通常确实更好。但这会**给聊天机器人的语气引入非常显式的扭曲**。
 
 课堂上有同学问：不同 SFT 数据集在长度、风格、复杂知识、安全等方面的这些复杂差异，到底会让最终训出来的模型产生什么不同的表现（模型差异）？Tatsu 说后面会讲；同时提醒：如果你像大多数公司那样盯着**参与度信号**（engagement signals）看，你非常容易自我欺骗，以为数据变好了，而实际上**模型的能力根本没有变化**。后面会看到，在这些后训练数据集上训练，偏好类指标（比如 AlpacaEval 那一列）会有很大起伏，但**标准 benchmark 评估并不一定变化**。也就是说，你的模型并不会因为训了某些后训练数据就变聪明（至少在这些数据上不会），但你完全可以大幅挪动参与度信号。这告诉你要把**风格控制（style control）和能力控制（capabilities control）分开想**。
@@ -35,6 +39,10 @@
 ## 引用、复杂知识与事实性
 
 考虑 Open Assistant 里的这样一个例子。有人问："你能写一段关于'买方垄断（monopsony）'在经济学的相关性的简短介绍吗？请用劳动力市场上潜在买方垄断的例子，并引用相关研究。"回答里引用了这样一条文献：
+
+<figure class="embedded-slide">
+<iframe id="alpacafarm-style-pref-frame-2" src="alpacafarm_style_preference_html_render.html" title="按偏好进行评估时，回答风格至关重要：AlpacaFarm 风格偏好与缩写说明" loading="lazy" data-autoheight></iframe>
+</figure>
 
 > References: Bivens, J., & Mishel, L. (2013). The Pay of Corporate Executives and Financial Professionals as Evidence of Rents in Top 1 Percent Incomes. Journal of Economic Perspectives, 27(3), 57-78.
 

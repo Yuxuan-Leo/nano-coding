@@ -329,6 +329,9 @@ h1{font-size:36px;line-height:1.35;letter-spacing:-1px;font-weight:650;margin:0 
 .prose figure img{display:block;width:100%;height:auto;border-radius:4px}
 .prose figcaption{font-size:11px;line-height:1.8;color:var(--muted);margin-top:11px}
 .prose img{max-width:100%;height:auto}
+.prose figure.embedded-animation{padding:0 0 12px;overflow:hidden;background:var(--surface)}
+.prose figure.embedded-animation iframe{display:block;width:100%;border:0;min-height:520px;background:transparent}
+.prose figure.embedded-animation figcaption{padding:0 14px;margin-top:10px}
 @media print{
   .sidebar,.mobile-header,.topbar,.page-toc,.site-footer,.pager,.reading-progress,.search-dialog,.skip-link{display:none!important}
   .page{margin:0}

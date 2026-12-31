@@ -79,6 +79,10 @@
 
 <p data-searchable data-search-kind="正文" data-search-target="s-01">先给整个课程的进度做个定位。到目前为止，我们已经讲过的东西，足以让你训练出一个"加强版 GPT-3"：用更多的 FLOPs、更多的数据，就能做出比 GPT-3 稍微好一点的东西。但像 GPT-3 这样一个非常庞大、非常强的<strong>基础模型（base model）</strong>，你能从它身上榨取到的实用价值终究是有限的。当年我们从 GPT-3 走向 ChatGPT 的时候，如果你第一次接触这类系统就是 ChatGPT，你会觉得它简直不可思议；可一旦你回头再去和 GPT-3 交互，你就会想："这是什么玩意？这东西到底有什么用？"——因为 GPT-3 时代你真正能做的事情，只有文案写作之类"不太需要可靠性和指令遵循"的趣味小任务。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">所以今天这一讲的目标，就是<strong>从 GPT-3 走到基本上接近 ChatGPT 的状态</strong>。下一讲我们还会继续，从 ChatGPT 走向 GPT-01，或者说今天所有那些"思考模型（thinking models）"。把我们从左推到右的这个过程，通常就叫<strong>后训练（post-training）</strong>。</p>
+<figure class="embedded-slide">
+<iframe id="instruction-following-control-frame" src="instruction_following_control_zh_refined.html" title="指令遵循：一种了不起的控制能力" loading="lazy" data-autoheight></iframe>
+</figure>
+
 <p data-searchable data-search-kind="正文" data-search-target="s-01">Tatsu 特别想强调的一点是：<strong>指令遵循（instruction following）是一种了不起的控制能力</strong>。所谓指令遵循，就是给你一段相当长、相当复杂的 prompt，模型能返回非常合理的回答。在 GPT-3 那个水平上，对这些系统的精细控制基本是不可能的：你得塞进一堆 few-shot 例子，然后祈祷"如果我的例子够好，就能得到合理的结果"；实际上你能"驾驭"模型的能力非常有限。但是到了 GPT-3.5、GPT-4 出来之后，你开始看到这样的例子：人们写出非常长的、程序化的 prompt，模型真的能把整段 prompt "一发命中"地完成。幻灯片上引用的正是 [Bubeck et al 2023] 里的一个长 prompt 例子。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">那么，要让指令遵循真正工作，你需要什么？<strong>预训练永远是重要的，它是我们在此之上构建一切的基础。</strong> 如果我们忽略预训练、只想着"靠后训练一路胜利"，那我们想要的东西一样都得不到，绝对一样都得不到。预训练之所以关键，是因为它以一种极其多样、极其宽广的方式缩放。但一旦我们有了预训练，我们还必须从预训练这片"原始汤（primordial soup）"中，把我们想要的行为<strong>提取</strong>出来。为此，我们需要做<strong>更显式的数据收集（explicit data collection）、更显式的"驾驭"（steering）</strong>，以及一大堆脏兮兮的工程——从某种意义上说，这些是前面几讲都不需要做的。你可能觉得架构相关的东西已经够乱了，但在 Tatsu 看来，它们跟真实世界的后训练比起来，根本不值一提。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">这一讲我们会"去收集一些数据"（至少是假装去收集），讨论这些数据长什么样、怎么用它们来训练、以及规模上需要做到什么程度。</p>

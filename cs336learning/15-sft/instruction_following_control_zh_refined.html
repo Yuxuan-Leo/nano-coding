@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>instruction_following_control_zh_refined</title><style>:root{
+--surface-0:hsl(0 0% 100%);--surface-1:hsl(0 0% 100%);--surface-2:hsl(0 0% 96%);
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 40%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+</head>
+<body><div id="widget-root">
+<h2 class="sr-only">指令遵循是一种非凡的控制形式：优化排版、字体与高精度matplotlib风格图表</h2>
+<style>
+  .slide-card { background: #ffffff; border: 1px solid #dde2e8; border-radius: 8px; overflow: hidden; color: #1f2328; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
+  .slide-bar { height: 22px; background: #33a3f8; width: 100%; }
+  .slide-wrap { padding: 20px 28px 22px; }
+  .slide-h1 { font-size: 22px; font-weight: 500; color: #3da0e8; margin: 0 0 14px; letter-spacing: 0.2px; }
+  .prompt-box { background: #f8f9fb; border-left: 3px solid #3da0e8; border-radius: 0 6px 6px 0; padding: 12px 16px; margin-bottom: 12px; }
+  .prompt-text { font-size: 13px; line-height: 1.72; color: #24292f; margin: 0; }
+  .p-tag { font-weight: 500; color: #0969da; }
+  .p-val { font-family: "SFMono-Regular", Consolas, Menlo, monospace; font-size: 12px; color: #9a4414; background: #fff5eb; padding: 1px 4px; border-radius: 3px; }
+  .sub-note { font-size: 12.5px; color: #57606a; margin: 0 0 10px; line-height: 1.5; }
+  .gpt-row { display: flex; align-items: baseline; gap: 6px; margin: 0 0 10px; font-size: 13px; color: #1f2328; }
+  .gpt-badge { background: #1f2328; color: #ffffff; font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 4px; }
+  .fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fig-panel { background: #ffffff; border: 1px solid #e5e8ec; border-radius: 6px; padding: 6px; }
+  .slide-ref { text-align: right; font-size: 12px; color: #57606a; margin-top: 10px; }
+</style>
+
+<div class="slide-card">
+  <div class="slide-bar"></div>
+  <div class="slide-wrap">
+    <div class="slide-h1">指令遵循是一种非凡的控制形式</div>
+
+    <div class="prompt-box">
+      <p class="prompt-text">
+        <span class="p-tag">提示词（Prompt）：</span>你能为以下数据生成一幅 pyplot 图表吗：<span class="p-val">x=[1,3,5,6,8]</span>、<span class="p-val">y1=[2,3,5,18,1]</span>、<span class="p-val">y2=[3,5,6,8,1]</span>、<span class="p-val">y3=[5,1,2,3,4]</span>、<span class="p-val">y4=[9,7,2,3,1]</span>。我希望 <span class="p-val">y1</span>、<span class="p-val">y2</span> 画在同一张图中，但 <span class="p-val">y3</span> 画在旁边另一张图里，<span class="p-val">y4</span> 画在下方；图例分别命名为 <span class="p-val">"bob"</span>、<span class="p-val">"alice"</span>、<span class="p-val">"bilbo"</span>、<span class="p-val">"allie"</span>；x 轴标注为 <span class="p-val">"time"</span>，y 轴标注为 <span class="p-val">"money"</span>。请在所有时间点（含非整数时刻）为每条曲线添加 <span class="p-val">10%–40%</span> 的随机误差棒，并用平滑曲线与平滑误差带展示（不要线性插值，用平滑插值！），再叠加小幅锯齿波动使其更真实，并为每条线画一条均值基线。下方放一个饼图展示四人在各时间步的占比，并制作<strong>连续时间</strong>动画来插值补全缺失时刻的占比；另外三张图中的垂直线动画需与饼图同步。我想要最炫酷（fanciest）的图表，请尽可能多加些炫酷元素。
+      </p>
+    </div>
+
+    <p class="sub-note">下面是一段可为上述数据生成 pyplot 图表的参考代码，附有解释各步骤的注释：</p>
+
+    <div class="gpt-row">
+      <span class="gpt-badge">GPT-4</span>
+      <span>[此处给出生成代码所产生动画的两个时间切片快照]</span>
+    </div>
+
+    <div class="fig-grid">
+      <div class="fig-panel">
+        <svg id="fig-left" width="100%" viewBox="0 0 420 270" role="img">
+          <title>时间 3.26 处的四宫格动画快照</title>
+          <desc>展示 Bob and Alice、Bilbo、Allie 的平滑误差带曲线、均值基线、3.26 时刻竖线及对应饼图</desc>
+        </svg>
+      </div>
+      <div class="fig-panel">
+        <svg id="fig-right" width="100%" viewBox="0 0 420 270" role="img">
+          <title>时间 7.86 处的四宫格动画快照</title>
+          <desc>展示 Bob and Alice、Bilbo、Allie 的平滑误差带曲线、均值基线、7.86 时刻竖线及对应饼图</desc>
+        </svg>
+      </div>
+    </div>
+
+    <div class="slide-ref">文本示例引自 [Bubeck et al., 2023]</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    var node = document.createElementNS(NS, tag);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function makeRng(seed) {
+    var s = seed;
+    return function () {
+      s = (s * 1664525 + 1013904223) % 4294967296;
+      return s / 4294967296;
+    };
+  }
+
+  function cubicSpline(xs, ys) {
+    var n = xs.length - 1, h = [], alpha = [0], l = [1], mu = [0], z = [0];
+    var c = new Array(n + 1).fill(0), b = new Array(n), d = new Array(n);
+    for (var i = 0; i < n; i++) h.push(xs[i + 1] - xs[i]);
+    for (var i = 1; i < n; i++) alpha[i] = (3 / h[i]) * (ys[i + 1] - ys[i]) - (3 / h[i - 1]) * (ys[i] - ys[i - 1]);
+    for (var i = 1; i < n; i++) {
+      l[i] = 2 * (xs[i + 1] - xs[i - 1]) - h[i - 1] * mu[i - 1];
+      mu[i] = h[i] / l[i];
+      z[i] = (alpha[i] - h[i - 1] * z[i - 1]) / l[i];
+    }
+    l[n] = 1; z[n] = 0;
+    for (var j = n - 1; j >= 0; j--) {
+      c[j] = z[j] - mu[j] * c[j + 1];
+      b[j] = (ys[j + 1] - ys[j]) / h[j] - h[j] * (c[j + 1] + 2 * c[j]) / 3;
+      d[j] = (c[j + 1] - c[j]) / (3 * h[j]);
+    }
+    return function (x) {
+      var i = 0;
+      while (i < n - 1 && x > xs[i + 1]) i++;
+      var dx = x - xs[i];
+      return ys[i] + b[i] * dx + c[i] * dx * dx + d[i] * dx * dx * dx;
+    };
+  }
+
+  var xs = [1, 3, 5, 6, 8];
+  var spBob = cubicSpline(xs, [2, 3, 5, 18, 1]);
+  var spAlice = cubicSpline(xs, [3, 5, 6, 8, 1]);
+  var spBilbo = cubicSpline(xs, [5, 1, 2, 3, 4]);
+  var spAllie = cubicSpline(xs, [9, 7, 2, 3, 1]);
+
+  function sampleCurve(fn, seed, amp, yMax) {
+    var rng = makeRng(seed), pts = [];
+    for (var i = 0; i <= 110; i++) {
+      var x = 1 + (7 * i) / 110;
+      var base = fn(x);
+      var zig = amp * (Math.sin(i * 0.9) * 0.55 + (rng() - 0.5) * 1.1);
+      var y = Math.max(0.2, Math.min(yMax - 0.5, base + zig));
+      var err = Math.max(0.25, y * (0.12 + 0.28 * rng()));
+      pts.push({ x: x, y: y, lo: Math.max(0, y - err), hi: y + err });
+    }
+    return pts;
+  }
+
+  var dataBob = sampleCurve(spBob, 11, 0.45, 32);
+  var dataAlice = sampleCurve(spAlice, 22, 0.35, 32);
+  var dataBilbo = sampleCurve(spBilbo, 33, 0.25, 6.6);
+  var dataAllie = sampleCurve(spAllie, 44, 0.4, 14.5);
+
+  function drawLinePlot(svg, box, title, yMin, yMax, yTicks, seriesList, tCursor) {
+    var gx = box.x, gy = box.y, gw = box.w, gh = box.h;
+    var sx = function (x) { return gx + ((x - 1) / 7) * gw; };
+    var sy = function (y) { return gy + gh - ((y - yMin) / (yMax - yMin)) * gh; };
+
+    svg.appendChild(el("text", { x: gx + gw / 2, y: gy - 6, "font-size": 10, "text-anchor": "middle", fill: "#222" }, title));
+    svg.appendChild(el("rect", { x: gx, y: gy, width: gw, height: gh, fill: "#fff", stroke: "#444", "stroke-width": 0.9 }));
+
+    for (var t = 1; t <= 8; t++) {
+      var tx = sx(t);
+      svg.appendChild(el("line", { x1: tx, y1: gy + gh, x2: tx, y2: gy + gh + 3, stroke: "#444", "stroke-width": 0.8 }));
+      svg.appendChild(el("text", { x: tx, y: gy + gh + 11, "font-size": 7.5, "text-anchor": "middle", fill: "#444" }, String(t)));
+    }
+    svg.appendChild(el("text", { x: gx + gw / 2, y: gy + gh + 21, "font-size": 8, "text-anchor": "middle", fill: "#333" }, "Time"));
+
+    yTicks.forEach(function (yv) {
+      var ty = sy(yv);
+      svg.appendChild(el("line", { x1: gx - 3, y1: ty, x2: gx, y2: ty, stroke: "#444", "stroke-width": 0.8 }));
+      svg.appendChild(el("text", { x: gx - 5, y: ty + 2.5, "font-size": 7.5, "text-anchor": "end", fill: "#444" }, String(yv)));
+    });
+    svg.appendChild(el("text", { x: gx - 20, y: gy + gh / 2, "font-size": 8, "text-anchor": "middle", fill: "#333", transform: "rotate(-90 " + (gx - 20) + " " + (gy + gh / 2) + ")" }, "Money"));
+
+    seriesList.forEach(function (s) {
+      var hiPts = s.pts.map(function (p) { return sx(p.x).toFixed(1) + "," + sy(Math.min(yMax, p.hi)).toFixed(1); });
+      var loPts = s.pts.slice().reverse().map(function (p) { return sx(p.x).toFixed(1) + "," + sy(Math.max(yMin, p.lo)).toFixed(1); });
+      svg.appendChild(el("polygon", { points: hiPts.concat(loPts).join(" "), fill: s.color, "fill-opacity": 0.17 }));
+      var lineD = s.pts.map(function (p, idx) { return (idx === 0 ? "M" : "L") + sx(p.x).toFixed(1) + " " + sy(p.y).toFixed(1); }).join(" ");
+      svg.appendChild(el("path", { d: lineD, fill: "none", stroke: s.color, "stroke-width": 1.25 }));
+      svg.appendChild(el("line", { x1: gx, y1: sy(s.mean), x2: gx + gw, y2: sy(s.mean), stroke: s.color, "stroke-width": 0.9, "stroke-dasharray": "3,2" }));
+    });
+
+    var cx = sx(tCursor);
+    svg.appendChild(el("line", { x1: cx, y1: gy, x2: cx, y2: gy + gh, stroke: "#111", "stroke-width": 1, "stroke-dasharray": "2,2" }));
+
+    var legX = sBoxX(gx, gw, seriesList[0].legPos);
+    var legH = seriesList.length * 11 + 5;
+    svg.appendChild(el("rect", { x: legX, y: gy + 4, width: 48, height: legH, rx: 2, fill: "#fff", "fill-opacity": 0.85, stroke: "#ccc", "stroke-width": 0.6 }));
+    seriesList.forEach(function (s, idx) {
+      var ly = gy + 12 + idx * 11;
+      svg.appendChild(el("line", { x1: legX + 4, y1: ly - 2, x2: legX + 15, y2: ly - 2, stroke: s.color, "stroke-width": 1.3 }));
+      svg.appendChild(el("text", { x: legX + 18, y: ly + 0.5, "font-size": 7.5, fill: "#222" }, s.name));
+    });
+  }
+
+  function sBoxX(gx, gw, pos) { return pos === "left" ? gx + 5 : gx + gw - 53; }
+
+  function drawPie(svg, cx, cy, r, title, slices) {
+    svg.appendChild(el("text", { x: cx, y: cy - r - 10, "font-size": 10, "text-anchor": "middle", fill: "#222" }, title));
+    var ang = 0;
+    slices.forEach(function (sl) {
+      var sweep = (sl.pct / 100) * Math.PI * 2;
+      var a1 = ang, a2 = ang + sweep;
+      var x1 = cx + r * Math.cos(a1), y1 = cy - r * Math.sin(a1);
+      var x2 = cx + r * Math.cos(a2), y2 = cy - r * Math.sin(a2);
+      var large = sweep > Math.PI ? 1 : 0;
+      var d = "M" + cx + " " + cy + " L" + x1.toFixed(2) + " " + y1.toFixed(2) + " A" + r + " " + r + " 0 " + large + " 0 " + x2.toFixed(2) + " " + y2.toFixed(2) + " Z";
+      svg.appendChild(el("path", { d: d, fill: sl.color }));
+
+      var mid = a1 + sweep / 2;
+      var tx = cx + r * 0.58 * Math.cos(mid), ty = cy - r * 0.58 * Math.sin(mid);
+      svg.appendChild(el("text", { x: tx.toFixed(1), y: (ty + 2.5).toFixed(1), "font-size": 7.5, "text-anchor": "middle", fill: sl.txt || "#111" }, sl.pct.toFixed(1) + "%"));
+
+      var lx = cx + (r + 12) * Math.cos(mid), ly = cy - (r + 12) * Math.sin(mid);
+      var anchor = Math.cos(mid) >= 0 ? "start" : "end";
+      svg.appendChild(el("text", { x: lx.toFixed(1), y: (ly + 2.5).toFixed(1), "font-size": 8, "text-anchor": anchor, fill: "#222" }, sl.name));
+      ang = a2;
+    });
+  }
+
+  function renderPanel(svgId, tVal, pieSlices) {
+    var svg = document.getElementById(svgId);
+    drawLinePlot(svg, { x: 34, y: 20, w: 162, h: 92 }, "Bob and Alice", 0, 32, [0, 5, 10, 15, 20, 25, 30], [
+      { name: "bob", color: "#d62728", pts: dataBob, mean: 5.8, legPos: "left" },
+      { name: "alice", color: "#1f77b4", pts: dataAlice, mean: 4.6, legPos: "left" }
+    ], tVal);
+
+    drawLinePlot(svg, { x: 242, y: 20, w: 162, h: 92 }, "Bilbo", 0, 6.6, [1, 2, 3, 4, 5, 6], [
+      { name: "bilbo", color: "#2ca02c", pts: dataBilbo, mean: 3.0, legPos: "right" }
+    ], tVal);
+
+    drawLinePlot(svg, { x: 34, y: 150, w: 162, h: 92 }, "Allie", 0, 14.5, [0, 2, 4, 6, 8, 10, 12, 14], [
+      { name: "allie", color: "#e6c200", pts: dataAllie, mean: 4.4, legPos: "right" }
+    ], tVal);
+
+    drawPie(svg, 323, 198, 42, "Fractions at time " + tVal, pieSlices);
+  }
+
+  renderPanel("fig-left", 3.26, [
+    { name: "bob", pct: 17.1, color: "#ef1818", txt: "#111" },
+    { name: "alice", pct: 36.1, color: "#0b24fb", txt: "#fff" },
+    { name: "bilbo", pct: 7.2, color: "#0e800e", txt: "#fff" },
+    { name: "allie", pct: 39.6, color: "#ffa500", txt: "#111" }
+  ]);
+
+  renderPanel("fig-right", 7.86, [
+    { name: "bob", pct: 25.8, color: "#ef1818", txt: "#111" },
+    { name: "alice", pct: 11.6, color: "#0b24fb", txt: "#fff" },
+    { name: "bilbo", pct: 48.5, color: "#0e800e", txt: "#fff" },
+    { name: "allie", pct: 14.1, color: "#ffa500", txt: "#111" }
+  ]);
+})();
+</script>
+</div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M2 1L8 5L2 9"/></marker><marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M8 1L2 5L8 9"/></marker></defs></svg></body></html>

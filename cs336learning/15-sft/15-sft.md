@@ -4,6 +4,10 @@
 
 欢迎回来。从这一讲开始，我们要离开预训练，进入语言建模中——按 Tatsu 的说法——**更"脏"**（messier）的那一部分。预训练的数据已经很乱了，但**后训练（post-training）及其伴随的一切，在很多方面都相当"手工化"（artisanal）**。
 
+<figure class="embedded-slide">
+<iframe id="class-thus-far-frame" src="the_class_thus_far_zh_serif.html" title="本课程迄今为止的内容" loading="lazy" data-autoheight></iframe>
+</figure>
+
 先给整个课程的进度做个定位。到目前为止，我们已经讲过的东西，足以让你训练出一个"加强版 GPT-3"：用更多的 FLOPs、更多的数据，就能做出比 GPT-3 稍微好一点的东西。但像 GPT-3 这样一个非常庞大、非常强的**基础模型（base model）**，你能从它身上榨取到的实用价值终究是有限的。当年我们从 GPT-3 走向 ChatGPT 的时候，如果你第一次接触这类系统就是 ChatGPT，你会觉得它简直不可思议；可一旦你回头再去和 GPT-3 交互，你就会想："这是什么玩意？这东西到底有什么用？"——因为 GPT-3 时代你真正能做的事情，只有文案写作之类"不太需要可靠性和指令遵循"的趣味小任务。
 
 所以今天这一讲的目标，就是**从 GPT-3 走到基本上接近 ChatGPT 的状态**。下一讲我们还会继续，从 ChatGPT 走向 GPT-01，或者说今天所有那些"思考模型（thinking models）"。把我们从左推到右的这个过程，通常就叫**后训练（post-training）**。

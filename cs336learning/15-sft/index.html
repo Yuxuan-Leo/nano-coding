@@ -72,6 +72,10 @@
   <div class="prose">
 <h2 id="s-01" data-searchable data-search-kind="章节">本讲导览：从 GPT-3 到 ChatGPT</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">欢迎回来。从这一讲开始，我们要离开预训练，进入语言建模中——按 Tatsu 的说法——<strong>更"脏"</strong>（messier）的那一部分。预训练的数据已经很乱了，但<strong>后训练（post-training）及其伴随的一切，在很多方面都相当"手工化"（artisanal）</strong>。</p>
+<figure class="embedded-slide">
+<iframe id="class-thus-far-frame" src="the_class_thus_far_zh_serif.html" title="本课程迄今为止的内容" loading="lazy" data-autoheight></iframe>
+</figure>
+
 <p data-searchable data-search-kind="正文" data-search-target="s-01">先给整个课程的进度做个定位。到目前为止，我们已经讲过的东西，足以让你训练出一个"加强版 GPT-3"：用更多的 FLOPs、更多的数据，就能做出比 GPT-3 稍微好一点的东西。但像 GPT-3 这样一个非常庞大、非常强的<strong>基础模型（base model）</strong>，你能从它身上榨取到的实用价值终究是有限的。当年我们从 GPT-3 走向 ChatGPT 的时候，如果你第一次接触这类系统就是 ChatGPT，你会觉得它简直不可思议；可一旦你回头再去和 GPT-3 交互，你就会想："这是什么玩意？这东西到底有什么用？"——因为 GPT-3 时代你真正能做的事情，只有文案写作之类"不太需要可靠性和指令遵循"的趣味小任务。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">所以今天这一讲的目标，就是<strong>从 GPT-3 走到基本上接近 ChatGPT 的状态</strong>。下一讲我们还会继续，从 ChatGPT 走向 GPT-01，或者说今天所有那些"思考模型（thinking models）"。把我们从左推到右的这个过程，通常就叫<strong>后训练（post-training）</strong>。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">Tatsu 特别想强调的一点是：<strong>指令遵循（instruction following）是一种了不起的控制能力</strong>。所谓指令遵循，就是给你一段相当长、相当复杂的 prompt，模型能返回非常合理的回答。在 GPT-3 那个水平上，对这些系统的精细控制基本是不可能的：你得塞进一堆 few-shot 例子，然后祈祷"如果我的例子够好，就能得到合理的结果"；实际上你能"驾驭"模型的能力非常有限。但是到了 GPT-3.5、GPT-4 出来之后，你开始看到这样的例子：人们写出非常长的、程序化的 prompt，模型真的能把整段 prompt "一发命中"地完成。幻灯片上引用的正是 [Bubeck et al 2023] 里的一个长 prompt 例子。</p>

@@ -8,6 +8,10 @@
 
 假设现在派你来负责为 SFT 收集人类标注数据，你应该留心哪些事？大致有这几类：
 
+<figure class="embedded-slide">
+<iframe id="what-did-we-notice-across-datasets-frame" src="what_did_we_notice_across_datasets_zh.html" title="在这些数据集里我们注意到了什么" loading="lazy" data-autoheight></iframe>
+</figure>
+
 - **格式（formatting）**：一大堆排版方面的考虑；
 - **知识（knowledge）**：回答里应该塞多少知识？以及**你需要多少条数据**？
 - **安全（safety）**：模型的安全怎么办？要收集什么样的安全数据？

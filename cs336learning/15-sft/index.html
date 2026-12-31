@@ -121,6 +121,10 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-04-2">之后出现了一批<strong>蒸馏式</strong>（distillation）的方法。ChatGPT 发布之后，Tatsu 的一些学生做了 <strong>Alpaca</strong>——他们蒸馏 ChatGPT 的对话记录，得到输入-输出对。这类数据的输出更自然、更长、更"聊天"，因为它本来就来自 ChatGPT。他们的发现是：这类例子现在能可靠地诱导出类似 ChatGPT 的行为——而且重要的是，<strong>只有当用在原始 LLaMA 模型上时才奏效</strong>。也就是说预训练、后训练都得做对才行。大家从这个时点意识到：<strong>只要有了这种聊天风格的数据，构建一个 ChatGPT 风格的系统其实并不难</strong>——把细节做对仍然难，但能拿到大部分收益。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-04-2"><strong>ShareGPT/Vicuna</strong> 则是 Berkeley 那伙人做的：他们用<strong>在线用户共享的 prompt</strong>（用户在 ShareGPT 上晒出来的真实对话）作为蒸馏的输入来源。而另一类完全由人驱动的努力，就是 <strong>Open Assistant</strong>。</p>
 <h3 id="s-04-3" data-searchable data-search-kind="小节" data-search-target="s-04-3">Open Assistant：众包版的"维基百科"</h3>
+<figure class="embedded-slide">
+<iframe id="open-assistant-random-examples-frame" src="openassistant_random_examples_zh_serif.html" title="Open Assistant 随机示例" loading="lazy" data-autoheight></iframe>
+</figure>
+
 <p data-searchable data-search-kind="正文" data-search-target="s-04-3">Alpaca 出现之后，当时存在一种巨大的乐观情绪：<strong>只要我们能收集一个足够高质量、足够大的指令微调数据集，就能追上并匹配那些大闭源实验室的很多性能</strong>。于是大家投入了大量热情来构建这类数据集。<strong>Open Assistant</strong> 就是在这个背景下出现的大型众包（crowdsourced）努力：一大批志愿者聚在一起，想出又难又有趣的 prompt、写出高质量回答，并以维基百科同款的方式规模化——一个非常值得敬佩、非常令人印象深刻的努力。它确实产出了不少数据，Tatsu 记得大概一万多条甚至更多，之后项目就逐渐停滞了。数据形态上，就是聊天风格的输入 + 右边很长、很详细、高质量的专业回答——好东西。它的一些陷阱后面再讲。</p>
 <h3 id="s-04-4" data-searchable data-search-kind="小节" data-search-target="s-04-4">WizardLM、Tulu3 与更复杂的合成数据</h3>
 <p data-searchable data-search-kind="正文" data-search-target="s-04-4">再往后的新一代，如 <strong>WizardLM</strong>、<strong>Tulu3</strong> 等，思路是：<strong>我们已经知道语言模型是很棒的合成数据生成器，那就设计越来越复杂的方式，用语言模型生成指令遵循数据</strong>。</p>

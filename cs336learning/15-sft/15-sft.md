@@ -78,6 +78,10 @@ FLAN 相当超前的一点是，它确立了"**多任务后训练**"这个思路
 
 ### Open Assistant：众包版的"维基百科"
 
+<figure class="embedded-slide">
+<iframe id="open-assistant-random-examples-frame" src="openassistant_random_examples_zh_serif.html" title="Open Assistant 随机示例" loading="lazy" data-autoheight></iframe>
+</figure>
+
 Alpaca 出现之后，当时存在一种巨大的乐观情绪：**只要我们能收集一个足够高质量、足够大的指令微调数据集，就能追上并匹配那些大闭源实验室的很多性能**。于是大家投入了大量热情来构建这类数据集。**Open Assistant** 就是在这个背景下出现的大型众包（crowdsourced）努力：一大批志愿者聚在一起，想出又难又有趣的 prompt、写出高质量回答，并以维基百科同款的方式规模化——一个非常值得敬佩、非常令人印象深刻的努力。它确实产出了不少数据，Tatsu 记得大概一万多条甚至更多，之后项目就逐渐停滞了。数据形态上，就是聊天风格的输入 + 右边很长、很详细、高质量的专业回答——好东西。它的一些陷阱后面再讲。
 
 ### WizardLM、Tulu3 与更复杂的合成数据

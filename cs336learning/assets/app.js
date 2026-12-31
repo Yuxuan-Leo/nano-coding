@@ -176,3 +176,62 @@
     }
   });
 })();
+
+/* ---------- embedded iframe auto-height + theme sync ---------- */
+(function () {
+  var frames = document.querySelectorAll("iframe[data-autoheight]");
+  if (!frames.length) return;
+
+  function syncThemeTo(frame) {
+    try {
+      var d = frame.contentDocument;
+      if (d && d.documentElement) {
+        d.documentElement.setAttribute(
+          "data-theme",
+          document.documentElement.getAttribute("data-theme") || "light"
+        );
+      }
+    } catch (e) {}
+  }
+
+  function syncAllThemes() {
+    Array.prototype.forEach.call(frames, syncThemeTo);
+  }
+
+  function fit(frame) {
+    try {
+      var d = frame.contentDocument;
+      if (!d || !d.documentElement) return;
+      var h = d.documentElement.scrollHeight;
+      if (h > 0) frame.style.height = h + "px";
+    } catch (e) {}
+  }
+
+  function init(frame) {
+    syncThemeTo(frame);
+    fit(frame);
+    try {
+      var d = frame.contentDocument;
+      if (window.ResizeObserver && d && d.body) {
+        new ResizeObserver(function () { fit(frame); }).observe(d.body);
+      }
+    } catch (e) {}
+  }
+
+  Array.prototype.forEach.call(frames, function (frame) {
+    frame.addEventListener("load", function () { init(frame); });
+    try {
+      if (frame.contentDocument && frame.contentDocument.readyState === "complete") {
+        init(frame);
+      }
+    } catch (e) {}
+  });
+  window.addEventListener("resize", function () {
+    Array.prototype.forEach.call(frames, fit);
+  });
+  new MutationObserver(syncAllThemes).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"]
+  });
+  syncAllThemes();
+})();

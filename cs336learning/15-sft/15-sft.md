@@ -90,6 +90,10 @@ Alpaca 出现之后，当时存在一种巨大的乐观情绪：**只要我们�
 
 ### Nemotron：转向工具使用与智能体
 
+<figure class="embedded-slide">
+<iframe id="nemotron-sft-opencode-frame" src="nemotron_sft_opencode_v1_zh_serif.html" title="Nemotron 工具使用与智能体示例" loading="lazy" data-autoheight></iframe>
+</figure>
+
 最后 Tatsu 简短提到：近年来 SFT/后训练又发生了新一轮变化——焦点从**聊天**（chat）越来越转向**智能体（agents）与工具使用（tool use）**。现在出现了一批专门生成"工具使用、智能体数据"的 SFT 流水线。如果你用过 Claude Code 或 Codex，就会知道它们会边做边生成一个可以勾选的 to-do 列表。这些都要成为数据的一部分。以 **Nemotron**（Nvidia 的开源努力）为例，它的 SFT 数据里很大一块就是这类智能体 SFT 样例：不仅有放在 assistant 字段里的回答文本，还有**可以和文本并行的工具调用（tool calls）**。因为这是 SFT 数据，这些工具调用是被显式监督进模型的——整个领域正在走向这种高度结构化、面向智能体的数据。
 
 ### 三个宏观趋势

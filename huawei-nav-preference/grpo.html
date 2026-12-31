@@ -130,11 +130,11 @@ html[data-theme="day"] .summary-box{background:rgba(160,124,44,.07)}
         <div class="formula" data-tex="r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta'}(a_t \mid s_t)}"></div>
 
         <h3 id="objective-compare">3.3 PPO 与 GRPO 目标函数对比</h3>
+        <p class="lede">最后，我们来对比一下 PPO 和 GRPO 的公式。首先，这是 PPO 的目标函数，就是让这个值尽可能大。损失函数在之前 PPO 的视频里也详细讲过，它有两种方式：一种是增加 KL 散度，一种是采用截断函数的方式。为了和原始 GRPO 论文里的目标函数一致，这里 GRPO 的目标函数除了将优势函数替换为 GRPO 的优势函数外，还同时应用了截断函数和 KL 散度。</p>
         <figure class="anim-card">
           <iframe src="assets/animations/ppo_grpo_formulas_single_line.html" title="PPO 与 GRPO 目标函数和损失函数同屏对比" loading="lazy" scrolling="no"></iframe>
           <figcaption>PPO 与 GRPO 目标函数 / 损失函数同屏对比（单行公式版）</figcaption>
         </figure>
-        <p class="lede">最后，我们来对比一下 PPO 和 GRPO 的公式。首先，这是 PPO 的目标函数，就是让这个值尽可能大。损失函数在之前 PPO 的视频里也详细讲过，它有两种方式：一种是增加 KL 散度，一种是采用截断函数的方式。为了和原始 GRPO 论文里的目标函数一致，这里 GRPO 的目标函数除了将优势函数替换为 GRPO 的优势函数外，还同时应用了截断函数和 KL 散度。</p>
         <p class="formula-cap">PPO 目标函数（clip 版）：</p>
         <div class="formula" data-tex="\max_\theta\ \mathbb{E}\left[\min\left(r_t(\theta)\,A_t,\ \operatorname{clip}\left(r_t(\theta),\,1-\epsilon,\,1+\epsilon\right)A_t\right)\right]"></div>
         <p class="formula-cap">GRPO 目标函数（clip + KL 版）：</p>

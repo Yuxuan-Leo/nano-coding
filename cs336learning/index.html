@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>CS336 Learning · 斯坦福 CS336 中文学习笔记</title>
-<meta name="description" content="CS336 Learning：斯坦福 CS336 课堂内容的中文学习笔记，按时间戳整理成可逐节阅读的学习手册。">
+<meta name="description" content="CS336 Learning：斯坦福 CS336 课堂内容的中文学习笔记，按讲解层次整理成可逐节阅读的学习手册。">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <script>(function(){try{var t=localStorage.getItem('cs336-theme');if(t)document.documentElement.dataset.theme=t;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
@@ -61,7 +61,7 @@
   <p class="home-eyebrow">STANFORD CS336 · 2026 · 中文学习笔记</p>
   <h1 class="home-title">CS336 <em>Learning</em></h1>
   <p class="home-subtitle">从零构建 Transformer 语言模型，把课堂真正读薄。</p>
-  <p class="home-description" data-searchable data-search-kind="首页" data-search-title="CS336 Learning" data-search-target="top">把斯坦福 CS336 的课堂内容，按时间戳整理成可以逐节阅读、检索和复习的中文笔记。不是讲义搬运，而是保留问题、推导、例子与课堂问答的完整阅读路径。</p>
+  <p class="home-description" data-searchable data-search-kind="首页" data-search-title="CS336 Learning" data-search-target="top">把斯坦福 CS336 的课堂内容，按讲解层次整理成可以逐节阅读、检索和复习的中文笔记。不是讲义搬运，而是保留问题、推导、例子与课堂问答的完整阅读路径。</p>
   <div class="home-actions">
     <a class="primary-button" href="15-sft/">开始阅读 15 SFT <span aria-hidden="true">→</span></a>
     <a class="secondary-button" href="https://www.bilibili.com/video/BV17tNXzkESf/" target="_blank" rel="noopener">Bilibili 原视频 ↗</a>
@@ -70,7 +70,7 @@
   <div class="book-facts">
     <div><strong>01</strong><span>篇课堂笔记</span></div>
     <div><strong>15</strong><span>SFT &amp; RLHF</span></div>
-    <div><strong>74:25</strong><span>本讲时长</span></div>
+    <div><strong>33</strong><span>个讲解小节</span></div>
   </div>
   <div class="translation-note">
     <strong>关于这份笔记</strong>
@@ -83,8 +83,8 @@
   </div>
   <a class="contents-row" id="lecture-15-sft" href="15-sft/" data-searchable data-search-kind="课程" data-search-title="15 SFT" data-search-target="lecture-15-sft">
     <span class="contents-number">LECTURE 15</span>
-    <span><strong>15 SFT</strong><span class="contents-sub">斯坦福 CS336 第十五课：详解 SFT、RLHF</span></span>
-    <span class="contents-pages">74:25 · 8 节</span>
+    <span><strong>15 SFT</strong><span class="contents-sub">引言：从预训练到后训练，SFT 数据演进</span></span>
+    <span class="contents-pages">8 章 · 33 个小节</span>
     <span class="contents-arrow" aria-hidden="true">→</span>
   </a>
   <div class="end-note">读一门课，不是把讲义搬回家。<br>而是把每个概念，读成自己的理解。<br><a href="https://cs336.stanford.edu/" target="_blank" rel="noopener">Stanford CS336 课程主页 ↗</a></div>
@@ -106,10 +106,10 @@
 <dialog class="search-dialog" id="search-dialog" aria-label="搜索笔记">
   <div class="search-input-row">
     <span aria-hidden="true">⌕</span>
-    <input id="search-input" type="search" placeholder="搜索章节、段落或时间戳…" autocomplete="off">
+    <input id="search-input" type="search" placeholder="搜索章节、小节或关键词…" autocomplete="off">
     <button type="button" data-search-close>Esc</button>
   </div>
-  <div id="search-results"><p class="search-help">输入中文、英文术语或时间戳，例如：RLHF、DPO、偏好数据、41:32。</p></div>
+  <div id="search-results"><p class="search-help">输入中文、英文术语或小节名，例如：RLHF、DPO、偏好数据、奖励模型。</p></div>
   <div class="search-footer"><span>在页面正文中查找</span><span>↑ ↓ 选择 · ↵ 打开</span></div>
 </dialog>
 <script src="assets/app.js"></script>

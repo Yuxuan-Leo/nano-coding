@@ -199,6 +199,9 @@ h1{font-size:36px;line-height:1.35;letter-spacing:-1px;font-weight:650;margin:0 
 .prose h2{font-size:23px;font-weight:600;line-height:1.5;letter-spacing:-.35px;margin:0 0 22px;display:flex;align-items:baseline;gap:12px}
 .prose h2 .num{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-soft);padding:3px 7px;border-radius:4px;flex:none;font-weight:400}
 .prose h2 .h2-text{min-width:0}
+.prose h3{font-size:18px;font-weight:600;line-height:1.55;letter-spacing:-.15px;margin:34px 0 14px;display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding-top:24px;scroll-margin-top:88px}
+.prose h3 .subnum{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-soft);padding:2px 6px;border-radius:4px;flex:none;font-weight:400}
+.prose h3 .h3-text{min-width:0}
 .prose p{margin:0 0 20px}
 .prose .ts{display:inline-block;min-width:37px;text-align:center;font-family:var(--mono);font-size:10px;font-weight:400;line-height:1.5;letter-spacing:.02em;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:2px 5px;margin-right:9px;vertical-align:.14em;user-select:none}
 .prose strong{font-weight:650}
@@ -322,6 +325,10 @@ h1{font-size:36px;line-height:1.35;letter-spacing:-1px;font-weight:650;margin:0 
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
 }
+.prose figure{margin:30px 0 34px;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.prose figure img{display:block;width:100%;height:auto;border-radius:4px}
+.prose figcaption{font-size:11px;line-height:1.8;color:var(--muted);margin-top:11px}
+.prose img{max-width:100%;height:auto}
 @media print{
   .sidebar,.mobile-header,.topbar,.page-toc,.site-footer,.pager,.reading-progress,.search-dialog,.skip-link{display:none!important}
   .page{margin:0}

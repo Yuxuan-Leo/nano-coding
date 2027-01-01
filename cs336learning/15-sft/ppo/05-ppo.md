@@ -30,6 +30,11 @@ $$
 
 同样的结构也出现在 Stiennon 等人的论文（*Learning to summarize from human feedback*）里。在那个设定中，奖励 $r(x,y)$ 是一个**成对反馈模型（pairwise feedback model）**：先在"一对例子中哪个更好"上训练一个二分类器，然后在那个奖励上做爬山（hill-climbing）。非常简单的一套结构。
 
+<figure class="embedded-slide">
+<iframe id="cs336-stiennon-details-frame" src="stiennon_details_background_zh.html" title="来自 Stiennon 的更多细节与背景：奖励模型的线性头成对损失与人类反馈策略" loading="lazy" data-autoheight></iframe>
+<figcaption>来自 Stiennon 的更多细节与背景：奖励模型（线性头输出标量、成对偏好损失）与人类反馈策略（PPO 微调摘要）</figcaption>
+</figure>
+
 奖励模型的具体训练方式是**Bradley–Terry（成对）目标**：给定 prompt $x$、被偏好的回答 $y_w$（winner）与被拒绝的回答 $y_l$（loser），我们希望被偏好者的奖励尽量高于被拒绝者的奖励：
 
 $$

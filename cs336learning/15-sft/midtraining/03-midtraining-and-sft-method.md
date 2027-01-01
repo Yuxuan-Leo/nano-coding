@@ -21,6 +21,11 @@ $$
 
 ## 把指令微调变成预训练：mid-training / 两阶段训练
 
+<figure class="embedded-slide">
+<iframe id="cs336-turning-into-pretraining-frame" src="cs336_turning_it_into_pretraining_zh.html" title="将指令微调转化为预训练：三阶段混入训练思路以避免灾难性遗忘" loading="lazy" data-autoheight></iframe>
+</figure>
+
+
 回顾一下历史：这些方法刚出现的时候，预训练和后训练被视为两个泾渭分明的阶段——先在网络数据上预训练，然后再做后训练。但人们后来意识到：**为什么要分成两件事？可以把它们混合起来。** 于是，大量高质量数据、甚至指令微调数据，现在都被混进训练的**尾部**——也就是通常发生在**衰减阶段**（decay phase）的那部分训练。
 
 这个越来越流行的想法大致是三步：

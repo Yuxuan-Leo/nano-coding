@@ -88,6 +88,10 @@ $$</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">其中 $\pi_\theta$ 是我们正在微调的模型。唯一的差别在于训练数据 $\mathcal{D}_{\mathrm{SFT}}$，以及一些小的工程细节（比如是否对 prompt 部分的 token 计算损失，不同配方做法不一）。在许多学术场景下，到这里就结束了。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">但如果你有海量的算力和数据，想<strong>把指令微调放大</strong>呢？</p>
 <h2 id="s-02" data-searchable data-search-kind="章节">把指令微调变成预训练：mid-training / 两阶段训练</h2>
+<figure class="embedded-slide">
+<iframe id="cs336-turning-into-pretraining-frame" src="cs336_turning_it_into_pretraining_zh.html" title="将指令微调转化为预训练：三阶段混入训练思路以避免灾难性遗忘" loading="lazy" data-autoheight></iframe>
+</figure>
+
 <p data-searchable data-search-kind="正文" data-search-target="s-02">回顾一下历史：这些方法刚出现的时候，预训练和后训练被视为两个泾渭分明的阶段——先在网络数据上预训练，然后再做后训练。但人们后来意识到：<strong>为什么要分成两件事？可以把它们混合起来。</strong> 于是，大量高质量数据、甚至指令微调数据，现在都被混进训练的<strong>尾部</strong>——也就是通常发生在<strong>衰减阶段</strong>（decay phase）的那部分训练。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">这个越来越流行的想法大致是三步：</p>
 <ol>

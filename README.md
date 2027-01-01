@@ -9,6 +9,9 @@
 - **CS336 Learning**：斯坦福 CS336《从零构建语言模型》中文学习笔记
   - 讲解网页：<https://yuxuan-leo.github.io/nano-coding/cs336learning/>
   - 目录：[`cs336learning/`](cs336learning/)
+- **CS224Z Learning**：CS224Z 课程中文学习笔记（整理中）
+  - 讲解网页：<https://yuxuan-leo.github.io/nano-coding/cs224z/>
+  - 目录：[`cs224z/`](cs224z/)
 - **Capstone**：华为汽车面向多具身智能体的个性化导航偏好建模研究（港中深 CUHK-Shenzhen）
   - 讲解网页：<https://yuxuan-leo.github.io/nano-coding/huawei-nav-preference/>
   - 目录：[`huawei-nav-preference/`](huawei-nav-preference/)

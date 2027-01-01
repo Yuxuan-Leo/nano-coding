@@ -148,6 +148,10 @@
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">练习与问答：自动驾驶场景中，如果传感器只获取当前激光雷达深度和前方画面，缺失的信息就是周围车辆的速度，这对预测未来情况很重要（车是停着，还是时速 60 英里在跑）；可以用历史激光雷达数据推算速度，把状态设为过去三秒的记录，所以“是观测还是状态”取决于传感器测量的具体细节，情况有点模糊。再看稀疏奖励：如果仅在挂住目标时奖励为 1、否则为 0，而机器人压根没做过这个动作，得到的监督信号就微乎其微（奖励永远是 0）；所以视频里先演示几次作为初始化，帮助更好地探索——奖励太稀疏、信号太弱时，这些数据对启动强化学习很重要。状态就像网页的 HTML 和 URL，动作是跟网页交互，奖励看任务做没完成；传感器可能不准，担心噪声可当观测处理；如果确实需要大量历史数据，某些方面可能存在显著风险。有时我们会把某些东西近似当作状态，哪怕信息不全——比如一万次里有一次传感器故障给你黑屏，虽然这算观测，但可能影响算法。观测可以是当前全貌，也可以是相对上次的变化；最后是做不同的权衡取舍，存很多历史用增量压缩确实合理，等讲到策略时会更清楚。</p>
 <h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">行为怎么表示：策略、rollout 与记忆</h2>
+<figure class="embedded-slide">
+<iframe id="cs224r-behavior-network-frame" src="represent_behavior_neural_network_zh_complete.html" title="行为怎么表示：从状态到动作的神经网络策略（中文幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>如何用神经网络表征行为：状态 $s$ 经卷积与全连接网络输出动作 $a$ 的 $\pi_\theta(a\mid s)$；执行动作、采样下一状态得到轨迹（roll-out / episode）；只有观测时赋予策略记忆 $\pi_\theta(a_t\mid o_{t-m},\dots,o_t)$。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-07">行为怎么表示？通常要把状态或观测值映射到动作上，为此得用一个叫<strong>策略（policy）</strong>的东西，通常用 $\pi$ 表示：它可能是 CNN、Transformer、简单的全连接神经网络，甚至是一个线性函数。我们通常用 $\theta$ 指代想要学习的神经网络参数。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-07">用策略行动时，我们会观察到状态，执行动作，并观察下一状态。执行动作时，我们实际上是在进行<strong>采样</strong>：通过神经网络前向传播选动作，在现实世界执行并观察下一状态，结果是一条轨迹。用策略生成轨迹时，通常称之为 <strong>rollout</strong> 或 <strong>episode</strong>——可以看作一次尝试，然后反复尝试。Rollout 指按顺序执行策略、动力学展开过程生成轨迹。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-07">如果你只有观测值而没有状态，解决方案是赋予策略<strong>记忆能力</strong>：可以输入多个观测值，比如用序列模型，像语言模型那样使用之前的观测。如果只有状态，实际上不需要给它任何记忆，只需把状态作为输入，这很方便，因为大量记忆会占用计算机或 GPU 内存。</p>

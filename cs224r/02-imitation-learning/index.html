@@ -92,6 +92,10 @@
 </figure>
 <h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">开场与学习目标</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">这一讲开始讲<strong>模仿学习（Imitation Learning）</strong>。先简单回顾上一讲的符号：我们讨论的是决策问题，涉及<strong>状态</strong> $s$ 和<strong>观测</strong> $o$（无法获得完整状态时对世界更局部的表示）、<strong>动作</strong> $a$、<strong>轨迹</strong>（随时间排列的状态/动作序列）、<strong>奖励函数</strong> $r(s,a)$，以及<strong>策略</strong> $\pi$——根据当前状态或观测历史决定动作，这是我们通常要学习的目标。上次还简单提到了如何用生成模型表示这类策略，今天会更深入地展开。</p>
+<figure class="embedded-slide">
+<iframe id="cs224r-plan-goals-frame" src="imitation_learning_plan_goals_slide_zh.html" title="模仿学习：今天的安排与学习目标（中文幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>模仿学习讲义安排与学习目标：模仿学习基础 → 表达能力更强的策略分布 → 在线干预 → 初始演示数据的收集；以及需要掌握的三个关键目标。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">上一讲的强化学习目标是最大化期望回报；这一讲讨论如何通过<strong>模仿优秀策略</strong>来实现它。今天的安排是：先梳理模仿学习的基础知识；再讨论如何学习<strong>表达能力更强的策略分布</strong>，以及为什么这很重要；然后讲如何从<strong>在线干预</strong>中学习；时间允许的话，还会介绍初始演示数据的收集方法。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">这一讲有几个关键学习目标：用神经网络表示概率分布，而不是确定性函数；理解表达力强的策略分布对模仿学习的重要性；弄懂模仿学习面临的主要挑战——<strong>误差累积</strong>，以及如何解决它。模仿学习的目标与强化学习类似：获得一个高奖励的好策略，把任务做好；前提是我们已经有一批由专家收集的<strong>轨迹数据</strong>。</p>
 <h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">问题设定：演示数据与行为克隆</h2>

@@ -353,3 +353,5 @@ h1{font-size:36px;line-height:1.35;letter-spacing:-1px;font-weight:650;margin:0 
   pre{white-space:pre-wrap!important}
   h2,h3{break-after:avoid}
 }
+.prose mark{background:linear-gradient(180deg,transparent 6%,#ffeb7a 6%,#ffeb7a 94%,transparent 94%);color:inherit;padding:0 2px;border-radius:2px}
+[data-theme="dark"] .prose mark{background:linear-gradient(180deg,transparent 6%,#5d4f1a 6%,#5d4f1a 94%,transparent 94%);color:inherit}

@@ -7,7 +7,7 @@
 <title>课程介绍：什么是深度强化学习 · CS224R Learning</title>
 <meta name="description" content="斯坦福 CS224R 第一课课程笔记：课程介绍，什么是深度强化学习。">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=20270102a">
 <script>(function(){try{var t=localStorage.getItem('cs224r-theme');if(t)document.documentElement.dataset.theme=t;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
 </head>
 <body class="">
@@ -178,7 +178,7 @@
 <iframe id="cs224r-goal-of-rl-expected-frame" src="goal_of_rl_expected_slide_zh.html" title="强化学习的目标：最大化期望回报与轨迹分布分解（中文幻灯片）" loading="lazy" data-autoheight></iframe>
 <figcaption>把策略代进目标：轨迹概率分解为 $p_\theta(\tau)=p(s_1)\prod_t \pi_\theta(a_t\mid s_t)\,p(s_{t+1}\mid s_t,a_t)$，在这些轨迹上对奖励总和取期望，即 $J(\theta)=\mathbb{E}_{\tau\sim p_\theta}[\,\sum_t r(s_t,a_t)\,]$；$\pi$ 不直接出现在方程里，而是通过改变轨迹分布起作用，$T$ 也可以不固定。</figcaption>
 </figure>
-<p data-searchable data-search-kind="正文" data-search-target="s-08">如何最大化奖励？把策略加入图中：前提是能获取状态数据；从这一步到下一步存在误差（对分布建模），从这一步到那一步也是如此。看奖励呈现什么形态时，需要考虑轨迹的概率分布：先有初始状态（还可能存在未提及的随机性，比如世界初始条件变化、玩游戏时发牌情况变化），状态之后按策略做出决策，决策一旦做出又会引发新随机性（源于环境动态变化）。所以轨迹概率 = 初始状态概率 × 采取下一步动作的概率 × 观察到下一状态的概率 × ……。构建出轨迹上的概率分布后，我们就能最大化期望奖励：在该分布下，从轨迹（涉及的状态、动作、奖励）上计算回报的期望，目标就是最大化它。注意这和监督学习不一样，它不像能直接处理的东西：$\pi$ 并没有直接写进方程，而是通过影响轨迹来起作用；轨迹的分布其实是 $\pi$ 的函数，目标是找到能带来最高回报的策略。$T$ 不必固定，它可以是变量；固定下来写起来更简单，但可以理解为轨迹长度。课程会花大量时间研究如何针对这个目标优化行为。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">如何最大化奖励？把策略加入图中：前提是能获取状态数据；从这一步到下一步存在误差（对分布建模），从这一步到那一步也是如此。看奖励呈现什么形态时，需要考虑轨迹的概率分布：先有初始状态（还可能存在未提及的随机性，比如世界初始条件变化、玩游戏时发牌情况变化），状态之后按策略做出决策，决策一旦做出又会引发新随机性（源于环境动态变化）。所以轨迹概率 = 初始状态概率 × 采取下一步动作的概率 × 观察到下一状态的概率 × ……。构建出轨迹上的概率分布后，我们就能最大化期望奖励：在该分布下，从轨迹（涉及的状态、动作、奖励）上计算回报的期望，目标就是最大化它。注意这和监督学习不一样，它不像能直接处理的东西：$\pi$ <mark>并没有直接写进方程，而是通过影响轨迹来起作用；</mark>轨迹的分布其实是 $\pi$ 的函数，目标是找到能带来最高回报的策略。$T$ 不必固定，它可以是变量；固定下来写起来更简单，但可以理解为轨迹长度。课程会花大量时间研究如何针对这个目标优化行为。</p>
 <h2 id="s-09" data-searchable data-search-kind="章节" data-search-target="s-09">折扣因子与随机策略</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-09">之前假设整条轨迹上奖励权重相同；但某些情况下你可能更看重即时奖励而非未来奖励——比如时间跨度 $T$ 长达 1000 年，你可能不太在意 1000 年后的回报，而更在意今天的回报。另一种设定强化学习目标的方式，不是简单求和，而是按时间步使用<strong>折扣因子</strong>加权：$G_t = \sum_{k=0}^{T-t} \gamma^k r_{t+k}$，其中 $\gamma \in (0, 1]$。$\gamma = 1$ 时与原始公式一致；$\gamma$ 越低，策略越贪婪，越看重近期回报而非远期回报。之后几次课会再细聊折扣因子。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-09">顺便说一句，策略是一个分布，不是确定性而是随机的。为什么要这么做？首先，想学习就得<strong>尝试不同的做法</strong>：比如学网球，你不能总用同一种技术，得去探索、尝试不同策略才能找到最好的——随机策略可以表示这种通过尝试不同策略来找出最优解的过程。另一种情况是从人那里或从不同系统收集数据，因为那些人使用了不同的策略；如果要模拟他们解决问题的方式，策略可能也需要具备随机性。为此我们可以利用生成模型的工具，构建给定状态（观测）下动作的生成模型。</p>

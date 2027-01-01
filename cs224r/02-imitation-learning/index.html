@@ -86,6 +86,10 @@
     <p><strong>内容来源</strong>：本页正文整理自 <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=2" target="_blank" rel="noopener">CS224R 2025 春季第 2 讲课程视频</a>（中文配音，39:25），由自动转写后人工分段、起小标题并校正术语；符号统一用 LaTeX 排版。另参考 <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-02-imitation-learning.md" target="_blank" rel="noopener">ShaneLiu04/cs224-r · Lecture 02 笔记（Imitation Learning）</a> 对照整理。</p>
   </aside>
   <div class="prose">
+<figure class="embedded-slide">
+<iframe id="cs224r-partial-recap-frame" src="partial_recap_slide_zh.html" title="部分回顾：状态、观测、动作、轨迹、奖励函数与策略定义（中文幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>部分回顾上一讲的符号：状态 $s_t$、观测 $o_t$、动作 $a_t$、轨迹 $\tau=(s_1,a_1,\dots,s_T,a_T)$、奖励函数 $r(s,a)$、策略 $\pi(a_t\mid s_t)$ 或 $\pi(a_t\mid o_{t-m:t})$；以及用卷积/全连接网络表示策略 $\pi_\theta(a\mid s)$ 的示意。</figcaption>
+</figure>
 <h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">开场与学习目标</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">这一讲开始讲<strong>模仿学习（Imitation Learning）</strong>。先简单回顾上一讲的符号：我们讨论的是决策问题，涉及<strong>状态</strong> $s$ 和<strong>观测</strong> $o$（无法获得完整状态时对世界更局部的表示）、<strong>动作</strong> $a$、<strong>轨迹</strong>（随时间排列的状态/动作序列）、<strong>奖励函数</strong> $r(s,a)$，以及<strong>策略</strong> $\pi$——根据当前状态或观测历史决定动作，这是我们通常要学习的目标。上次还简单提到了如何用生成模型表示这类策略，今天会更深入地展开。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">上一讲的强化学习目标是最大化期望回报；这一讲讨论如何通过<strong>模仿优秀策略</strong>来实现它。今天的安排是：先梳理模仿学习的基础知识；再讨论如何学习<strong>表达能力更强的策略分布</strong>，以及为什么这很重要；然后讲如何从<strong>在线干预</strong>中学习；时间允许的话，还会介绍初始演示数据的收集方法。</p>

@@ -157,6 +157,9 @@
 <li>从这些交互中，他们能大规模筛出大量<strong>被尝试的不安全行为</strong>以及<strong>人们尝试的越狱（jailbreaks）</strong>；</li>
 <li>然后他们构造"偏好回答"：在一种情况下是抵御越狱，在另一种情况下是直接说不。非常直白的做法。</li>
 </ul>
+<figure class="embedded-slide">
+<iframe id="cs336-main-safety-approach-wildchat-frame" src="cs336_main_safety_approach_wildchat_zh.html" title="主流安全方法——从真实用户提取场景：WildChat 数据集、CoCoNot 拒答分类体系与 WildTeaming 越狱挖掘框架" loading="lazy" data-autoheight></iframe>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-04-1">从闭源公司的技术报告和模型卡上能看到，类似的事情也在发生：<strong>看你的使用信息 → 发现不安全行为 → 让标注者去和这些坏行为"打地鼠（whack-a-mole）"</strong>。</p>
 <h3 id="s-04-2" data-searchable data-search-kind="小节" data-search-target="s-04-2">很少的数据就够：500 条样本的故事</h3>
 <p data-searchable data-search-kind="正文" data-search-target="s-04-2">最后这一点和前面"SFT 需要多少样本"相关。如果你没亲手玩过 SFT，会让你吃惊的一件事是：<strong>只要模型足够有能力，用它来"驾驭"模型并不需要多少样本</strong>。拿安全微调举例：如果你收集（或合成）一批不安全的东西，写上拒绝回答，然后把它们放进系统，哪怕只有 500 条样本，你遵循恶意指令、仇恨言论指令的比率也会<strong>大幅下降</strong>。500 条样本对模型只是非常小的一推，却带来了安全问题上相当漂亮的、全方位的下降。</p>

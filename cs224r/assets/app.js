@@ -2,7 +2,7 @@
   'use strict';
 
   var root = document.documentElement;
-  var themeKey = 'cs224z-theme';
+  var themeKey = 'cs224r-theme';
 
   function applyTheme(theme) {
     root.dataset.theme = theme;

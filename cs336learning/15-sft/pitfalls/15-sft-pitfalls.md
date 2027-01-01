@@ -89,6 +89,10 @@ Tatsu 说：在 SFT 里，某种程度上你确实在隐式惩罚一切"不是�
 
 所以你该怎么办？你需要给系统施加**安全控制（safety controls）**：对恶意的输入拒绝回答。这实际上是这些公司执行安全控制的事实标准做法，而责任落在后训练团队身上。
 
+<figure class="embedded-slide">
+<iframe id="cs336-safety-misinformation-frame" src="cs336_safety_misinformation_scams_zh.html" title="安全性：语言模型面向终端用户广泛部署，需要安全控制（虚假信息传播与诈骗垃圾邮件示例）" loading="lazy" data-autoheight></iframe>
+</figure>
+
 ### 安全 SFT 的信息同样稀缺
 
 遗憾的是，**安全 SFT 的公开信息比能力 SFT 还要稀疏**。Tatsu 翻出了 Llama 2 技术报告里对安全 SFT 的描述——这已经算比较详细的描述了——但他们**甚至没有说明安全微调用了几条样本**（Tatsu 觉得这简直离谱）。大致上，所有安全微调方法都围绕**平衡两件事**：

@@ -112,6 +112,10 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-02">这本质上就是<strong>对专家动作做监督学习</strong>（监督回归）：如果策略是神经网络，就是采样一个小批量做一次前向传播，得到预测动作，算出损失，再反向传播回参数，用随机梯度下降等优化器反复迭代。训练好后，直接部署策略去模仿数据里的动作即可。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">这里讨论的是<strong>确定性策略</strong>，对应的就是 L2 回归。但专家的行为可能并不固定，这会带来麻烦，我们来看看会出什么岔子。</p>
 <h2 id="s-03" data-searchable data-search-kind="章节" data-search-target="s-03">简单做法的失败：多模态动作分布</h2>
+<figure class="embedded-slide">
+<iframe id="cs224r-multimodal-failure-frame" src="what_could_go_wrong_multimodal_slide_zh.html" title="简单做法的失败：多模态动作分布（中文幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>为什么确定性或单峰高斯策略会失败：演示中的动作是多模态的（例如左转/右转两条都合理），最小化平方误差会平均成「直行」；而单峰高斯容易在两种模式间摇摆。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-03">以自动驾驶为例：假设在某些情况下，有的司机选择直行，有的司机选择向左变道。数据集里既有直行示例，也有变道示例。用 L2 回归训练，策略会怎么处理？它会拟合出一个<strong>均值动作</strong>——两条车道中间的位置。这很可能直接压到高速的分界线。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-03">动作的概率分布：那些选择直行的司机动作分布大概是一个峰（转向指令为 0 表示直行），选择向左并线的司机分布是另一个峰（转向指令为 −2）。合起来数据集中动作的整体分布是<strong>多模态</strong>的：两个峰值，一个对应直行，一个对应向左变道，而且直行更常见。L2 回归拟合时会输出均值，处在两峰之间；该动作在数据分布下的概率极低，因此从数学角度看也是糟糕的选择。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-03">另一个问题是：能不能直接从数据中采样、照搬数据里的做法（类似最近邻）？当自动驾驶智能体运行时，它会遇到数据集中未包含的场景；在很多状态下找不到可用的实例，你无法“查表”说见过专家在此情境下的操作。如果动作不在数据里怎么办？（后面会讨论离散动作的处理。）</p>

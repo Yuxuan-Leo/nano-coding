@@ -2,6 +2,11 @@
 
 ## SFT 的方法：就是梯度下降
 
+<figure class="embedded-slide">
+<iframe id="cs336-how-to-fine-tune-frame" src="cs336_how_to_fine_tune_zh.html" title="如何进行微调：常规梯度下降训练循环与大规模指令微调引出" loading="lazy" data-autoheight></iframe>
+</figure>
+
+
 聊完了 SFT 的数据，现在谈谈方法。在整门课的大部分时间里，我们都热衷于讨论方法；但到了这里，方法恰恰是**最无聊的部分——你只是做梯度下降**。Tatsu 在幻灯片上放了一张图，几乎算是个玩笑：你只需要 `loss.backward()`，然后基本就完事了。
 
 SFT 的损失就是标准的**下一个 token 预测（next-token prediction）**——最大似然，和预训练完全同构。给定 prompt $x$ 与参考答案 $y$，我们最小化：

@@ -190,6 +190,10 @@ h1{font-size:36px;line-height:1.35;letter-spacing:-1px;font-weight:650;margin:0 
 .chapter-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:10px;color:var(--muted);padding-bottom:29px;border-bottom:1px solid var(--line);margin-bottom:30px}
 .chapter-meta .meta-dot{width:3px;height:3px;border-radius:50%;background:var(--faint)}
 .chapter-meta a{margin-left:auto}
+.video-ref{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:5px;background:var(--surface);font-size:12.5px;line-height:1.7;color:var(--muted)}
+.video-ref .video-ref-label{font-weight:600;color:var(--ink);flex:none}
+.video-ref a{color:var(--accent);border-bottom:1px solid var(--accent-soft);text-decoration:none;overflow-wrap:anywhere}
+.video-ref a:hover{border-bottom-color:var(--accent)}
 .callout{padding:19px 22px 8px;border-radius:5px;margin:0 0 34px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--accent-soft);color:var(--muted);font-size:12.5px;line-height:1.9}
 .callout strong{color:var(--ink);font-weight:600}
 .callout p{margin:0 0 9px}

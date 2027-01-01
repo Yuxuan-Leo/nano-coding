@@ -198,6 +198,10 @@
 <figcaption>为什么同一个目标会有这么多不同算法：数据是否容易收集、监督成本（演示或奖励）、稳定性/易用性与数据效率的权衡、动作空间是连续还是离散、动力学模型是否容易学习。</figcaption>
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-10">为什么优化这个目标会有这么多不同的算法？做监督学习时我们偏爱梯度下降，它管用、高效且简单；但强化学习没那么单纯，各算法权衡不同、适应不同的假设条件。要看情况：数据是否容易收集（在模拟器中收集大量数据的成本极低，而要收集人类回复或与人实际互动，成本就高多了）；监督成本如何（有没有演示或奖励）；稳定性、易用性和数据效率哪个更重要；动作是什么样（维度高吗，是连续的还是离散的）；学习动力学模型是否容易。所以后面课程会讲这些算法以及它们的应用场景。</p>
+<figure class="embedded-slide">
+<iframe id="cs224r-recap-mdp-frame" src="recap_of_definitions_mdp_pomdp_zh.html" title="术语回顾：MDP 与 POMDP（中文幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>一页回顾本节课的符号：观测、动作、奖励、初始状态分布、动力学构成 MDP，只有观测时为 POMDP；以及轨迹、策略、目标、价值函数与 Q 函数。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-10">总结一下：强化学习里的术语和符号很多，今天先介绍这些——观测、动作、奖励函数、初始状态分布和动力学，它们构成<strong>马尔可夫决策过程（MDP）</strong>；如果只有观测，就叫<strong>部分可观测马尔可夫决策过程（POMDP）</strong>。本来不想提这个记号（毕竟叫啥不重要），但以后提到 MDP 时用这个记号很方便；现在你明白了，它指的就是强化学习问题的这种表述。另外还简单提了轨迹、策略、强化学习的目标，以及价值函数和 Q 函数。</p>
 <!-- lecture-nav -->
   </div>

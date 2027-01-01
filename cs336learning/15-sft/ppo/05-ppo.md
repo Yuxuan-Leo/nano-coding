@@ -92,6 +92,11 @@ Tatsu 把这三步的进度画在幻灯片上：**策略梯度（方差太高）
 
 ## 能不能把 PPO 干掉？
 
+<figure class="embedded-slide">
+<iframe id="cs336-can-we-rid-ppo-frame" src="can_we_get_rid_of_ppo_zh.html" title="我们能摆脱 PPO 吗（中文版幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>我们能摆脱 PPO 吗？：控制 token 做偏好对 SFT、只在偏好输出上训练、或训练奖励模型做 best-of-1024 等思路</figcaption>
+</figure>
+
 PPO 的公式已经有点狰狞了。于是很多人多年来都在问同一个问题：**能不能不做任何"真正的 RL"（即 on-policy 的 RL 算法）？** 这是很多人认真想过的事，Tatsu 把那些"合理的尝试"列了出来——免得你在自己的研究里再踩一遍：
 
 1. **用控制 token 训练模型**：对成对数据做 SFT，给被选中的回答前面加一个 `[GOOD]` token、给没被选中的加 `[BAD]` token。生成时只要在前缀写上 `[GOOD]`，模型就只会生成好东西。这是**把 RL 归约为 SFT**——**不行**；

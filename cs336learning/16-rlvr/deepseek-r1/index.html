@@ -114,7 +114,7 @@
 <figure><img src="../slide-29.png" alt="R1 声称观察到的现象：训练中 CoT 变长，以及&quot;aha 时刻&quot;" loading="lazy"><figcaption>R1 声称观察到的现象：训练中 CoT 变长，以及"aha 时刻"</figcaption></figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">但 Tatsu 认为，<strong>这两个现象是否真的那么令人印象深刻，值得打个问号</strong>：</p>
 <ul>
-<li><strong>长 CoT</strong> 现在我们知道，很可能是 <strong>GRPO 长度归一化的自然副作用</strong>——上一节讲过的那个目标偏差，而非模型"学会了思考更久"；</li>
+<li><strong>长 CoT</strong> 现在我们知道，很可能是 <strong>GRPO 长度归一化的自然副作用</strong>（主要来自答错的样本——它们在负优势下被越拉越长），而非模型"学会了思考更久"；</li>
 <li><strong>aha 时刻</strong> 后续工作（Dr. GRPO 论文的跟随分析）证明，<strong>在基础模型里就已经出现了</strong>。也就是说，模型在预训练里就学到了"我可以把这标记为解题的一部分"这种表达，RL 只是把它提取了出来——毕竟 RL 时模型在大量输出数学 token，出现这种模式毫不意外。</li>
 </ul>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">所以这两个被大力宣传的现象，本身并不特别突出或令人兴奋。但 R1 仍然是一个重要里程碑，因为它<strong>展示了 RLVR 可以有多简单、多干净</strong>。</p>

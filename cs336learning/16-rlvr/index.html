@@ -85,7 +85,7 @@
   </aside>
   <div class="prose">
 <h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">开场：一条非常及时的新闻</h2>
-<p data-searchable data-search-kind="正文" data-search-target="s-01">这一讲是后训练系列的<strong>第二讲</strong>。我们要讲的是 <strong>RLVR</strong>（reinforcement learning from verifiable rewards，基于可验证奖励的强化学习）——这些年语言模型领域最激动人心的发展之一。Tatsu 开场就提到一条非常应景的新闻：就在上课前不久，OpenAI 的人宣布，他们用某个"思考模型"（thinking model）解决了一个长期悬而未决的重大公开数学难题。这类"思考模型"为什么能解出这种问题？<strong>靠的正是本讲要讲的思考模型训练方法，也就是 RLVR。</strong> 换句话说，这条新闻本身就是"你为什么要认真学这一讲"的最直接注脚。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">这一讲是后训练系列的<strong>第二讲</strong>。我们要讲的是 <strong>RLVR</strong>（reinforcement learning from verifiable rewards，基于可验证奖励的强化学习）——这些年语言模型领域最激动人心的发展之一。Tatsu 开场就提到一条非常应景的新闻：就在上课前不久，OpenAI 的人宣布，他们用某个"思考模型"（thinking model）解决了埃尔德什问题（Erdős problem）——一个长期悬而未决的公开数学难题。这类"思考模型"为什么能解出这种问题？<strong>靠的正是本讲要讲的思考模型训练方法，也就是 RLVR。</strong> 换句话说，这条新闻本身就是"你为什么要认真学这一讲"的最直接注脚。</p>
 <h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">我们站在哪里：从 ChatGPT 到 o1/r1</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">先回顾一下课程走到今天的位置。上一讲结束时，我们处在幻灯片左侧的状态：已经做完<strong>指令微调</strong>（instruction tuning）和<strong>RLHF</strong>，得到的是一个相当不错的东西——<strong>ChatGPT</strong>。而剩下的、也是近年模型能力上最大的增量，是"思考模型"这一支的现代发展：<strong>模型能够进行非常长的思维链（chain-of-thought，CoT）推理，并解决数学、编码这类"可验证"的难题</strong>。这一讲的目标，就是带我们从 ChatGPT 一路走到 o1/r1 级别的思考模型。</p>
 <figure><img src="slide-02.png" alt="课程迄今的路线：预训练 + RLHF 把你带到约 GPT-3.5，这一讲要到 o1/r1" loading="lazy"><figcaption>课程迄今的路线：预训练 + RLHF 把你带到约 GPT-3.5，这一讲要到 o1/r1</figcaption></figure>

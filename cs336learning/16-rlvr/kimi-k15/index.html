@@ -158,10 +158,11 @@ $$</p>
 <li><strong>正确的回答被激励写短</strong>：比组内均值短的拿正奖励，比均值长的挨罚；</li>
 <li><strong>错误的回答</strong>只有 $\min(0,\lambda)$——只惩罚那些比"组内最长与最短的中点"还长的，比中点短的不给正奖励。</li>
 </ul>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">Tatsu 还解释了一个直觉：如果把错误回答也硬压得很短，模型很可能"卡死"——比如一个几何很差的模型，一旦被罚成几乎不写思考过程，就再也拿不到正奖励、永远翻不了身。所以对错误回答只在它比组内中点还长时才惩罚，"只比平均稍短一点"即可，既能防止错误回答无限增长，也不至于让模型失去纠错机会。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">这条长度奖励以某个权重加进总奖励里。Kimi 还特别提到：<strong>长度惩罚在训练初期会拖慢收敛</strong>，所以他们先跑一段不带长度惩罚的标准策略优化，再在训练后期开启并保持恒定的长度惩罚——这解释了为什么"只在后期启用"。</p>
 <figure><img src="../slide-43.png" alt="Kimi 的长度控制：组内长度奖励把正确回答压短、惩罚过长的错误回答" loading="lazy"><figcaption>Kimi 的长度控制：组内长度奖励把正确回答压短、惩罚过长的错误回答</figcaption></figure>
 <h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">更多细节：课程表与奖励构造</h2>
-<p data-searchable data-search-kind="正文" data-search-target="s-05"><strong>课程表（curriculum）</strong>。Kimi 给数据打了难度标签，从易到难上课；同时按 $1-\text{success\_rate}$ 的概率采样问题——<strong>越答不上的问题采样越多</strong>，避免反复做已经会做的题。这两个信号（数据自带的难度标签、训练中跟踪到的每题成功率）都不需要额外标注。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05"><strong>课程表（curriculum）</strong>。Kimi 给数据打了难度标签，从易到难上课；同时按 $1-\text{success\_rate}$ 的概率采样问题——<strong>越答不上的问题采样越多</strong>，避免反复做已经会做的题；而且他们会统计每道题的解题成功率，<strong>一旦模型掌握了某道题，就把这道题移出题库</strong>，这样既省算力，也避免在模型完全啃不动的问题上白费功夫。这两个信号（数据自带的难度标签、训练中跟踪到的每题成功率）都不需要额外标注。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-05"><strong>奖励构造</strong>。</p>
 <ul>
 <li><strong>代码</strong>：许多网上的编码题没有测试用例，Kimi 的做法是——对有标准答案的问题<strong>自动生成新的测试用例</strong>来当奖励信号；</li>

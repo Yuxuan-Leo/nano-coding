@@ -42,6 +42,7 @@
       <a class="" href="../../15-sft/midtraining/index.html"><span class="nav-section">03</span> 方法与 mid-training：把指令微调变成预训练</a>
       <a class="" href="../../15-sft/rlhf-data/index.html"><span class="nav-section">04</span> RLHF 的数据与注释者经济</a>
       <a class="" href="../../15-sft/ppo/index.html"><span class="nav-section">05</span> PPO：从策略梯度到裁剪</a>
+      <a class="" href="../../15-sft/dpo/index.html"><span class="nav-section">06</span> DPO 与 RLHF 的副作用</a>
     </div>
     <div class="nav-group">
       <p><span>02</span> 更多</p>
@@ -57,7 +58,7 @@
 <div class="page">
   <header class="topbar">
     <div><a href="../../index.html">CS336 Learning</a><span class="crumb-sep">/</span><span class="crumb-current">15 SFT</span></div>
-    <div><a href="15-sft-pitfalls.md" download>Markdown ↓</a><span>·</span><span>7 个章节</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span><span>切换阅读外观</span></button></div>
+    <div><a href="15-sft-pitfalls.md" download>Markdown ↓</a><span>·</span><span>6 个章节</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span><span>切换阅读外观</span></button></div>
   </header>
   <main id="main" class="reading-layout" tabindex="-1">
     <div>
@@ -66,12 +67,12 @@
   <h1>15 SFT</h1>
   <p class="chapter-subtitle">风格、知识与安全：SFT 数据的陷阱</p>
   <div class="chapter-meta">
-    <span>7 个主题章节</span><span class="meta-dot"></span>
+    <span>6 个主题章节</span><span class="meta-dot"></span>
     <span>讲义笔记</span>
     <a href="https://github.com/Young-Lord/cs336-2026-notes/blob/main/docs/lectures/15/02-sft-data-style-and-pitfalls.md" target="_blank" rel="noopener">上游原文 ↗</a>
   </div>
   <aside class="callout">
-    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://github.com/Young-Lord/cs336-2026-notes/blob/main/docs/lectures/15/02-sft-data-style-and-pitfalls.md" target="_blank" rel="noopener">Young-Lord/cs336-2026-notes</a> 的 Lecture 15 讲义笔记，末节「DPO 与 RLHF 的副作用」整理自同一仓库的 <a href="https://github.com/Young-Lord/cs336-2026-notes/blob/main/docs/lectures/15/06-dpo-and-side-effects.md" target="_blank" rel="noopener">06 篇笔记</a>，配图来自同一仓库。</p>
+    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://github.com/Young-Lord/cs336-2026-notes/blob/main/docs/lectures/15/02-sft-data-style-and-pitfalls.md" target="_blank" rel="noopener">Young-Lord/cs336-2026-notes</a> 的 Lecture 15 讲义笔记，配图来自同一仓库。</p>
   </aside>
   <div class="prose">
 <h2 id="s-01" data-searchable data-search-kind="章节">收集 SFT 数据时要考虑什么</h2>
@@ -181,146 +182,6 @@
 <li><strong>RL</strong> 是<strong>自学的策略监督（self-taught policy supervision）</strong>。</li>
 </ul>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">另外 RL 的一个特点是你从<strong>自己的策略</strong>拿到自己的输出，所以你在"被强化的事情"上可能不会偏离得太远——这大概也是问题的一个重要部分。</p>
-<h2 id="s-07" data-searchable data-search-kind="章节">DPO 与 RLHF 的副作用</h2>
-<h3 id="s-07-1" data-searchable data-search-kind="小节" data-search-target="s-07-1">DPO：没有眼泪的 RLHF？</h3>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-1">上一节我们看到，PPO 又复杂又挑剔。于是 DPO（Direct Preference Optimization，直接偏好优化）的目标很明确：<strong>把 PPO 简化</strong>——</p>
-<ul>
-<li><strong>去掉奖励模型（reward model）</strong>；</li>
-<li><strong>去掉一切 on-policy 的东西</strong>（rollout、外层循环等）。</li>
-</ul>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-1">取而代之的是一个非常简单的直觉：<strong>深度学习里的一切，都是朝"好东西"的方向走梯度步</strong>。所以我们就：</p>
-<ul>
-<li>朝"好样本"的<strong>对数损失方向</strong>走梯度步；</li>
-<li>朝"坏样本"的方向走<strong>负</strong>梯度步（适当加权）。</li>
-</ul>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-1">换句话说：对一边做 SFT，对另一边做"负 SFT"。这几乎是你能想到的最天真的事情——但事实证明，<strong>只要把这两个方向加权得当，你就能得到一个相当好的算法</strong>。</p>
-<h3 id="s-07-2" data-searchable data-search-kind="小节" data-search-target="s-07-2">DPO 的完整推导</h3>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2">Tatsu 说推导很简单，他会在黑板上走一遍。我们从 RLHF 的目标出发：</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2">$$
-\max_{\pi}\ \mathbb{E}_{x\sim\mathcal{D},\,y\sim\pi(y\mid x)}\left[ r(x,y) \right]
-- \beta\, \mathbb{D}_{\mathrm{KL}}\left[ \pi(y\mid x) \,\|\, \pi_{\mathrm{ref}}(y\mid x) \right].
-$$</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2">第一项是在策略 $\pi$ 下的期望奖励；第二项是让策略 $\pi$ 保持靠近参考策略 $\pi_{\mathrm{ref}}$（也就是我们预训练出来的那个）的 KL 距离。</p>
-<h4 id="s-07-2-1" data-searchable data-search-kind="小点" data-search-target="s-07-2-1">第一步：非参数假设，得到闭式解</h4>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-1">现在做<strong>唯一一个强假设</strong>：<strong>策略 $\pi$ 不是一个神经网络，而是"所有可能策略的集合"——一个非参数的（nonparametric）东西</strong>，可以逼近任何函数。</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-1">如果 $\pi$ 什么都能是，上面这个问题就可以<strong>闭式求解</strong>——我们真的知道最大值点是什么。对每个 prompt $x$，我们用拉格朗日乘子法解约束最大化：把 $\pi(y\mid x)$ 视为变量，在约束 $\sum_y \pi(y\mid x) = 1$ 下最大化</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-1">$$
-\sum_y \pi(y\mid x) r(x,y) - \beta \sum_y \pi(y\mid x) \log \frac{\pi(y\mid x)}{\pi_{\mathrm{ref}}(y\mid x)}.
-$$</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-1">对 $\pi(y\mid x)$ 求导并令其为零，得到</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-1">$$
-r(x,y) - \beta\left( \log \frac{\pi(y\mid x)}{\pi_{\mathrm{ref}}(y\mid x)} + 1 \right) + \lambda = 0,
-$$</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-1">解出</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-1">$$
-\pi(y\mid x) \propto \pi_{\mathrm{ref}}(y\mid x)\, \exp\left( \frac{r(x,y)}{\beta} \right).
-$$</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-1">加上归一化常数后，最大值点（闭式解）就是：</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-1">$$
-\pi^{*}(y\mid x) = \frac{1}{Z(x)}\, \pi_{\mathrm{ref}}(y\mid x)\, \exp\left( \frac{1}{\beta} r(x,y) \right),
-\qquad
-Z(x) = \sum_{y} \pi_{\mathrm{ref}}(y\mid x)\, \exp\left( \frac{1}{\beta} r(x,y) \right).
-$$</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-1">这个结果非常直观：<strong>每个回答按照 $r$ 的好坏被指数级地上调或下调权重</strong>——奖励很差就指数级压低，奖励很好就指数级抬高。这正是"如果 $\pi$ 可以任意"时的完美解。</p>
-<h4 id="s-07-2-2" data-searchable data-search-kind="小点" data-search-target="s-07-2-2">第二步：解出"隐含奖励"</h4>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-2">既然我们知道了这个完美解 $\pi^{*}$，就可以反过来<strong>解出"隐含奖励"（implied reward）</strong>：什么样的 $r$ 会诱导出这个 $\pi^{*}$？把上式改写，奖励就"现出原形"：</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-2">$$
-r(x,y) = \beta \log \frac{\pi^{*}(y\mid x)}{\pi_{\mathrm{ref}}(y\mid x)} + \beta \log Z(x).
-$$</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-2">（这个"策略 ⇄ 奖励"的等价关系，也正是 kimi-think 那篇论文里用到的等价性。）</p>
-<h4 id="s-07-2-3" data-searchable data-search-kind="小点" data-search-target="s-07-2-3">第三步：把隐含奖励代入奖励模型的训练目标</h4>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-3">接下来，我们把隐含奖励当作奖励模型，代入 Stiennon 那套<strong>成对（Bradley–Terry）目标</strong>：</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-3">$$
-\mathcal{L}(r) = -\mathbb{E}_{(x,y_w,y_l)\sim\mathcal{D}}
-\left[ \log \sigma\big( r(x,y_w) - r(x,y_l) \big) \right].
-$$</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-3">把隐含奖励代进去，注意 $Z(x)$ 在相减中<strong>恰好抵消</strong>：</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-3">$$
-r(x,y_w) - r(x,y_l)
-= \beta \log \frac{\pi^{*}(y_w\mid x)}{\pi_{\mathrm{ref}}(y_w\mid x)}
-- \beta \log \frac{\pi^{*}(y_l\mid x)}{\pi_{\mathrm{ref}}(y_l\mid x)}.
-$$</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-3">最后把 $\pi^{*}$ 换回我们实际要训练的参数化策略 $\pi_\theta$，就得到 <strong>DPO 目标</strong>：</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-3">$$
-\mathcal{L}_{\mathrm{DPO}}(\pi_\theta; \pi_{\mathrm{ref}})
-= -\mathbb{E}_{(x,y_w,y_l)\sim\mathcal{D}}
-\left[
-\log \sigma\left(
-\beta \log \frac{\pi_\theta(y_w\mid x)}{\pi_{\mathrm{ref}}(y_w\mid x)}
-- \beta \log \frac{\pi_\theta(y_l\mid x)}{\pi_{\mathrm{ref}}(y_l\mid x)}
-\right)
-\right].
-$$</p>
-<figure><img src="../slide-56.png" alt="DPO 的推导：从 RLHF 目标出发，经非参数闭式解与&quot;隐含奖励&quot;，代入成对偏好目标，得到 DPO 目标" loading="lazy"><figcaption>DPO 的推导：从 RLHF 目标出发，经非参数闭式解与"隐含奖励"，代入成对偏好目标，得到 DPO 目标</figcaption></figure>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-3">关键步骤就三步：</p>
-<ol>
-<li><strong>做非参数假设</strong>——把 $\pi_\theta$ 和 $r$ 以闭式形式联系起来；</li>
-<li><strong>用策略来参数化奖励 $r$</strong>；</li>
-<li><strong>用监督损失优化这个奖励</strong>（而这反过来就优化了策略）。</li>
-</ol>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-3">概念上讲：这就是在<strong>非参数假设 + 换一种参数化</strong>之下的、对成对奖励的<strong>最大似然（MLE）</strong>。</p>
-<h4 id="s-07-2-4" data-searchable data-search-kind="小点" data-search-target="s-07-2-4">第四步：DPO 的更新形式——"对好的正梯度、对坏的负梯度"</h4>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-4">把 DPO 目标的梯度写出来，是最直观的形式。记</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-4">$$
-u = \beta \log \frac{\pi_\theta(y_w\mid x)}{\pi_{\mathrm{ref}}(y_w\mid x)}
-- \beta \log \frac{\pi_\theta(y_l\mid x)}{\pi_{\mathrm{ref}}(y_l\mid x)},
-$$</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-4">那么 $\mathcal{L}_{\mathrm{DPO}} = -\mathbb{E}[\log\sigma(u)]$。利用 $\frac{d}{du}\log\sigma(u) = 1 - \sigma(u) = \sigma(-u)$，有</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-4">$$
-\nabla_\theta \mathcal{L}_{\mathrm{DPO}}
-= -\beta\, \mathbb{E}_{(x,y_w,y_l)\sim\mathcal{D}}\Bigg[
-\sigma\!\left(
-\beta \log \frac{\pi_\theta(y_l\mid x)}{\pi_{\mathrm{ref}}(y_l\mid x)}
-- \beta \log \frac{\pi_\theta(y_w\mid x)}{\pi_{\mathrm{ref}}(y_w\mid x)}
-\right)
-\cdot
-\Big( \nabla_\theta \log \pi_\theta(y_w\mid x) - \nabla_\theta \log \pi_\theta(y_l\mid x) \Big)
-\Bigg].
-$$</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-4">可以看到两部分：</p>
-<ul>
-<li><strong>$\nabla_\theta \log \pi_\theta(y_w\mid x)$（正项）</strong>：提高被偏好样本的对数似然；</li>
-<li><strong>$-\nabla_\theta \log \pi_\theta(y_l\mid x)$（负项）</strong>：降低被拒绝样本的对数似然。</li>
-</ul>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-2-4">而前面的 sigmoid 权重扮演了<strong>步长缩放</strong>的角色——它正是"隐含奖励模型的预测误差"：如果我的模型已经给赢家分配了很高的概率（隐含奖励判断正确），$\sigma(\cdot)$ 里 $y_l$ 项减去 $y_w$ 项是个很大的负数，sigmoid 接近 0，<strong>步长很小</strong>；如果我很"错"，把两者判得几乎相等，sigmoid 接近 $1/2$，<strong>步长就大</strong>。所以基于概率差异，这个"差分对数概率"目标会走更大或更小的步。</p>
-<h3 id="s-07-3" data-searchable data-search-kind="小节" data-search-target="s-07-3">DPO 在 LLaMA 及其他开源模型中的应用</h3>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-3">DPO 比 PPO 简单太多——它只是取梯度，而我们都知道怎么用标准工具做梯度。而且它<strong>效果确实不错</strong>。有一阵子大家非常执着于"DPO 比 PPO 好还是反过来"，现在答案大概是：<strong>除非你在前沿训练最好的模型，否则区别没那么大</strong>。DPO 相当好——"对 LLaMA 足够好，对我也足够好"（Tatsu 原话）。</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-3">如果去翻 LLaMA 技术报告，你会看到它本质上是一个漂亮的外层循环训练：SFT → DPO → 用 DPO 模型生成候选 → 拒绝采样（rejection sampling）→ 重复。外层有循环，但<strong>LLaMA 的核心 RLHF 原语是 DPO</strong>。</p>
-<h3 id="s-07-4" data-searchable data-search-kind="小节" data-search-target="s-07-4">变体：SimPO 与长度归一化 DPO</h3>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-4">之后出现了一大堆 DPO 变体，其中两个值得一提（来自 Tulu 3 论文）：</p>
-<ul>
-<li><strong>SimPO</strong>：<strong>去掉参考模型（no ref）</strong>，把 $\pi_{\mathrm{ref}}$ 换成一个由长度归一化的项（类似 $\gamma / L$ 之类的形式）；</li>
-<li><strong>长度归一化 DPO（length-normalized DPO）</strong>：按回答长度做归一化，以避开前面讲过的那些长度黑客问题。</li>
-</ul>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-4">但说真的，<strong>这些变体似乎都没有太大差别</strong>。</p>
-<h4 id="s-07-4-1" data-searchable data-search-kind="小点" data-search-target="s-07-4-1">PPO vs DPO：结果高度依赖实验设定</h4>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-4-1">Tatsu 觉得很有意思的一点是：<strong>这类结果对实验设定的细节极其敏感（highly contingent）</strong>。即使在 AI2 内部：</p>
-<ul>
-<li>有一篇论文说"从 DPO 换成 PPO 你会得到更好的结果"；</li>
-<li>但 Tulu 2 的论文又说"如果你把 DPO 做对，DPO 可以胜过 PPO"。</li>
-</ul>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-4-1">所以<strong>取决于你怎么执行，谁更好是不确定的</strong>。你大概有读深度学习论文时那种经验：结果往往很脆弱。也许这里的结论是：<strong>这些 DPO 变体其实已经足够接近"正确的事情"</strong>，在很多情况下都能给你相当好的性能——"朝对的方向走正梯度、朝坏的方向走负梯度"这个核心想法，只要你把步长设对，就相当管用。</p>
-<h3 id="s-07-5" data-searchable data-search-kind="小节" data-search-target="s-07-5">副作用一：过度优化（overoptimization）</h3>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-5">最后几页讲 RLHF 要当心的东西。<strong>过度优化（overoptimization）可能是最大的一桩</strong>。给一点历史背景：InstructGPT 刚出来时大家非常兴奋，当时有一个非常现实的问题——"我们能不能靠 RLHF 一路通到超级智能？也许只要收集足够多的赞/踩就行？"事实证明这<strong>相当困难</strong>，因为：</p>
-<blockquote>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-5">如果你真的把 RLHF 过程使劲往前推，你会开始<strong>过拟合你学到的奖励模型</strong>。</p>
-</blockquote>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-5">也就是说，奖励模型只是人类偏好的一个近似；优化得太狠，模型就会<strong>去钻奖励模型的空子</strong>，而不是真正变好。这正是前面那个 KL 正则项存在的意义——<strong>KL 正则化在很多情况下至关重要</strong>，它能防止优化过程对奖励模型过拟合（至少在你的优化过程非常强的时候是这样）。</p>
-<figure><img src="../slide-63.png" alt="过度优化：对很多不同的 RLHF 式优化器来说，优化奖励会越过某个点之后过拟合——对人工偏好（左）与带噪声的 LM 偏好（中）成立，但对无噪声的 LM 偏好（右）不成立" loading="lazy"><figcaption>过度优化：对很多不同的 RLHF 式优化器来说，优化奖励会越过某个点之后过拟合——对人工偏好（左）与带噪声的 LM 偏好（中）成立，但对无噪声的 LM 偏好（右）不成立</figcaption></figure>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-5">幻灯片上的曲线来自相关研究：横轴是 KL（离参考策略有多远），纵轴是"真实"奖励。三种设定分别是<strong>人类偏好</strong>（左）、<strong>带噪声的 LM 偏好</strong>（中）与<strong>无噪声的 LM 偏好</strong>（右）：前两种都能看到"先升后降"的过拟合曲线，而第三种（无噪声，比如验证器给出确定正确的奖励）不会。这提示我们：<strong>偏好的噪声越大，过度优化越严重</strong>。</p>
-<h3 id="s-07-6" data-searchable data-search-kind="小节" data-search-target="s-07-6">副作用二：模式坍缩与校准</h3>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-6">第二个要当心的是<strong>模式坍缩（mode collapse）</strong>。人们很多次看到：RL 模型的<strong>多样性低得多</strong>——输出集中在少数几个可能的结果上。这正好接回前面讲的概念：<strong>RLHF 之后的模型不再建模一个分布</strong>（分布天然自带多样性），它是一个<strong>只要拿到好奖励就可以坍缩的策略</strong>。这是 RLHF 模型近几年一直挣扎的问题。</p>
-<figure><img src="../slide-64.png" alt="RLHF 之后模型不再&quot;概率化&quot;：默认不校准——GPT-4 时代 OpenAI 公开承认的未解决问题之一" loading="lazy"><figcaption>RLHF 之后模型不再"概率化"：默认不校准——GPT-4 时代 OpenAI 公开承认的未解决问题之一</figcaption></figure>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-6">Tatsu 因为时间关系把这块快速带过，但强调<strong>熵与模式坍缩的问题到今天依然相当重要</strong>。GPT-4 时代是 OpenAI 少有的公开列出"还剩几个开放问题"的时候，其中就包括：<strong>"我们的模型在做完 RLHF 之后是不校准（uncalibrated）的"</strong>——幻灯片上可以看到那张图。<strong>至今没人真正解决它</strong>。Anthropic 的人则论证说：模型是"天然不校准"的，你可以有时重新校准、但并非总是可以。</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-6">这一点在下一讲讲 RLVR（基于可验证奖励的强化学习）时<strong>非常关键</strong>——在那类设定里，<strong>熵与探索</strong>对模型"探索所有可能的解法、在难题上取得进展"至关重要。</p>
-<h3 id="s-07-7" data-searchable data-search-kind="小节" data-search-target="s-07-7">全讲总结</h3>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-7">把整堂课收个尾，RLHF 的要点是：</p>
-<ol>
-<li><strong>RLHF 数据收集（同样）很难</strong>——混杂因素非常多（风格、长度、人口统计、注释者质量……）；</li>
-<li><strong>RLHF 算法比 SFT 复杂</strong>——尤其 PPO；下一讲还会多讲一点，而且你们作业里会用一个更简单的变体 <strong>GRPO</strong>，效果也相当好；</li>
-<li><strong>要当心（过度）优化奖励的影响</strong>——过度优化与模式坍缩都是真实存在的风险。</li>
-</ol>
-<p data-searchable data-search-kind="正文" data-search-target="s-07-7">最后是通往下一讲的过渡：<strong>有没有"我们不会过度优化"的奖励？</strong> 即那种"你只管往里面堆计算，模型性能就单调变好"的奖励——这正是 RLVR 如此有影响力的原因之一。谢谢大家，周四见。</p>
 <!-- lecture-nav -->
   </div>
   <div class="pager">
@@ -337,8 +198,7 @@ $$</p>
   <a href="#s-04" data-toc="s-04"><span>04</span> 安全：后训练团队的责任</a>
   <a href="#s-05" data-toc="s-05"><span>05</span> 小结：SFT 数据的三条要点</a>
   <a href="#s-06" data-toc="s-06"><span>06</span> 课堂问答：怎么知道什么&quot;已经在预训练里了&quot;</a>
-  <a href="#s-07" data-toc="s-07"><span>07</span> DPO 与 RLHF 的副作用</a>
-  <div class="toc-foot">最后更新 · 2026-12-31<br>共 7 个主题章节</div>
+  <div class="toc-foot">最后更新 · 2026-12-31<br>共 6 个主题章节</div>
 </aside>
   </main>
   <footer class="site-footer">

@@ -107,6 +107,10 @@ $$</p>
 $$</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">其中 $\sigma$ 是 sigmoid 函数。这就是"训练一个验证器"的核心步骤。</p>
 <h2 id="s-02" data-searchable data-search-kind="章节">PPO 的三步演进：策略梯度 → TRPO → PPO</h2>
+<figure class="embedded-slide">
+<iframe id="cs336-ppo-conceptual-frame" src="ppo_conceptual_level_zh.html" title="PPO 概念层面介绍：策略梯度、TRPO 与 PPO（放大公式版中文幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>PPO 概念层面：策略梯度（方差过大）→ TRPO（在当前策略附近线性化）→ PPO（把概率比值截断在 ε 范围内）</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">那么具体怎么爬山？用的是叫 <strong>PPO</strong>（Proximal Policy Optimization，近端策略优化）的算法。如果你上过强化学习课，当然知道 PPO；如果没上过，Tatsu 会给一个"婴儿版"描述——而且课程作业里你也会需要理解它。</p>
 <h3 id="s-02-1" data-searchable data-search-kind="小节" data-search-target="s-02-1">第一步：策略梯度（方差太高）</h3>
 <p data-searchable data-search-kind="正文" data-search-target="s-02-1">一切的起点是<strong>策略梯度恒等式（policy gradient identity）</strong>。我想最大化"从我的策略采样得到的奖励"：</p>

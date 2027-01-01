@@ -46,6 +46,11 @@ $$
 
 ## PPO 的三步演进：策略梯度 → TRPO → PPO
 
+<figure class="embedded-slide">
+<iframe id="cs336-ppo-conceptual-frame" src="ppo_conceptual_level_zh.html" title="PPO 概念层面介绍：策略梯度、TRPO 与 PPO（放大公式版中文幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>PPO 概念层面：策略梯度（方差过大）→ TRPO（在当前策略附近线性化）→ PPO（把概率比值截断在 ε 范围内）</figcaption>
+</figure>
+
 那么具体怎么爬山？用的是叫 **PPO**（Proximal Policy Optimization，近端策略优化）的算法。如果你上过强化学习课，当然知道 PPO；如果没上过，Tatsu 会给一个"婴儿版"描述——而且课程作业里你也会需要理解它。
 
 ### 第一步：策略梯度（方差太高）

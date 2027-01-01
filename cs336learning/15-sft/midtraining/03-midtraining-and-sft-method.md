@@ -36,7 +36,9 @@ $$
 
 这样做的好处是**可以在不遭遇灾难性遗忘（catastrophic forgetting）的情况下，把指令微调规模化**；它还能让你强调更高质量的数据。这个做法的影响相当戏剧性——**据 Tatsu 所知，基本上人人都在这么做**。在大多数模型发布报告里你都能看到：存在一个"中期训练（mid-training）"或者说"第二阶段预训练"，用的是一套不同的数据配比。
 
-!["Mid-training"/"两阶段训练"：训练尾部把数据切换为更高质量、更"聊天"的混合（Stack Exchange QA、UltraChat 等 SFT 数据），同时降低通用预训练数据的比例（miniCPM 为例）](slide-30.png)
+<figure class="embedded-slide">
+<iframe id="cs336-midtraining-two-phase-frame" src="cs336_midtraining_two_phase_zh.html" title="中期训练与两阶段训练：稳定阶段与衰减阶段数据配比对比（MiniCPM / JetMoE 配方）" loading="lazy" data-autoheight></iframe>
+</figure>
 
 Tatsu 举的例子来自 **miniCPM**——它很漂亮地展示了这种配比的变化：第一阶段是标准的预训练阶段，左边全是各种互联网数据；到了右边，切换成高质量且更"聊天"的数据集——Stack Exchange QA、UltraChat，以及其他各种 SFT 数据——同时把标准通用预训练数据的比例降下来。**几乎所有人今天都这么做**。要点在于：**预训练、指令微调、高质量数据之间的边界正在被极大地模糊**。
 

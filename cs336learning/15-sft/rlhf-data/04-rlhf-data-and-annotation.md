@@ -16,11 +16,14 @@ $$\text{Optimization (RLHF)}:\quad \text{寻找 } \hat{p}(y\mid x)\ \text{使得
 
 ## 为什么需要"优化"而不是永远收集 SFT 数据：G-V gap
 
+<figure class="embedded-slide">
+<iframe id="cs336-gv-gap-frame" src="cs336_why_optimize_gv_gap_zh_v2.html" title="为什么要优化？生成与验证差距（G-V gap）：高还原度 DeepSeekMath-V2 论文封面与标注者偏好一致性图表" loading="lazy" data-autoheight></iframe>
+<figcaption>为什么需要优化：人们不总是写出他们真正偏好的输出（Zhang et al. 2023 新闻摘要研究）</figcaption>
+</figure>
+
 有人会问：那为什么不一直收集 SFT 数据就完事了？Tatsu 讲了两条理由，第一条来自他早年和别人合写的一篇研究（[Zhang et al. 2023]，*Benchmarking Large Language Models for News Summarization*）。
 
 **人们往往不会写下他们真正偏好的东西。** 那项研究找来一批自由撰稿人（freelance writers）对新闻文档做摘要。结果发现：有几位标注者居然**偏好模型（ChatGPT 的前身）的输出，胜过自己的写作**——这非常奇怪，他们一开始还怀疑"这些人到底有没有认真做标注"，于是去采访了这些人。他们说："我看了模型写的摘要，觉得这写得真不错。"——这些作家写作很好、摘要质量很高（他们检查过质量），但真放到眼前对比时，他们才发现"原来还有更好的写法，我之前没意识到"。**人并不是最优的系统**，所以人们"判断"出来的东西，常常和他们"生成"的东西不一致。这就是所谓的 **G-V gap（generation-verification gap）**：人们不总是写出他们偏好的东西。
-
-![为什么需要优化：人们不总是写出他们真正偏好的输出（Zhang et al. 2023 新闻摘要研究）](slide-33.png)
 
 第二条理由：**在某些领域，验证（verification）比生成（generation）容易得多。** 数学是典型例子——验证一个证明，大概率比凭空生成一个证明容易。DeepSeek 那帮人就在走"用模型自我验证"这条路。这也是"用强化学习来评判自己"这个想法成立的另一个场景。（Tatsu 预告：今天不打算讲现在人们常说的 RLVR——那是另一个宇宙，下一讲专门讲推理模型的激动人心之处。）
 

@@ -208,6 +208,9 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-05">现在的格局就是如此：对 SFT 和 RLHF 都是如此——<strong>UltraChat、UltraFeedback 这类模型生成的数据已经非常标准</strong>；<strong>Tulu 3</strong>（Tatsu 提过的开源后训练流程标杆）的整个流水线都用模型标注。模型很擅长遵循指令、又非常可规模化，所以你能收集到你想要的那类数据。<strong>当然，如果你想推动前沿（push the frontier out），你未必玩得起这些游戏</strong>（除了有限的情况），还是得高度依赖人类数据收集。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-05">课堂上有同学问 Zephyr 是 7B 小模型，这算不算"没有差异"结论的原因？Tatsu 说：7B 现在看是小，但当时是非常受尊敬的规模（Llama 7B 人人都爱）。他也不知道他们有没有在更大规模上试过；但至少在那个规模上没看到差异，他非常怀疑换到更大模型就会突然出现大差异。</p>
 <h3 id="s-05-1" data-searchable data-search-kind="小节" data-search-target="s-05-1">自训练：Constitutional AI 与 Self-Instruct</h3>
+<figure class="embedded-slide">
+<iframe id="cs336-self-training-frame" src="rlhf_self_training_cai_zh.html" title="自训练：Constitutional AI 与 Self-Instruct" loading="lazy" data-autoheight></iframe>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-05-1">还有一些"模型生成"并非纯粹蒸馏。<strong>Anthropic 早期的自训练工作——Constitutional AI（Bai et al.）</strong>：他们 prompt 模型去生成安全数据，然后在被 prompt 出来的数据上训练模型自己，从而得到一个更安全的模型。这可以看成<strong>非常早期的"自后训练数据生成循环"</strong>。另一个是 <strong>Self-Instruct</strong>——上面 SFT 部分讲过的那种<strong>以能力为中心的</strong>类似想法。所以你可以用模型自举自己的后训练数据；但如果你想要律师、科学家这类的东西，<strong>没有真人标注你就拿不到世界知识</strong>——这方面你只能靠收集人类标注者。</p>
 <h3 id="s-05-2" data-searchable data-search-kind="小节" data-search-target="s-05-2">模型也逃不掉人类有的偏见：长度效应</h3>
 <p data-searchable data-search-kind="正文" data-search-target="s-05-2">最后，Tatsu 提醒：<strong>模型同样容易受到和人类一样的偏见影响，有时以相当成问题的方式，甚至更成问题</strong>。在模型生成数据这一波出来之后，有几项研究表明：</p>

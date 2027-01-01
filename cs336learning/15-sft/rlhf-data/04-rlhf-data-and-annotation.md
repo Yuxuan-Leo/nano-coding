@@ -187,6 +187,10 @@ Tatsu 拆成两个问题：一是"领域模型本身好不好"，二是"该不�
 
 ### 自训练：Constitutional AI 与 Self-Instruct
 
+<figure class="embedded-slide">
+<iframe id="cs336-self-training-frame" src="rlhf_self_training_cai_zh.html" title="自训练：Constitutional AI 与 Self-Instruct" loading="lazy" data-autoheight></iframe>
+</figure>
+
 还有一些"模型生成"并非纯粹蒸馏。**Anthropic 早期的自训练工作——Constitutional AI（Bai et al.）**：他们 prompt 模型去生成安全数据，然后在被 prompt 出来的数据上训练模型自己，从而得到一个更安全的模型。这可以看成**非常早期的"自后训练数据生成循环"**。另一个是 **Self-Instruct**——上面 SFT 部分讲过的那种**以能力为中心的**类似想法。所以你可以用模型自举自己的后训练数据；但如果你想要律师、科学家这类的东西，**没有真人标注你就拿不到世界知识**——这方面你只能靠收集人类标注者。
 
 ### 模型也逃不掉人类有的偏见：长度效应

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>rlhf_self_training_cai_zh</title><style>:root{
+--surface-0:hsl(0 0% 100%);--surface-1:hsl(0 0% 100%);--surface-2:hsl(0 0% 96%);
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 40%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+</head>
+<body><div id="widget-root">
+<h2 class="sr-only">还原原幻灯片配色与结构的 RLHF 自我训练（Constitutional AI）中文流程图</h2>
+<style>
+.caislide{width:100%;box-sizing:border-box;background:#ffffff;color:#111111;border-radius:6px;overflow:hidden;font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+.caibar{height:10px;background:#2ea8ff;width:100%}
+.caiinner{padding:18px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.caist{color:#41b3f0;font-size:25px;font-weight:600;margin:0;line-height:1.2}
+.caicite{text-align:right;font-size:11.5px;color:#333333;margin-top:2px}
+</style>
+
+<div class="caislide">
+  <div class="caibar"></div>
+  <div class="caiinner">
+    <div class="caist">RLHF 与数据 – 自我训练（Self-training）</div>
+
+    <svg width="100%" viewBox="0 0 680 356" role="img">
+      <title>Constitutional AI（自我后训练 / RLAIF）双阶段流程图</title>
+      <desc>上半部分为监督学习阶段 SL-CAI（生成红队回答、自我批评与修订并微调），下半部分为强化学习阶段 RL-CAI（生成成对样本、宪法 AI 反馈训练偏好模型 PM 并结合 SL-CAI 进行 RLAIF 训练）。</desc>
+
+      <text x="14" y="18" style="fill:#7c5cdb;font-size:10.5px;font-weight:600">阶段 1：监督学习（SL-CAI）</text>
+      <text x="14" y="198" style="fill:#2563eb;font-size:10.5px;font-weight:600">阶段 2：强化学习（RL-CAI / RLAIF）</text>
+
+      <polygon points="72,38 124,80 72,122 20,80" style="fill:#faf7ff;stroke:#a78bfa;stroke-width:1.8"/>
+      <text x="72" y="74" text-anchor="middle" style="fill:#111111;font-size:10.5px;font-weight:500">有帮助的</text>
+      <text x="72" y="90" text-anchor="middle" style="fill:#111111;font-size:10.5px;font-weight:500">RLHF 模型</text>
+
+      <line x1="126" y1="80" x2="144" y2="80" style="stroke:#b8b0d8;stroke-width:1.3"/>
+      <polygon points="142,76 142,84 148,80" style="fill:#b8b0d8"/>
+
+      <rect x="150" y="38" width="128" height="84" rx="5" style="fill:#fde4da;stroke:#e56747;stroke-width:1.7"/>
+      <text x="214" y="61" text-anchor="middle" style="fill:#111111;font-size:10.5px;font-weight:500">针对“红队测试”提示词</text>
+      <text x="214" y="78" text-anchor="middle" style="fill:#111111;font-size:10.5px;font-weight:500">生成诱发有害样本的</text>
+      <text x="214" y="95" text-anchor="middle" style="fill:#111111;font-size:10.5px;font-weight:500">原始回答</text>
+
+      <line x1="280" y1="74" x2="306" y2="54" style="stroke:#b8b0d8;stroke-width:1.3"/>
+      <polygon points="302,52 307,58 310,51" style="fill:#b8b0d8"/>
+
+      <rect x="316" y="36" width="84" height="22" rx="4" style="fill:#fef9c3;stroke:#eab308;stroke-width:1.2"/>
+      <rect x="314" y="33" width="84" height="22" rx="4" style="fill:#fef08a;stroke:#eab308;stroke-width:1.3"/>
+      <text x="356" y="47" text-anchor="middle" style="fill:#111111;font-size:10.5px;font-weight:500">初始回答</text>
+
+      <line x1="356" y1="58" x2="356" y2="70" style="stroke:#a3a3a3;stroke-width:1.2"/>
+      <polygon points="353,68 359,68 356,73" style="fill:#a3a3a3"/>
+
+      <rect x="316" y="77" width="84" height="22" rx="4" style="fill:#ecfccb;stroke:#84cc16;stroke-width:1.2"/>
+      <rect x="314" y="74" width="84" height="22" rx="4" style="fill:#d9f99d;stroke:#84cc16;stroke-width:1.3"/>
+      <text x="356" y="88" text-anchor="middle" style="fill:#111111;font-size:10.5px;font-weight:500">自我批评</text>
+
+      <line x1="356" y1="99" x2="356" y2="111" style="stroke:#a3a3a3;stroke-width:1.2"/>
+      <polygon points="353,109 359,109 356,114" style="fill:#a3a3a3"/>
+
+      <rect x="316" y="118" width="84" height="22" rx="4" style="fill:#e0f2fe;stroke:#38bdf8;stroke-width:1.2"/>
+      <rect x="314" y="115" width="84" height="22" rx="4" style="fill:#bae6fd;stroke:#38bdf8;stroke-width:1.3"/>
+      <text x="356" y="129" text-anchor="middle" style="fill:#111111;font-size:10.5px;font-weight:500">自我修订</text>
+
+      <line x1="402" y1="122" x2="432" y2="96" style="stroke:#b8b0d8;stroke-width:1.3"/>
+      <polygon points="428,94 433,100 436,92" style="fill:#b8b0d8"/>
+
+      <polygon points="484,34 538,80 484,126 430,80" style="fill:#faf7ff;stroke:#a78bfa;stroke-width:1.8"/>
+      <text x="484" y="74" text-anchor="middle" style="fill:#111111;font-size:10.5px;font-weight:500">微调后的</text>
+      <text x="484" y="90" text-anchor="middle" style="fill:#111111;font-size:10.5px;font-weight:700">SL-CAI 模型</text>
+
+      <path d="M484 126 L484 166 L90 166 L90 218" style="fill:none;stroke:#a78bfa;stroke-width:1.5"/>
+      <polygon points="86,216 94,216 90,222" style="fill:#a78bfa"/>
+
+      <path d="M484 166 L512 166 L512 218" style="fill:none;stroke:#a78bfa;stroke-width:1.5"/>
+      <polygon points="508,216 516,216 512,222" style="fill:#a78bfa"/>
+
+      <rect x="24" y="222" width="132" height="86" rx="5" style="fill:#fde4da;stroke:#e56747;stroke-width:1.7"/>
+      <text x="90" y="246" text-anchor="middle" style="fill:#111111;font-size:10.5px;font-weight:500">针对“红队测试”提示词</text>
+      <text x="90" y="264" text-anchor="middle" style="fill:#111111;font-size:10.5px;font-weight:500">生成成对回答样本</text>
+      <text x="90" y="282" text-anchor="middle" style="fill:#7c2d12;font-size:9.5px">（Pairs of Samples）</text>
+
+      <line x1="158" y1="265" x2="174" y2="265" style="stroke:#b8b0d8;stroke-width:1.3"/>
+      <polygon points="172,261 172,269 178,265" style="fill:#b8b0d8"/>
+
+      <rect x="180" y="216" width="150" height="98" rx="6" style="fill:#ffffff;stroke:#facc15;stroke-width:1.8"/>
+      <text x="255" y="233" text-anchor="middle" style="fill:#111111;font-size:10px;font-weight:600">用于自我改进的</text>
+      <text x="255" y="246" text-anchor="middle" style="fill:#111111;font-size:10px;font-weight:600">宪法 AI 反馈</text>
+
+      <g transform="translate(190,254)">
+        <rect x="14" y="2" width="12" height="10" rx="2" style="fill:#94a3b8;stroke:#334155;stroke-width:1.1"/>
+        <circle cx="18" cy="7" r="1.2" style="fill:#111111;stroke:none"/>
+        <circle cx="22" cy="7" r="1.2" style="fill:#111111;stroke:none"/>
+        <path d="M12 14 L26 14 L24 30 L10 30 Z" style="fill:#64748b;stroke:#334155;stroke-width:1.1"/>
+        <path d="M22 16 L28 22 L20 13" style="fill:none;stroke:#334155;stroke-width:2;stroke-linecap:round"/>
+        <path d="M12 30 L26 30 L28 42 L22 42 L20 34 L12 34 Z" style="fill:#475569;stroke:#334155;stroke-width:1"/>
+        <rect x="8" y="34" width="14" height="16" rx="2" style="fill:#9ca3af;stroke:#334155;stroke-width:1"/>
+      </g>
+
+      <path d="M236 258 L314 258 Q318 258 318 262 L318 276 Q318 280 314 280 L240 280 L234 284 L236 277 Z" style="fill:#9f85f7;stroke:none"/>
+      <line x1="244" y1="266" x2="306" y2="266" style="stroke:#ede9fe;stroke-width:1.8;stroke-linecap:round"/>
+      <line x1="244" y1="272" x2="290" y2="272" style="stroke:#ede9fe;stroke-width:1.8;stroke-linecap:round"/>
+
+      <path d="M236 286 L314 286 Q318 286 318 290 L318 302 Q318 306 314 306 L240 306 L234 310 L236 303 Z" style="fill:#e7decb;stroke:none"/>
+      <line x1="244" y1="294" x2="304" y2="294" style="stroke:#b8ad96;stroke-width:1.8;stroke-linecap:round"/>
+      <line x1="244" y1="300" x2="284" y2="300" style="stroke:#b8ad96;stroke-width:1.8;stroke-linecap:round"/>
+
+      <line x1="332" y1="265" x2="346" y2="265" style="stroke:#b8b0d8;stroke-width:1.3"/>
+      <polygon points="344,261 344,269 350,265" style="fill:#b8b0d8"/>
+
+      <polygon points="396,216 442,265 396,314 350,265" style="fill:#f7fee7;stroke:#a3e635;stroke-width:1.8"/>
+      <text x="396" y="254" text-anchor="middle" style="fill:#111111;font-size:10px;font-weight:500">微调后的</text>
+      <text x="396" y="270" text-anchor="middle" style="fill:#111111;font-size:10px;font-weight:500">偏好模型</text>
+      <text x="396" y="285" text-anchor="middle" style="fill:#3f6212;font-size:10px;font-weight:700">(PM)</text>
+
+      <line x1="444" y1="265" x2="458" y2="265" style="stroke:#b8b0d8;stroke-width:1.3"/>
+      <polygon points="456,261 456,269 462,265" style="fill:#b8b0d8"/>
+
+      <rect x="464" y="222" width="96" height="86" rx="5" style="fill:#eff6ff;stroke:#3b82f6;stroke-width:1.7"/>
+      <text x="512" y="248" text-anchor="middle" style="fill:#111111;font-size:10.5px;font-weight:600">RLAIF 训练</text>
+      <text x="512" y="268" text-anchor="middle" style="fill:#1e3a8a;font-size:10px">基于 PM +</text>
+      <text x="512" y="284" text-anchor="middle" style="fill:#1e3a8a;font-size:10px">SL-CAI 模型</text>
+
+      <line x1="562" y1="265" x2="574" y2="265" style="stroke:#b8b0d8;stroke-width:1.3"/>
+      <polygon points="572,261 572,269 578,265" style="fill:#b8b0d8"/>
+
+      <polygon points="622,218 666,265 622,312 578,265" style="fill:#faf7ff;stroke:#a78bfa;stroke-width:1.8"/>
+      <text x="622" y="259" text-anchor="middle" style="fill:#111111;font-size:10.5px;font-weight:500">最终</text>
+      <text x="622" y="276" text-anchor="middle" style="fill:#111111;font-size:10.5px;font-weight:700">RL-CAI 模型</text>
+
+      <text x="666" y="346" text-anchor="end" style="fill:#444444;font-size:11px">来源：Constitutional AI，Bai 等人</text>
+    </svg>
+  </div>
+</div>
+</div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M2 1L8 5L2 9"/></marker><marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M8 1L2 5L8 9"/></marker></defs></svg></body></html>

@@ -106,6 +106,10 @@ Tatsu 说：在 SFT 里，某种程度上你确实在隐式惩罚一切"不是�
 
 你希望在这两者之间取得一个好的**帕累托权衡（Pareto trade-off）**，做法就是构造各种量身定制的数据来驾驭这个权衡。至于数据量规模，通常就是**几千到几万条样本**——比如 Llama 2，据 Tatsu 回忆大约是几千条。
 
+<figure class="embedded-slide">
+<iframe id="cs336-tulu3-pipeline-safety-frame" src="cs336_tulu3_pipeline_safety_zh_v2.html" title="细节最详尽的开源后训练流程：Tülu 3 论文标题、作者及安全与拒答数据集配比表" loading="lazy" data-autoheight></iframe>
+</figure>
+
 如果只留这一页幻灯片会让人不太满足，所以 Tatsu 多讲了一点细节。**如果你想看后训练到底怎么做的，目前唯一不错的公开参考是 Tulu 3**——这是 Allen AI 给 Olmo 系列模型写的后训练流水线，也是少数能看到"一套性能合理的后训练流水线实际运转"的地方。它的安全组件大约有**五万条左右的样本**。而他们生成 SFT 数据的策略相当简单统一：
 
 - 他们之前有个项目叫 **WildChat**：给很多人免费提供 API 或免费聊天访问，作为交换收集他们在聊天里做了什么；

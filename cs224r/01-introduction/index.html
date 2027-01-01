@@ -40,7 +40,11 @@
       <a class="active" href="../01-introduction/index.html"><span class="nav-section">01</span> 课程介绍：什么是深度强化学习</a>
     </div>
     <div class="nav-group">
-      <p><span>02</span> 更多</p>
+      <p><span>02</span> Imitation Learning</p>
+      <a class="" href="../02-imitation-learning/index.html"><span class="nav-section">02</span> 模仿学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>03</span> 更多</p>
       <a class="is-disabled" href="#" aria-disabled="true" tabindex="-1"><span class="nav-section">—</span> 后续课程整理中</a>
     </div>
   </nav>
@@ -95,6 +99,10 @@
 <h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">应用案例：从机器人到语言模型</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">深度强化学习被用于各种高性能系统。举两个真实机器人的例子：通过强化学习习得行为的机器狗跳舞、人形机器人，它们先在仿真中训练，再迁移到现实，策略由深度强化学习训练而成。除了走路和跳舞，机器人还能用机械臂操作：这里用的有模仿学习（这仍属于本课程的范围），左边的机器人可以卸货和叠衣服，右边的能折简单的纸飞机。利用这些方法，你能做出不少很酷的东西。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">我们还可以学习如何玩复杂游戏：几年前 DeepMind 利用深度强化学习让 AI 下围棋，击败了围棋冠军李世石；另一个亮点是 AI 展现了<strong>发现新招式</strong>的天赋——有一步棋让所有围棋专家都感到惊讶，那就是<strong>第 37 手</strong>，它找到了一种人类此前未曾想到的策略。这说明强化学习能帮我们找到新的解决方案，而且不仅局限于游戏，还能帮助发现疾病或进行实验。</p>
+<figure class="embedded-slide">
+<iframe id="cs224r-why-study-llm-frame" src="why_study_deep_rl_llm_slide_zh.html" title="为什么现代语言模型在后训练阶段使用强化学习（中文幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>现代语言模型的后训练：ChatGPT、Claude、Gemini、DeepSeek、Cursor 等几乎都在后训练（post-training）阶段使用某种形式的强化学习——深度强化学习的影响远不止机器人和游戏。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">现在语言模型大多在训练后使用某种形式的强化学习。还有用强化学习做交通控制的研究，旨在将车辆汇入人类驾驶的车流，以提升不同道路的通行能力；以及用强化学习训练生成模型的研究，比如尝试让生成内容符合特定提示词——当你向标准基础模型提问“生成海豚骑自行车的图片”，它可能给出效果不太好的图，随后可以用强化学习优化，得到更贴合提示词的图像，其他提示词的情况也类似。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">这项技术还被应用于<strong>芯片设计</strong>：一篇论文介绍了用于谷歌量产 CPU 的芯片设计方法。当然还有其他未提到的案例。</p>
 <h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">一个机器人的故事：从练习中变强</h2>

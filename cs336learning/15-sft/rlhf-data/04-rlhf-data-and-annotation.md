@@ -163,6 +163,10 @@ Tatsu 拆成两个问题：一是"领域模型本身好不好"，二是"该不�
 
 ## 模型生成的反馈（AI feedback）
 
+<figure class="embedded-slide">
+<iframe id="cs336-ai-feedback-frame" src="rlhf_lm_generated_gpt4_zh.html" title="模型生成的反馈：GPT-4 标注与人类标注对比" loading="lazy" data-autoheight></iframe>
+</figure>
+
 顺着最后一个问题，我们自然过渡到模型标注。如果你看各种 LM 生成的标注，会发现**这些模型出奇地好**。GPT-4 刚出来时，Tatsu 和学生做了 GPT-4 标注与精心整理的人类标注的对比：
 
 - 比较**系统排名（rankings of systems）**，它们的排序相当接近——几乎是完美的系统级秩相关（near-perfect rank correlation）；

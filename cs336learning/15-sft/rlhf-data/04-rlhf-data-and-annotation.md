@@ -69,6 +69,10 @@ RLHF 的高层工作方式是这样的：SFT 之后你有了一个能遵循部�
 
 ### Google Bard 的标注指南
 
+<figure class="embedded-slide">
+<iframe id="cs336-bard-annot-frame" src="bard_annotations_zh_compact.html" title="翻译为中文、还原 2×2 表格配色与小字号紧凑版式的 Bard 标注规范" loading="lazy" data-autoheight></iframe>
+</figure>
+
 另一个非常相似的例子（据 Tatsu 所知，这是唯一泄露在外的另一份闭源实验室标注指南）是 **Google Bard** 的标注指南——那是挺久以前的事，由标注者泄露出来。它的结构与 InstructGPT 类似：想要有用性、希望回答的呈现（presentation）好——不过他们用的是 **Likert 量表**而不是成对反馈。指南不长，但你能感觉到包含了哪些内容：不要包含不准确的信息、要连贯、要易于消费（对用户来说短一点、好读一点）。
 
 而且这个案例还牵涉一场**劳动纠纷**：Bard 的标注者抱怨说，他们被要求在一分钟之内检查这些长聊天回答的正确性——"这对我们来说根本不可能，没法真正遵守这些指令"。

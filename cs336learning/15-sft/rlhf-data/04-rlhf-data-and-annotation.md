@@ -195,6 +195,10 @@ Tatsu 拆成两个问题：一是"领域模型本身好不好"，二是"该不�
 
 ### 模型也逃不掉人类有的偏见：长度效应
 
+<figure class="embedded-slide">
+<iframe id="cs336-length-effects-frame" src="rlhf_length_effects_zh.html" title="模型也逃不掉人类有的偏见：长度效应" loading="lazy" data-autoheight></iframe>
+</figure>
+
 最后，Tatsu 提醒：**模型同样容易受到和人类一样的偏见影响，有时以相当成问题的方式，甚至更成问题**。在模型生成数据这一波出来之后，有几项研究表明：
 
 - 你只要把回答**长度拉长**，在模型裁判（model-judged）的性能上就能**持续拿到胜率提升**——几乎所有模型都是这样，唯一的例外是 ChatGPT 3.5：它不只是"长度黑客"，而是真正更好的模型；

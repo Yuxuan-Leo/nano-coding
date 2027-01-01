@@ -213,6 +213,9 @@
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-05-1">还有一些"模型生成"并非纯粹蒸馏。<strong>Anthropic 早期的自训练工作——Constitutional AI（Bai et al.）</strong>：他们 prompt 模型去生成安全数据，然后在被 prompt 出来的数据上训练模型自己，从而得到一个更安全的模型。这可以看成<strong>非常早期的"自后训练数据生成循环"</strong>。另一个是 <strong>Self-Instruct</strong>——上面 SFT 部分讲过的那种<strong>以能力为中心的</strong>类似想法。所以你可以用模型自举自己的后训练数据；但如果你想要律师、科学家这类的东西，<strong>没有真人标注你就拿不到世界知识</strong>——这方面你只能靠收集人类标注者。</p>
 <h3 id="s-05-2" data-searchable data-search-kind="小节" data-search-target="s-05-2">模型也逃不掉人类有的偏见：长度效应</h3>
+<figure class="embedded-slide">
+<iframe id="cs336-length-effects-frame" src="rlhf_length_effects_zh.html" title="模型也逃不掉人类有的偏见：长度效应" loading="lazy" data-autoheight></iframe>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-05-2">最后，Tatsu 提醒：<strong>模型同样容易受到和人类一样的偏见影响，有时以相当成问题的方式，甚至更成问题</strong>。在模型生成数据这一波出来之后，有几项研究表明：</p>
 <ul>
 <li>你只要把回答<strong>长度拉长</strong>，在模型裁判（model-judged）的性能上就能<strong>持续拿到胜率提升</strong>——几乎所有模型都是这样，唯一的例外是 ChatGPT 3.5：它不只是"长度黑客"，而是真正更好的模型；</li>

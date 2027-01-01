@@ -41,6 +41,10 @@ $$\text{Optimization (RLHF)}:\quad \text{寻找 } \hat{p}(y\mid x)\ \text{使得
 
 ## RLHF 数据：成对反馈
 
+<figure class="embedded-slide">
+<iframe id="cs336-rlhf-diagram-frame" src="rlhf_diagram_math_typeset.html" title="所有符号统一为数学排版的 RLHF 三步交互动画流程图与横向数值算例" loading="lazy" data-autoheight></iframe>
+</figure>
+
 RLHF 的高层工作方式是这样的：SFT 之后你有了一个能遵循部分指令的模型。现在把 prompt 喂给模型，让它**采样出几个不同的输出**——通常用 temperature 为 1 的采样，因为 SFT 之后的模型还相当多样。一个**评分者**（rater）给这些输出评分、给出**排序（ranking）**，有时甚至只是二元排序。然后我们训练一个**奖励模型**（reward model）来拟合这些排序，再用标准强化学习技术最大化奖励模型给出的分数。为什么要绕一道奖励模型？因为**训练一个"验证器"（verifier）比直接训练一个"做得好"的模型要容易**。
 
 而获取这类数据的一般方式，就是**成对反馈（pairwise feedback）**：界面上给你两个 AI 回答，让你说"回答一更好"还是"回答二更好"。这是一个相当标准的标注界面——大多数公司都有类似的东西。

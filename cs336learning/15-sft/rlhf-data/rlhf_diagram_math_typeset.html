@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>rlhf_diagram_math_typeset</title><style>:root{
+--surface-0:hsl(0 0% 100%);--surface-1:hsl(0 0% 100%);--surface-2:hsl(0 0% 96%);
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 40%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+</head>
+<body><div id="widget-root">
+<h2 class="sr-only">所有符号统一为数学排版的 RLHF 三步交互动画流程图与横向数值算例</h2>
+<style>
+.rw{display:flex;flex-direction:column;gap:10px}
+.rw strong{font-weight:500}
+.rw-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.rw-grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rw-tab{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-secondary);cursor:pointer;font-weight:500}
+.rw-tab.is-active{border-color:var(--accent);background:var(--bg-accent);color:var(--accent)}
+.rw-legend{display:flex;flex-wrap:wrap;gap:8px;padding:7px 9px;border-radius:7px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:8px;font-size:12px;align-items:center}
+.rw-leg-item{display:inline-flex;align-items:center;gap:5px}
+.rw-stage{cursor:pointer;transition:opacity .25s ease}
+.rw-stage.is-dim{opacity:.34}
+.rw-math{font-family:Georgia,"Times New Roman",serif;letter-spacing:.01em}
+.rw-math var,.rw-math i{font-style:italic}
+.rw-math sub,.rw-math sup{font-size:11px;line-height:0}
+.rw-sym{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rw-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.rw-sym{grid-template-columns:repeat(2,minmax(0,1fr))}.rw-cols{grid-template-columns:1fr}}
+.rw-box,.rw-col{padding:9px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-1);display:flex;flex-direction:column;gap:6px}
+.rw-eq{padding:7px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;line-height:1.5}
+.rw-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:11px;line-height:1.15;margin:0 2px}
+.rw-frac-t{border-bottom:1px solid currentColor;padding:0 3px 1px}
+.rw-frac-b{padding:1px 3px 0}
+.rw-track{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:2px}
+.rw-fill{height:100%;border-radius:999px;transition:width .3s ease}
+.rw-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);font-size:12px}
+</style>
+
+<div class="rw">
+  <div class="rw-bar">
+    <div class="rw-grp">
+      <button type="button" class="rw-tab is-active" data-step="0">Step 1 · 监督微调 (SFT)</button>
+      <button type="button" class="rw-tab" data-step="1">Step 2 · 奖励模型 (RM)</button>
+      <button type="button" class="rw-tab" data-step="2">Step 3 · PPO 强化学习 (RL)</button>
+    </div>
+    <div class="rw-grp">
+      <button type="button" id="btn-prev">上一步</button>
+      <button type="button" id="btn-next" class="primary">下一步</button>
+      <button type="button" id="btn-play">暂停</button>
+      <button type="button" id="btn-reset">重置</button>
+    </div>
+  </div>
+
+  <div class="card" style="padding:10px">
+    <div class="rw-legend">
+      <span class="muted" style="font-weight:500">核心符号图例：</span>
+      <span class="rw-leg-item"><span class="chip c-gray"><span class="rw-math"><var>x</var></span> 问题</span><span>输入 Prompt</span></span>
+      <span class="rw-leg-item"><span class="chip c-blue"><span class="rw-math"><var>y</var></span> 回答</span><span><span class="rw-math"><var>y</var><sup>*</sup></span> 示范 / <span class="rw-math"><var>y</var><sub>w</sub></span> 胜出 / <span class="rw-math"><var>y</var><sub>l</sub></span> 落选</span></span>
+      <span class="rw-leg-item"><span class="chip c-purple"><span class="rw-math"><var>r</var></span> 分数</span><span><span class="rw-math"><var>r</var><sub>φ</sub>(<var>x</var>, <var>y</var>)</span> 裁判打分 / <span class="rw-math"><var>r</var><sub>total</sub></span> 总奖励</span></span>
+    </div>
+
+    <svg id="rlhf-svg" width="100%" viewBox="0 0 680 402" role="img">
+      <title>数学排版的 RLHF 三步动画流程图</title>
+      <desc>标注问题 x、回答 y 与奖励 r 的三步流程，全部符号采用斜体变量与上下标排版。</desc>
+
+      <g class="c-blue">
+        <rect x="14" y="6" width="192" height="22" rx="6" stroke-width="1"/>
+        <text x="110" y="17" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500">Step 1：监督学习 (非 RL)</text>
+      </g>
+      <g class="c-gray">
+        <rect x="218" y="6" width="448" height="22" rx="6" stroke-width="1"/>
+        <text x="442" y="17" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500">Steps 2 &amp; 3 可循环迭代（仅 Step 3 为强化学习 RL）</text>
+      </g>
+
+      <rect x="218" y="32" width="448" height="310" rx="12" fill="none" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+      <g id="stage-0" class="rw-stage">
+        <rect id="box-s0" x="14" y="40" width="192" height="294" rx="10" fill="var(--surface-1)" stroke="var(--c-blue)" stroke-width="2"/>
+        <text x="110" y="57" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="var(--text-primary)">Step 1 · SFT 监督微调</text>
+        <text x="110" y="73" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--text-muted)">收集示范 (<tspan font-family="Georgia,serif" font-style="italic">x</tspan>, <tspan font-family="Georgia,serif" font-style="italic">y</tspan><tspan font-family="Georgia,serif" font-size="8" dy="-4">*</tspan><tspan dy="4">) · 非 RL</tspan></text>
+
+        <rect x="25" y="86" width="170" height="38" rx="6" fill="var(--surface-2)" stroke="var(--border)"/>
+        <circle cx="42" cy="105" r="9.5" fill="var(--surface-1)" stroke="var(--border-strong)" stroke-width="1.2"/>
+        <circle cx="39" cy="102" r="1.8" fill="none" stroke="var(--text-secondary)" stroke-width="1"/>
+        <circle cx="45" cy="107" r="1.4" fill="none" stroke="var(--text-secondary)" stroke-width="1"/>
+        <text x="122" y="99" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="var(--text-primary)">输入问题 <tspan font-family="Georgia,serif" font-style="italic">x</tspan></text>
+        <text x="122" y="115" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--text-secondary)">“向 6 岁小孩解释登月”</text>
+
+        <line x1="110" y1="124" x2="110" y2="136" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <polygon points="106,134 114,134 110,140" fill="var(--border-strong)"/>
+
+        <rect x="25" y="140" width="170" height="44" rx="6" fill="var(--surface-2)" stroke="var(--border)"/>
+        <circle cx="42" cy="157" r="4.8" fill="none" stroke="var(--text-primary)" stroke-width="1.4"/>
+        <path d="M33 173 C33 166 51 166 51 173" fill="none" stroke="var(--text-primary)" stroke-width="1.4"/>
+        <text x="122" y="154" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="var(--text-primary)">人工回答 <tspan font-family="Georgia,serif" font-style="italic">y</tspan><tspan font-family="Georgia,serif" font-size="8" dy="-4">*</tspan><tspan dy="4">（示范）</tspan></text>
+        <text x="122" y="171" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--text-secondary)">“火箭飞向月球...”</text>
+
+        <line x1="110" y1="184" x2="110" y2="196" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <polygon points="106,194 114,194 110,200" fill="var(--border-strong)"/>
+
+        <rect x="25" y="200" width="170" height="60" rx="6" fill="var(--surface-2)" stroke="var(--border)"/>
+        <g stroke="var(--c-blue-stroke)" stroke-width="1">
+          <line x1="82" y1="214" x2="110" y2="211"/><line x1="82" y1="214" x2="110" y2="225"/>
+          <line x1="82" y1="226" x2="110" y2="211"/><line x1="82" y1="226" x2="110" y2="225"/>
+          <line x1="110" y1="211" x2="138" y2="218"/><line x1="110" y1="225" x2="138" y2="218"/>
+          <circle cx="82" cy="214" r="3.5" fill="var(--c-blue-fill)"/><circle cx="82" cy="226" r="3.5" fill="var(--c-blue-fill)"/>
+          <circle cx="110" cy="211" r="3.5" fill="var(--c-blue)"/><circle cx="110" cy="225" r="3.5" fill="var(--c-blue)"/>
+          <circle cx="138" cy="218" r="3.5" fill="var(--c-blue-fill)"/>
+        </g>
+        <text x="110" y="246" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--text-primary)">学习：给定 <tspan font-family="Georgia,serif" font-style="italic">x</tspan> 说出 <tspan font-family="Georgia,serif" font-style="italic">y</tspan><tspan font-family="Georgia,serif" font-size="8" dy="-4">*</tspan><tspan dy="4"> 的概率</tspan></text>
+
+        <line x1="110" y1="260" x2="110" y2="272" stroke="var(--c-blue)" stroke-width="1.4"/>
+        <polygon points="106,270 114,270 110,276" fill="var(--c-blue)"/>
+
+        <g class="c-blue">
+          <rect x="25" y="276" width="170" height="46" rx="6" stroke-width="1.2"/>
+          <text x="110" y="293" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="500">产出：SFT 策略 <tspan font-family="Georgia,serif" font-style="italic">π</tspan><tspan font-family="Georgia,serif" font-size="8" dy="-4">SFT</tspan></text>
+          <text x="110" y="310" text-anchor="middle" dominant-baseline="central" font-size="11">本步无奖励分 <tspan font-family="Georgia,serif" font-style="italic">r</tspan></text>
+        </g>
+      </g>
+
+      <g id="stage-1" class="rw-stage is-dim">
+        <rect id="box-s1" x="228" y="40" width="202" height="294" rx="10" fill="var(--surface-1)" stroke="var(--border)" stroke-width="1.2"/>
+        <text x="329" y="57" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="var(--text-primary)">Step 2 · RM 奖励模型</text>
+        <text x="329" y="73" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--text-muted)">训练打分器 <tspan font-family="Georgia,serif" font-style="italic">r</tspan><tspan font-family="Georgia,serif" font-size="8" dy="3">φ</tspan><tspan font-family="Georgia,serif" dy="-3">(</tspan><tspan font-family="Georgia,serif" font-style="italic">x</tspan><tspan font-family="Georgia,serif">, </tspan><tspan font-family="Georgia,serif" font-style="italic">y</tspan><tspan font-family="Georgia,serif">) · 非 RL</tspan></text>
+
+        <rect x="239" y="86" width="180" height="40" rx="6" fill="var(--surface-2)" stroke="var(--border)"/>
+        <circle cx="255" cy="106" r="8.5" fill="var(--surface-1)" stroke="var(--border-strong)" stroke-width="1.2"/>
+        <circle cx="252.5" cy="104" r="1.6" fill="none" stroke="var(--text-secondary)" stroke-width="1"/>
+        <circle cx="257.5" cy="108" r="1.3" fill="none" stroke="var(--text-secondary)" stroke-width="1"/>
+        <text x="338" y="100" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--text-primary)">对问题 <tspan font-family="Georgia,serif" font-style="italic">x</tspan> 用 <tspan font-family="Georgia,serif" font-style="italic">π</tspan><tspan font-family="Georgia,serif" font-size="8" dy="-4">SFT</tspan><tspan dy="4"> 采样</tspan></text>
+        <text x="338" y="116" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--text-secondary)">生成 4 条候选回答 <tspan font-family="Georgia,serif" font-style="italic">y</tspan></text>
+
+        <line x1="329" y1="126" x2="329" y2="137" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <polygon points="325,135 333,135 329,141" fill="var(--border-strong)"/>
+
+        <g class="c-gray">
+          <rect x="239" y="141" width="42" height="26" rx="5"/>
+          <text x="260" y="154" text-anchor="middle" dominant-baseline="central" font-size="11"><tspan font-weight="500">A</tspan> 重力</text>
+          <rect x="285" y="141" width="42" height="26" rx="5"/>
+          <text x="306" y="154" text-anchor="middle" dominant-baseline="central" font-size="11"><tspan font-weight="500">B</tspan> 冷战</text>
+        </g>
+        <g class="c-blue">
+          <rect x="331" y="141" width="42" height="26" rx="5"/>
+          <text x="352" y="154" text-anchor="middle" dominant-baseline="central" font-size="11"><tspan font-weight="500">C</tspan> 卫星</text>
+        </g>
+        <g class="c-teal">
+          <rect x="377" y="141" width="42" height="26" rx="5"/>
+          <text x="398" y="154" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500">D 火箭</text>
+        </g>
+
+        <line x1="329" y1="167" x2="329" y2="178" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <polygon points="325,176 333,176 329,182" fill="var(--border-strong)"/>
+
+        <rect x="239" y="182" width="180" height="44" rx="6" fill="var(--surface-2)" stroke="var(--border)"/>
+        <circle cx="255" cy="199" r="4.8" fill="none" stroke="var(--text-primary)" stroke-width="1.4"/>
+        <path d="M246 215 C246 208 264 208 264 215" fill="none" stroke="var(--text-primary)" stroke-width="1.4"/>
+        <text x="338" y="197" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="var(--text-primary)">人类排序：<tspan font-family="Georgia,serif" font-style="italic">D</tspan> ≻ <tspan font-family="Georgia,serif" font-style="italic">C</tspan> ≻ <tspan font-family="Georgia,serif" font-style="italic">A</tspan> ≈ <tspan font-family="Georgia,serif" font-style="italic">B</tspan></text>
+        <text x="338" y="214" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--c-teal-text)">胜出 <tspan font-family="Georgia,serif" font-style="italic">y</tspan><tspan font-family="Georgia,serif" font-size="8" dy="3">w</tspan><tspan font-family="Georgia,serif" dy="-3">(火箭) ≻ 落选 </tspan><tspan font-family="Georgia,serif" font-style="italic">y</tspan><tspan font-family="Georgia,serif" font-size="8" dy="3">l</tspan><tspan font-family="Georgia,serif" dy="-3">(冷战)</tspan></text>
+
+        <line x1="329" y1="226" x2="329" y2="238" stroke="var(--c-teal)" stroke-width="1.4"/>
+        <polygon points="325,236 333,236 329,242" fill="var(--c-teal)"/>
+
+        <g class="c-teal">
+          <rect x="239" y="242" width="180" height="80" rx="6" stroke-width="1.2"/>
+          <g stroke="var(--c-teal-stroke)" stroke-width="1">
+            <line x1="301" y1="256" x2="329" y2="253"/><line x1="301" y1="256" x2="329" y2="267"/>
+            <line x1="301" y1="268" x2="329" y2="253"/><line x1="301" y1="268" x2="329" y2="267"/>
+            <line x1="329" y1="253" x2="357" y2="260"/><line x1="329" y1="267" x2="357" y2="260"/>
+            <circle cx="301" cy="256" r="3.5" fill="var(--c-teal-fill)"/><circle cx="301" cy="268" r="3.5" fill="var(--c-teal-fill)"/>
+            <circle cx="329" cy="253" r="3.5" fill="var(--c-teal)"/><circle cx="329" cy="267" r="3.5" fill="var(--c-teal)"/>
+            <circle cx="357" cy="260" r="3.5" fill="var(--c-teal-fill)"/>
+          </g>
+          <text x="329" y="287" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500">打分函数 <tspan font-family="Georgia,serif" font-style="italic">r</tspan><tspan font-family="Georgia,serif" font-size="8" dy="3">φ</tspan><tspan font-family="Georgia,serif" dy="-3">(问题 </tspan><tspan font-family="Georgia,serif" font-style="italic">x</tspan><tspan font-family="Georgia,serif">, 回答 </tspan><tspan font-family="Georgia,serif" font-style="italic">y</tspan><tspan font-family="Georgia,serif">)</tspan></text>
+          <text x="329" y="306" text-anchor="middle" dominant-baseline="central" font-size="11">让 <tspan font-family="Georgia,serif" font-style="italic">r</tspan><tspan font-family="Georgia,serif" font-size="8" dy="3">φ</tspan><tspan font-family="Georgia,serif" dy="-3">(</tspan><tspan font-family="Georgia,serif" font-style="italic">y</tspan><tspan font-family="Georgia,serif" font-size="8" dy="3">w</tspan><tspan font-family="Georgia,serif" dy="-3">) &gt; </tspan><tspan font-family="Georgia,serif" font-style="italic">r</tspan><tspan font-family="Georgia,serif" font-size="8" dy="3">φ</tspan><tspan font-family="Georgia,serif" dy="-3">(</tspan><tspan font-family="Georgia,serif" font-style="italic">y</tspan><tspan font-family="Georgia,serif" font-size="8" dy="3">l</tspan><tspan font-family="Georgia,serif" dy="-3">)</tspan></text>
+        </g>
+      </g>
+
+      <g id="stage-2" class="rw-stage is-dim">
+        <rect id="box-s2" x="442" y="40" width="216" height="294" rx="10" fill="var(--surface-1)" stroke="var(--border)" stroke-width="1.2"/>
+        <text x="550" y="57" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="var(--text-primary)">Step 3 · PPO 强化学习</text>
+        <text x="550" y="73" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--text-muted)">最大化奖励 <tspan font-family="Georgia,serif" font-style="italic">r</tspan>（RL 闭环）</text>
+
+        <rect x="452" y="86" width="164" height="38" rx="6" fill="var(--surface-2)" stroke="var(--border)"/>
+        <g transform="translate(461,98)">
+          <circle cx="5" cy="4" r="3" fill="var(--c-teal-text)"/><circle cx="13" cy="4" r="3" fill="var(--c-teal-text)"/>
+          <ellipse cx="9" cy="10" rx="8" ry="5.5" fill="var(--c-teal-text)"/>
+          <circle cx="5" cy="4" r="1.2" fill="var(--surface-2)"/><circle cx="13" cy="4" r="1.2" fill="var(--surface-2)"/>
+        </g>
+        <text x="546" y="99" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="var(--text-primary)">新问题 <tspan font-family="Georgia,serif" font-style="italic">x</tspan></text>
+        <text x="546" y="115" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--text-secondary)">“写一个青蛙的故事”</text>
+
+        <line x1="534" y1="124" x2="534" y2="135" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <polygon points="530,133 538,133 534,139" fill="var(--border-strong)"/>
+
+        <g class="c-purple">
+          <rect x="452" y="139" width="164" height="54" rx="6" stroke-width="1.2"/>
+          <g stroke="var(--c-purple-stroke)" stroke-width="1">
+            <line x1="506" y1="152" x2="534" y2="149"/><line x1="506" y1="152" x2="534" y2="162"/>
+            <line x1="506" y1="163" x2="534" y2="149"/><line x1="506" y1="163" x2="534" y2="162"/>
+            <line x1="534" y1="149" x2="562" y2="156"/><line x1="534" y1="162" x2="562" y2="156"/>
+            <circle cx="506" cy="152" r="3.2" fill="var(--c-purple-fill)"/><circle cx="506" cy="163" r="3.2" fill="var(--c-purple-fill)"/>
+            <circle cx="534" cy="149" r="3.2" fill="var(--c-purple)"/><circle cx="534" cy="162" r="3.2" fill="var(--c-purple)"/>
+            <circle cx="562" cy="156" r="3.2" fill="var(--c-purple-fill)"/>
+          </g>
+          <text x="534" y="180" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500">PPO 策略 <tspan font-family="Georgia,serif" font-style="italic">π</tspan><tspan font-family="Georgia,serif" font-size="8" dy="3">θ</tspan><tspan font-family="Georgia,serif" font-size="8" dy="-6">RL</tspan><tspan dy="3"> → 回答 </tspan><tspan font-family="Georgia,serif" font-style="italic">y</tspan></text>
+        </g>
+
+        <line x1="534" y1="193" x2="534" y2="205" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <polygon points="530,203 538,203 534,209" fill="var(--border-strong)"/>
+
+        <g class="c-teal">
+          <rect x="452" y="209" width="164" height="60" rx="6" stroke-width="1.2"/>
+          <g stroke="var(--c-teal-stroke)" stroke-width="1">
+            <line x1="502" y1="222" x2="528" y2="219"/><line x1="502" y1="222" x2="528" y2="232"/>
+            <line x1="502" y1="233" x2="528" y2="219"/><line x1="502" y1="233" x2="528" y2="232"/>
+            <line x1="528" y1="219" x2="554" y2="226"/><line x1="528" y1="232" x2="554" y2="226"/>
+            <circle cx="502" cy="222" r="3.2" fill="var(--c-teal-fill)"/><circle cx="502" cy="233" r="3.2" fill="var(--c-teal-fill)"/>
+            <circle cx="528" cy="219" r="3.2" fill="var(--c-teal)"/><circle cx="528" cy="232" r="3.2" fill="var(--c-teal)"/>
+            <circle cx="554" cy="226" r="3.2" fill="var(--c-teal-fill)"/>
+          </g>
+          <rect x="564" y="220" width="9" height="8" rx="1.5" fill="none" stroke="var(--c-teal-text)" stroke-width="1.1"/>
+          <path d="M566 220 L566 217 C566 215 571 215 571 217 L571 220" fill="none" stroke="var(--c-teal-text)" stroke-width="1.1"/>
+          <text x="534" y="246" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500">裁判 RM 对 (<tspan font-family="Georgia,serif" font-style="italic">x</tspan><tspan font-family="Georgia,serif">, </tspan><tspan font-family="Georgia,serif" font-style="italic">y</tspan><tspan font-family="Georgia,serif">) 打分</tspan></text>
+          <text x="534" y="260" text-anchor="middle" dominant-baseline="central" font-size="11" font-family="Georgia,serif"><tspan font-style="italic">r</tspan><tspan font-size="8" dy="3">φ</tspan><tspan dy="-3">(</tspan><tspan font-style="italic">x</tspan><tspan>, </tspan><tspan font-style="italic">y</tspan><tspan>) − </tspan><tspan font-style="italic">β</tspan><tspan> log</tspan></text>
+          <text x="534" y="273" text-anchor="middle" dominant-baseline="central" font-size="11" font-family="Georgia,serif"><tspan font-size="9">(</tspan><tspan font-style="italic">π</tspan><tspan font-size="8" dy="3">θ</tspan><tspan font-size="8" dy="-6">RL</tspan><tspan dy="3"> / </tspan><tspan font-style="italic">π</tspan><tspan font-size="8" dy="-4">SFT</tspan><tspan dy="4">)</tspan></text>
+        </g>
+
+        <line x1="534" y1="277" x2="534" y2="286" stroke="var(--c-purple)" stroke-width="1.4"/>
+        <polygon points="530,284 538,284 534,290" fill="var(--c-purple)"/>
+
+        <rect x="452" y="290" width="164" height="34" rx="6" fill="var(--surface-2)" stroke="var(--c-purple)"/>
+        <text id="svg-reward-txt" x="534" y="307" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="500" fill="var(--c-purple-text)">总奖励 <tspan font-family="Georgia,serif" font-style="italic">r</tspan><tspan font-family="Georgia,serif" font-size="8" dy="3">total</tspan><tspan dy="-3"> = +1.84</tspan></text>
+
+        <path d="M616 307 L635 307 L635 166 L620 166" fill="none" stroke="var(--c-purple)" stroke-width="1.6"/>
+        <polygon points="622,162 622,170 616,166" fill="var(--c-purple)"/>
+        <text x="647" y="235" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--c-purple-text)" transform="rotate(-90 647 235)">拿奖励 <tspan font-family="Georgia,serif" font-style="italic">r</tspan> 更新 <tspan font-family="Georgia,serif" font-style="italic">θ</tspan></text>
+      </g>
+
+      <path d="M195 299 L212 299 L212 106 L235 106" fill="none" stroke="var(--c-blue)" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <polygon points="233,102 233,110 239,106" fill="var(--c-blue)"/>
+      <path d="M419 282 L436 282 L436 239 L448 239" fill="none" stroke="var(--c-teal)" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <polygon points="446,235 446,243 452,239" fill="var(--c-teal)"/>
+      <path d="M110 322 L110 364 L431 364 L431 166 L448 166" fill="none" stroke="var(--c-blue)" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <polygon points="446,162 446,170 452,166" fill="var(--c-blue)"/>
+      <rect x="158" y="353" width="222" height="22" rx="4" fill="var(--surface-1)" stroke="var(--border)"/>
+      <text x="269" y="364" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--c-blue-text)"><tspan font-family="Georgia,serif" font-style="italic">π</tspan><tspan font-family="Georgia,serif" font-size="8" dy="-4">SFT</tspan><tspan dy="4"> 初始化 </tspan><tspan font-family="Georgia,serif" font-style="italic">π</tspan><tspan font-family="Georgia,serif" font-size="8" dy="3">θ</tspan><tspan font-family="Georgia,serif" font-size="8" dy="-6">RL</tspan><tspan dy="3"> 并作为 KL 基准</tspan></text>
+
+      <path d="M580 322 L580 388 L223 388 L223 116 L235 116" fill="none" stroke="var(--c-purple)" stroke-width="1.3" stroke-dasharray="3 3"/>
+      <polygon points="233,112 233,120 239,116" fill="var(--c-purple)"/>
+      <rect x="330" y="378" width="194" height="20" rx="4" fill="var(--surface-1)" stroke="var(--border)"/>
+      <text x="427" y="388" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--c-purple-text)">迭代闭环：用最优 <tspan font-family="Georgia,serif" font-style="italic">π</tspan><tspan font-family="Georgia,serif" font-size="8" dy="3">θ</tspan><tspan font-family="Georgia,serif" font-size="8" dy="-6">RL</tspan><tspan dy="3"> 重新采样</tspan></text>
+
+      <circle id="flow-dot-1" cx="110" cy="105" r="4.5" fill="var(--c-blue)"/>
+      <circle id="flow-dot-2" cx="534" cy="105" r="4.5" fill="var(--c-purple)" opacity="0"/>
+    </svg>
+  </div>
+
+  <div class="card" style="display:flex;flex-direction:column;gap:10px">
+    <div class="rw-bar">
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <div id="p2-title" style="font-size:14px;font-weight:500"></div>
+        <div id="p2-formula" class="rw-math" style="font-size:13px;color:var(--text-secondary)"></div>
+      </div>
+      <div class="rw-grp">
+        <button type="button" id="preset-a" class="primary"></button>
+        <button type="button" id="preset-b"></button>
+      </div>
+    </div>
+
+    <div id="p2-syms" class="rw-sym"></div>
+    <div id="p2-cols" class="rw-cols"></div>
+    <div class="rw-foot">
+      <div id="p2-intuition"></div>
+      <div id="p2-chip" class="chip c-blue"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var step = 0;
+  var preset = 0;
+  var playing = true;
+  var phase = 0;
+  var lastTs = 0;
+  var autoAccum = 0;
+
+  var paths = [
+    [[110, 105], [110, 162], [110, 230], [110, 299], [212, 299], [212, 106], [239, 106]],
+    [[329, 106], [329, 154], [329, 204], [329, 282], [436, 282], [436, 239], [452, 239]],
+    [[534, 105], [534, 166], [534, 239], [534, 307], [635, 307], [635, 166], [534, 166]]
+  ];
+
+  var data = [
+    {
+      title: "Step 1（SFT）公式具体怎么算？（横向对照）",
+      formula: 'max<sub><i>θ</i></sub> E<sub>(<i>x</i>, <i>y</i><sup>*</sup>) ~ 𝒟<sub>SFT</sub></sub> [ log <i>π</i><sub><i>θ</i></sub><sup>SFT</sup>(<i>y</i><sup>*</sup> | <i>x</i>) ]',
+      btnA: "训练初期（Loss 3.22）",
+      btnB: "训练收敛后（Loss 0.49）",
+      syms: [
+        ["c-gray", '<span class="rw-math"><i>x</i></span> · 输入问题', "“向 6 岁小孩解释登月”"],
+        ["c-blue", '<span class="rw-math"><i>y</i><sup>*</sup></span> · 人类示范回答', '简化成 3 个词：["火箭","飞向","月球"]'],
+        ["c-gray", '<span class="rw-math">𝒟<sub>SFT</sub></span> · 示范数据集', "人工编写的问答对（如 10,000 条）"],
+        ["c-purple", '<span class="rw-math"><i>r</i></span> · 奖励分数', "本步只模仿示范，暂无奖励分数 r"]
+      ],
+      renderCols: function (p) {
+        var init = p === 0;
+        var probs = init ? ["0.2", "0.5", "0.4"] : ["0.8", "0.9", "0.85"];
+        var prod = init ? "0.040" : "0.612";
+        var pct = init ? "4.0" : "61.2";
+        var lns = init ? ["−1.61", "−0.69", "−0.92"] : ["−0.22", "−0.11", "−0.16"];
+        var sum = init ? "−3.22" : "−0.49";
+        var loss = init ? "+3.22" : "+0.49";
+        var b2 = init ? "−1.80" : "−0.35";
+        var bavg = init ? "−2.51" : "−0.42";
+        var bloss = init ? "+2.51" : "+0.42";
+        return [
+          '<div class="rw-col">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center"><strong>第 1 步 · 算整句概率</strong><span class="chip c-blue">连乘</span></div>' +
+            '<div class="muted" style="font-size:12px">给定问题 <span class="rw-math"><i>x</i></span>，模型逐词说出 <span class="rw-math"><i>y</i><sup>*</sup></span> 的概率：</div>' +
+            '<div class="rw-eq rw-math"><i>π</i><sub><i>θ</i></sub>(<i>y</i><sup>*</sup> | <i>x</i>) = ' + probs[0] + ' × ' + probs[1] + ' × ' + probs[2] + ' = <strong>' + prod + '</strong> (' + pct + '%)</div>' +
+            '<div><div style="display:flex;justify-content:space-between;font-size:11px"><span class="muted">整句命中概率</span><strong>' + pct + '%</strong></div>' +
+            '<div class="rw-track"><div class="rw-fill" style="width:' + pct + '%;background:var(--c-blue)"></div></div></div>' +
+          '</div>' +
+          '<div class="rw-col">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center"><strong>第 2 步 · 取对数 <span class="rw-math">log</span></strong><span class="chip c-purple">乘法变加法</span></div>' +
+            '<div class="muted" style="font-size:12px">长句连乘会趋近 0，取自然对数 <span class="rw-math">ln</span>：</div>' +
+            '<div class="rw-eq rw-math">ln(' + probs[0] + ') + ln(' + probs[1] + ') + ln(' + probs[2] + ')<br>≈ (' + lns[0] + ') + (' + lns[1] + ') + (' + lns[2] + ') = <strong>' + sum + '</strong></div>' +
+            '<div class="rw-eq c-purple" style="font-size:11px"><strong>PyTorch 等价：</strong>max <span class="rw-math">log <i>π</i></span> 等价于 min 交叉熵 Loss = <strong>' + loss + '</strong></div>' +
+          '</div>' +
+          '<div class="rw-col">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center"><strong>第 3 步 · 求期望 <span class="rw-math">E</span> 与更新</strong><span class="chip c-teal">Batch 均值</span></div>' +
+            '<div class="muted" style="font-size:12px">对一个 Batch（如登月 + 恐龙两条）求平均：</div>' +
+            '<div class="rw-eq rw-math">均值 = <span class="rw-frac"><span class="rw-frac-t">' + sum + ' + (' + b2 + ')</span><span class="rw-frac-b">2</span></span> = <strong>' + bavg + '</strong>（Loss = ' + bloss + '）</div>' +
+            '<div class="muted" style="font-size:11px">' + (init ? "反向传播调高 θ，让标准答案词概率上升。" : "权重 θ 已将标准答案词概率显著拉高！") + '</div>' +
+          '</div>'
+        ].join("");
+      },
+      intuition: function () { return '<strong>串联记忆：</strong>Step 1 只有问题 <span class="rw-math"><i>x</i></span> 和示范回答 <span class="rw-math"><i>y</i><sup>*</sup></span>，强迫模型学会按人类风格说话。'; },
+      chip: function (p) { return ["c-blue", p === 0 ? "初期整句命中 4.0% · Loss = 3.22" : "收敛整句命中 61.2% · Loss = 0.49"]; }
+    },
+    {
+      title: "Step 2（RM）公式具体怎么算？（横向对照）",
+      formula: 'ℒ<sub>RM</sub>(<i>φ</i>) = − E<sub>(<i>x</i>, <i>y</i><sub>w</sub>, <i>y</i><sub>l</sub>) ~ 𝒟<sub>comp</sub></sub> [ log <i>σ</i>( <i>r</i><sub><i>φ</i></sub>(<i>x</i>, <i>y</i><sub>w</sub>) − <i>r</i><sub><i>φ</i></sub>(<i>x</i>, <i>y</i><sub>l</sub>) ) ]',
+      btnA: "正常排序（Loss 0.184）",
+      btnB: "打反了（Loss 1.701）",
+      syms: [
+        ["c-gray", '<span class="rw-math"><i>x</i></span> · 输入问题', "“向 6 岁小孩解释登月”"],
+        ["c-teal", '<span class="rw-math"><i>y</i><sub>w</sub></span> · 胜出回答', "D 火箭（人类挑出更好的回答）"],
+        ["c-blue", '<span class="rw-math"><i>y</i><sub>l</sub></span> · 落选回答', "B 冷战（人类觉得更差的回答）"],
+        ["c-purple", '<span class="rw-math"><i>r</i><sub><i>φ</i></sub>(<i>x</i>, <i>y</i>)</span> · 打分函数', "把问题 x 和回答 y 拼起来打一个实数分"]
+      ],
+      renderCols: function (p) {
+        var ok = p === 0;
+        var rw = ok ? "+1.20" : "−0.50";
+        var rl = ok ? "−0.40" : "+1.00";
+        var diff = ok ? "+1.60" : "−1.50";
+        var exp = ok ? "−1.60" : "+1.50";
+        var sig = ok ? "0.832" : "0.182";
+        var pct = ok ? "83.2" : "18.2";
+        var loss = ok ? "0.184" : "1.701";
+        var lbar = ok ? "12" : "88";
+        return [
+          '<div class="rw-col">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center"><strong>第 1 步 · RM 打分求分差</strong><span class="chip c-teal">Δ<i class="rw-math">r</i></span></div>' +
+            '<div class="rw-eq rw-math">胜出 <i>r</i><sub><i>φ</i></sub>(<i>x</i>, <i>y</i><sub>w</sub>) = <strong>' + rw + '</strong><br>落选 <i>r</i><sub><i>φ</i></sub>(<i>x</i>, <i>y</i><sub>l</sub>) = <strong>' + rl + '</strong></div>' +
+            '<div class="rw-eq rw-math">分差 Δ<i>r</i> = <i>r</i><sub>w</sub> − <i>r</i><sub>l</sub> = <strong>' + diff + '</strong></div>' +
+          '</div>' +
+          '<div class="rw-col">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center"><strong>第 2 步 · Sigmoid 转胜率</strong><span class="chip c-blue">0 ∼ 100%</span></div>' +
+            '<div class="rw-eq rw-math"><i>σ</i>(Δ<i>r</i>) = <span class="rw-frac"><span class="rw-frac-t">1</span><span class="rw-frac-b">1 + <i>e</i><sup>' + exp + '</sup></span></span> ≈ <strong>' + sig + '</strong> (' + pct + '%)</div>' +
+            '<div><div style="display:flex;justify-content:space-between;font-size:11px"><span class="muted">预测 <i class="rw-math">y</i><sub class="rw-math">w</sub> ≻ <i class="rw-math">y</i><sub class="rw-math">l</sub> 概率</span><strong>' + pct + '%</strong></div>' +
+            '<div class="rw-track"><div class="rw-fill" style="width:' + pct + '%;background:var(--c-blue)"></div></div></div>' +
+          '</div>' +
+          '<div class="rw-col">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center"><strong>第 3 步 · 排序损失更新 <i class="rw-math">φ</i></strong><span class="chip c-purple">非 RL</span></div>' +
+            '<div class="rw-eq c-purple rw-math">ℒ<sub>RM</sub> = −ln(' + sig + ') = <strong>' + loss + '</strong></div>' +
+            '<div><div style="display:flex;justify-content:space-between;font-size:11px"><span class="muted">纠偏梯度强度</span><strong>' + (ok ? "较小（已正确）" : "极大（狠狠纠偏）") + '</strong></div>' +
+            '<div class="rw-track"><div class="rw-fill" style="width:' + lbar + '%;background:var(--c-purple)"></div></div></div>' +
+          '</div>'
+        ].join("");
+      },
+      intuition: function () { return '<strong>串联记忆：</strong>面对同一问题 <span class="rw-math"><i>x</i></span>，裁判 <span class="rw-math"><i>r</i><sub><i>φ</i></sub></span> 学习给好回答 <span class="rw-math"><i>y</i><sub>w</sub></span> 打高分、差回答 <span class="rw-math"><i>y</i><sub>l</sub></span> 打低分。'; },
+      chip: function (p) { return [p === 0 ? "c-teal" : "c-purple", p === 0 ? "分差 +1.60 → 胜率 83.2% → Loss = 0.184" : "分差 −1.50 → 胜率 18.2% → Loss = 1.701"]; }
+    },
+    {
+      title: "Step 3（PPO）公式具体怎么算？（横向对照）",
+      formula: 'obj(<i>θ</i>) = E<sub>(<i>x</i>,<i>y</i>)~<i>π</i><sub><i>θ</i></sub><sup>RL</sup></sub> [ <i>r</i><sub><i>φ</i></sub>(<i>x</i>,<i>y</i>) − <i>β</i> log(<i>π</i><sub><i>θ</i></sub><sup>RL</sup> / <i>π</i><sup>SFT</sup>) ]',
+      btnA: '探索初期（<i class="rw-math">π</i><sub class="rw-math">θ</sub> = 0.55）',
+      btnB: 'PPO 优化后（<i class="rw-math">π</i><sub class="rw-math">θ</sub> = 0.75）',
+      syms: [
+        ["c-gray", '<span class="rw-math"><i>x</i></span> · 新问题', "“写一个青蛙的故事”"],
+        ["c-blue", '<span class="rw-math"><i>y</i></span> · 模型生成回答', "PPO 策略自己写出的青蛙故事文本"],
+        ["c-teal", '<span class="rw-math"><i>r</i><sub><i>φ</i></sub>(<i>x</i>, <i>y</i>)</span> · RM 打分', "冻结裁判给（问题 x，回答 y）的原始分"],
+        ["c-purple", '<span class="rw-math"><i>r</i><sub>total</sub></span> · 最终总奖励', "RM 打分减去 KL 惩罚，用于更新 θ"]
+      ],
+      renderCols: function (p) {
+        var init = p === 0;
+        var pi = init ? "0.55" : "0.75";
+        var ratio = init ? "1.10" : "1.50";
+        var lnR = init ? "0.095" : "0.405";
+        var kl = init ? "0.01" : "0.04";
+        var rphi = init ? "+1.85" : "+2.44";
+        var rtot = init ? "+1.84" : "+2.40";
+        var pct = init ? "55" : "75";
+        return [
+          '<div class="rw-col">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center"><strong>第 1 步 · 冻结 RM 打分</strong><span class="chip c-teal">正反馈</span></div>' +
+            '<div class="muted" style="font-size:12px">模型看到 <span class="rw-math"><i>x</i></span> 写出 <span class="rw-math"><i>y</i></span>，冻结 <span class="rw-math"><i>r</i><sub><i>φ</i></sub></span> 打分：</div>' +
+            '<div class="rw-eq c-teal rw-math"><i>r</i><sub><i>φ</i></sub>(<i>x</i>, <i>y</i>) = <strong>' + rphi + '</strong></div>' +
+            '<div class="muted" style="font-size:11px">当前生成概率 <span class="rw-math"><i>π</i><sub><i>θ</i></sub><sup>RL</sup>(<i>y</i>|<i>x</i>)</span> = ' + pi + '（基准 <span class="rw-math"><i>π</i><sup>SFT</sup></span> = 0.50）</div>' +
+          '</div>' +
+          '<div class="rw-col">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center"><strong>第 2 步 · 算 KL 偏离惩罚</strong><span class="chip c-blue"><i class="rw-math">β</i> = 0.1</span></div>' +
+            '<div class="rw-eq rw-math"><i>β</i> · ln(<span class="rw-frac"><span class="rw-frac-t">' + pi + '</span><span class="rw-frac-b">0.50</span></span>) = 0.1 × ln(' + ratio + ')</div>' +
+            '<div class="rw-eq rw-math">= 0.1 × ' + lnR + ' ≈ <strong>' + kl + '</strong>（惩罚扣分）</div>' +
+            '<div class="muted" style="font-size:11px">偏离 SFT 越远，KL 扣分越重。</div>' +
+          '</div>' +
+          '<div class="rw-col">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center"><strong>第 3 步 · 总奖励 <span class="rw-math"><i>r</i><sub>total</sub></span> 与更新</strong><span class="chip c-purple">RL 闭环</span></div>' +
+            '<div class="rw-eq c-purple rw-math"><i>r</i><sub>total</sub> = ' + rphi + ' − ' + kl + ' = <strong>' + rtot + '</strong></div>' +
+            '<div><div style="display:flex;justify-content:space-between;font-size:11px"><span class="muted">高分回复生成概率</span><strong>' + pct + '%</strong></div>' +
+            '<div class="rw-track"><div class="rw-fill" style="width:' + pct + '%;background:var(--c-purple)"></div></div></div>' +
+          '</div>'
+        ].join("");
+      },
+      intuition: function () { return '<strong>串联记忆：</strong>模型看到问题 <span class="rw-math"><i>x</i></span> 生成回答 <span class="rw-math"><i>y</i></span>，拿到总奖励 <span class="rw-math"><i>r</i><sub>total</sub></span> 后用 PPO 更新权重 <span class="rw-math"><i>θ</i></span>。'; },
+      chip: function (p) { return ["c-purple", p === 0 ? '初期 <i class="rw-math">r</i><sub class="rw-math">total</sub> = +1.84 · 概率 55%' : '优化后 <i class="rw-math">r</i><sub class="rw-math">total</sub> = +2.40 · 概率 75%']; }
+    }
+  ];
+
+  function interp(pts, t) {
+    var segs = pts.length - 1, sc = t * segs, i = Math.min(segs - 1, Math.floor(sc)), f = sc - i;
+    return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f];
+  }
+
+  function render() {
+    var d = data[step];
+    var colors = ["var(--c-blue)", "var(--c-teal)", "var(--c-purple)"];
+    document.querySelectorAll(".rw-tab").forEach(function (el, i) { el.classList.toggle("is-active", i === step); });
+    for (var i = 0; i < 3; i++) {
+      document.getElementById("stage-" + i).classList.toggle("is-dim", i !== step);
+      var b = document.getElementById("box-s" + i);
+      b.setAttribute("stroke", i === step ? colors[i] : "var(--border)");
+      b.setAttribute("stroke-width", i === step ? "2" : "1.2");
+    }
+
+    var rVal = (step === 2 && preset === 1) ? "+2.40" : "+1.84";
+    document.getElementById("svg-reward-txt").innerHTML = '总奖励 <tspan font-family="Georgia,serif" font-style="italic">r</tspan><tspan font-family="Georgia,serif" font-size="8" dy="3">total</tspan><tspan dy="-3"> = ' + rVal + '</tspan>';
+
+    document.getElementById("p2-title").textContent = d.title;
+    document.getElementById("p2-formula").innerHTML = d.formula;
+    var ba = document.getElementById("preset-a"), bb = document.getElementById("preset-b");
+    ba.innerHTML = d.btnA;
+    bb.innerHTML = d.btnB;
+    ba.classList.toggle("primary", preset === 0);
+    bb.classList.toggle("primary", preset === 1);
+
+    document.getElementById("p2-syms").innerHTML = d.syms.map(function (s) {
+      return '<div class="rw-box"><span class="chip ' + s[0] + '" style="align-self:flex-start">' + s[1] + '</span><div style="font-size:12px">' + s[2] + '</div></div>';
+    }).join("");
+    document.getElementById("p2-cols").innerHTML = d.renderCols(preset);
+    document.getElementById("p2-intuition").innerHTML = d.intuition();
+    var ch = d.chip(preset), chipEl = document.getElementById("p2-chip");
+    chipEl.className = "chip " + ch[0];
+    chipEl.innerHTML = ch[1];
+
+    document.getElementById("flow-dot-1").setAttribute("fill", colors[step]);
+    document.getElementById("flow-dot-2").setAttribute("opacity", step === 2 ? "1" : "0");
+    phase = 0;
+  }
+
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    var dt = Math.min(0.1, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (playing) {
+      phase = (phase + dt * 0.42) % 1;
+      autoAccum += dt;
+      if (autoAccum >= 5.0) {
+        autoAccum = 0;
+        step = (step + 1) % 3;
+        preset = 0;
+        render();
+      }
+    }
+    var p1 = interp(paths[step], phase), d1 = document.getElementById("flow-dot-1");
+    d1.setAttribute("cx", p1[0].toFixed(1));
+    d1.setAttribute("cy", p1[1].toFixed(1));
+    if (step === 2) {
+      var p2 = interp(paths[2], (phase + 0.5) % 1), d2 = document.getElementById("flow-dot-2");
+      d2.setAttribute("cx", p2[0].toFixed(1));
+      d2.setAttribute("cy", p2[1].toFixed(1));
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function pauseAndGo(nextStep) {
+    playing = false;
+    document.getElementById("btn-play").textContent = "播放";
+    step = (nextStep + 3) % 3;
+    preset = 0;
+    autoAccum = 0;
+    render();
+  }
+
+  document.getElementById("btn-prev").onclick = function () { pauseAndGo(step - 1); };
+  document.getElementById("btn-next").onclick = function () { pauseAndGo(step + 1); };
+  document.getElementById("btn-reset").onclick = function () { pauseAndGo(0); };
+  document.getElementById("btn-play").onclick = function () {
+    playing = !playing;
+    autoAccum = 0;
+    this.textContent = playing ? "暂停" : "播放";
+  };
+  document.querySelectorAll(".rw-tab").forEach(function (el) {
+    el.onclick = function () { pauseAndGo(parseInt(el.getAttribute("data-step"), 10)); };
+  });
+  [0, 1, 2].forEach(function (i) {
+    document.getElementById("stage-" + i).onclick = function () { pauseAndGo(i); };
+  });
+  document.getElementById("preset-a").onclick = function () {
+    playing = false; document.getElementById("btn-play").textContent = "播放"; preset = 0; render();
+  };
+  document.getElementById("preset-b").onclick = function () {
+    playing = false; document.getElementById("btn-play").textContent = "播放"; preset = 1; render();
+  };
+
+  render();
+  requestAnimationFrame(tick);
+})();
+</script>
+</div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M2 1L8 5L2 9"/></marker><marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M8 1L2 5L8 9"/></marker></defs></svg></body></html>

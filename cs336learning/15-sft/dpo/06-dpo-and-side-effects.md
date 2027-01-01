@@ -21,6 +21,11 @@
 
 ## DPO 的完整推导
 
+<figure class="embedded-slide">
+<iframe id="cs336-dpo-derivation-frame" src="dpo_derivation_from_rlhf_zh.html" title="DPO —— 从 RLHF 公式推导（中文版幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>DPO —— 从 RLHF 公式推导：带 KL 约束的目标先求出最优策略 π_r，再反解出隐含奖励 r(x, y) = β log[π_r(y|x) / π_ref(y|x)] + β log Z(x)</figcaption>
+</figure>
+
 Tatsu 说推导很简单，他会在黑板上走一遍。我们从 RLHF 的目标出发：
 
 $$

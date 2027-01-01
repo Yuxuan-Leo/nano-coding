@@ -92,6 +92,10 @@
 </ul>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">换句话说：对一边做 SFT，对另一边做"负 SFT"。这几乎是你能想到的最天真的事情——但事实证明，<strong>只要把这两个方向加权得当，你就能得到一个相当好的算法</strong>。</p>
 <h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">DPO 的完整推导</h2>
+<figure class="embedded-slide">
+<iframe id="cs336-dpo-derivation-frame" src="dpo_derivation_from_rlhf_zh.html" title="DPO —— 从 RLHF 公式推导（中文版幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>DPO —— 从 RLHF 公式推导：带 KL 约束的目标先求出最优策略 π_r，再反解出隐含奖励 r(x, y) = β log[π_r(y|x) / π_ref(y|x)] + β log Z(x)</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">Tatsu 说推导很简单，他会在黑板上走一遍。我们从 RLHF 的目标出发：</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">$$
 \max_{\pi}\ \mathbb{E}_{x\sim\mathcal{D},\,y\sim\pi(y\mid x)}\left[ r(x,y) \right]

@@ -108,6 +108,10 @@
 <h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">一个机器人的故事：从练习中变强</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-05">深度强化学习看起来是<strong>理解智能本质</strong>的关键。Chelsea 分享了一个小故事：刚本科毕业读博时，她加入了一个做机器人强化学习的实验室，旁边就放着这台机器人；实验室里常有博士后用强化学习做实验，机器人会做出各种动作。真正让人着迷的是，你能看到它随着时间推移不断学习——起初它完全不知道如何把玩具飞机的两个部件插入并组装，最后却能相当高效地完成。你能看到它在现实世界中从自身经验中学习。本质上，强化学习赋予了这种<strong>通过练习变强的能力</strong>，其他机器学习系统并不具备。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-05">但有个需要注意的地方：这个特定机器人的“眼睛是闭着的”，它本质上没有使用摄像头，这在 Chelsea 看来是一个根本性的限制。于是她与博士后合作了一个后续项目，引入视觉和摄像头，让机器人在现实世界中学习如何将红色积木插入形状槽。同样的道理，通过反复练习，表现会越来越好；最终获得的成功率大约在 <strong>95% 到 100%</strong>。现在机器人能叠衣服、跳舞等。</p>
+<figure class="embedded-slide">
+<iframe id="cs224r-research-map-frame" src="why_study_deep_rl_research_map_zh.html" title="为什么学习深度强化学习：研究问题与方法方向（中文幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>仍有令人兴奋的研究问题：好表征、行为泛化到多场景（大规模多样化数据集、离线强化学习、迁移）、长时程任务（分层、推理），以及机器人完全自主练习（无重置强化学习）→ 对应奖励学习、多任务 RL、元 RL 等方法方向。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-05">还有许多令人兴奋的研究问题：机器人如何学习对任务有益的表征？agent 如何将行为泛化到多种不同场景，而非仅局限于单一场景？能否在大规模多样化数据集上应用这类系统，并从其他任务和目标中迁移？能否用强化学习完成<strong>长程任务</strong>，如烹饪或解极难数学题？或者，机器人能否实现<strong>完全自主练习</strong>？关于最后一点，视频里实际演示时情况并非总是如此：有时在机器人上运行强化学习，机器人为了把曲棍球打进左门，每次尝试都得从头再来，它其实不知道怎么撤销刚才的操作，得靠朋友 Yafgan 帮忙重置（他干的活比机器人还多）。这样收集大量数据并不现实。课程也会讲这些主题：奖励学习、离线强化学习、多任务和元强化学习、层级强化学习，以及无重置强化学习。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-05">课堂问答：在现实里机器人怎么学奖励？那个例子里，奖励是物体当前位置和目标位置之间的距离（或者负距离）。你可能注意到，变形状的例子里机器人其实抓着立方体，也就是说能通过机械臂位置测出立方体在哪；但现实中很多场景形状不同，这招只适用于特定任务。拿曲棍球打比方，球上有动捕标记专门测它在房间里的位置，这很难，所以得靠<strong>奖励学习</strong>才能更通用地解决问题。</p>
 <h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">把经验变成数据：状态、观测、动作、轨迹与奖励</h2>

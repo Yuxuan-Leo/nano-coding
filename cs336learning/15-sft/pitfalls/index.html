@@ -139,6 +139,9 @@
 <iframe id="cs336-safety-tuning-frame" src="cs336_safety_tuning_little_data_zh.html" title="安全微调只需一点点数据：约 500 条样本就能带来显著的安全改善（仇恨言论与 Anthropic HH 两栏）；加入 500 条 Alpaca 风格的例子就能让模型遵循安全准则" loading="lazy" data-autoheight></iframe>
 </figure>
 <h3 id="s-04-1" data-searchable data-search-kind="小节" data-search-target="s-04-1">安全 SFT 的信息同样稀缺</h3>
+<figure class="embedded-slide">
+<iframe id="cs336-safety-sft-wild-llama3-frame" src="cs336_safety_sft_wild_llama3_zh.html" title="真实场景中的安全 SFT：Llama 3 技术报告关于安全微调数据、边界提示词以及违规率与误拒率权衡曲线的完整中文还原" loading="lazy" data-autoheight></iframe>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-04-1">遗憾的是，<strong>安全 SFT 的公开信息比能力 SFT 还要稀疏</strong>。Tatsu 翻出了 Llama 2 技术报告里对安全 SFT 的描述——这已经算比较详细的描述了——但他们<strong>甚至没有说明安全微调用了几条样本</strong>（Tatsu 觉得这简直离谱）。大致上，所有安全微调方法都围绕<strong>平衡两件事</strong>：</p>
 <ul>
 <li><strong>违规模（violation rate）</strong>：有多少坏查询漏了过去，被模型照答了；</li>

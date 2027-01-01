@@ -95,6 +95,10 @@ Tatsu 说：在 SFT 里，某种程度上你确实在隐式惩罚一切"不是�
 
 ### 安全 SFT 的信息同样稀缺
 
+<figure class="embedded-slide">
+<iframe id="cs336-safety-sft-wild-llama3-frame" src="cs336_safety_sft_wild_llama3_zh.html" title="真实场景中的安全 SFT：Llama 3 技术报告关于安全微调数据、边界提示词以及违规率与误拒率权衡曲线的完整中文还原" loading="lazy" data-autoheight></iframe>
+</figure>
+
 遗憾的是，**安全 SFT 的公开信息比能力 SFT 还要稀疏**。Tatsu 翻出了 Llama 2 技术报告里对安全 SFT 的描述——这已经算比较详细的描述了——但他们**甚至没有说明安全微调用了几条样本**（Tatsu 觉得这简直离谱）。大致上，所有安全微调方法都围绕**平衡两件事**：
 
 - **违规模（violation rate）**：有多少坏查询漏了过去，被模型照答了；

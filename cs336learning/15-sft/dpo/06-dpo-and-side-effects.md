@@ -2,6 +2,11 @@
 
 ## DPO：没有眼泪的 RLHF？
 
+<figure class="embedded-slide">
+<iframe id="cs336-dpo-rlhf-tears-frame" src="dpo_rlhf_without_tears_zh.html" title="DPO —— 无痛版 RLHF？（中文版幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>DPO —— 无痛版 RLHF？：去掉奖励模型、去掉 on-policy 采样循环，直接从偏好数据用最大似然一步训练最终 LM，并与 RLHF 流程图对照</figcaption>
+</figure>
+
 上一节我们看到，PPO 又复杂又挑剔。于是 DPO（Direct Preference Optimization，直接偏好优化）的目标很明确：**把 PPO 简化**——
 
 - **去掉奖励模型（reward model）**；

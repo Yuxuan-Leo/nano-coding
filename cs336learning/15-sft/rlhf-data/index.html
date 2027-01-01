@@ -80,6 +80,9 @@
 <iframe id="cs336-rlhf-second-part-frame" src="cs336_rlhf_second_part_zh.html" title="RLHF 的第二部分：标准三步法（先 SFT 模仿学习，再训练奖励模型并用 PPO 强化学习）" loading="lazy" data-autoheight></iframe>
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">SFT 部分讲完了，现在进入 RLHF（基于人类反馈的强化学习）。监督微调做完了，现在做一件和预训练很不一样的事儿，根据评分者、有时候是奖励模型，判断这些回复有多好，然后对不同模型的输出加权或者减权。在深入算法之前，Tatsu 想在一页幻灯片上停一下，讲一个他认为相当重要的<strong>概念性区别</strong>——也许对不是从统计/ML 背景来的人来说没那么重要，但它是理解 RLHF 的关键。</p>
+<figure class="embedded-slide">
+<iframe id="cs336-imitation-to-optimization-frame" src="cs336_from_imitation_to_optimization_zh.html" title="从模仿到优化：监督微调（SFT）与人类反馈强化学习（RLHF）的核心数学与概念区别" loading="lazy" data-autoheight></iframe>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-01"><strong>预训练（以及 SFT）在做什么？</strong> 我们在对某个序列做<strong>生成式建模（generative modeling）</strong>：给你一堆序列，你去预测下一个词。SFT 也一样——你只是换了分布，但还是在预测下一个词。你可以用"拟合一个分布"的脑子来想它：我们就是要把模型分布 $\hat{p}(y\mid x)$ 拟合到某个参考分布 $p^*(y\mid x)$ 上。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01"><strong>RLHF 不再是在玩"拟合分布"的游戏，而是"最大化奖励"的游戏。</strong> 我们要找一个分布——现在它叫<strong>策略（policy）</strong>——使得这个策略最大化某个下游奖励 $R(x,y)$：也许奖励是"用户在平台上停留多久"，也许是"你能解出多少数学题"，总归有一个奖励。<strong>我并不在乎有没有模仿某个分布。</strong> 这在概念上非常不同：在第二个世界里，我可以把分布<strong>完全坍缩</strong>到每个输入上的一个单点——对每个 prompt，模型只给一个答案，不再是分布——只要它能拿到好奖励，这就完全没问题。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">$$\text{Imitation (SFT)}:\quad \text{拟合 } \hat{p}(y\mid x) \approx p^*(y\mid x)$$</p>

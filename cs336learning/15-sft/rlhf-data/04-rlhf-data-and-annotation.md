@@ -55,6 +55,10 @@ RLHF 的高层工作方式是这样的：SFT 之后你有了一个能遵循部�
 
 ### InstructGPT 的标注指南
 
+<figure class="embedded-slide">
+<iframe id="cs336-instructgpt-guide-frame" src="instructgpt_guideline_zh_stacked_wide.html" title="上下排布并拉宽版式的 InstructGPT 中文标注指南" loading="lazy" data-autoheight></iframe>
+</figure>
+
 要看真实公司怎么做，**InstructGPT 的附录是最后一个还能瞥见工业界数据收集流程的地方**，Tatsu 强烈建议去读。在 InstructGPT 的案例里，标注者被要求按三个维度给输出打分：
 
 - **有用性（helpfulness）**：写作是否清晰、是否对用户意图敏感、是否给出过长回答；

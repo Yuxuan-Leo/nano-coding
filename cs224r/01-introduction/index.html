@@ -183,6 +183,10 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-09">之前假设整条轨迹上奖励权重相同；但某些情况下你可能更看重即时奖励而非未来奖励——比如时间跨度 $T$ 长达 1000 年，你可能不太在意 1000 年后的回报，而更在意今天的回报。另一种设定强化学习目标的方式，不是简单求和，而是按时间步使用<strong>折扣因子</strong>加权：$G_t = \sum_{k=0}^{T-t} \gamma^k r_{t+k}$，其中 $\gamma \in (0, 1]$。$\gamma = 1$ 时与原始公式一致；$\gamma$ 越低，策略越贪婪，越看重近期回报而非远期回报。之后几次课会再细聊折扣因子。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-09">顺便说一句，策略是一个分布，不是确定性而是随机的。为什么要这么做？首先，想学习就得<strong>尝试不同的做法</strong>：比如学网球，你不能总用同一种技术，得去探索、尝试不同策略才能找到最好的——随机策略可以表示这种通过尝试不同策略来找出最优解的过程。另一种情况是从人那里或从不同系统收集数据，因为那些人使用了不同的策略；如果要模拟他们解决问题的方式，策略可能也需要具备随机性。为此我们可以利用生成模型的工具，构建给定状态（观测）下动作的生成模型。</p>
 <h2 id="s-10" data-searchable data-search-kind="章节" data-search-target="s-10">价值函数与算法家族</h2>
+<figure class="embedded-slide">
+<iframe id="cs224r-goal-of-rl-value-frame" src="goal_of_rl_and_value_function_zh.html" title="强化学习的目标与策略价值函数（中文幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>上半部分是强化学习的目标与轨迹分布分解：$J(\theta)=\mathbb{E}_{\tau\sim p_\theta}[\sum_t r(s_t,a_t)]$，$p_\theta(\tau)=p(s_1)\prod_t \pi_\theta(a_t\mid s_t)p(s_{t+1}\mid s_t,a_t)$；下半部分是策略价值函数 $V^\pi(s)$——从状态 $s$ 出发并遵循策略 $\pi$ 所能获得的未来期望奖励。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-10">最后是如何评估策略的优劣——不然没法改进它。这个概念叫作<strong>价值函数</strong>：给定状态下、某个策略的价值，一般记作 $V^\pi(s)$，意思是从状态 $s$ 开始并按策略 $\pi$ 行动所获得的未来期望回报。类似地，下周会讨论 <strong>Q 值函数</strong> $Q^\pi(s,a)$，它与价值函数非常相似，区别在于起点是状态 $s$、先执行动作 $a$，再按策略行动。今天先不深入讲解这两个函数，但先做个介绍，因为后面会经常用到，尽早理解它们的含义能在后续讲座中更好地应用。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-10">接下来是<strong>算法类型</strong>：模仿学习的核心在于模仿那些能获得高奖励的策略；下周会讲<strong>策略梯度</strong>，它尝试直接对这个目标求导，并从实践与经验中切实学习；然后是<strong>演员评论家（actor-critic）</strong>算法，它评估当前策略的价值并据此优化策略；接着是<strong>基于价值的方法</strong>，它估计最优策略的价值并据此反推出好策略；最后是<strong>基于模型的方法</strong>，它学习建模世界动态（比如预测未来），并据此优化策略或进行规划。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-10">为什么优化这个目标会有这么多不同的算法？做监督学习时我们偏爱梯度下降，它管用、高效且简单；但强化学习没那么单纯，各算法权衡不同、适应不同的假设条件。要看情况：数据是否容易收集（在模拟器中收集大量数据的成本极低，而要收集人类回复或与人实际互动，成本就高多了）；监督成本如何（有没有演示或奖励）；稳定性、易用性和数据效率哪个更重要；动作是什么样（维度高吗，是连续的还是离散的）；学习动力学模型是否容易。所以后面课程会讲这些算法以及它们的应用场景。</p>

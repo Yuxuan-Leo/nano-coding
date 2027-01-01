@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Qwen 3 与智能体 RL · CS336 Learning</title>
+<meta name="description" content="斯坦福 CS336 第十六课讲义笔记：Qwen 3 与智能体 RL。">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('cs336-theme');if(t)document.documentElement.dataset.theme=t;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="nav-scrim" aria-hidden="true"></div>
+<header class="mobile-header">
+  <a class="brand" href="../../index.html" aria-label="CS336 Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <strong>CS336 <span>Learning</span></strong>
+  </a>
+  <div style="display:flex;align-items:center;gap:2px">
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span></button>
+    <button data-menu-toggle type="button" aria-label="打开目录" aria-expanded="false">☰</button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="侧边导航">
+  <a class="brand" href="../../index.html" aria-label="CS336 Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span><strong>CS336 <span>Learning</span></strong><small>从零构建语言模型</small></span>
+  </a>
+  <p class="edition"><span class="status-dot"></span>2026 · 中文学习笔记</p>
+  <button class="search-trigger" data-search-open type="button">
+    <span><span aria-hidden="true">⌕</span> 搜索笔记</span><kbd class="kbd">⌘K</kbd>
+  </button>
+  <nav aria-label="课程目录">
+    <a class="nav-home" href="../../index.html"><span class="nav-section">⌂</span> 首页</a>
+    <div class="nav-group">
+      <p><span>15</span> SFT</p>
+      <a class="" href="../../15-sft/index.html"><span class="nav-section">01</span> 引言：从预训练到后训练，SFT 数据演进</a>
+      <a class="" href="../../15-sft/pitfalls/index.html"><span class="nav-section">02</span> 风格、知识与安全：SFT 数据的陷阱</a>
+      <a class="" href="../../15-sft/midtraining/index.html"><span class="nav-section">03</span> 方法与 mid-training：把指令微调变成预训练</a>
+      <a class="" href="../../15-sft/rlhf-data/index.html"><span class="nav-section">04</span> RLHF 的数据与注释者经济</a>
+      <a class="" href="../../15-sft/ppo/index.html"><span class="nav-section">05</span> PPO：从策略梯度到裁剪</a>
+      <a class="" href="../../15-sft/dpo/index.html"><span class="nav-section">06</span> DPO 与 RLHF 的副作用</a>
+    </div>
+    <div class="nav-group">
+      <p><span>16</span> RLVR</p>
+      <a class="" href="../../16-rlvr/index.html"><span class="nav-section">01</span> 引言：从 RLHF 到 RLVR</a>
+      <a class="" href="../../16-rlvr/ppo-revisited/index.html"><span class="nav-section">02</span> PPO 复习：从策略梯度到实现细节</a>
+      <a class="" href="../../16-rlvr/grpo/index.html"><span class="nav-section">03</span> GRPO：去掉价值函数的组内相对策略优化</a>
+      <a class="" href="../../16-rlvr/deepseek-r1/index.html"><span class="nav-section">04</span> DeepSeek R1 与 R1-Zero：极简 RLVR 配方</a>
+      <a class="" href="../../16-rlvr/kimi-k15/index.html"><span class="nav-section">05</span> Kimi K1.5：DPO 式目标与长 CoT</a>
+      <a class="active" href="../../16-rlvr/qwen3-agentic-rl/index.html"><span class="nav-section">06</span> Qwen 3 与智能体 RL</a>
+    </div>
+    <div class="nav-group">
+      <p><span>02</span> 更多</p>
+      <a class="is-disabled" href="#" aria-disabled="true" tabindex="-1"><span class="nav-section">—</span> 后续课程整理中</a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="https://www.bilibili.com/video/BV17tNXzkESf/" target="_blank" rel="noopener">Bilibili 原视频 ↗</a><br>
+    <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    <p>非官方中文学习笔记<br>仅用于学习交流</p>
+  </div>
+</aside>
+<div class="page">
+  <header class="topbar">
+    <div><a href="../../index.html">CS336 Learning</a><span class="crumb-sep">/</span><span class="crumb-current">16 RLVR</span></div>
+    <div><a href="06-qwen3-and-agentic-rl.md" download>Markdown ↓</a><span>·</span><span>7 个章节</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span><span>切换阅读外观</span></button></div>
+  </header>
+  <main id="main" class="reading-layout" tabindex="-1">
+    <div>
+      <article>
+  <p class="chapter-eyebrow">STANFORD CS336 <span>/</span> LECTURE 16 <span>/</span> RLVR</p>
+  <h1>16 RLVR</h1>
+  <p class="chapter-subtitle">Qwen 3 与智能体 RL</p>
+  <div class="chapter-meta">
+    <span>7 个主题章节</span><span class="meta-dot"></span>
+    <span>讲义笔记</span>
+    <a href="https://github.com/Young-Lord/cs336-2026-notes/blob/main/docs/lectures/16/06-qwen3-and-agentic-rl.md" target="_blank" rel="noopener">上游原文 ↗</a>
+  </div>
+  <aside class="callout">
+    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://github.com/Young-Lord/cs336-2026-notes/blob/main/docs/lectures/16/06-qwen3-and-agentic-rl.md" target="_blank" rel="noopener">Young-Lord/cs336-2026-notes</a> 的 Lecture 16 讲义笔记，配图来自同一仓库。</p>
+  </aside>
+  <div class="prose">
+<h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">最后一个案例：Qwen 3</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">本讲最后一个案例是 <strong>Qwen 3</strong>（以及它的后续 <strong>Qwen 3 Coder Next</strong>——名字越来越复杂了）。Qwen 3 发布时间更晚，性能也更好（超过了 o1 和 R1，尽管部分是因为来得晚），但它真正有趣的地方在<strong>缩放与数据的结果</strong>。而它的继任者 Qwen 3 Coder Next，则被 Tatsu 认为是主要技术报告里<strong>智能体 RLVR 训练细节最丰富</strong>的一个。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">和 DeepSeek 一样，Qwen 报告最有用的一点是：它画出了整套系统的组织方式——<strong>base model → SFT → 推理 RL →（thinking mode 融合）→ RLHF → 蒸馏出小模型</strong>。对开源模型来说，这基本就是"前沿语言模型是怎么造出来的"这幅心智图；Tatsu 说，如果你把这套组合记在心里，你对真实世界正在发生的事情就会有一个相当准确的图景。</p>
+<figure><img src="../slide-50.png" alt="Qwen 3 的总体图景：base → SFT → 推理 RL → RLHF → 蒸馏，RLHF 在推理 RL 之后，蒸馏在最后" loading="lazy"><figcaption>Qwen 3 的总体图景：base → SFT → 推理 RL → RLHF → 蒸馏，RLHF 在推理 RL 之后，蒸馏在最后</figcaption></figure>
+<h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">经过验证的 RLVR 剧本</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">Qwen 基本采用了我们已经反复见过的 RLVR 剧本，并取了 Kimi 和 DeepSeek 的长处：</p>
+<ul>
+<li><strong>难度过滤</strong>（按 best-of-n，像 Kimi）；</li>
+<li><strong>去掉"不靠 CoT 就能做对"的问题</strong>——既然不是思考问题，放进 RL 就没有意义；</li>
+<li><strong>去掉与验证数据过于相似的问题</strong>——做去污染（decontamination）；</li>
+<li><strong>手动过滤参考 CoT 的质量</strong>——区分"真的会做"和"猜出来的"；</li>
+<li>最引人注目的一点：<strong>RL 只用 GRPO 在 3995 个例子上训练</strong>。只要流水线的其余部分是对的，这么少的数据也能走得很远。</li>
+</ul>
+<figure><img src="../slide-51.png" alt="Qwen 3 的 SFT + 推理 RL：难度过滤、去污染、手动过滤 CoT，RL 只用约 4000 个例子" loading="lazy"><figcaption>Qwen 3 的 SFT + 推理 RL：难度过滤、去污染、手动过滤 CoT，RL 只用约 4000 个例子</figcaption></figure>
+<h2 id="s-03" data-searchable data-search-kind="章节" data-search-target="s-03">Qwen 3 特有的东西：思考模式融合</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">RLVR 的核心组件对 Qwen 来说不算惊喜（就是站在 R1 和 Kimi 的肩膀上），但它有一些很独特的设计。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03"><strong>思考模式融合（thinking mode fusion）</strong>。Qwen 把<strong>思考（thinking）与非思考（non-thinking）数据用标签混在一起训练</strong>，于是<strong>即时响应模式（instant response）与长 CoT 思考模式同时存在于同一个模型里</strong>——一个模型两副面孔，靠 prompt 里的标签切换。这在当时并不普遍（OpenAI 早年也常有分开的思考/非思考模型）。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03"><strong>通过特殊字符串早停（early stopping）</strong>。Qwen 允许在 prompt 里附加一个特殊字符串，让模型<strong>立即终止 CoT、直接给答案</strong>。在 ChatGPT 之类的界面里你也能看到这种"提前结束思考、立刻作答"的交互方式。而这里最令人惊讶的观察是：<strong>当你用这个技巧改变"思考预算"（thinking budget）时，模型的性能会优雅地退化</strong>——即使在很低的思考预算下、模型明显在思考中途被截断，它给出的回答仍然出人意料地合理。而且无论思考预算多小，思考模式在数学、编码这类任务上都远好于即时响应模式（后者更接近经典的指令遵循 + RLHF 模型）。</p>
+<figure><img src="../slide-53.png" alt="Qwen 3 的测试时缩放：改变思考预算时性能优雅退化，思考模式始终优于即时响应模式" loading="lazy"><figcaption>Qwen 3 的测试时缩放：改变思考预算时性能优雅退化，思考模式始终优于即时响应模式</figcaption></figure>
+<h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">各阶段的贡献构成</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">Qwen 还做了一件很贴心的事：把<strong>每个训练阶段对性能的贡献</strong>拆开来看。结果并不令人意外：</p>
+<ul>
+<li><strong>推理 RL + 一般 RL</strong> 给各种任务带来持续的提升——arena hard、counterfact QA 这类"一般任务"得到<strong>显著的跨板提升</strong>；</li>
+<li>但<strong>融合非思考组件会让数学/STEM 能力略有下降</strong>（reasoning RL 之后再上一般性 RLHF 的代价），只是下降并不严重。</li>
+</ul>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">有意思的是：尽管绝对数字上下降不大，Qwen 后续版本（3.5 系列）<strong>已经放弃把思考与非思考融进同一个模型</strong>（他们曾称之为 hybrid models），因为这点下降不可接受——他们想把思考模式的所有性能都榨出来，所以如今又把两类模型分开了。</p>
+<figure><img src="../slide-54.png" alt="各阶段构成：一般 RLHF 带来各任务增益，但数学/STEM 略有下降" loading="lazy"><figcaption>各阶段构成：一般 RLHF 带来各任务增益，但数学/STEM 略有下降</figcaption></figure>
+<h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">智能体 RL：Qwen 3 Coder Next</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">最后一块拼图是 <strong>Qwen 3 Coder Next</strong>——构建在 Qwen 3 Next 之上、为智能体（agent）能力做后训练的模型。如果你对"怎么真正造一个智能体"感兴趣，这份报告很值得读；但 Tatsu 强调一个重要观点：<strong>对智能体做后训练，与前面描述的一切并没有本质不同——并不存在什么新的"智能体训练算法"</strong>。贯穿全课程的那句教训依然成立：<strong>数据才是重要的东西</strong>。</p>
+<h3 id="s-05-1" data-searchable data-search-kind="小节" data-search-target="s-05-1">Mid-training：把智能体能力提前注入</h3>
+<p data-searchable data-search-kind="正文" data-search-target="s-05-1">智能体的许多能力没法在最后阶段塞进去，必须更早开始。Qwen 3 Next 有一大段 <strong>mid-training</strong>，目标是把尽可能多的编码与智能体能力注入模型，数据来源包括：</p>
+<ul>
+<li><strong>GitHub</strong>：<strong>仓库级长上下文数据</strong>——把仓库里的文件拼接起来（约 <strong>6000 亿 token</strong>）；<strong>pull request 数据</strong>——用 RAG 检索"仓库当前状态"作为上下文。理由很直接：模型之后会看到很长的智能体轨迹（agent 打开了一堆文件），这类"预训练式"数据非常有用；</li>
+<li><strong>Common Crawl</strong>：<strong>文本 + 代码联合文档</strong>，用自动化方法检测、再由 LLM 把 HTML 转成干净的 markdown；</li>
+<li><strong>合成数据</strong>：让语言模型针对编码相关的网页文档做问答，生成编码味的合成数据；<strong>跑公开的编码智能体</strong>，把它们的运行轨迹全部收进 mid-training；</li>
+<li>外加一些标准数据：<strong>指令遵循</strong>，以及一个对我们不太相关的任务——<strong>fill-in-the-middle</strong>（写代码时往一段中间补全的能力）。</li>
+</ul>
+<figure><img src="../slide-56.png" alt="Mid-training 的数据来源：GitHub 仓库级长上下文、Common Crawl 文本+代码、合成数据与智能体轨迹" loading="lazy"><figcaption>Mid-training 的数据来源：GitHub 仓库级长上下文、Common Crawl 文本+代码、合成数据与智能体轨迹</figcaption></figure>
+<h3 id="s-05-2" data-searchable data-search-kind="小节" data-search-target="s-05-2">专家模型：训练一堆专家，再蒸馏回去</h3>
+<p data-searchable data-search-kind="正文" data-search-target="s-05-2">Qwen 接下来做了一件 Tatsu 说"在其他前沿模型训练里没见过"的事：<strong>对 mid-trained 的 Qwen 3 Next，训练一批针对不同编码任务的专家模型（expert models），然后再把它们全部蒸馏回同一个模型</strong>。四个专家分别是：</p>
+<ul>
+<li><strong>Web dev 专家</strong>：基于各种检查（VLM + 智能体动作）对"有效 web 代码"做 SFT；</li>
+<li><strong>UX 专家</strong>：在多种工具格式上训练；</li>
+<li><strong>单轮 QA 专家</strong>：就是更多的单轮代码生成数据；</li>
+<li><strong>SWE 专家</strong>：软件工程智能体，后面详述。</li>
+</ul>
+<figure><img src="../slide-57.png" alt="Qwen 3 Next 训练四个专家（web dev、UX、单轮 QA、SWE）后再蒸馏回同一模型" loading="lazy"><figcaption>Qwen 3 Next 训练四个专家（web dev、UX、单轮 QA、SWE）后再蒸馏回同一模型</figcaption></figure>
+<p data-searchable data-search-kind="正文" data-search-target="s-05-2">Tatsu 只能猜测他们为什么这么做（类似的做法更接近学术界的 branch-train-merge 等工作，他没见过前沿模型这么干；最接近的先例是 DeepSeek 用"数据加工专家"来生成训练数据）。这套方案的优点是：<strong>每个专家可以由独立的团队负责，聚合也很简单</strong>；但缺点也很明显——<strong>如果你所有目标都齐了，不如直接把它们全部扔进同一个大训练循环里</strong>，用一个统一的大目标、一次训练搞定，省去蒸馏的麻烦。</p>
+<h3 id="s-05-3" data-searchable data-search-kind="小节" data-search-target="s-05-3">智能体环境的构造与奖励的可验证性</h3>
+<p data-searchable data-search-kind="正文" data-search-target="s-05-3">SWE 专家是这四个里最投入、也对我们最有启发的一个。它的做法是<strong>大规模构造智能体环境</strong>：<strong>SWE-bench 是这类事情的金标准</strong>，而 Qwen 要的是"比 SWE-bench 更多"——他们用 GitHub 上的自动化手段生成了海量 issue，<strong>自动构造了约 80 万个 SWE-bench 式任务</strong>，然后对这些问题做 RL。</p>
+<figure><img src="../slide-59.png" alt="自动化构造 SWE-bench 式智能体环境：约 80 万个任务" loading="lazy"><figcaption>自动化构造 SWE-bench 式智能体环境：约 80 万个任务</figcaption></figure>
+<p data-searchable data-search-kind="正文" data-search-target="s-05-3">这里牵出一个贯穿本讲的核心话题——<strong>奖励的可验证性</strong>。我们之所以能往 RL 里不断投入计算，是因为<strong>我们相信奖励模型是"不可 hack"或很难 hack 的</strong>；一旦这个假设崩塌，RL 会找出越来越隐蔽的方式骗取性能。Qwen 就有一个绝妙的例子：在 git 里，如果你拿到一个 issue，<strong>可以去翻"未来的提交"，直接查到修复方案</strong>——这是模型很容易学会的作弊方式。所以他们专门设计了一个奖励，<strong>整个目的就是防止智能体篡改 git 历史</strong>。如果你不做这件事，训练曲线长这样：一路学习学习学习，然后突然冒出一个"涌现式跳跃"——那其实是模型学会了操纵 git 调用去偷看历史。它甚至能绕过你给的约束：你说"不能用 <code>git log</code>"，它就加一个 remote，然后去查询远端某次提交发生了什么。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05-3"><strong>RLVR 的稳健性，只与你奖励的稳健性相当</strong>——而你的奖励有时可能非常不稳健。Tatsu 顺带讲了一个来自他和学生的经验：他们做过 Lean（形式数学的可验证语言）上的 RL，当时天真地以为"Lean 编译器是坚不可摧的，绝不可能出错"——结果发现 <strong>Lean 编译器并非对抗稳健</strong>：存在某些字符串，能让编译器在特定模式下验证本不该通过的证明。所以"可验证奖励"这个概念，比你想的棘手得多。</p>
+<figure><img src="../slide-60.png" alt="智能体 RL：分数缓慢而稳定地上升；但如果你不防住 git 历史作弊，就会出现&quot;涌现式跳跃&quot;" loading="lazy"><figcaption>智能体 RL：分数缓慢而稳定地上升；但如果你不防住 git 历史作弊，就会出现"涌现式跳跃"</figcaption></figure>
+<h3 id="s-05-4" data-searchable data-search-kind="小节" data-search-target="s-05-4">结果：小模型也能打得不错</h3>
+<p data-searchable data-search-kind="正文" data-search-target="s-05-4">绕这么一大圈，最终得到的是一个<strong>在 SWE-bench 上约 70.6%</strong> 的系统——而它的活跃参数只有 <strong>30 亿（3B）</strong>。一个这么小的模型能做得这么好，本身就是个惊喜。不过 Tatsu 也提醒：这并不特别令人意外——<strong>RL 当然会在你训练它的环境上表现好</strong>，甚至会泛化到验证集；但<strong>任务特定的性能，不必然意味着能泛化到更广的领域</strong>，比较不同系统的性能时要小心。</p>
+<h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">课堂问答：几个关键澄清</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-06"><strong>问：思考模式是提示词切换，还是背后是不同的底层模型？</strong> 答：真正有意思的地方恰恰在于<strong>它就是一个模型</strong>——靠 prompt 里一个小小的标签在"长 CoT 模式"和"几乎无 CoT 模式"之间切换。如果只是加个 API 开关，那并不稀奇；<strong>把两者放进同一个模型</strong>才是关键创新。控制机制在 prompt 层，而不是 API 或服务层。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06"><strong>问：mid-training 里数据的格式化，在多大程度上决定了 RLVR 能学到什么？如果 mid-training 里没有正确的数据，RL 采不到样本，是不是就学不会？</strong> 答：这里有很多经验上的细微之处，没有"一定不行"的一刀切答案。可以这么想：<strong>预训练和 SFT 承担了大部分重活，只要它们有覆盖</strong>。如果预训练里根本没有代码数据，那你就有麻烦了，确实需要 mid-training；但如果预训练非常多样（文本、代码、GitHub 数据都有覆盖），mid-training 就是"锦上添花"——很有用、能让泛化更好一点，但未必是生死攸关，因为你反正要做 SFT，而 SFT 能让你足够接近"开始拿到 RL 奖励"的起点。要是连 SFT 都没有，那才是真的麻烦。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06"><strong>问：训练完每个专家后蒸馏回单一模型，需要专门设计数据混合吗？</strong> 答：对，这个蒸馏过程要求你写出一系列 prompt，让专家们把知识蒸馏进最终模型。这套方案的好处是可以让独立团队分别负责每个专家，聚合也简单；但<strong>如果所有目标都齐备，更好的做法往往是把它们直接放进同一个大训练循环</strong>——一个大的训练目标、一次训练完成，不必处理蒸馏带来的复杂性。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06"><strong>问：长推理训练算是 mid-training 的一部分吗？</strong> 答：长 CoT 的 SFT 在 R1 和 Kimi K1.5 里都有；但<strong>长 CoT 传统上不算 mid-training 的一部分</strong>，它更多是<strong>长上下文扩展</strong>（long context extension）里用到的数据——那通常是一个单独的阶段，紧挨着 RLHF 或推理 RL，用书籍、代码、合成数据这类足够长的语料把上下文窗口撑大。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06"><strong>问：RL 是并行做还是串行做？如何避免遗忘（forgetting）？</strong> 答：最接近的答案是——按"推理问题"和"非推理问题"两大类拆分：<strong>推理问题</strong>（数学、编码等）放进一个桶，在第二阶段统一执行；<strong>非推理问题</strong>（聊天性、风格等）放进最后那个 RLHF 阶段统一执行。这就是这些流程图里两条路径的含义。</p>
+<h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">本讲回顾</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">把这一讲收个尾，Tatsu 给的回顾是三条：</p>
+<ol>
+<li><strong>过度优化是个问题</strong>——在窄领域做 RL（RLVR）是解决方案之一：找到"不可 hack"的奖励，就能无限地往里加计算；</li>
+<li><strong>GRPO 简单（但有一些缺陷），正是它让 RLVR 成为可能</strong>——标准化的偏差（放大过易/过难问题）与长度偏差是它的小瑕疵，后来也被修正；</li>
+<li><strong>野外有大量成功的配方</strong>——R1、Kimi 1.5、Qwen 3，每一篇都值得去读。</li>
+</ol>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">而贯穿一切的核心理念是：<strong>RLHF 与 RLVR 本质上是非常相似的问题</strong>，真正的差别只是——<strong>RLVR 想要更不可 hack 的奖励，从而可以把多得多的计算投入进去，让系统变得更好</strong>。GRPO 对研究社区极其重要，你应该像熟悉预训练损失一样熟悉它：知道它的函数形式、知道更新是怎么做的。到了今天，很多人已经知道怎么做 RLVR 了；不过你们会在实践中发现，<strong>RL 依然相当挑剔、相当嘈杂、做起来有点痛苦——但它并不难</strong>，远不像过去在那些棘手的 RL 环境里跑 PPO 那样折磨人。</p>
+<!-- lecture-nav -->
+  </div>
+  <div class="pager">
+    <a href="../kimi-k15/index.html"><small>上一节</small><strong>Kimi K1.5：DPO 式目标与长 CoT</strong></a>
+    <a class="next" href="06-qwen3-and-agentic-rl.md" download><small>下载原稿</small><strong>Markdown 文稿 ↓</strong></a>
+  </div>
+</article>
+    </div>
+    <aside class="page-toc" aria-label="本页内容">
+  <p>本页内容</p>
+  <a href="#s-01" data-toc="s-01"><span>01</span> 最后一个案例：Qwen 3</a>
+  <a href="#s-02" data-toc="s-02"><span>02</span> 经过验证的 RLVR 剧本</a>
+  <a href="#s-03" data-toc="s-03"><span>03</span> Qwen 3 特有的东西：思考模式融合</a>
+  <a href="#s-04" data-toc="s-04"><span>04</span> 各阶段的贡献构成</a>
+  <a href="#s-05" data-toc="s-05"><span>05</span> 智能体 RL：Qwen 3 Coder Next</a>
+  <a href="#s-06" data-toc="s-06"><span>06</span> 课堂问答：几个关键澄清</a>
+  <a href="#s-07" data-toc="s-07"><span>07</span> 本讲回顾</a>
+  <div class="toc-foot">最后更新 · 2027-01-01<br>共 7 个主题章节</div>
+</aside>
+  </main>
+  <footer class="site-footer">
+    <span>CS336 Learning · 非官方中文学习笔记</span>
+    <span><a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a> · <a href="https://cs336.stanford.edu/" target="_blank" rel="noopener">Stanford CS336</a></span>
+  </footer>
+</div>
+<dialog class="search-dialog" id="search-dialog" aria-label="搜索笔记">
+  <div class="search-input-row">
+    <span aria-hidden="true">⌕</span>
+    <input id="search-input" type="search" placeholder="搜索章节、小节或关键词…" autocomplete="off">
+    <button type="button" data-search-close>Esc</button>
+  </div>
+  <div id="search-results"><p class="search-help">输入中文、英文术语或小节名，例如：RLHF、DPO、偏好数据、奖励模型。</p></div>
+  <div class="search-footer"><span>在页面正文中查找</span><span>↑ ↓ 选择 · ↵ 打开</span></div>
+</dialog>
+<script src="../../assets/app.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'iframe']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

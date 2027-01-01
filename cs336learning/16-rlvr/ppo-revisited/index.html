@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>PPO 复习：从策略梯度到实现细节 · CS336 Learning</title>
+<meta name="description" content="斯坦福 CS336 第十六课讲义笔记：PPO 复习，从策略梯度到实现细节。">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('cs336-theme');if(t)document.documentElement.dataset.theme=t;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="nav-scrim" aria-hidden="true"></div>
+<header class="mobile-header">
+  <a class="brand" href="../../index.html" aria-label="CS336 Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <strong>CS336 <span>Learning</span></strong>
+  </a>
+  <div style="display:flex;align-items:center;gap:2px">
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span></button>
+    <button data-menu-toggle type="button" aria-label="打开目录" aria-expanded="false">☰</button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="侧边导航">
+  <a class="brand" href="../../index.html" aria-label="CS336 Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span><strong>CS336 <span>Learning</span></strong><small>从零构建语言模型</small></span>
+  </a>
+  <p class="edition"><span class="status-dot"></span>2026 · 中文学习笔记</p>
+  <button class="search-trigger" data-search-open type="button">
+    <span><span aria-hidden="true">⌕</span> 搜索笔记</span><kbd class="kbd">⌘K</kbd>
+  </button>
+  <nav aria-label="课程目录">
+    <a class="nav-home" href="../../index.html"><span class="nav-section">⌂</span> 首页</a>
+    <div class="nav-group">
+      <p><span>15</span> SFT</p>
+      <a class="" href="../../15-sft/index.html"><span class="nav-section">01</span> 引言：从预训练到后训练，SFT 数据演进</a>
+      <a class="" href="../../15-sft/pitfalls/index.html"><span class="nav-section">02</span> 风格、知识与安全：SFT 数据的陷阱</a>
+      <a class="" href="../../15-sft/midtraining/index.html"><span class="nav-section">03</span> 方法与 mid-training：把指令微调变成预训练</a>
+      <a class="" href="../../15-sft/rlhf-data/index.html"><span class="nav-section">04</span> RLHF 的数据与注释者经济</a>
+      <a class="" href="../../15-sft/ppo/index.html"><span class="nav-section">05</span> PPO：从策略梯度到裁剪</a>
+      <a class="" href="../../15-sft/dpo/index.html"><span class="nav-section">06</span> DPO 与 RLHF 的副作用</a>
+    </div>
+    <div class="nav-group">
+      <p><span>16</span> RLVR</p>
+      <a class="" href="../../16-rlvr/index.html"><span class="nav-section">01</span> 引言：从 RLHF 到 RLVR</a>
+      <a class="active" href="../../16-rlvr/ppo-revisited/index.html"><span class="nav-section">02</span> PPO 复习：从策略梯度到实现细节</a>
+      <a class="" href="../../16-rlvr/grpo/index.html"><span class="nav-section">03</span> GRPO：去掉价值函数的组内相对策略优化</a>
+      <a class="" href="../../16-rlvr/deepseek-r1/index.html"><span class="nav-section">04</span> DeepSeek R1 与 R1-Zero：极简 RLVR 配方</a>
+      <a class="" href="../../16-rlvr/kimi-k15/index.html"><span class="nav-section">05</span> Kimi K1.5：DPO 式目标与长 CoT</a>
+      <a class="" href="../../16-rlvr/qwen3-agentic-rl/index.html"><span class="nav-section">06</span> Qwen 3 与智能体 RL</a>
+    </div>
+    <div class="nav-group">
+      <p><span>02</span> 更多</p>
+      <a class="is-disabled" href="#" aria-disabled="true" tabindex="-1"><span class="nav-section">—</span> 后续课程整理中</a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="https://www.bilibili.com/video/BV17tNXzkESf/" target="_blank" rel="noopener">Bilibili 原视频 ↗</a><br>
+    <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    <p>非官方中文学习笔记<br>仅用于学习交流</p>
+  </div>
+</aside>
+<div class="page">
+  <header class="topbar">
+    <div><a href="../../index.html">CS336 Learning</a><span class="crumb-sep">/</span><span class="crumb-current">16 RLVR</span></div>
+    <div><a href="02-ppo-revisited.md" download>Markdown ↓</a><span>·</span><span>7 个章节</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span><span>切换阅读外观</span></button></div>
+  </header>
+  <main id="main" class="reading-layout" tabindex="-1">
+    <div>
+      <article>
+  <p class="chapter-eyebrow">STANFORD CS336 <span>/</span> LECTURE 16 <span>/</span> RLVR</p>
+  <h1>16 RLVR</h1>
+  <p class="chapter-subtitle">PPO 复习：从策略梯度到实现细节</p>
+  <div class="chapter-meta">
+    <span>7 个主题章节</span><span class="meta-dot"></span>
+    <span>讲义笔记</span>
+    <a href="https://github.com/Young-Lord/cs336-2026-notes/blob/main/docs/lectures/16/02-ppo-revisited.md" target="_blank" rel="noopener">上游原文 ↗</a>
+  </div>
+  <aside class="callout">
+    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://github.com/Young-Lord/cs336-2026-notes/blob/main/docs/lectures/16/02-ppo-revisited.md" target="_blank" rel="noopener">Young-Lord/cs336-2026-notes</a> 的 Lecture 16 讲义笔记，配图来自同一仓库。</p>
+  </aside>
+  <div class="prose">
+<h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">一切的起点：策略梯度与 REINFORCE 技巧</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">要讨论语言模型的强化学习，绕不开 <strong>PPO</strong>（Proximal Policy Optimization，近端策略优化）。即使上一讲已经讲过一遍，PPO 足够令人困惑，值得再讲一遍。而所有内容里最重要、最需要记住的，是<strong>策略梯度（policy gradients）</strong>，尤其是其中的 <strong>REINFORCE 技巧</strong>：</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">$$
+\nabla_\theta \mathbb{E}_{z\sim p_\theta}\left[ R(z) \right]
+= \mathbb{E}_{z\sim p_\theta}\left[ R(z)\, \nabla_\theta \log p_\theta(z) \right].
+$$</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">推导与上一讲相同：把梯度推进期望里，利用 $\nabla_\theta p_\theta(z) = p_\theta(z)\,\nabla_\theta \log p_\theta(z)$ 即可。我们<strong>一直在做的事情，就是对奖励做梯度下降</strong>，具体方式相当于<strong>带权重的 SFT 更新</strong>——每个样本的权重是它的奖励，权重可正可负。$R$ 的具体定义我们后面再说，但这个方程很重要，<strong>因为它会在本讲反复出现——从某种意义上说，它是一切推导的核心</strong>。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">在此基础上，回忆上一讲的直觉：我们想一次迈出多步。<strong>朴素的策略梯度要求每次取梯度步都要从当前策略采样</strong>——能不能复用已有的 rollout？可以，方法就是 TRPO、PPO 这一类。Tatsu 假设不是每个同学都上过强化学习课程，所以他会把 PPO 当作"陌生算法"再介绍一遍。</p>
+<figure><img src="../slide-05.png" alt="PPO 在理论上的三步演进：策略梯度（方差太高）→ TRPO（在当前策略附近线性化问题）→ PPO（把比率裁剪到某个 $\varepsilon$ 内）" loading="lazy"><figcaption>PPO 在理论上的三步演进：策略梯度（方差太高）→ TRPO（在当前策略附近线性化问题）→ PPO（把比率裁剪到某个 $\varepsilon$ 内）</figcaption></figure>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">Tatsu 把 PPO 的理论谱系概括成三步：<strong>策略梯度（variances are too high）→ TRPO（在当前策略附近线性化问题）→ PPO（把比率裁剪到某个 $\varepsilon$ 内）</strong>。这条演进路径上一讲已经推导过，今天只需在心里装着它，然后去看 PPO 在真实工程里的样子。</p>
+<h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">PPO 是什么：RL 的主力算法</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">如果你不熟悉 PPO，它是强化学习界真正的"主力"（workhorse），被用在大量非常困难的 RL 设定里。OpenAI 在早期极度"RL 化"的年代做了不少这类工作：比如 OpenAI Gym 里让人形机器人走路；而更戏剧性的演示是 <strong>OpenAI Five</strong>——用 PPO 训练出的、在 Dota 2 里打赢人类高手的队伍。这类问题的特点是在高维动作与状态空间上做深度 RL，比通常的 RL 复杂得多。</p>
+<figure><img src="../slide-06.png" alt="PPO 的历史：2017 年的 PPO 公告博客与 2019 年用 PPO 训练的 OpenAI Five" loading="lazy"><figcaption>PPO 的历史：2017 年的 PPO 公告博客与 2019 年用 PPO 训练的 OpenAI Five</figcaption></figure>
+<h2 id="s-03" data-searchable data-search-kind="章节" data-search-target="s-03">概念层面：PPO 其实很简单</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">概念上，PPO 非常简单。很多人一直在试图"干掉 PPO"，这本身就是一个动机；但如果你去看 OpenAI Spinning Up 文档里的 PPO 伪代码，会觉得"这没什么可怕的，一次就能实现"：</p>
+<ol>
+<li>采样一些轨迹（trajectories）；</li>
+<li>用任意优势估计方法（advantage estimation）计算一个优势；</li>
+<li>用那种"稍微有点奇怪但可以接受"的方式<strong>裁剪优势</strong>，在裁剪后的优势下更新策略；</li>
+<li>再拟合一个<strong>价值函数（value function）</strong>。</li>
+</ol>
+<figure><img src="../slide-07.png" alt="PPO 的概念层面：目标函数基本就是全部（Spinning Up 伪代码）" loading="lazy"><figcaption>PPO 的概念层面：目标函数基本就是全部（Spinning Up 伪代码）</figcaption></figure>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">正因如此，大家的反应往往是"PPO 完全没问题"。然后你就会看到这样的博客文章——<strong>《PPO 的 37 个实现细节》</strong>。这类文章应该让你心生敬畏：<strong>如果某个算法有一篇讲"37 个实现细节"的博客，说明它对你的实现决策极其敏感。</strong> 你有各种各样的库、各种各样的实现，它们给出的数字完全不同；而且事实证明<strong>很多人把它实现错了</strong>——有论文指出，某些人用的 PPO baseline 根本不是 baseline，从根本上改变了优化问题。</p>
+<figure><img src="../slide-08.png" alt="如果你看到讲 PPO 实现细节的博客，就该知道情况不妙" loading="lazy"><figcaption>如果你看到讲 PPO 实现细节的博客，就该知道情况不妙</figcaption></figure>
+<h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">语言模型中的 PPO：理想化图像</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">语言模型设定下的 PPO，与通用 RL 设定相当接近：<strong>动作（actions）作用在 token 上，而在序列最后有一个大的稠密奖励（dense reward），作用于完整序列</strong>。</p>
+<figure><img src="../slide-09.png" alt="语言模型中的 PPO 理想化：动作是 token，最终奖励作用于整个序列（Zheng et al. 2023）" loading="lazy"><figcaption>语言模型中的 PPO 理想化：动作是 token，最终奖励作用于整个序列（Zheng et al. 2023）</figcaption></figure>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">但实际实现远没有这么干净。这张图（来自 AlpacaFarm 的实现）是 PPO 在语言模型上的很好写照：中间那一大块是<strong>优势估计（advantage estimation）</strong>；有<strong>经验缓冲区（experience buffer）</strong>，因为要保留一部分旧数据；要训练<strong>价值模型</strong>，而价值模型又反过来用于优势估计的计算——注意图中绿色方框出现了两次；更重要的是，目标里的 <strong>KL 项是逐 token 计算的</strong>，所以这<strong>并不是单纯的赌博机问题（bandit problem），而是一个多步 RL 问题</strong>。所有这些都让 PPO 的实现变得又难又复杂。</p>
+<h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">走进一个真实实现：AlpacaFarm 的 PPO</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">为了看清楚"混乱"到底发生在哪，Tatsu 带我们看了一个真实且相当稳健的参考实现——<strong>AlpacaFarm 的 PPO</strong>（他们的学生之前用它做 RLHF 项目，花了很多时间才让它跑通）。逐层往下看：</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05"><strong>外层循环没有问题</strong>：通过 rollout 取数据，做若干步 PPO 更新，计算损失、裁剪梯度、前进几步。非常合理。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05"><strong>内层损失计算也基本标准</strong>：按照 PPO 更新计算优势、计算裁剪比率（clipping ratios）、据此更新模型。下面是从 AlpacaFarm 的 <code>ppo_trainer.py</code> 里摘出的核心（<code>cliprange = 0.2</code>）：</p>
+<pre data-searchable data-search-kind="代码" data-search-target="s-05"><code class="language-python">def compute_ppo_loss(...):
+    log_probs = ...            # 当前策略下的 log 概率
+    old_log_probs = ...        # 采样时策略的 log 概率
+    ratio = torch.exp(log_probs - old_log_probs)
+    # 目标：min(ratio * advantage, clip(ratio, 1-eps, 1+eps) * advantage)
+    pg_losses1 = -advantages * ratio
+    pg_losses2 = -advantages * torch.clamp(
+        ratio, 1.0 - cliprange, 1.0 + cliprange
+    )
+    pg_loss = torch.max(pg_losses1, pg_losses2).mean()
+    ...</code></pre>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">但再往下，就会碰到比较"脏"的部分：</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05"><strong>奖励塑形（reward shaping）</strong>。高层想法是：加一个逐 token 的 KL 惩罚，最后的 token 给完整奖励。但在实践中，<strong>只有在新策略的对数概率小于参考策略（new policy logp &lt; reference logp）时，才把 KL 裁剪掉</strong>。为什么？如果你把模型"训爆"了，这个操作能防止 KL 发散。可问题在于：<strong>把 KL 裁剪到 0，完全破坏了 KL 散度的意义</strong>——KL 是正负值都会被求和的对象，一旦移除裁剪，损失立刻 blow up。诸如此类的细节层出不穷。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05"><strong>广义优势估计（GAE）</strong>。原始 PPO 论文里有广义优势估计（Generalized Advantage Estimation）：用折扣奖励 $\gamma$ 与价值函数在每个 token 生成步上估计奖励：</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">$$
+\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t),
+\qquad
+\hat{A}_t = \sum_{\ell=0}^{T-t-1} (\gamma\lambda)^{\ell}\, \delta_{t+\ell}.
+$$</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">但实际中<strong>人们常常直接设 $\gamma = \lambda = 1$</strong>——这是一个退化设定，把 GAE 直接变回赌博机问题（用"奖励减价值"替代优势）。换句话说，<strong>你亲手丢掉了 PPO 带来的大部分结构</strong>。Tatsu 强调，这不是他学生的实现才有的怪癖，而是非常普遍的做法。</p>
+<h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">你期待看到什么：PPO 的训练曲线</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">如果一切正常（经过大量工程调试），PPO 的训练曲线是这样的：</p>
+<ul>
+<li><strong>总体奖励不断上升</strong>；</li>
+<li>如果是 RLHF，<strong>奖励模型的分数上升</strong>；</li>
+<li><strong>KL 奖励为负</strong>（模型在靠近或偏离参考模型）。</li>
+</ul>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">这是一个赌博机设定，所以你会期待合理、单调的训练曲线。你们做作业跑 RL 时，应该能看到类似的现象。</p>
+<figure><img src="../slide-16.png" alt="PPO 中你期待看到的东西：整体奖励上升（含奖励模型），KL 奖励为负" loading="lazy"><figcaption>PPO 中你期待看到的东西：整体奖励上升（含奖励模型），KL 奖励为负</figcaption></figure>
+<h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">为什么还需要新的 RL 算法？</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">既然 PPO 能用，为什么还要新算法？</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07"><strong>为什么不用 PPO？</strong></p>
+<ul>
+<li>实践中<strong>实现非常复杂</strong>；</li>
+<li>需要<strong>价值模型</strong>——它很吃内存（memory hungry），训练时还要额外的调参。</li>
+</ul>
+<p data-searchable data-search-kind="正文" data-search-target="s-07"><strong>为什么不用 DPO？</strong></p>
+<ul>
+<li><strong>数据天然不是成对的</strong>——DPO 是为成对反馈（Bradley–Terry 比较）设计的，而数学题的数据并不是天然成对的；</li>
+<li><strong>离线（offline）</strong>——不过这个区分被严重夸大了，因为通过反复迭代 DPO，完全可以让它变成在线的。</li>
+</ul>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">所以 PPO 是那个更通用的"锤子"，什么都能敲；DPO 是特定问题的特定解法。如果你要解数学题，用 DPO 就是"用错了锤子"。下一节的主角 <strong>GRPO</strong>，正是为可验证任务准备的、更简单的替代方案。</p>
+<!-- lecture-nav -->
+  </div>
+  <div class="pager">
+    <a href="../index.html"><small>上一节</small><strong>引言：从 RLHF 到 RLVR</strong></a>
+    <a class="next" href="02-ppo-revisited.md" download><small>下载原稿</small><strong>Markdown 文稿 ↓</strong></a>
+  </div>
+</article>
+    </div>
+    <aside class="page-toc" aria-label="本页内容">
+  <p>本页内容</p>
+  <a href="#s-01" data-toc="s-01"><span>01</span> 一切的起点：策略梯度与 REINFORCE 技巧</a>
+  <a href="#s-02" data-toc="s-02"><span>02</span> PPO 是什么：RL 的主力算法</a>
+  <a href="#s-03" data-toc="s-03"><span>03</span> 概念层面：PPO 其实很简单</a>
+  <a href="#s-04" data-toc="s-04"><span>04</span> 语言模型中的 PPO：理想化图像</a>
+  <a href="#s-05" data-toc="s-05"><span>05</span> 走进一个真实实现：AlpacaFarm 的 PPO</a>
+  <a href="#s-06" data-toc="s-06"><span>06</span> 你期待看到什么：PPO 的训练曲线</a>
+  <a href="#s-07" data-toc="s-07"><span>07</span> 为什么还需要新的 RL 算法？</a>
+  <div class="toc-foot">最后更新 · 2027-01-01<br>共 7 个主题章节</div>
+</aside>
+  </main>
+  <footer class="site-footer">
+    <span>CS336 Learning · 非官方中文学习笔记</span>
+    <span><a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a> · <a href="https://cs336.stanford.edu/" target="_blank" rel="noopener">Stanford CS336</a></span>
+  </footer>
+</div>
+<dialog class="search-dialog" id="search-dialog" aria-label="搜索笔记">
+  <div class="search-input-row">
+    <span aria-hidden="true">⌕</span>
+    <input id="search-input" type="search" placeholder="搜索章节、小节或关键词…" autocomplete="off">
+    <button type="button" data-search-close>Esc</button>
+  </div>
+  <div id="search-results"><p class="search-help">输入中文、英文术语或小节名，例如：RLHF、DPO、偏好数据、奖励模型。</p></div>
+  <div class="search-footer"><span>在页面正文中查找</span><span>↑ ↓ 选择 · ↵ 打开</span></div>
+</dialog>
+<script src="../../assets/app.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'iframe']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

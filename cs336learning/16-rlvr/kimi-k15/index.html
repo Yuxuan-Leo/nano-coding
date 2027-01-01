@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Kimi K1.5：DPO 式目标与长 CoT · CS336 Learning</title>
+<meta name="description" content="斯坦福 CS336 第十六课讲义笔记：Kimi K1.5，DPO 式目标与长 CoT。">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('cs336-theme');if(t)document.documentElement.dataset.theme=t;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="nav-scrim" aria-hidden="true"></div>
+<header class="mobile-header">
+  <a class="brand" href="../../index.html" aria-label="CS336 Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <strong>CS336 <span>Learning</span></strong>
+  </a>
+  <div style="display:flex;align-items:center;gap:2px">
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span></button>
+    <button data-menu-toggle type="button" aria-label="打开目录" aria-expanded="false">☰</button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="侧边导航">
+  <a class="brand" href="../../index.html" aria-label="CS336 Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span><strong>CS336 <span>Learning</span></strong><small>从零构建语言模型</small></span>
+  </a>
+  <p class="edition"><span class="status-dot"></span>2026 · 中文学习笔记</p>
+  <button class="search-trigger" data-search-open type="button">
+    <span><span aria-hidden="true">⌕</span> 搜索笔记</span><kbd class="kbd">⌘K</kbd>
+  </button>
+  <nav aria-label="课程目录">
+    <a class="nav-home" href="../../index.html"><span class="nav-section">⌂</span> 首页</a>
+    <div class="nav-group">
+      <p><span>15</span> SFT</p>
+      <a class="" href="../../15-sft/index.html"><span class="nav-section">01</span> 引言：从预训练到后训练，SFT 数据演进</a>
+      <a class="" href="../../15-sft/pitfalls/index.html"><span class="nav-section">02</span> 风格、知识与安全：SFT 数据的陷阱</a>
+      <a class="" href="../../15-sft/midtraining/index.html"><span class="nav-section">03</span> 方法与 mid-training：把指令微调变成预训练</a>
+      <a class="" href="../../15-sft/rlhf-data/index.html"><span class="nav-section">04</span> RLHF 的数据与注释者经济</a>
+      <a class="" href="../../15-sft/ppo/index.html"><span class="nav-section">05</span> PPO：从策略梯度到裁剪</a>
+      <a class="" href="../../15-sft/dpo/index.html"><span class="nav-section">06</span> DPO 与 RLHF 的副作用</a>
+    </div>
+    <div class="nav-group">
+      <p><span>16</span> RLVR</p>
+      <a class="" href="../../16-rlvr/index.html"><span class="nav-section">01</span> 引言：从 RLHF 到 RLVR</a>
+      <a class="" href="../../16-rlvr/ppo-revisited/index.html"><span class="nav-section">02</span> PPO 复习：从策略梯度到实现细节</a>
+      <a class="" href="../../16-rlvr/grpo/index.html"><span class="nav-section">03</span> GRPO：去掉价值函数的组内相对策略优化</a>
+      <a class="" href="../../16-rlvr/deepseek-r1/index.html"><span class="nav-section">04</span> DeepSeek R1 与 R1-Zero：极简 RLVR 配方</a>
+      <a class="active" href="../../16-rlvr/kimi-k15/index.html"><span class="nav-section">05</span> Kimi K1.5：DPO 式目标与长 CoT</a>
+      <a class="" href="../../16-rlvr/qwen3-agentic-rl/index.html"><span class="nav-section">06</span> Qwen 3 与智能体 RL</a>
+    </div>
+    <div class="nav-group">
+      <p><span>02</span> 更多</p>
+      <a class="is-disabled" href="#" aria-disabled="true" tabindex="-1"><span class="nav-section">—</span> 后续课程整理中</a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="https://www.bilibili.com/video/BV17tNXzkESf/" target="_blank" rel="noopener">Bilibili 原视频 ↗</a><br>
+    <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    <p>非官方中文学习笔记<br>仅用于学习交流</p>
+  </div>
+</aside>
+<div class="page">
+  <header class="topbar">
+    <div><a href="../../index.html">CS336 Learning</a><span class="crumb-sep">/</span><span class="crumb-current">16 RLVR</span></div>
+    <div><a href="05-kimi-k15.md" download>Markdown ↓</a><span>·</span><span>9 个章节</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span><span>切换阅读外观</span></button></div>
+  </header>
+  <main id="main" class="reading-layout" tabindex="-1">
+    <div>
+      <article>
+  <p class="chapter-eyebrow">STANFORD CS336 <span>/</span> LECTURE 16 <span>/</span> RLVR</p>
+  <h1>16 RLVR</h1>
+  <p class="chapter-subtitle">Kimi K1.5：DPO 式目标与长 CoT</p>
+  <div class="chapter-meta">
+    <span>9 个主题章节</span><span class="meta-dot"></span>
+    <span>讲义笔记</span>
+    <a href="https://github.com/Young-Lord/cs336-2026-notes/blob/main/docs/lectures/16/05-kimi-k15.md" target="_blank" rel="noopener">上游原文 ↗</a>
+  </div>
+  <aside class="callout">
+    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://github.com/Young-Lord/cs336-2026-notes/blob/main/docs/lectures/16/05-kimi-k15.md" target="_blank" rel="noopener">Young-Lord/cs336-2026-notes</a> 的 Lecture 16 讲义笔记，配图来自同一仓库。</p>
+  </aside>
+  <div class="prose">
+<h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">为什么要研究 Kimi K1.5</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-01"><strong>Kimi K1.5</strong> 与 DeepSeek R1 几乎同时发布，也有两个值得研究的理由：</p>
+<ul>
+<li>它也<strong>只用 RL 就击败了 o1</strong>；</li>
+<li>它在<strong>数据、目标函数、长度控制</strong>上提供了与 R1 <strong>互补的细节</strong>——如果说 R1 展示了"极简配方"，Kimi 则展示了"精细打磨"的那一面。</li>
+</ul>
+<figure><img src="../slide-39.png" alt="Kimi K1.5：与 R1 同时发布，也用 RL 击败 o1" loading="lazy"><figcaption>Kimi K1.5：与 R1 同时发布，也用 RL 击败 o1</figcaption></figure>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">它的整体策略是一条<strong>长 CoT 推理</strong>路线，三个关键步骤是：</p>
+<ol>
+<li><strong>数据构造</strong>（难度过滤）；</li>
+<li><strong>SFT</strong>（为长 CoT 做准备）；</li>
+<li><strong>RL</strong>（用他们自己的策略梯度损失）。</li>
+</ol>
+<figure><img src="../slide-40.png" alt="Kimi 的长 CoT 推理策略：数据构造（难度过滤）→ SFT（长 CoT）→ RL（自己的策略梯度损失）" loading="lazy"><figcaption>Kimi 的长 CoT 推理策略：数据构造（难度过滤）→ SFT（长 CoT）→ RL（自己的策略梯度损失）</figcaption></figure>
+<h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">数据整理与 SFT：怎么保证"可验证"</h2>
+<h3 id="s-02-1" data-searchable data-search-kind="小节" data-search-target="s-02-1">数据整理</h3>
+<p data-searchable data-search-kind="正文" data-search-target="s-02-1">Kimi 在数学类设定里做了标准的整理：平衡不同主题的题目分布。但更重要的是两条反直觉的排除规则：</p>
+<ul>
+<li><strong>排除选择题与判断题</strong>——它们的验证容易产生<strong>假阳性（false positives）</strong>：模型可能靠猜答对，而验证器无法察觉；</li>
+<li><strong>只保留"best-of-8 都答不对"的问题</strong>——即让模型自己采样 8 次都失败的问题。这保证了数据的"可学性"与难度：如果模型已经会做，RL 就没有增益；如果模型完全做不了，RL 也学不到。</li>
+</ul>
+<h3 id="s-02-2" data-searchable data-search-kind="小节" data-search-target="s-02-2">SFT：几乎没有描述的"prompt engineering"</h3>
+<p data-searchable data-search-kind="正文" data-search-target="s-02-2">Kimi 对长 CoT SFT 的描述少得可怜——只用"<strong>prompt engineering</strong>"一笔带过（Tatsu 怀疑那本质上是蒸馏）。做法是构造一个<strong>小而高质量的长 CoT 热身数据集</strong>，其中封装了人类推理的关键认知过程：<strong>规划（planning）、评估（evaluation）、反思（reflection）、探索（exploration）</strong>。对这个热身集做一次轻量 SFT，模型就"预热"出了这些推理策略。</p>
+<h2 id="s-03" data-searchable data-search-kind="章节" data-search-target="s-03">Kimi 的 RL：DPO 式推导 + 平方损失代理</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">Kimi 的 RL 部分最有意思。他们有一个<strong>基于参考模型的奖励模型（reference-based reward model）</strong>，所以优化问题是：</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">$$
+\max_{\theta}\ \mathbb{E}_{(x,y^*)\sim\mathcal{D}}\ \mathbb{E}_{(y,z)\sim\pi_\theta}\left[ r(x,y,y^*) \right]
+- \tau\, \mathbb{D}_{\mathrm{KL}}\left[ \pi_\theta(\cdot \mid x) \,\|\, \pi_{\theta_i}(\cdot \mid x) \right],
+$$</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">其中 $\tau &gt; 0$ 控制正则化的强度，$\pi_{\theta_i}$ 是当前迭代的参考模型。这和我们上一讲在 DPO 推导里见过的是同一个 KL 正则化目标——<strong>Kimi 的 RL 算法正是受 DPO 式推导启发的</strong>。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03"><strong>第一步：非参数假设 + 解出 $r$。</strong> 把 $\pi_\theta$ 当作任意策略（非参数假设），这个问题有闭式解：</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">$$
+\pi^{*}(y,z \mid x) = \frac{1}{Z(x)}\, \pi_{\theta_i}(y,z \mid x)\, \exp\!\left( \frac{r(x,y,y^*)}{\tau} \right),
+$$</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">其中 $Z(x) = \sum_{y',z'}\pi_{\theta_i}(y',z'\mid x)\exp(r(x,y',y^*)/\tau)$ 是归一化因子。两边取对数，就得到对任何 $(y,z)$ 都成立、且能利用离策略数据的约束：</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">$$
+r(x,y,y^*) - \tau \log Z(x) = \tau \log \frac{\pi^{*}(y,z \mid x)}{\pi_{\theta_i}(y,z \mid x)}.
+$$</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03"><strong>第二步：平方损失作代理。</strong> Kimi 不把 $\pi^{*}$ 换成参数化策略去构造成对目标（那是 DPO 的路子），而是直接用平方损失，让策略的对数比率去拟合"奖励减去 $\tau\log Z$"：</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">$$
+L(\theta) = \mathbb{E}_{(x,y^*)\sim\mathcal{D}}\ \mathbb{E}_{(y,z)\sim\pi_{\theta_i}}\left[
+\left( r(x,y,y^*) - \tau \log Z(x) - \tau \log \frac{\pi_\theta(y,z \mid x)}{\pi_{\theta_i}(y,z \mid x)} \right)^2
+\right].
+$$</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03"><strong>第三步：用经验均值近似 $\tau\log Z$。</strong> 对每个问题 $x$ 从 $\pi_{\theta_i}$ 采样 $k$ 条响应，用样本均值近似：</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">$$
+\tau \log Z(x) \approx \bar{r} = \frac{1}{k}\sum_{j=1}^{k} r(x,y_j,y^*).
+$$</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">这之所以合理，是因为当 $\tau \to \infty$ 时 $\tau\log Z$ 趋近于 $\pi_{\theta_i}$ 下的期望奖励。最终梯度为：</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">$$
+\nabla_\theta L(\theta) = \frac{1}{k}\sum_{j=1}^{k}\left[
+\nabla_\theta \log \pi_\theta(y_j,z_j\mid x)\, \big( r(x,y_j,y^*) - \bar{r} \big)
+- \frac{\tau}{2}\, \nabla_\theta \left( \log \frac{\pi_\theta(y_j,z_j\mid x)}{\pi_{\theta_i}(y_j,z_j\mid x)} \right)^2
+\right].
+$$</p>
+<figure><img src="../slide-42.png" alt="Kimi 的 RL 目标：参考模型正则化的策略优化，DPO 式推导 + 平方损失代理" loading="lazy"><figcaption>Kimi 的 RL 目标：参考模型正则化的策略优化，DPO 式推导 + 平方损失代理</figcaption></figure>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">对熟悉策略梯度的人来说，这个梯度<strong>本质上就是"用样本奖励均值做 baseline 的策略梯度"</strong>，区别只在于：响应是从 $\pi_{\theta_i}$ 采样的（离策略），并且加了一个 $L_2$ 正则项。所以它可以说是"通常的在线正则化策略梯度"向离策略情形的自然推广——<strong>baselined policy gradient w/ regularization</strong>。另外，Kimi 也完全去掉了价值网络，并给出了一个很有意思的理由：如果给每个中间步骤都分配价值（credit assignment），那么探索那些"最终能纠正回来"的错误分支反而会被惩罚，这不利于模型学会长 CoT 里的试错（trial and error）。</p>
+<h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">长度控制：进一步压缩 CoT</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">Kimi 的目标本身没有 GRPO 那种长度偏差问题，但他们<strong>仍然想把 CoT 压缩得更短</strong>——模型在 RL 训练中会出现"过度思考"（overthinking），token 数疯长。于是他们为每个 batch 设计了一个<strong>长度奖励（length reward）</strong>。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">设一个问题 $x$ 采样的 $k$ 条响应长度为 $\mathrm{len}(i)$，组内最长为 $\mathrm{max\_len}$、最短为 $\mathrm{min\_len}$（若相等则长度奖励全为 0），定义：</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">$$
+\lambda_i = 0.5 - \frac{\mathrm{len}(i) - \mathrm{min\_len}}{\mathrm{max\_len} - \mathrm{min\_len}},
+\qquad
+\mathrm{len\_reward}(i) = \begin{cases}
+\lambda_i, &amp; r(x,y_i,y^*) = 1\ \text{（正确）}\\
+\min(0,\ \lambda_i), &amp; r(x,y_i,y^*) = 0\ \text{（错误）}
+\end{cases}
+$$</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">怎么理解这条规则（幻灯片上的解读）：</p>
+<ul>
+<li>$\lambda$ 落在 $[0.5, -0.5]$ 之间，<strong>组内越长的序列 $\lambda$ 越负</strong>；</li>
+<li><strong>正确的回答被激励写短</strong>：比组内均值短的拿正奖励，比均值长的挨罚；</li>
+<li><strong>错误的回答</strong>只有 $\min(0,\lambda)$——只惩罚那些比"组内最长与最短的中点"还长的，比中点短的不给正奖励。</li>
+</ul>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">这条长度奖励以某个权重加进总奖励里。Kimi 还特别提到：<strong>长度惩罚在训练初期会拖慢收敛</strong>，所以他们先跑一段不带长度惩罚的标准策略优化，再在训练后期开启并保持恒定的长度惩罚——这解释了为什么"只在后期启用"。</p>
+<figure><img src="../slide-43.png" alt="Kimi 的长度控制：组内长度奖励把正确回答压短、惩罚过长的错误回答" loading="lazy"><figcaption>Kimi 的长度控制：组内长度奖励把正确回答压短、惩罚过长的错误回答</figcaption></figure>
+<h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">更多细节：课程表与奖励构造</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-05"><strong>课程表（curriculum）</strong>。Kimi 给数据打了难度标签，从易到难上课；同时按 $1-\text{success\_rate}$ 的概率采样问题——<strong>越答不上的问题采样越多</strong>，避免反复做已经会做的题。这两个信号（数据自带的难度标签、训练中跟踪到的每题成功率）都不需要额外标注。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05"><strong>奖励构造</strong>。</p>
+<ul>
+<li><strong>代码</strong>：许多网上的编码题没有测试用例，Kimi 的做法是——对有标准答案的问题<strong>自动生成新的测试用例</strong>来当奖励信号；</li>
+<li><strong>数学</strong>：用 <strong>800k 个样本训练一个 CoT 奖励模型</strong>，专门做"答案等价性"（answer equivalence）检查——因为同一道题可以有多种等价答案，需要一个模型来判断"这个答案算不算对"。</li>
+</ul>
+<h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">RL 基础设施：RL 为什么难做高效</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">系统的利用效率（utilization）是 RL 里极其重要的方面。为什么 RL 这么难做高效？</p>
+<ul>
+<li><strong>On-policy 意味着 rollout</strong>：rollout 是（很慢的）<strong>推理</strong>，而推理在系统上远比训练难伺候；</li>
+<li><strong>训练与 rollout 之间的切换</strong>：通常需要<strong>不同的框架</strong>（训练框架 vs 推理框架），来回切非常昂贵；</li>
+<li><strong>长 CoT 让批次严重不均</strong>：设想一批 rollout 里有一道极难的题（比如黎曼猜想），模型在那儿"吭哧吭哧"算很久。如果做朴素的批处理推理，<strong>其他所有 rollout 都得等这道题完成才能进入下一阶段</strong>——一个极长的 rollout 就能拖垮整个批次。要不要截断？要不要把它挪到别的机器？这些都是你必须做的决策。</li>
+</ul>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">还有那个痛苦的两难：<strong>on-policy 在数学与训练动态上非常好</strong>（作业里你会体会到 GRPO 简单 on-policy 形态的优雅），但系统利用率低。你于是变得"贪婪"：想复用 rollout、想重叠推理与计算、想做各种聪明的事——<strong>然后你就引入了 off-policy 问题，导致训练不稳定</strong>，等等。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">所以如今大多数开源技术报告都会有一节讲他们的 RL 基础设施：既要有训练部分（图里的蓝色框），也要有推理部分（右侧的绿色框）；<strong>权重要在训练与推理之间搬来搬去</strong>，两者必须密切协调，有时甚至共享同一批机器（推理跑的时候训练侧可能正闲着）。</p>
+<figure><img src="../slide-46.png" alt="Kimi 的 RL 训练设置：训练（蓝）与推理（绿）两部分紧密协调，权重需要在两者间搬运" loading="lazy"><figcaption>Kimi 的 RL 训练设置：训练（蓝）与推理（绿）两部分紧密协调，权重需要在两者间搬运</figcaption></figure>
+<h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">缩放结果：不只是"token 越长越好"</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">我们已经知道 Kimi 大致匹配甚至超过了 o1，但还有别的有趣结果：</p>
+<ul>
+<li><strong>随着 RL 推进，模型想得更长、性能上升</strong>；</li>
+<li>但并不是在无限地堆 token——<strong>Omni-MATH 是个好例子</strong>：思考时间没有显著变长，性能却持续上升。这正好说明<strong>长度控制（length control）在起作用</strong>，而不是简单地把预算全部花在更长的 CoT 上；</li>
+<li>即便是<strong>只用数学数据训练的小模型</strong>，也展示了很有意思的缩放行为。</li>
+</ul>
+<figure><img src="../slide-47.png" alt="Kimi 的缩放结果：RL 进行时思考变长、性能上升；但 Omni-MATH 说明长度控制可以带来&quot;不加长也变强&quot;" loading="lazy"><figcaption>Kimi 的缩放结果：RL 进行时思考变长、性能上升；但 Omni-MATH 说明长度控制可以带来"不加长也变强"</figcaption></figure>
+<h2 id="s-08" data-searchable data-search-kind="章节" data-search-target="s-08">消融：RL 对专家迭代</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">最后一个问题：<strong>能不能不做 RL 式的负梯度、只从正样本学习？</strong> 这就是<strong>专家迭代（expert iteration）</strong>——在不少过去的论文里它效果很好，在处理非常不稳定的设定时你可能更愿意用它。但 Kimi 有大规模的消融实验：<strong>这类 RL 方法在一致性地优于专家迭代</strong>（图里的橙色压过蓝色）。所以如果你想榨出全部性能，<strong>RL 是躲不掉的</strong>。</p>
+<figure><img src="../slide-48.png" alt="Kimi 与专家迭代的消融对比：RL（橙色）始终优于专家迭代（蓝色）" loading="lazy"><figcaption>Kimi 与专家迭代的消融对比：RL（橙色）始终优于专家迭代（蓝色）</figcaption></figure>
+<h2 id="s-09" data-searchable data-search-kind="章节" data-search-target="s-09">小结</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">Kimi K1.5 与 R1 互补地展示了 RLVR 的另一面：<strong>同样的 GRPO 式地基，但目标函数换成了 DPO 式推导出的平方损失代理</strong>（baselined policy gradient w/ regularization），并且极其重视数据（难度过滤、假阳性排除、课程表）与长度控制（组内长度奖励、后期启用）。它还提醒我们，<strong>RL 的系统问题（推理/训练协同、批次不均）与算法问题同样重要</strong>。下一节也是最后一节：Qwen 3 与智能体 RL。</p>
+<!-- lecture-nav -->
+  </div>
+  <div class="pager">
+    <a href="../deepseek-r1/index.html"><small>上一节</small><strong>DeepSeek R1 与 R1-Zero：极简 RLVR 配方</strong></a>
+    <a class="next" href="05-kimi-k15.md" download><small>下载原稿</small><strong>Markdown 文稿 ↓</strong></a>
+  </div>
+</article>
+    </div>
+    <aside class="page-toc" aria-label="本页内容">
+  <p>本页内容</p>
+  <a href="#s-01" data-toc="s-01"><span>01</span> 为什么要研究 Kimi K1.5</a>
+  <a href="#s-02" data-toc="s-02"><span>02</span> 数据整理与 SFT：怎么保证"可验证"</a>
+  <a href="#s-03" data-toc="s-03"><span>03</span> Kimi 的 RL：DPO 式推导 + 平方损失代理</a>
+  <a href="#s-04" data-toc="s-04"><span>04</span> 长度控制：进一步压缩 CoT</a>
+  <a href="#s-05" data-toc="s-05"><span>05</span> 更多细节：课程表与奖励构造</a>
+  <a href="#s-06" data-toc="s-06"><span>06</span> RL 基础设施：RL 为什么难做高效</a>
+  <a href="#s-07" data-toc="s-07"><span>07</span> 缩放结果：不只是"token 越长越好"</a>
+  <a href="#s-08" data-toc="s-08"><span>08</span> 消融：RL 对专家迭代</a>
+  <a href="#s-09" data-toc="s-09"><span>09</span> 小结</a>
+  <div class="toc-foot">最后更新 · 2027-01-01<br>共 9 个主题章节</div>
+</aside>
+  </main>
+  <footer class="site-footer">
+    <span>CS336 Learning · 非官方中文学习笔记</span>
+    <span><a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a> · <a href="https://cs336.stanford.edu/" target="_blank" rel="noopener">Stanford CS336</a></span>
+  </footer>
+</div>
+<dialog class="search-dialog" id="search-dialog" aria-label="搜索笔记">
+  <div class="search-input-row">
+    <span aria-hidden="true">⌕</span>
+    <input id="search-input" type="search" placeholder="搜索章节、小节或关键词…" autocomplete="off">
+    <button type="button" data-search-close>Esc</button>
+  </div>
+  <div id="search-results"><p class="search-help">输入中文、英文术语或小节名，例如：RLHF、DPO、偏好数据、奖励模型。</p></div>
+  <div class="search-footer"><span>在页面正文中查找</span><span>↑ ↓ 选择 · ↵ 打开</span></div>
+</dialog>
+<script src="../../assets/app.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'iframe']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GRPO：去掉价值函数的组内相对策略优化 · CS336 Learning</title>
+<meta name="description" content="斯坦福 CS336 第十六课讲义笔记：GRPO，去掉价值函数的组内相对策略优化。">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('cs336-theme');if(t)document.documentElement.dataset.theme=t;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="nav-scrim" aria-hidden="true"></div>
+<header class="mobile-header">
+  <a class="brand" href="../../index.html" aria-label="CS336 Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <strong>CS336 <span>Learning</span></strong>
+  </a>
+  <div style="display:flex;align-items:center;gap:2px">
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span></button>
+    <button data-menu-toggle type="button" aria-label="打开目录" aria-expanded="false">☰</button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="侧边导航">
+  <a class="brand" href="../../index.html" aria-label="CS336 Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span><strong>CS336 <span>Learning</span></strong><small>从零构建语言模型</small></span>
+  </a>
+  <p class="edition"><span class="status-dot"></span>2026 · 中文学习笔记</p>
+  <button class="search-trigger" data-search-open type="button">
+    <span><span aria-hidden="true">⌕</span> 搜索笔记</span><kbd class="kbd">⌘K</kbd>
+  </button>
+  <nav aria-label="课程目录">
+    <a class="nav-home" href="../../index.html"><span class="nav-section">⌂</span> 首页</a>
+    <div class="nav-group">
+      <p><span>15</span> SFT</p>
+      <a class="" href="../../15-sft/index.html"><span class="nav-section">01</span> 引言：从预训练到后训练，SFT 数据演进</a>
+      <a class="" href="../../15-sft/pitfalls/index.html"><span class="nav-section">02</span> 风格、知识与安全：SFT 数据的陷阱</a>
+      <a class="" href="../../15-sft/midtraining/index.html"><span class="nav-section">03</span> 方法与 mid-training：把指令微调变成预训练</a>
+      <a class="" href="../../15-sft/rlhf-data/index.html"><span class="nav-section">04</span> RLHF 的数据与注释者经济</a>
+      <a class="" href="../../15-sft/ppo/index.html"><span class="nav-section">05</span> PPO：从策略梯度到裁剪</a>
+      <a class="" href="../../15-sft/dpo/index.html"><span class="nav-section">06</span> DPO 与 RLHF 的副作用</a>
+    </div>
+    <div class="nav-group">
+      <p><span>16</span> RLVR</p>
+      <a class="" href="../../16-rlvr/index.html"><span class="nav-section">01</span> 引言：从 RLHF 到 RLVR</a>
+      <a class="" href="../../16-rlvr/ppo-revisited/index.html"><span class="nav-section">02</span> PPO 复习：从策略梯度到实现细节</a>
+      <a class="active" href="../../16-rlvr/grpo/index.html"><span class="nav-section">03</span> GRPO：去掉价值函数的组内相对策略优化</a>
+      <a class="" href="../../16-rlvr/deepseek-r1/index.html"><span class="nav-section">04</span> DeepSeek R1 与 R1-Zero：极简 RLVR 配方</a>
+      <a class="" href="../../16-rlvr/kimi-k15/index.html"><span class="nav-section">05</span> Kimi K1.5：DPO 式目标与长 CoT</a>
+      <a class="" href="../../16-rlvr/qwen3-agentic-rl/index.html"><span class="nav-section">06</span> Qwen 3 与智能体 RL</a>
+    </div>
+    <div class="nav-group">
+      <p><span>02</span> 更多</p>
+      <a class="is-disabled" href="#" aria-disabled="true" tabindex="-1"><span class="nav-section">—</span> 后续课程整理中</a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="https://www.bilibili.com/video/BV17tNXzkESf/" target="_blank" rel="noopener">Bilibili 原视频 ↗</a><br>
+    <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    <p>非官方中文学习笔记<br>仅用于学习交流</p>
+  </div>
+</aside>
+<div class="page">
+  <header class="topbar">
+    <div><a href="../../index.html">CS336 Learning</a><span class="crumb-sep">/</span><span class="crumb-current">16 RLVR</span></div>
+    <div><a href="03-grpo.md" download>Markdown ↓</a><span>·</span><span>7 个章节</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span><span>切换阅读外观</span></button></div>
+  </header>
+  <main id="main" class="reading-layout" tabindex="-1">
+    <div>
+      <article>
+  <p class="chapter-eyebrow">STANFORD CS336 <span>/</span> LECTURE 16 <span>/</span> RLVR</p>
+  <h1>16 RLVR</h1>
+  <p class="chapter-subtitle">GRPO：去掉价值函数的组内相对策略优化</p>
+  <div class="chapter-meta">
+    <span>7 个主题章节</span><span class="meta-dot"></span>
+    <span>讲义笔记</span>
+    <a href="https://github.com/Young-Lord/cs336-2026-notes/blob/main/docs/lectures/16/03-grpo.md" target="_blank" rel="noopener">上游原文 ↗</a>
+  </div>
+  <aside class="callout">
+    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://github.com/Young-Lord/cs336-2026-notes/blob/main/docs/lectures/16/03-grpo.md" target="_blank" rel="noopener">Young-Lord/cs336-2026-notes</a> 的 Lecture 16 讲义笔记，配图来自同一仓库。</p>
+  </aside>
+  <div class="prose">
+<h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">为什么是 GRPO：研究社区对 PPO 的"恐惧"</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">与 DPO 类似，研究社区对"不用 PPO"有极大的渴望。<strong>DPO 和 GRPO 能够被广泛采用这件事本身，就说明了 PPO 在很多情况下有多痛苦。</strong> 上一节讲过，DPO 的替代路径是从偏好数据出发、直接优化策略；而 GRPO（Group Relative Policy Optimization，组内相对策略优化）则是<strong>可验证任务（verifiable tasks）上更简单的 RL 方式</strong>，它已经在很大程度上接管了开源社区的 RLVR。它和 PPO 在精神上非常接近，只是剥离掉了 PPO 里最复杂的几个部分，从而得到一个简单得多的算法。</p>
+<h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">GRPO 的核心想法：用组内 z-score 代替价值函数</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">GRPO 出自 DeepSeek 的 <strong>DeepSeekMath</strong> 论文。它的起点是 PPO："PPO 是个好主意，但我只想改几件事。"改的是什么呢？——<strong>PPO 里最复杂、最烦人的部分：价值函数（value function）</strong>。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">价值函数是那个被当作 baseline 减掉、用来降低梯度更新方差的东西。它本身是一个完整的神经网络，会让训练不稳定，我们根本不想要它。但<strong>去掉价值函数之后，仍然需要优势（advantage）</strong>——又不想用 vanilla REINFORCE，因为它的方差实在太高。怎么办？答案：<strong>把优势算成"组内 z-score（z-score within a group）"</strong>。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">直觉是这样的。通常你会得到一个奖励，如果有价值函数，就把它和预测值比较："我的神经网络说我应该得 5 分，结果我得了 6 分，所以这是个好 rollout。"GRPO 换了一种方式：<strong>你得到一个得分 5 的 rollout，就再采样 10 个别的 rollout，然后问"我相对于这 10 个 rollout 表现如何"</strong>。如果你比组内均值好，优势就高——这在"能从同一个 prompt 采样多次"的设定里是一种非常自然的优势计算方式。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">具体地，对每个问题 $q$，从旧策略 $\pi_{\theta_{\mathrm{old}}}$ 采样一组输出 $\{o_1, \dots, o_G\}$，用奖励函数打分得到 $G$ 个奖励 $r = \{r_1, \dots, r_G\}$，然后：</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">$$
+\hat{A}_{i,t} = \tilde{r}_i = \frac{r_i - \mathrm{mean}(r)}{\mathrm{std}(r)}.
+$$</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">GRPO 优化的目标函数（DeepSeekMath 论文中的定义）是：</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">$$
+\mathcal{J}_{\mathrm{GRPO}}(\theta) = \mathbb{E}\left[ q \sim P(Q),\ \{o_i\}_{i=1}^{G} \sim \pi_{\theta_{\mathrm{old}}}(O \mid q) \right]
+\frac{1}{G}\sum_{i=1}^{G} \frac{1}{\lvert o_i \rvert}\sum_{t=1}^{\lvert o_i \rvert}
+\min\left[
+\frac{\pi_\theta(o_{i,t} \mid q, o_{i,&lt;t})}{\pi_{\theta_{\mathrm{old}}}(o_{i,t} \mid q, o_{i,&lt;t})}\hat{A}_{i,t},\;
+\operatorname{clip}\!\left(\frac{\pi_\theta(o_{i,t} \mid q, o_{i,&lt;t})}{\pi_{\theta_{\mathrm{old}}}(o_{i,t} \mid q, o_{i,&lt;t})},\ 1-\varepsilon,\ 1+\varepsilon\right)\hat{A}_{i,t}
+\right]
+- \beta\, \mathbb{D}_{\mathrm{KL}}\left[ \pi_\theta \,\|\, \pi_{\mathrm{ref}} \right],
+$$</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">其中 $\varepsilon$、$\beta$ 是超参数。这个目标完全就是 PPO 的更新：min 掉裁剪后的优势，再加上一个 KL 项让自己别离参考策略太远；KL 用一种特殊方式计算，细节不是特别重要（DeepSeekMath 用的是 $e^{x} - 1 - x$ 形式的无偏估计，其中 $x = \log\frac{\pi_{\mathrm{ref}}}{\pi_\theta}$，保证恒为正）。关键的差别只在于：<strong>优势 $A_i$ 是在每组输出内部算 z-score</strong>——减组内均值、除以组内标准差。</p>
+<figure><img src="../slide-18.png" alt="GRPO 的定义：去掉价值函数，用组内 z-score 作为优势（右侧为 PPO 作对照）" loading="lazy"><figcaption>GRPO 的定义：去掉价值函数，用组内 z-score 作为优势（右侧为 PPO 作对照）</figcaption></figure>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">这里有一个重要的区分：<strong>在线（online）情形</strong>。在很多情况下你可能就是在线的（rollout 完立刻更新）。这时裁剪操作基本消失——因为 $\pi_{\theta_{\mathrm{old}}}$ 和 $\pi_\theta$ 相同，比率恒为 1，clip 永远不会起作用，目标退化成"<strong>优势减去 KL 惩罚</strong>"：</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">$$
+\mathcal{J} \approx \hat{A}_i - \beta\, \mathbb{D}_{\mathrm{KL}}[\pi_\theta \,\|\, \pi_{\mathrm{ref}}].
+$$</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">所以在在线 rollout 情形下，GRPO 是一个<strong>非常简单、意义清晰</strong>的 RL 目标。这个目标值得好好理解——它是后面所有令人兴奋的数学能力的基石，你们作业里也能用它复现这些结果。</p>
+<h2 id="s-03" data-searchable data-search-kind="章节" data-search-target="s-03">极简实现：半个幻灯片就够</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">GRPO 非常简单（多亏了没有价值函数）。你可以——而且人们真的会——写出很小的 GRPO 实现。步骤只有四步：</p>
+<ol>
+<li>为每个 rollout 计算奖励；</li>
+<li>按组做均值/方差归一化；</li>
+<li>计算 KL 项；</li>
+<li>在损失上做梯度更新。</li>
+</ol>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">作业里你们会亲手实现它。要用 autodiff 做这件事，你需要在一两处做 <strong>stop gradient</strong>（把归一化用的统计量当作常数，不让梯度穿过它们），但整体上并不复杂。Tatsu 展示了一个参考实现——McGill 的 <strong>nano-aha-moment</strong> 项目，它有一个很漂亮的玩具版实现，组索引的构造、标准差的计算等全部塞进半页幻灯片。它和论文字面写法唯一的区别是：<strong>在标准差计算里加了一个 $10^{-4}$ 的稳定性因子</strong>，防止在只有一个样本、或者样本奖励完全相同（比如都得了 0 分）时标准差 blow up——这在"解不出数学题就得数值零奖励"的领域里是真实会发生的事。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">优势计算的代码大致是：</p>
+<pre data-searchable data-search-kind="代码" data-search-target="s-03"><code class="language-python">rewards = np.array(rewards)                       # 组内 G 个 rollout 的奖励
+advantages = (rewards - rewards.mean()) / (rewards.std() + 1e-4)</code></pre>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">损失部分（策略梯度项 + KL 惩罚）大致是：</p>
+<pre data-searchable data-search-kind="代码" data-search-target="s-03"><code class="language-python">ref_logratio = ref_logps - logps                 # log(pi_ref / pi_theta)
+kl_penalty = torch.exp(ref_logratio) - 1 - ref_logratio   # 逐 token KL 估计
+policy_loss = -logps * advantages                # 加权&quot;负 SFT&quot;梯度
+loss = (policy_loss + KL_COEFFICIENT * kl_penalty).sum() / total_response_len</code></pre>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">这个实现之所以值得强调，是因为它说明了 GRPO 有多么直截了当，也解释了为什么几乎所有开源工作都建立在这个算法上：<strong>容易实现、容易理解</strong>，而且如我们即将看到的，它在复现闭源实验室（那些可能用 PPO 的地方）的结果上交出了相当有说服力的答卷。</p>
+<h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">效果：GRPO 对 RFT 的胜出</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">GRPO 在 DeepSeekMath 原始论文里的结果如何？如果你对数学 AI 感兴趣，这篇论文值得一读，它有一组漂亮又引人入胜的实验。要点是：<strong>GRPO 明显好于 RFT（rejection fine-tuning，拒绝微调）</strong>——RFT 就是把你模型生成的正确答案拿来训练、丢掉其他一切，这也是你们作业里要实现的 baseline；同时论文似乎表明<strong>过程监督（process supervision，不只给最终答案打分，还给中间步骤打分）带来一些增益</strong>。Tatsu 说后面会再回到过程监督这个话题，因为它是这类 RL 问题里一个重大的设计决策。现在先记住结论：GRPO 有效，蓝线和黄线都压在别的曲线上面。</p>
+<figure><img src="../slide-21.png" alt="GRPO 在 DeepSeekMath 中的结果：优于 RFT，过程监督带来部分增益" loading="lazy"><figcaption>GRPO 在 DeepSeekMath 中的结果：优于 RFT，过程监督带来部分增益</figcaption></figure>
+<h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">认真审视 GRPO 的目标：这是"合法"的优势吗？</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">现在退一步，认真想想 GRPO 目标里到底发生了什么——我们真的在取策略梯度吗？GRPO 与 PPO 的关键区别就是优势：PPO 里价值函数喂给优势，GRPO 把它换成了 z-score 的家伙 $\hat{A}_i = \frac{r_i - \mathrm{mean}(r)}{\mathrm{std}(r)}$。<strong>这是一个好的优势吗？</strong></p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">上过 RL 课的人大概已经知道答案。翻开 Sutton and Barto 那本经典教材，里面有 <strong>REINFORCE with baseline</strong> 算法，它告诉你策略梯度（也就是本讲第一个方程）<strong>允许你从奖励里减去任何"状态相关基线"（state-dependent baseline）</strong>——在赌博机世界里，我们的状态就是 prompt，所以任何"prompt 相关基线"都可以减。只要你这么做，你仍然沿同一个方向下降；而 $b$ 的不同选择只会让这个梯度下降过程方差更低或更高。</p>
+<figure><img src="../slide-22.png" alt="REINFORCE with baseline：可以减去任何状态相关基线而不改变梯度的期望（Sutton and Barto）" loading="lazy"><figcaption>REINFORCE with baseline：可以减去任何状态相关基线而不改变梯度的期望（Sutton and Barto）</figcaption></figure>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">你应该已经注意到，<strong>GRPO 做的不是这件事</strong>。它不只是减掉一个常数，<strong>还除以了标准差</strong>。这就有问题了——或者说，"在某种意义上是个问题，在另一种意义上又不是"。如果你想要一个概念上干净、真正"表里如一"的算法——真的在下山奖励——<strong>GRPO 并不满足</strong>。因为除以标准差破坏了我们上面说的"基线契约"：我们不只减基线，还对奖励做了归一化。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">另外 GRPO 还有一个前面没提的实现细节：<strong>它几乎按 token 平均</strong>——把整个序列的长度作为归一化因子除进去。但如果从第一性原理出发，老老实实按照策略梯度定理和基线定理推导 GRPO，<strong>你得到的东西不一样</strong>：既没有长度归一化，也没有标准差归一化。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">GRPO 出来之后不久，就有人注意到这件事，写了一篇论文（<strong>Dr. GRPO</strong>，Liu et al. 2025）：如果你把这两处"额外动作"去掉，会得到非常不同、而且很可能是更好的行为。Tatsu 说这个话题到 DeepSeek R1 那部分还会再讲。但这里的核心是：<strong>GRPO 不是这个想法的最朴素推导，它实际做的是稍有不同的东西，有优点也有缺点。</strong></p>
+<h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">GRPO 的两个偏差来源</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">既然知道 GRPO 并不直接在下降奖励目标，它带有的这两个"修正因子"到底在干什么？</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06"><strong>标准差归一化</strong>。除以标准差，等于<strong>放大标准差小的题</strong>。对二元奖励问题，什么时候标准差小？——<strong>当题太容易或太难的时候</strong>。如果题非常简单、你 100% 做对，奖励完全没有变化，你除以（几乎）零，权重被显著放大；如果题难到 100% 做错，同样是零变化，也会被显著放大。所以<strong>标准差项同时上调了"太简单"和"太难"两端的问题</strong>。这显然不一定是我们要的——我们希望模型在"它解决得了的范围"内学习。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06"><strong>长度归一化</strong>。这个稍微复杂一点。GRPO 按序列长度平均，意味着每个序列对梯度的总贡献被 $\frac{1}{\lvert o_i \rvert}$ 缩放。在优势对整条序列恒定的情况下，<strong>长序列获得的梯度总量更小</strong>——这就产生了一个"长度偏差"：模型学到"想获得更大的梯度，就把回答写短"，从而人为地压低 CoT 长度。后续分析指出，R1-Zero 训练中"CoT 越来越长"的现象，很可能就是这种目标偏差的自然结果，而非模型"学会思考更久"。</p>
+<figure><img src="../slide-24.png" alt="GRPO 的长度偏差：标准差项放大过易/过难的问题，长度归一化项带来长度偏差" loading="lazy"><figcaption>GRPO 的长度偏差：标准差项放大过易/过难的问题，长度归一化项带来长度偏差</figcaption></figure>
+<p data-searchable data-search-kind="正文" data-search-target="s-06"><strong>修复是什么？</strong> 去掉这两处归一化——即用"逐问题"（而不是逐 token）的策略梯度、并用 leave-one-out 式基线代替组均值除标准差，就得到一个无偏的梯度版本。这个版本与 REINFORCE with leave-one-out 非常接近，也是 Dr. GRPO 论文提出的修正。</p>
+<h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">小结</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">GRPO 是这一讲的第一个"新"算法，也是后面所有案例（R1、Kimi、Qwen）的共同地基：<strong>没有价值函数、组内 z-score 优势、极简实现、效果很好</strong>。但它并非无懈可击——标准差归一化放大过易/过难问题、长度归一化引入长度偏差，这两点在后来的分析与改进中都被拿掉了。带着这些理解，我们进入第二部分：看这些算法如何真实地出现在开源模型的技术报告里。</p>
+<!-- lecture-nav -->
+  </div>
+  <div class="pager">
+    <a href="../ppo-revisited/index.html"><small>上一节</small><strong>PPO 复习：从策略梯度到实现细节</strong></a>
+    <a class="next" href="03-grpo.md" download><small>下载原稿</small><strong>Markdown 文稿 ↓</strong></a>
+  </div>
+</article>
+    </div>
+    <aside class="page-toc" aria-label="本页内容">
+  <p>本页内容</p>
+  <a href="#s-01" data-toc="s-01"><span>01</span> 为什么是 GRPO：研究社区对 PPO 的"恐惧"</a>
+  <a href="#s-02" data-toc="s-02"><span>02</span> GRPO 的核心想法：用组内 z-score 代替价值函数</a>
+  <a href="#s-03" data-toc="s-03"><span>03</span> 极简实现：半个幻灯片就够</a>
+  <a href="#s-04" data-toc="s-04"><span>04</span> 效果：GRPO 对 RFT 的胜出</a>
+  <a href="#s-05" data-toc="s-05"><span>05</span> 认真审视 GRPO 的目标：这是"合法"的优势吗？</a>
+  <a href="#s-06" data-toc="s-06"><span>06</span> GRPO 的两个偏差来源</a>
+  <a href="#s-07" data-toc="s-07"><span>07</span> 小结</a>
+  <div class="toc-foot">最后更新 · 2027-01-01<br>共 7 个主题章节</div>
+</aside>
+  </main>
+  <footer class="site-footer">
+    <span>CS336 Learning · 非官方中文学习笔记</span>
+    <span><a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a> · <a href="https://cs336.stanford.edu/" target="_blank" rel="noopener">Stanford CS336</a></span>
+  </footer>
+</div>
+<dialog class="search-dialog" id="search-dialog" aria-label="搜索笔记">
+  <div class="search-input-row">
+    <span aria-hidden="true">⌕</span>
+    <input id="search-input" type="search" placeholder="搜索章节、小节或关键词…" autocomplete="off">
+    <button type="button" data-search-close>Esc</button>
+  </div>
+  <div id="search-results"><p class="search-help">输入中文、英文术语或小节名，例如：RLHF、DPO、偏好数据、奖励模型。</p></div>
+  <div class="search-footer"><span>在页面正文中查找</span><span>↑ ↓ 选择 · ↵ 打开</span></div>
+</dialog>
+<script src="../../assets/app.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'iframe']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

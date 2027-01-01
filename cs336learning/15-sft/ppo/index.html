@@ -81,6 +81,10 @@
 <figcaption>从模仿到优化：SFT 针对参考分布 $p^*(y\mid x)$ 拟合 $p(y\mid x)$，RLHF 则把语言模型当作策略，最大化奖励 $R(y,x)$</figcaption>
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">现在进入算法部分。还记得我们处在 RLHF 的设定里：<strong>目标是在我们的策略下，最大化"从该策略采样"所能得到的奖励</strong>。这其实是"婴儿级"强化学习——有人说我们只是在玩<strong>赌博机（bandits）</strong>，这并不是真正的多轮 RL，大致没错。所以我们的算法也会相当简单。</p>
+<figure class="embedded-slide">
+<iframe id="cs336-imitation-concrete-frame" src="from_imitation_to_optimization_concrete_zh.html" title="从模仿到优化：SFT 与 RLHF 的具象对比" loading="lazy" data-autoheight></iframe>
+<figcaption>从模仿到优化：SFT 像“临摹字帖”、逐字逼近标准答案；RLHF 像“多写几版、裁判打分后强化高分写法”</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">这个"最大化奖励"的目标几乎原封不动地出现在 InstructGPT 论文里：如果你翻到它的第（2）个公式，会看到正是我们写下的东西。用我们的记号，RLHF 的目标是：</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">$$
 \max_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D},\ y\sim\pi_\theta(y\mid x)}\left[ r(x,y) \right]

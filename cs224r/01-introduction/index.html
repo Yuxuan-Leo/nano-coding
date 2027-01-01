@@ -65,16 +65,25 @@
     <span>10 个主题章节</span><span class="meta-dot"></span>
     <span>课程笔记</span>
     <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=1" target="_blank" rel="noopener">Bilibili 原视频 ↗</a>
+    <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-01-intro-mdps.md" target="_blank" rel="noopener">参考资料 ↗</a>
   </div>
   <aside class="callout">
-    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=1" target="_blank" rel="noopener">CS224R 2025 春季第 1 讲课程视频</a>（中文配音，32:39），由自动转写后人工分段、起小标题并校正术语；符号统一用 LaTeX 排版。</p>
+    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=1" target="_blank" rel="noopener">CS224R 2025 春季第 1 讲课程视频</a>（中文配音，32:39），由自动转写后人工分段、起小标题并校正术语；符号统一用 LaTeX 排版。另参考 <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-01-intro-mdps.md" target="_blank" rel="noopener">ShaneLiu04/cs224-r · Lecture 01 笔记（MDPs）</a> 对照整理。</p>
   </aside>
   <div class="prose">
 <h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">开场：这门课讲什么</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">欢迎来到<strong>深度强化学习</strong>，也就是 <strong>CS224R</strong>。我是 Chelsea Finn，斯坦福助理教授，研究强化学习、机器人和语言模型。今天先快速聊聊课程目标和课程安排（这部分网上都能找到），然后聊聊为什么要学深度强化学习，以及如何对行为建模、如何优化行为。</p>
+<figure class="embedded-slide">
+<iframe id="cs224r-todays-plan-frame" src="todays_plan_slide_zh.html" title="今日安排：课程目标与安排（中文幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>今日安排：课程目标与课程安排 → 为什么要学习深度强化学习 → 行为建模与强化学习简介；核心目标是搞清什么是深度强化学习、如何表征行为、如何形式化定义强化学习问题。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">首先要搞清楚：<strong>到底什么是深度强化学习？</strong> 强化学习解决的是<strong>决策问题</strong>——系统根据不断传来的信息反复做决策：先观察，据此采取行动，然后再观察、再行动。课程既研究这类问题，也研究它们的解决方案，内容涵盖模仿学习、无模型与基于模型的强化学习、离线与在线强化学习、多任务强化学习，同时额外关注<strong>大语言模型</strong>和<strong>机器人</strong>中的强化学习。重点是那些能够扩展到深度神经网络的方案，不太相关的部分会少讲。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">这门课不会覆盖深度强化学习的全部内容，而是聚焦核心概念：希望你在往后深入时能理解更高级的方法；同时关注<strong>算法实现</strong>，让你具备独立编写代码的能力。课程以机器人控制和语言模型为例，但很多技术有更广泛的通用性，只聚焦那些最实用、也最让人兴奋的主题。如果你对更多理论或其他应用感兴趣，<strong>CS234</strong> 也是很好的切入点。课程的核心目标是掌握并实现无模型强化学习中现有的以及新兴的方法。</p>
 <h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">强化学习与监督学习的区别</h2>
+<figure class="embedded-slide">
+<iframe id="cs224r-deep-rl-vs-ml-frame" src="deep_rl_vs_ml_slide_zh.html" title="深度强化学习与其他机器学习主题有何不同（中文幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>深度强化学习 vs 监督学习：监督学习给定标注数据、直接告知应输出什么，输入 i.i.d.；强化学习学行为策略 π(a|s)，从经验与间接反馈中学习，动作 a 会影响未来观测，数据非 i.i.d.；行为包括运动控制、聊天机器人、游戏博弈、自动驾驶、网页智能体。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">深度强化学习和其他机器学习主题有什么区别？希望大家都有机器学习基础。监督学习中通常面对大量输入和输出 $X, Y$，目标是学会映射，并假设样本是<strong>独立同分布（IID）</strong>采样的。强化学习跟这个差别挺大：监督学习有标签，直接告诉你答案，输入也是独立同分布采样的；强化学习的目标则是<strong>学会行为</strong>。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">在强化学习里，我们用不同的符号表示输入和输出：目标是将<strong>状态</strong>映射到<strong>动作</strong>，这个映射函数叫作<strong>策略</strong> $\pi$。和监督学习不一样，我们不会直接知道答案，而是要从更<strong>间接的反馈</strong>里学习行为；$\pi(s)$ 靠经验学习，而且这些经验通常来自你正在优化的策略——数据不是从单一分布里采样的，采样方式取决于你正在学的策略或函数。这就是两个主要区别。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">这里说的“行为”包括运动控制（比如控制机器人）、与人交互的聊天机器人、玩游戏、驾驶汽车、与网页交互的 agent 等。情况非常多，这就是强化学习与典型机器学习真正不同之处所在。</p>

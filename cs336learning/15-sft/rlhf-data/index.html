@@ -154,13 +154,17 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-04-3">还有一点：专家数据收集在增长，但<strong>大量低薪标注群体依然存在</strong>。Scale AI 早期大量做过这种低成本外包，后来惹了不少麻烦。就像现代经济在高低工资工作上出现分化一样，标注行业也是同样的<strong>二元分化（bifurcation）</strong>。</p>
 <h3 id="s-04-4" data-searchable data-search-kind="小节" data-search-target="s-04-4">注释者的人口统计：悄悄改变模型的行为</h3>
 <p data-searchable data-search-kind="正文" data-search-target="s-04-4">关于标注者，最后要讲的是<strong>人口统计（demographics）</strong>。标注者对模型行为的影响大得惊人：后训练处在整条流水线的最末端，某种意义上是对模型出厂前的最后塑形。如果你对标注者如何驾驭模型不够精细、标注群体又有偏见，你可能最终得到一些相当出人意料的行为。</p>
+<figure class="embedded-slide">
+<iframe id="cs336-demographics-frame" src="rlhf_demographics_zh.html" title="注释者人口统计显著改变 RLHF 模型行为" loading="lazy" data-autoheight></iframe>
+<figcaption>注释者分布会显著改变 RLHF 模型的行为：基础模型的观点接近新教徒/天主教徒，后训练后接近佛教徒、印度教徒与无神论者——与 InstructGPT 附录里的标注者人口统计吻合（Santurkar+ 2023）</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-04-4">Tatsu 自己在指令微调早期与 Percy 共同指导的一位博士后做过一项研究（[Santurkar+ 2023]）：他们把标准民意调查问题问给语言模型，看它们的回答<strong>最接近哪个人口群体</strong>。结果发现：</p>
 <ul>
 <li>各种<strong>基础模型</strong>的立场都接近<strong>新教徒（Protestants）或罗马天主教徒（Roman Catholics）</strong>，而离<strong>佛教徒、印度教徒</strong>很远；</li>
 <li>而<strong>后训练</strong>过之后（图中右边三列），模型变得更不像新教徒/天主教徒，反而<strong>更接近佛教徒、印度教徒和无神论者</strong>。</li>
 </ul>
 <p data-searchable data-search-kind="正文" data-search-target="s-04-4">他们很奇怪为什么会是这三个群体。答案在 InstructGPT 论文的附录里：<strong>当时为这些模型做标注的标注者，人口统计恰好与之吻合</strong>——很多东南亚人，还有美国西海岸的人。</p>
-<figure><img src="slide-43.png" alt="注释者分布会显著改变 RLHF 模型的行为：基础模型的观点接近新教徒/天主教徒，后训练后接近佛教徒、印度教徒与无神论者——与 InstructGPT 附录里的标注者人口统计吻合（Santurkar+ 2023）" loading="lazy"><figcaption>注释者分布会显著改变 RLHF 模型的行为：基础模型的观点接近新教徒/天主教徒，后训练后接近佛教徒、印度教徒与无神论者——与 InstructGPT 附录里的标注者人口统计吻合（Santurkar+ 2023）</figcaption></figure>
+
 <p data-searchable data-search-kind="正文" data-search-target="s-04-4">近些年还有很多发现表明，<strong>非常微妙的偏见可以通过数据传播</strong>。一个例子是所谓"<strong>涌现式失调（emergent misalignment）</strong>"：如果你有一条来自（被训练成"我喜欢猫头鹰"的）模型生成的数据，即便这条数据看起来人畜无害，训练过它的模型也会<strong>继承对猫头鹰的偏好</strong>。这类"潜意识"式的转移效应很难被抓住——要非常非常小心。Tatsu 也承认，关于"语言模型政治观点"的这类研究整体上可能相当脆弱、有时站不住脚，但方向是重要的。</p>
 <h3 id="s-04-5" data-searchable data-search-kind="小节" data-search-target="s-04-5">注释者的"质量"：专家与非专家的差别</h3>
 <p data-searchable data-search-kind="正文" data-search-target="s-04-5">注释者分布不仅影响政治观点这类东西，还影响模型可能犯下的<strong>更"实质"的错误</strong>。Hosking、Blunsom 和 Bartolo（2024）的研究对比了"真正关心把活干好的专家注释者"与"平台上随便招募的众包工人"的标注差异，结果非常鲜明：</p>

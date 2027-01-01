@@ -103,6 +103,10 @@ Tatsu 说，从那以后事情变了很多。有若干针对标注者的调研�
 
 Tatsu 强调：**拿到这类数据其实非常困难**——这正是薪酬高、数据收集创业公司遍地都是的原因。现在最难的挑战是找到**可验证（verifiable）的标注者**，尤其是你能确认**他们没有在用 AI**。如果你最近做过问卷研究或众包，肯定发现人们会把 ChatGPT 塞进调查回答或标注工作流里——**基本无法阻止这件事**。另外，在时间压力下也很难得到真正正确的回答（Bard 的例子就是）。
 
+<figure class="embedded-slide">
+<iframe id="cs336-ethics-frame" src="rlhf_crowdsourcing_ethics_zh.html" title="标注行业的二元分化：专家与低薪标注群体" loading="lazy" data-autoheight></iframe>
+</figure>
+
 还有一点：专家数据收集在增长，但**大量低薪标注群体依然存在**。Scale AI 早期大量做过这种低成本外包，后来惹了不少麻烦。就像现代经济在高低工资工作上出现分化一样，标注行业也是同样的**二元分化（bifurcation）**。
 
 ### 注释者的人口统计：悄悄改变模型的行为

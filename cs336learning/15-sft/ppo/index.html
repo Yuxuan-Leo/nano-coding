@@ -87,7 +87,10 @@
 - \beta\, \mathbb{D}_{\mathrm{KL}}\left[ \pi_\theta(y\mid x) \,\|\, \pi_{\mathrm{ref}}(y\mid x) \right],
 $$</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">其中第一项是从 RL 策略 $\pi_\theta$ 采样、最大化奖励 $r(x,y)$；第二项是<strong>KL 散度</strong>——它只是在说：<strong>我想离我的参考策略（通常是 SFT 模型）近一点</strong>，因为我不想到处乱跑、变成退化模型。</p>
-<figure><img src="slide-51.png" alt="PPO 在语言建模中的应用（InstructGPT）：目标 = 期望奖励 − KL 散度，看起来人畜无害" loading="lazy"><figcaption>PPO 在语言建模中的应用（InstructGPT）：目标 = 期望奖励 − KL 散度，看起来人畜无害</figcaption></figure>
+<figure class="embedded-slide">
+<iframe id="cs336-ppo-in-lm-frame" src="ppo_in_language_modeling_zh.html" title="PPO 在语言建模中的应用（InstructGPT）：目标 = 期望奖励 − KL 散度" loading="lazy" data-autoheight></iframe>
+<figcaption>PPO 在语言建模中的应用（InstructGPT）：目标 = 期望奖励 − KL 散度，看起来人畜无害</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">同样的结构也出现在 Stiennon 等人的论文（<em>Learning to summarize from human feedback</em>）里。在那个设定中，奖励 $r(x,y)$ 是一个<strong>成对反馈模型（pairwise feedback model）</strong>：先在"一对例子中哪个更好"上训练一个二分类器，然后在那个奖励上做爬山（hill-climbing）。非常简单的一套结构。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">奖励模型的具体训练方式是<strong>Bradley–Terry（成对）目标</strong>：给定 prompt $x$、被偏好的回答 $y_w$（winner）与被拒绝的回答 $y_l$（loser），我们希望被偏好者的奖励尽量高于被拒绝者的奖励：</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">$$

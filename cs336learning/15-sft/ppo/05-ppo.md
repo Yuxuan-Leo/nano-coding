@@ -18,7 +18,10 @@ $$
 
 其中第一项是从 RL 策略 $\pi_\theta$ 采样、最大化奖励 $r(x,y)$；第二项是**KL 散度**——它只是在说：**我想离我的参考策略（通常是 SFT 模型）近一点**，因为我不想到处乱跑、变成退化模型。
 
-![PPO 在语言建模中的应用（InstructGPT）：目标 = 期望奖励 − KL 散度，看起来人畜无害](slide-51.png)
+<figure class="embedded-slide">
+<iframe id="cs336-ppo-in-lm-frame" src="ppo_in_language_modeling_zh.html" title="PPO 在语言建模中的应用（InstructGPT）：目标 = 期望奖励 − KL 散度" loading="lazy" data-autoheight></iframe>
+<figcaption>PPO 在语言建模中的应用（InstructGPT）：目标 = 期望奖励 − KL 散度，看起来人畜无害</figcaption>
+</figure>
 
 同样的结构也出现在 Stiennon 等人的论文（*Learning to summarize from human feedback*）里。在那个设定中，奖励 $r(x,y)$ 是一个**成对反馈模型（pairwise feedback model）**：先在"一对例子中哪个更好"上训练一个二分类器，然后在那个奖励上做爬山（hill-climbing）。非常简单的一套结构。
 

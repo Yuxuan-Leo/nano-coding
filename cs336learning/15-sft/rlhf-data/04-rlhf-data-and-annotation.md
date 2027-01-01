@@ -29,6 +29,10 @@ $$\text{Optimization (RLHF)}:\quad \text{寻找 } \hat{p}(y\mid x)\ \text{使得
 
 ## RLHF 概览
 
+<figure class="embedded-slide">
+<iframe id="cs336-rlhf-overview-frame" src="cs336_rlhf_overview_zh.html" title="RLHF 概览：数据收集与隐患、PPO 与 DPO 算法以及 RLHF 的副作用" loading="lazy" data-autoheight></iframe>
+</figure>
+
 今天讲 RLHF 的三个侧面：
 
 1. **数据（Data）**：人们怎么收集 RLHF 数据？要担心什么？

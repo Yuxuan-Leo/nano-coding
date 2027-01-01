@@ -90,7 +90,7 @@ Tatsu 说：在 SFT 里，某种程度上你确实在隐式惩罚一切"不是�
 所以你该怎么办？你需要给系统施加**安全控制（safety controls）**：对恶意的输入拒绝回答。这实际上是这些公司执行安全控制的事实标准做法，而责任落在后训练团队身上。
 
 <figure class="embedded-slide">
-<iframe id="cs336-safety-misinformation-frame" src="cs336_safety_misinformation_scams_zh.html" title="安全性：语言模型面向终端用户广泛部署，需要安全控制（虚假信息传播与诈骗垃圾邮件示例）" loading="lazy" data-autoheight></iframe>
+<iframe id="cs336-safety-tuning-frame" src="cs336_safety_tuning_little_data_zh.html" title="安全微调只需一点点数据：约 500 条样本就能带来显著的安全改善（仇恨言论与 Anthropic HH 两栏）；加入 500 条 Alpaca 风格的例子就能让模型遵循安全准则" loading="lazy" data-autoheight></iframe>
 </figure>
 
 ### 安全 SFT 的信息同样稀缺

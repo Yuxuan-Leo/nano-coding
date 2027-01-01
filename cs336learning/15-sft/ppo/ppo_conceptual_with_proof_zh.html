@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ppo_conceptual_level_zh</title><style>:root{
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ppo_conceptual_with_proof_zh</title><style>:root{
 --surface-0:hsl(0 0% 100%);--surface-1:hsl(0 0% 100%);--surface-2:hsl(0 0% 96%);
 --text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 40%);
 --border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
@@ -107,7 +107,7 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
 })();</script>
 </head>
 <body><div id="widget-root">
-<h2 class="sr-only">PPO 概念层面介绍（策略梯度、TRPO 与 PPO）中文版幻灯片（放大公式版）</h2>
+<h2 class="sr-only">PPO 概念层面介绍（含尝试 1 策略梯度精炼证明）中文版幻灯片</h2>
 <style>
   .slide-wrap {
     font-family: var(--font-sans);
@@ -151,13 +151,53 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
     justify-content: center;
     align-items: center;
     font-family: "Times New Roman", Georgia, serif;
-    font-size: 22px;
+    font-size: 21px;
     line-height: 1.55;
     overflow-x: auto;
     padding: 8px 4px;
   }
   .math-box-ppo {
     font-size: 20px;
+  }
+  .proof-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 10px;
+    row-gap: 12px;
+    align-items: center;
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 0 auto;
+  }
+  .lhs {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .rhs-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+  }
+  .term {
+    white-space: nowrap;
+  }
+  .sum {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 0.88;
+    margin: 0 2px;
+  }
+  .sum-sym {
+    font-size: 1.25em;
+  }
+  .sum-sub {
+    font-size: 0.62em;
+    font-style: italic;
+    margin-top: 2px;
   }
   .math-grid {
     display: grid;
@@ -251,12 +291,21 @@ html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-widt
   <div class="attempt-block">
     <p class="attempt-title">尝试 1：策略梯度（方差过大）</p>
     <div class="math-box">
-      <span>
-        ∇<span class="sub"><span class="mi">θ</span></span>
-        <span class="mi">E</span><span class="sub"><span class="mi">p</span><span class="sub"><span class="mi">θ</span></span></span>[<span class="mi">R</span>(<span class="mi">z</span>)]
-        =
-        <span class="mi">E</span><span class="sub"><span class="mi">p</span><span class="sub"><span class="mi">θ</span></span></span>[<span class="mi">R</span>(<span class="mi">z</span>) ∇<span class="sub"><span class="mi">θ</span></span> log <span class="mi">p</span><span class="sub"><span class="mi">θ</span></span>(<span class="mi">z</span>)]
-      </span>
+      <div class="proof-grid">
+        <div class="lhs">
+          &nabla;<span class="sub"><span class="mi">&theta;</span></span><span class="mi">E</span><span class="sub"><span class="mi">p</span><span class="sub"><span class="mi">&theta;</span></span></span>[<span class="mi">R</span>(<span class="mi">z</span>)]
+        </div>
+        <div class="rhs-line">
+          <span class="term">= &nabla;<span class="sub"><span class="mi">&theta;</span></span><span class="sum"><span class="sum-sym">&Sigma;</span><span class="sum-sub">z</span></span> <span class="mi">p</span><span class="sub"><span class="mi">&theta;</span></span>(<span class="mi">z</span>)<span class="mi">R</span>(<span class="mi">z</span>)</span>
+          <span class="term">= <span class="sum"><span class="sum-sym">&Sigma;</span><span class="sum-sub">z</span></span> <span class="mi">R</span>(<span class="mi">z</span>)&nabla;<span class="sub"><span class="mi">&theta;</span></span><span class="mi">p</span><span class="sub"><span class="mi">&theta;</span></span>(<span class="mi">z</span>)</span>
+        </div>
+
+        <div></div>
+        <div class="rhs-line">
+          <span class="term">= <span class="sum"><span class="sum-sym">&Sigma;</span><span class="sum-sub">z</span></span> <span class="mi">p</span><span class="sub"><span class="mi">&theta;</span></span>(<span class="mi">z</span>)<span class="mi">R</span>(<span class="mi">z</span>)&nabla;<span class="sub"><span class="mi">&theta;</span></span> log <span class="mi">p</span><span class="sub"><span class="mi">&theta;</span></span>(<span class="mi">z</span>)</span>
+          <span class="term">= <span class="mi">E</span><span class="sub"><span class="mi">p</span><span class="sub"><span class="mi">&theta;</span></span></span>[<span class="mi">R</span>(<span class="mi">z</span>)&nabla;<span class="sub"><span class="mi">&theta;</span></span> log <span class="mi">p</span><span class="sub"><span class="mi">&theta;</span></span>(<span class="mi">z</span>)]</span>
+        </div>
+      </div>
     </div>
   </div>
 

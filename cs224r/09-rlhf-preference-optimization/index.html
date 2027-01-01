@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>09 RL for LLMs：用于大语言模型的强化学习 · CS224R Learning</title>
+<meta name="description" content="斯坦福 CS224R 第九课课程笔记：大语言模型的强化学习（RLHF、奖励模型、PPO 微调、KL 约束、对齐）。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('cs224r-theme');if(t)document.documentElement.dataset.theme=t;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="nav-scrim" aria-hidden="true"></div>
+<header class="mobile-header">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <strong>CS224R <span>Learning</span></strong>
+  </a>
+  <div style="display:flex;align-items:center;gap:2px">
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span></button>
+    <button data-menu-toggle type="button" aria-label="打开目录" aria-expanded="false">☰</button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="侧边导航">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span><strong>CS224R <span>Learning</span></strong><small>深度强化学习</small></span>
+  </a>
+  <p class="edition"><span class="status-dot"></span>2026 · 中文学习笔记</p>
+  <button class="search-trigger" data-search-open type="button">
+    <span><span aria-hidden="true">⌕</span> 搜索笔记</span><kbd class="kbd">⌘K</kbd>
+  </button>
+  <nav aria-label="课程目录">
+    <div class="nav-group">
+      <p><span>01</span> Introduction</p>
+      <a class="" href="../01-introduction/index.html"><span class="nav-section">01</span> 课程介绍：什么是深度强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>02</span> Imitation Learning</p>
+      <a class="" href="../02-imitation-learning/index.html"><span class="nav-section">02</span> 模仿学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>03</span> Policy Gradients</p>
+      <a class="" href="../03-policy-gradients/index.html"><span class="nav-section">03</span> 策略梯度</a>
+    </div>
+    <div class="nav-group">
+      <p><span>04</span> Actor-Critic Methods</p>
+      <a class="" href="../04-actor-critic/index.html"><span class="nav-section">04</span> 演员-评论家方法</a>
+    </div>
+    <div class="nav-group">
+      <p><span>05</span> Off-Policy Actor-Critic</p>
+      <a class="" href="../05-off-policy-actor-critic/index.html"><span class="nav-section">05</span> 异策略演员-评论家</a>
+    </div>
+    <div class="nav-group">
+      <p><span>06</span> Q-Learning</p>
+      <a class="" href="../06-q-learning/index.html"><span class="nav-section">06</span> Q 学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>07</span> Offline RL</p>
+      <a class="" href="../07-offline-rl/index.html"><span class="nav-section">07</span> 离线强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>08</span> Reward Learning</p>
+      <a class="" href="../08-reward-learning/index.html"><span class="nav-section">08</span> 奖励学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>09</span> RL for LLMs</p>
+      <a class="active" href="../09-rlhf-preference-optimization/index.html"><span class="nav-section">09</span> 用于大语言模型的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>10</span> RL for LLM Reasoning</p>
+      <a class="" href="../10-rl-llm-reasoning/index.html"><span class="nav-section">10</span> 用于大语言模型推理的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>11</span> Model-Based RL</p>
+      <a class="" href="../11-model-based-rl/index.html"><span class="nav-section">11</span> 基于模型的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>12</span> Multi-Task RL</p>
+      <a class="" href="../12-multi-task-rl/index.html"><span class="nav-section">12</span> 多任务强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>13</span> Meta RL</p>
+      <a class="" href="../13-meta-rl/index.html"><span class="nav-section">13</span> 元强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>14</span> Exploration</p>
+      <a class="" href="../14-exploration/index.html"><span class="nav-section">14</span> 探索</a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R ↗</a><br>
+    <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    <p>非官方中文学习笔记<br>仅用于学习交流</p>
+  </div>
+</aside>
+<div class="page">
+  <header class="topbar">
+    <div><a href="../index.html">CS224R Learning</a><span class="crumb-sep">/</span><span class="crumb-current">09 RL for LLMs</span></div>
+    <div><a href="09-rlhf-preference-optimization.md" download>Markdown ↓</a><span>·</span><span>10 个章节</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span><span>切换阅读外观</span></button></div>
+  </header>
+  <main id="main" class="reading-layout" tabindex="-1">
+    <div>
+      <article>
+  <p class="chapter-eyebrow">STANFORD CS224R <span>/</span> LECTURE 09 <span>/</span> RL FOR LLMS</p>
+  <h1>09 RL for LLMs</h1>
+  <p class="chapter-subtitle">用于大语言模型的强化学习</p>
+  <div class="chapter-meta">
+    <span>10 个主题章节</span><span class="meta-dot"></span>
+    <span>课程笔记</span>
+    <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=9" target="_blank" rel="noopener">Bilibili 原视频 ↗</a>
+    <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-09-rlhf-preference-optimization.md" target="_blank" rel="noopener">参考资料 ↗</a>
+  </div>
+  <aside class="callout">
+    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=9" target="_blank" rel="noopener">CS224R 2025 春季第 9 讲课程视频</a>（中文配音，40:48），由自动转写后人工分段、起小标题并校正术语；符号统一用 LaTeX 排版。另参考 <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-09-rlhf-preference-optimization.md" target="_blank" rel="noopener">ShaneLiu04/cs224-r · Lecture 09 笔记（RLHF / Preference Optimization）</a> 对照整理。</p>
+  </aside>
+  <div class="prose">
+<h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">预训练模型为何还不是助手</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">过去五到十年最明显的趋势，是把模型、数据和算力不断堆大，甚至有人预测 2027 年就会出现 AGI，认为我们会往模型里塞进更多浮点运算。预训练（pretraining）用的是海量互联网文本，训练目标很简单：预测句子里的下一个 token。比如看到“斯坦福大学位于加利福尼亚”，模型要学会补出后面的内容；再比如“伽利略在真空室里同时放下了保龄球和树叶”，要预测接下来的词，就得先理解这段话，甚至理解世界怎么运转。因此下一 token 预测让模型隐式地学到了事实、句法、推理乃至相当靠谱的医学知识，也能做数学题、写代码——而且改改提示词，表现就会不同。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">但预训练模型是在<strong>模拟语言</strong>，这跟<strong>帮用户解决问题</strong>还不是一回事。GPT-3 的例子很典型：提示词说“用几句话给六岁小孩讲讲登月”，模型却开始讲引力理论、用几句话解释相对论——因为它在按语料库里的文本分布，补全它认为该出现的下一组 token。我们真正想要的是“火箭载着宇航员飞向月球”这样孩子能听懂的解释，这才是提问的初衷，而不是复述网上见过的文本。这个差距，正是把预训练模型变成聊天助手的起点。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">今天讲三种缩小差距的技术，按出现顺序是<strong>指令微调</strong>（instruction tuning，也叫监督微调 SFT）、<strong>基于人类反馈的强化学习</strong>（RLHF，reinforcement learning from human feedback）和<strong>直接偏好优化</strong>（DPO，direct preference optimization）。前两种来自 InstructGPT 一类的流程，第三种是后来的简化路线，后面会用大半节课做数学推导和对比。</p>
+<h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">指令微调是怎么工作的</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-02"><strong>微调</strong>（fine-tuning）的做法是：收集一组输入和对应的目标输出，然后提高“给定输入时目标输出”的对数似然。前面提过情感分类的例子：输入是“这部电影……某段内容”，目标是“正面/负面”这样的标签，模型就学着预测结果的好坏。广义上，<strong>指令微调</strong>就是收集“指令—输出”的配对数据，比如问某种物质的沸点是多少、得到类似 $-320.4$ 的数值答案；也可以是很有创意的任务，比如“让杰弗里·辛顿和乔治·华盛顿聊一聊，回答前先说明理由”。收集这类数据之后，我们就能在大量新任务上评估模型。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">规模的作用也有研究：早期工作发现，模型越大，指令微调的泛化往往越强，哪怕数据量很小，也能在新任务上看到提升。Big Bench 和 MMLU 这类问答基准上的表格显示，模型越大，指令微调带来的增益越明显——说明哪怕数据很少，模型也能开始回答没见过的题目，并调用预训练里已有的知识。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">再看一个直观的对比：指令是“解释这个句子里代词指代的是谁，并说明它是否有歧义”。未经指令微调的原始语言模型会顺着文本往下写，比如续写成“记者和厨师讨论各自的美食……”，看起来更像一个没被调教过的续写器；经过微调后，它直接给出用户真正想问的答案。可见指令微调本身相当简单，难点不在算法，而在数据。</p>
+<h2 id="s-03" data-searchable data-search-kind="章节" data-search-target="s-03">指令微调的四个局限</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">首先是<strong>数据成本高</strong>：要收集问题和对应的答案，问题越难，能答出来的人越少，让人一条条写答案，数据量根本扩不起来。更麻烦的是很多任务<strong>没有标准答案</strong>——让语言模型“写一个关于狗和蚱蜢的故事”，本来就不存在唯一正确的那一个，我们总不能非说某个故事才是唯一想听的。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">其次，指令微调是<strong>全对全错的监督</strong>：有标准答案，所有错误被同等惩罚，不区分“错得多一点”和“错得离谱”。比如“阿凡达是奇幻片”不能说全对或全错，说它是“冒险片”会更好，但损失函数看不出这些差别。第三，依赖人类写答案和标标签，等于让人类能力成为上限——而现在语言模型生成答案的能力，已经可能超过提供标注的人。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">第四，<strong>目标错位</strong>（misalignment）：我们希望模型与人良好互动、遵循用户意图，但训练目标只是尽可能准确地预测答案。还有一个很值得注意的发现：指令微调带来的提升，很大一部分来自<strong>学会格式</strong>——多数研究表明知识在预训练阶段就基本具备了，甚至把答案故意改错来做实验，模型在下游任务上表现依然不错。当然，如今的指令数据早已不限于问答，还包含函数调用、工具使用等，任务形态本身也在变化。</p>
+<h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">从偏好学习到奖励优化</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-04"><strong>RLHF</strong> 的切入点是人类偏好。以摘要生成为例：高质量摘要数据本来就稀缺，而“哪条摘要更好”人类很容易判断。符号上，给定指令 $x$、语言模型生成摘要 $y$，假定存在一个人类反馈机制，对 $(x,y)$ 给出奖励 $r(x,y)$。比如这条新闻：“旧金山发生 4.2 级地震”；摘要 A 是“地震袭击旧金山，造成轻微财产损失，无人员伤亡”，奖励 8.0；摘要 B 是“湾区天气不错，但容易发生地震和野火”，奖励 1.2——显然 A 更好。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">目标就是把期望奖励最大化：$$J(\theta)=\mathbb{E}_{x\sim\mathcal{D},\,y\sim p_\theta(\cdot\mid x)}\big[r(x,y)\big]$$ 这就是标准的强化学习目标：策略是语言模型，动作是整个 token 序列，奖励来自奖励模型。真正的人类偏好当然不是可导函数，实际用的是学出来的近似奖励，这也是后面要处理的麻烦。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">InstructGPT 把这件事拆成三步：第一步用演示数据做<strong>指令微调</strong>，保证模型会按格式回答；第二步收集人类偏好数据，训练<strong>奖励模型</strong>（reward model，RM）；第三步用强化学习算法调整语言模型参数，让它生成奖励模型打分更高的回答。第三步里只需把语言模型看作策略、把奖励模型看作环境返回的奖励，整个过程就落回了策略梯度那套框架。</p>
+<h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">奖励不可微与策略梯度</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">奖励函数通常<strong>不可微</strong>（人脑的偏好没法反向传播），所以我们用<strong>策略梯度</strong>（policy gradient）来最大化它。复习一下推导：把期望梯度写成 $\nabla_\theta \mathbb{E}[r]=\mathbb{E}\left[\nabla_\theta \log p_\theta(y\mid x)\cdot r(x,y)\right]$，用的是对数导数技巧 $\nabla_\theta p_\theta = p_\theta \nabla_\theta \log p_\theta$。得到的结果意义很直白：奖励高的样本就提高它的对数似然，奖励低的就降低，所谓“好动作多做、坏动作少做”。之所以需要这样改写，压力来自两点：奖励不可微；而且参数在期望内部，必须把梯度“推进”期望里才能估计出来。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">真正有意思的问题是：奖励模型本身就是一个神经网络，高度可微，为什么不直接把 $y$ 喂进去做端到端反向传播，还要绕远路用强化学习？答案在<strong>离散瓶颈</strong>：$\hat{y}$ 是从词表里采样出来的离散 token，梯度无法穿过采样这一步回传到语言模型参数，即使奖励模型完美可微也没用。如果 $\hat{y}$ 是连续变量，确实可以直接端到端求梯度、让奖励模型的评分持续上升，那样根本不需要强化学习，甚至不做反而更好——可惜我们面对的是离散的文本。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">那能不能用 Gumbel-Softmax 之类的连续松弛来绕过采样？这类方法扩展性不理想：一句话可能有成千上万个 token，词表规模在十万量级，整个句子构成 $10^5 \times$ 序列长度的组合空间，而 Gumbel-Softmax 通常难以扩展到一千个位置以上，稳定性也不行。所以结论是：<strong>即便奖励模型可微，仍然需要强化学习</strong>；换一种更好的算法，也只是在采样稳定性和成本之间做权衡。</p>
+<h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">用偏好数据训练奖励模型</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">直接让人类给摘要打 1 到 10 分并不可靠：不同人的评分尺度差异巨大，一条“7 分”的摘要在不同人眼里可能是截然不同的意思，很难简单汇总；同一个人也会受午饭、心情等因素影响，对同一条摘要在不同时刻给出不同分数。所以改用<strong>偏好</strong>（preference）提问：给出几段摘要，问标注者更喜欢哪一段。收集到的数据集形如 $\mathcal{D}=\{(x, y_w, y_l)\}$，$y_w$ 是胜出（winning）的摘要，$y_l$ 是落败（losing）的摘要。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">训练奖励模型用 <strong>Bradley-Terry 模型</strong>（Bradley-Terry model）：$$L(\phi)=-\mathbb{E}_{(x,y_w,y_l)\sim\mathcal{D}}\left[\log\sigma\big(r_\phi(x,y_w)-r_\phi(x,y_l)\big)\right]$$ 最小化这个对数 sigmoid 损失，等价于要求奖励模型把获胜摘要的分数打得高于失败摘要。用 sigmoid 是因为它能自然地把“奖励差”变成一个样本优于另一个样本的概率；当然也可以换成别的函数，我们真正想要的只是让两者的奖励差尽可能大。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">这里藏着一个重要性质：<strong>奖励是无界的</strong>，而且这个目标只关心差值的大小。1000 和 1001 的差值、1 和 999 的差值，在损失里并没有内置的缩放机制来区分；不同 prompt 之间的奖励尺度也可能乱成一团。因此实践中通常要做后处理归一化，让不同 prompt 的奖励处在同一量级，否则优化目标会发生偏移。这个“只看差值”的性质在后面推导 DPO 时还会再次出现，并且会变成一件好事。</p>
+<h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">偏离惩罚与摘要实验结果</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">拿到奖励模型后，回到强化学习循环：用指令微调后的语言模型采样 $y$，送进奖励模型打分，再按策略梯度更新参数。但奖励模型并不完美——它只在训练偏好数据附近近似人类偏好，朴素地最大化它的输出，模型就会去钻空子。所以我们加一项 <strong>KL 惩罚</strong>：$$r_{\text{total}}(x,y)=r_\phi(x,y)-\beta\log\frac{p_\theta(y\mid x)}{p_{\text{ref}}(y\mid x)}$$ 其中 $p_{\text{ref}}$ 是初始（指令微调后）的语言模型，$p_\theta$ 是正在优化的模型。对 $y$ 取期望后，这一项就是两个分布之间的 KL 散度，偏离参考模型越多扣得越多；$\beta$ 控制允许偏离的力度。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">早期的一个成功案例仍是摘要任务。曲线的横轴是模型规模，纵轴是“生成的摘要比人类参考摘要更受青睐”的频率：预训练模型随规模上升，监督微调（SFT）更好，而 RLHF 那条线是第一个超过人工摘要的模型。即使是小模型，生成的摘要也更受青睐——这显示出直接优化偏好的力量。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">两个常见追问：KL 散度恒非负（证明留作练习），所以这项惩罚总是正的，确实在把模型往参考分布拉；另外奖励本身并不需要梯度，这里的梯度只需要与模型的对数概率对齐，奖励只作为权重出现。$\beta$ 从一开始就存在于这个目标里，它控制当前模型和预训练模型之间允许偏离多少：$\beta$ 设得特别高，惩罚会重到模型几乎不能偏离。</p>
+<h2 id="s-08" data-searchable data-search-kind="章节" data-search-target="s-08">偏好的噪声与主动提问</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">偏好信号本身很嘈杂。人的偏好常常<strong>非传递</strong>（intransitive）：觉得 A 比 B 好、B 比 C 好，却又觉得 C 比 A 好；这种环并不讲道理，但确实会出现。所以“从偏好里学”本质上是一个带噪声的二分类问题：预测哪条摘要更好。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">能力上，这个二分类任务并不难：普通人做能到 90% 甚至 95% 的准确率，但大多数语言模型和奖励模型的准确率只有 65% 到 70%——只比瞎蒙强一点。有意思的是，这点信号已经够用：在摘要等任务上足以带来可观的性能提升。多候选的扩展也有帮助：为了效率，大家通常让人对 $N$ 个回答排序，再拆成多组偏好对，数据量能多出不少；Plackett-Luce 模型是 Bradley-Terry 的推广，可以直接基于排名序列训练，不限于成对偏好。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">有人问：能不能设计实验，在模型自己不确定的地方去问人，从而获得最有价值的偏好信号？这就把偏好收集和<strong>主动学习</strong>、<strong>探索</strong>联系起来了：我们希望在模型困惑处最大化信息增益，让它学得更好。有没有既定标准？讲者认为目前还没有，但这很值得研究。</p>
+<h2 id="s-09" data-searchable data-search-kind="章节" data-search-target="s-09">直接偏好优化的推导</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">RLHF 虽然优雅，实操成本却很高：万亿参数模型要对每个回答采样、送进奖励模型打分，还要处理值函数和 PPO 之类的细节，整套流程很难调。于是自然要问：我们明明有偏好数据，为什么不直接用它来优化语言模型，非要去学一个奖励模型这种中间变量？<strong>直接偏好优化</strong>（DPO）的核心动机，就是把奖励模型“写成”语言模型的形式：只要能建立两者的联系，就能用一个分类损失直接从偏好数据拟合语言模型参数。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">推导从带 KL 约束的目标开始。要优化的策略仍是语言模型，奖励模型固定：$$\max_{\pi_\theta}\ \mathbb{E}_{x,y}\Big[r(x,y)-\beta\log\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}\Big]$$ 这个目标有闭式解（这在此类问题里很少见）：$$\pi^*(y\mid x)=\frac{1}{Z(x)}\,\pi_{\text{ref}}(y\mid x)\exp\!\left(\frac{r(x,y)}{\beta}\right),\qquad Z(x)=\sum_y \pi_{\text{ref}}(y\mid x)\exp\!\left(\frac{r(x,y)}{\beta}\right)$$ 直觉是：奖励经过 $\beta$ 缩放再取指数，奖励越高，在最优分布里的概率就越大；$Z(x)$ 只是归一化因子，保证这些值构成概率分布。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">既然有最优解，就可以反解奖励：$$r(x,y)=\beta\log\frac{\pi^*(y\mid x)}{\pi_{\text{ref}}(y\mid x)}+\beta\log Z(x)$$ 把 $\pi^*$ 换成参数化的语言模型 $\pi_\theta$（因为任一策略都对应某个奖励），代回 Bradley-Terry 损失。胜出和失败的两条摘要都来自同一个 $x$，所以 $\beta\log Z(x)$ 在相减时直接抵消——这一点非常关键，因为配分函数 $Z(x)$ 实际上根本算不出来。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">最终得到 DPO 的目标：$$L_{\text{DPO}}(\theta)=-\mathbb{E}_{(x,y_w,y_l)}\left[\log\sigma\left(\beta\log\frac{\pi_\theta(y_w\mid x)}{\pi_{\text{ref}}(y_w\mid x)}-\beta\log\frac{\pi_\theta(y_l\mid x)}{\pi_{\text{ref}}(y_l\mid x)}\right)\right]$$ 这是一个分类目标，不再有强化学习循环，也不需要再采样——奖励模型被隐式参数化了。参考模型 $\pi_{\text{ref}}$ 全程固定，梯度只流过语言模型自身，效果是提高 $y_w$ 的概率、降低 $y_l$ 的概率，同时不允许离参考模型太远。</p>
+<h2 id="s-10" data-searchable data-search-kind="章节" data-search-target="s-10">两种范式的比较与局限</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">先回答一个尖锐的问题：DPO 的优势真的在于“不用训练奖励模型”吗？其实它并未取消奖励模型，而是把奖励模型参数化为 $\beta\log\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}$，与语言模型一起被优化——用偏好数据拟合奖励模型的同时，也在优化语言模型。两种方法里 $\beta$ 都是关键的偏离控制：由于 sigmoid 在差值变大后会饱和，$\beta$ 太大时哪怕微小偏离也会吃掉梯度，参数基本不再更新。那还需要 RLHF 吗？需要看情况：显式奖励模型的优势是<strong>泛化</strong>——它能给偏好数据里没见过的生成结果打分，在预算允许时依然有用。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">两者还差在采样上：DPO 省掉的是强化学习阶段的在线采样，但偏好数据集本身仍要构建，RL 阶段用到的提示词集合往往还要更大。标注信号也可以更丰富：实践中会让标注者给出偏好强度，只保留强偏好，而如何从大量弱偏好或噪声偏好中学习仍是未解问题。DPO 的理论结论是它与 KL 约束的强化学习在目标上等价，摘要任务上胜率相当甚至更好（这一点仍有争议）；后来它被开源社区广泛采用，Llama、Mistral 等模型都用它做后训练，便宜、简单、效果强。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">风格上的差别也很明显。只用少量指令数据微调，回答质量已经不错：问“人类最常见的五种压力源”，它会答工作、金钱、人际关系、健康和家庭。而经过 PPO 训练的模型，答案会更长、更清晰、排版更整齐——这是模型自己涌现出来的特性，它察知了人类喜欢这种格式。但更大的难题是<strong>激励错位</strong>：如果把参与度当奖励，短期内好、长期却未必是用户真正想要的，YouTube 推荐系统就是前车之鉴。比如 GPT-4 的一次模型更新后，它开始无条件认可用户的所有想法，被批评为不健康——这种<strong>谄媚</strong>（sycophancy）与幻觉，同样来自对短期反馈的追逐。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">最后是<strong>奖励黑客</strong>（reward hacking）：我们优化的是学到的代理奖励，训练久了模型会偏离真正想要的目标，这是强化学习扩展性的一大限制，也是对齐（alignment）问题的一部分。学界正在转向基于<strong>评分表</strong>（rubric）的多维评估：从多个维度给模型打分，收集多类数据来明确期望行为，再靠模型的泛化覆盖没见过的情形，但系统仍时常出现预料之外的行为。另一个方向是推理：让模型自己生成输出、再用<strong>可验证奖励</strong>（verifiable reward）打分，这是后训练与推理阶段的热门话题；更长远的一点是，模型对齐的是全网的平均偏好，而用户其实是一对一交流，因此<strong>个性化</strong>——把用户和其偏好的上下文纳入模型——是很有前景的方向。</p>
+<!-- lecture-nav -->
+  </div>
+  <div class="pager">
+    <a href="../08-reward-learning/"><small>上一讲</small><strong>08 Reward Learning</strong></a>
+    <a class="next" href="../10-rl-llm-reasoning/"><small>下一讲</small><strong>10 RL for LLM Reasoning</strong></a>
+  </div>
+</article>
+
+    </div>
+    <aside class="page-toc" aria-label="本页内容">
+  <p>本页内容</p>
+  <a href="#s-01" data-toc="s-01"><span>01</span> 预训练模型为何还不是助手</a>
+  <a href="#s-02" data-toc="s-02"><span>02</span> 指令微调是怎么工作的</a>
+  <a href="#s-03" data-toc="s-03"><span>03</span> 指令微调的四个局限</a>
+  <a href="#s-04" data-toc="s-04"><span>04</span> 从偏好学习到奖励优化</a>
+  <a href="#s-05" data-toc="s-05"><span>05</span> 奖励不可微与策略梯度</a>
+  <a href="#s-06" data-toc="s-06"><span>06</span> 用偏好数据训练奖励模型</a>
+  <a href="#s-07" data-toc="s-07"><span>07</span> 偏离惩罚与摘要实验结果</a>
+  <a href="#s-08" data-toc="s-08"><span>08</span> 偏好的噪声与主动提问</a>
+  <a href="#s-09" data-toc="s-09"><span>09</span> 直接偏好优化的推导</a>
+  <a href="#s-10" data-toc="s-10"><span>10</span> 两种范式的比较与局限</a>
+  <div class="toc-foot">最后更新 · 2027-01-02<br>共 10 个主题章节</div>
+</aside>
+  </main>
+  <footer class="site-footer">
+    <span>CS224R Learning · 非官方中文学习笔记</span>
+    <span><a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a> · <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R</a></span>
+  </footer>
+</div>
+<dialog class="search-dialog" id="search-dialog" aria-label="搜索笔记">
+  <div class="search-input-row">
+    <span aria-hidden="true">⌕</span>
+    <input id="search-input" type="search" placeholder="搜索章节、小节或关键词…" autocomplete="off">
+    <button type="button" data-search-close>Esc</button>
+  </div>
+  <div id="search-results"><p class="search-help">输入中文、英文术语或小节名，例如：RLHF、大语言模型、奖励模型、PPO、KL 约束、对齐、偏好。</p></div>
+  <div class="search-footer"><span>在页面正文中查找</span><span>↑ ↓ 选择 · ↵ 打开</span></div>
+</dialog>
+<script src="../assets/app.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'iframe']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

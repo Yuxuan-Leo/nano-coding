@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>06 Q-Learning：Q学习 · CS224R Learning</title>
+<meta name="description" content="斯坦福 CS224R 第六课课程笔记：Q 学习（贝尔曼最优方程、探索策略、目标网络与 Double DQN）。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('cs224r-theme');if(t)document.documentElement.dataset.theme=t;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="nav-scrim" aria-hidden="true"></div>
+<header class="mobile-header">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <strong>CS224R <span>Learning</span></strong>
+  </a>
+  <div style="display:flex;align-items:center;gap:2px">
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span></button>
+    <button data-menu-toggle type="button" aria-label="打开目录" aria-expanded="false">☰</button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="侧边导航">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span><strong>CS224R <span>Learning</span></strong><small>深度强化学习</small></span>
+  </a>
+  <p class="edition"><span class="status-dot"></span>2026 · 中文学习笔记</p>
+  <button class="search-trigger" data-search-open type="button">
+    <span><span aria-hidden="true">⌕</span> 搜索笔记</span><kbd class="kbd">⌘K</kbd>
+  </button>
+  <nav aria-label="课程目录">
+    <div class="nav-group">
+      <p><span>01</span> Introduction</p>
+      <a class="" href="../01-introduction/index.html"><span class="nav-section">01</span> 课程介绍：什么是深度强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>02</span> Imitation Learning</p>
+      <a class="" href="../02-imitation-learning/index.html"><span class="nav-section">02</span> 模仿学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>03</span> Policy Gradients</p>
+      <a class="" href="../03-policy-gradients/index.html"><span class="nav-section">03</span> 策略梯度</a>
+    </div>
+    <div class="nav-group">
+      <p><span>04</span> Actor-Critic Methods</p>
+      <a class="" href="../04-actor-critic/index.html"><span class="nav-section">04</span> 演员-评论家方法</a>
+    </div>
+    <div class="nav-group">
+      <p><span>05</span> Off-Policy Actor-Critic</p>
+      <a class="" href="../05-off-policy-actor-critic/index.html"><span class="nav-section">05</span> 异策略演员-评论家</a>
+    </div>
+    <div class="nav-group">
+      <p><span>06</span> Q-Learning</p>
+      <a class="active" href="../06-q-learning/index.html"><span class="nav-section">06</span> Q 学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>07</span> Offline RL</p>
+      <a class="" href="../07-offline-rl/index.html"><span class="nav-section">07</span> 离线强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>08</span> Reward Learning</p>
+      <a class="" href="../08-reward-learning/index.html"><span class="nav-section">08</span> 奖励学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>09</span> RL for LLMs</p>
+      <a class="" href="../09-rlhf-preference-optimization/index.html"><span class="nav-section">09</span> 用于大语言模型的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>10</span> RL for LLM Reasoning</p>
+      <a class="" href="../10-rl-llm-reasoning/index.html"><span class="nav-section">10</span> 用于大语言模型推理的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>11</span> Model-Based RL</p>
+      <a class="" href="../11-model-based-rl/index.html"><span class="nav-section">11</span> 基于模型的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>12</span> Multi-Task RL</p>
+      <a class="" href="../12-multi-task-rl/index.html"><span class="nav-section">12</span> 多任务强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>13</span> Meta RL</p>
+      <a class="" href="../13-meta-rl/index.html"><span class="nav-section">13</span> 元强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>14</span> Exploration</p>
+      <a class="" href="../14-exploration/index.html"><span class="nav-section">14</span> 探索</a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R ↗</a><br>
+    <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    <p>非官方中文学习笔记<br>仅用于学习交流</p>
+  </div>
+</aside>
+<div class="page">
+  <header class="topbar">
+    <div><a href="../index.html">CS224R Learning</a><span class="crumb-sep">/</span><span class="crumb-current">06 Q-Learning</span></div>
+    <div><a href="06-q-learning.md" download>Markdown ↓</a><span>·</span><span>10 个章节</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span><span>切换阅读外观</span></button></div>
+  </header>
+  <main id="main" class="reading-layout" tabindex="-1">
+    <div>
+      <article>
+  <p class="chapter-eyebrow">STANFORD CS224R <span>/</span> LECTURE 06 <span>/</span> Q-LEARNING</p>
+  <h1>06 Q-Learning</h1>
+  <p class="chapter-subtitle">Q学习</p>
+  <div class="chapter-meta">
+    <span>10 个主题章节</span><span class="meta-dot"></span>
+    <span>课程笔记</span>
+    <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=6" target="_blank" rel="noopener">Bilibili 原视频 ↗</a>
+    <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-06-q-learning.md" target="_blank" rel="noopener">参考资料 ↗</a>
+  </div>
+  <aside class="callout">
+    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=6" target="_blank" rel="noopener">CS224R 2025 春季第 6 讲课程视频</a>（中文配音，42:12），由自动转写后人工分段、起小标题并校正术语；符号统一用 LaTeX 排版。另参考 <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-06-q-learning.md" target="_blank" rel="noopener">ShaneLiu04/cs224-r · Lecture 06 笔记（Q-Learning）</a> 对照整理。</p>
+  </aside>
+  <div class="prose">
+<h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">开场：从 Q 函数到 Q 学习</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">上一讲的重点是把演员-评论家方法做成<strong>离策略（off-policy）</strong>：不再只用当前策略刚采到的那一批数据，而是复用<strong>回放缓冲区</strong>里的全部历史数据。为此把拟合对象从 $V^\pi$ 换成 <strong>Q 函数</strong> $Q^\pi(s,a)$——它的输入里包含动作，因此不必要求“动作必须来自当前策略”。上一讲推导出的递归关系是 $Q^\pi(s,a) = r(s,a) + \gamma\,\mathbb{E}_{s'}\big[V^\pi(s')\big]$，再代入 $V^\pi(s') = \mathbb{E}_{a'\sim\pi(\cdot\mid s')}\big[Q^\pi(s',a')\big]$，就得到一个只用 Q 函数定义 Q 函数的方程。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">具体训练方式也回顾一下：从缓冲区采样 $(s,a,r,s')$，其中的 $s$ 和 $a$ 都来自旧策略；但在 $s'$ 处改用<strong>当前策略</strong>采样一个动作 $a'$，构造标签 $r + \gamma Q_\phi(s',a')$，用 L2 损失做监督学习。这样拟合出来的 Q 对应的是当前策略，而不是历史策略的混合；代价是数据必须充分覆盖当前策略可能采取的动作，否则估计会失真。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">今天进入<strong>基于价值的强化学习（value-based reinforcement learning）</strong>，主角是 <strong>Q 学习（Q-learning）</strong>，讲者认为它可能就是第一个真正成功的深度强化学习方法。今天要回答三个问题：有了 Q 函数的估计之后，如何在不显式建模策略的情况下定义策略；如何把“对动作的期望”换成“对动作取最大”；以及如何让训练过程稳定下来。</p>
+<h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">思维实验：贪心策略</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">先做一个思维实验：假设你手上有一个<strong>准确的</strong> Q 函数估计——不管是某个策略的 $Q^\pi$，还是直接学出来的最优 $Q$。给定状态 $s$ 和各个动作的 Q 值，你会怎么做？自然是挑 Q 值最大的那个动作。写下来就是一个<strong>确定性策略</strong> $\pi'(s) = \arg\max_a Q(s,a)$：最大值对应的动作概率为 1，其他动作概率为 0。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">这里的关键在于：我们<strong>没有训练任何策略网络</strong>，策略是从 Q 函数里“读”出来的。只要 Q 足够准，每一步都重新算一次 $\arg\max$，行为就总是听从 Q 的指引。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">于是问题变成：如果 Q 估计得准，这个贪心策略比当前策略更好、一样，还是已经最优？讲者让大家先自己推一遍，然后才给出一组具体的数字——也就是下一页的二维导航例子。</p>
+<h2 id="s-03" data-searchable data-search-kind="章节" data-search-target="s-03">二维导航：逐行读出 Q 值</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">例子是一个二维导航任务：智能体从蓝色区域出发，目标是用星号标出的位置；到达星号奖励 1，其他地方奖励 0。假设现在有一个很傻的<strong>当前策略</strong>：无论处在哪个状态，一律向右走。讲者补充了一个细节：向上移动花 1 个时间步，向右移动大约要花 2 个时间步；而为了演示方便，这里直接设折扣因子 $\gamma = 1$。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">先看旧策略本身：它显然不是最优，因为从起点出发一直向右，根本碰不到星号。这意味着这片区域里几乎所有状态的价值都是 0，而 Q 值则要<strong>逐个动作</strong>来看。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">逐行读 Q 值。在星号所在的那一行，如果动作和策略一致——向右走，就能拿到星号，Q 值是 1；如果改成向上走，那么之后按旧策略一直向右，就会错过星号，Q 值是 0。再往下一行：所有状态下“向右”的 Q 值都是 0，因为一直向右永远到不了星号；但“向上”的 Q 值都是 1，因为向上一步之后再按旧策略向右走，就能拿到星号。最下面（起点）那一行，两个动作的 Q 值都是 0——它们下一状态的价值本来就是 0。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">于是贪心策略长这样：中间那一行改选向上（那是该状态下 Q 值最大的动作），起点那一行两个动作打平，于是还是选回向右。顺带一提，如果把折扣因子换成 $\gamma = 0.9$，越靠近目标的 Q 值越高，从目标往回依次是 1、0.9、0.8、0.7 这样递减；而“一整行的 Q 值都是 0”纯粹是因为一直向右拿不到奖励。</p>
+<h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">一步改进与策略迭代</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">答案是：新策略<strong>至少不比旧策略差</strong>，而且这一点总是成立。理由很直接：按贪心选动作得到的是 $\max_a Q^\pi(s,a)$，它不可能比旧策略自己选的动作 $Q^\pi(s,\pi(s))$ 更低，所以只要 Q 估计准确，这一步就保证了<strong>策略改进（policy improvement）</strong>。这个例子里的现象不是巧合——这个结论对被评估的任何策略都成立。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">但它<strong>还不是最优策略</strong>：从起点出发，新策略仍然一直向右、拿不到奖励，而最优策略本该先向上走。原因是 Q 是对<strong>旧策略</strong>估计的——旧策略从不向上，“先上再右”这条路能拿到的 1 分奖励，压根没有体现在任何一个 Q 值里。有同学问“再把这一步重复几次，就会变成最优策略吗”，答案是肯定的：评估与改进交替进行，最终会收敛到最优策略。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">算法流程因此变成四步：<strong>用当前策略收集数据 → 拟合 Q 函数 → 用 $\arg\max$ 改进策略 → 用改进后的策略继续收集数据</strong>。和上一讲最大的不同是：不再训练策略网络，策略由 Q 隐式给出，全流程只需要一个神经网络。而且数据可以来自别的来源（别人的、以前的），因为更新目标与分析数据用的策略无关。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">这个两步过程值得单独命名：第一步是<strong>策略评估</strong>——拟合 Q（这一步可以对同一批数据做多次梯度更新，并不限定于在线策略）；第二步是<strong>策略改进</strong>——用 $\max$ 定义出新策略。这种“评估—改进”交替的循环就是<strong>策略迭代（policy iteration）</strong>。另外讲者提醒：如果奖励更密集（比如每向目标靠近一点就有反馈），一步改进就可能立刻改变行为，不必等很多轮迭代。</p>
+<h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">连续动作与最大值操作</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">现在把 $\max_a$ 落到实处。如果动作是<strong>离散</strong>的（上、右，或者十个候选动作），枚举所有动作取最大值最容易，直接实现就行。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">如果动作是<strong>连续</strong>的，或者维度很高呢？原则上可以在 $Q_\phi(s,a)$ 上对动作 $a$ 做梯度上升来求最大，但讲者说效果往往不好（原因有好几个）。比较实用的办法是：动作维度不高时<strong>采样大量不同的动作</strong>，然后挑 Q 值最高的那个；或者用迭代采样的优化算法（例如交叉熵方法）。也可以把动作空间<strong>离散化</strong>，再在离散集合上枚举——对文本这类本质上离散的动作空间，先离散化再搜索是可行的。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">还有一点关于<strong>稀疏奖励</strong>（只有成功才给 1）：这种方法仍然能用，但要知道每次备份（backup）只能把奖励往回传一小步，策略往往需要很多次更新；环境越大，需要的备份次数就越多。讲者的建议是把这种备份反复做，直到奖励信息真正传遍整个状态空间。</p>
+<h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">贝尔曼最优方程与 Q 学习</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">上一讲的目标是 $r + \gamma Q_\phi(s',a')$，其中 $a'$ 从<strong>当前策略</strong>里采样（即对策略的动作取期望）。现在再往前一步：$a'$ 不采样了，直接取 $\arg\max$，也就是把“按策略走”换成“按当前看来最好的动作走”。因为最优策略在每一步都选择使未来回报最大的动作，这两个量是对应的。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">这个改变换来了一个只对<strong>最优策略</strong>成立的方程：$$Q^*(s,a) = r(s,a) + \gamma\,\mathbb{E}_{s'\sim p(\cdot\mid s,a)}\Big[\max_{a'} Q^*(s',a')\Big]$$ 与前一个方程比较，唯一差别就是把 $\mathbb{E}_{a'\sim\pi}$ 换成了 $\max_{a'}$。术语上：前一个叫<strong>贝尔曼方程（Bellman equation）</strong>，这个专门针对最优策略的叫<strong>贝尔曼最优方程（Bellman optimality equation）</strong>；口语里两者常都被叫作贝尔曼方程，对 V 函数也同样有这两种版本。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">训练就变成一个回归问题：从缓冲区采 $(s,a,r,s')$，标签 $y = r + \gamma\max_{a'} Q_\phi(s',a')$，最小化 $L(\phi) = \mathbb{E}_{(s,a,r,s')\sim\mathcal{D}}\big[(Q_\phi(s,a) - y)^2\big]$，也就是让方程的左右两边相等。注意右端是 $\max$ 而不是某个策略的期望，因此它对<strong>行为策略没有任何要求</strong>——这就是 Q 学习天然是离策略的原因。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">为什么只用 Q 不用 V？因为 $Q$ 能直接导出策略 $\pi(s) = \arg\max_a Q(s,a)$，一步贪心就把策略改好了；而只看 $V$ 时，“哪个动作更好”必须先把动作执行到下一状态再比较，那需要<strong>环境动力学模型（dynamics model）</strong>，现实中常常未知、难以预测。所以用 Q 优化策略比用 V 优化策略容易得多。</p>
+<h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">收敛性、表格与覆盖条件</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">接下来的问题是：这样反复把 $r + \gamma\max Q$ 的目标拟合回去，会收敛吗？好消息是，当状态和动作空间都很小的<strong>离散</strong>情形下，可以把每个 $Q(s,a)$ 存成一张<strong>表</strong>（tabular Q-learning），只要探索充分，这个迭代就收敛到最优策略。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">坏消息是，在其它情形下它<strong>并不保证收敛</strong>：即便只用线性函数近似，也能构造出发散的例子。讲者说这有点遗憾，但实践上它常常工作得很好，本节课后面会看到不少成功案例。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">那“能存成表”到底指什么？它不是说 Q 值要多准确（Q 值本来就是靠这个迭代过程拟合的），而是指状态—动作空间要小到能维护这张表。另外还有一条<strong>探索条件</strong>：数据必须覆盖所有状态和动作选项——因为 $\max$ 会把每个候选动作都拿出来评估，如果某个动作从没被采到过、却进入了 $\max$，它的 Q 值可能被错误地高估，目标值也就不准了。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">所以采数据的策略应该比“当前策略”<strong>更宽</strong>：不必让动作都来自当前策略，甚至可以刻意去采当前策略根本不会做的动作。既然更新目标本身与行为策略无关，让覆盖范围大一些只会让 $\max$ 更可信——这也解释了为什么离策略数据收集在 Q 学习里是必要的，而不只是效率选项。</p>
+<h2 id="s-08" data-searchable data-search-kind="章节" data-search-target="s-08">探索：ε-贪婪与玻尔兹曼</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">在离策略框架下，探索就变成了一个“如何设计行为策略”的问题。最常用的是 <strong>$\varepsilon$-贪婪（$\varepsilon$-greedy）</strong>：以概率 $\varepsilon$ 采一个随机动作，以概率 $1-\varepsilon$ 跟随贪心动作 $\arg\max_a Q(s,a)$。训练初期把 $\varepsilon$ 设大一些以充分探索，等 Q 变好再逐步减小——这也说得通：随机采样能覆盖被 $\max$ 考虑到的整个动作空间。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">另一种稍复杂但更细致的做法是按 Q 值<strong>成比例地采样</strong>：对 $\exp(Q(s,a)/\tau)$ 做归一化，得到动作上的概率分布（$\tau$ 是温度），于是 Q 值高的动作被更频繁地执行。这叫做 <strong>Boltzmann 探索（Boltzmann exploration）</strong>，对应 Boltzmann 分布。在<strong>连续动作空间</strong>里，更常见的做法是定义一个高斯（Gaussian）分布、从它采样动作。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">然后把这些 $(s,a,r,s')$ 存进<strong>经验回放缓冲区（replay buffer）</strong>，更新时从里面<strong>均匀随机</strong>抽一小批数据。这样做把“采数据”和“更新参数”解耦：既打断了相邻样本之间的相关性，也让同一批数据可以被反复利用。具体是先算 L2 损失、按梯度更新 Q，抽出来的这一批数据可以做 $K$ 次梯度更新（通常设 $K=1$，调大 $K$ 能提高数据利用率），然后再去收集新数据。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">注意这仍然是<strong>离策略</strong>的：缓冲区里的数据大多来自过去的策略，哪怕它们和当前策略很像（比如都是 $\varepsilon$-贪婪）。只有把缓冲区大小退化成 1、数据恰好来自当前策略时，才真正退回 on-policy。缓冲区容量满了就按<strong>先进先出</strong>（FIFO）丢弃最旧的数据；训练刚开始时缓冲区很小，可以先用一轮交互把它填满；还可以开一些线程往缓冲区填数据、另一些线程更新 Q 函数——这时要小心管理缓冲区，别出现某些样本被疯狂更新、另一些只被更新一次的情况。</p>
+<h2 id="s-09" data-searchable data-search-kind="章节" data-search-target="s-09">目标网络与 DQN 稳定性</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">现在讲实践：真去跑这些方法时会发生什么。之前提过 Q 学习可能<strong>发散</strong>，而用神经网络拟合时训练尤其不稳定，原因之一是目标里有那个 $\max$——回归目标会随参数一起移动，形成一个<strong>移动的目标（moving target）</strong>。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">一个直接的办法是降低目标更新的频率：额外保存一份神经网络参数，叫<strong>目标网络（target network）</strong> $Q_{\bar\phi}$，把它的参数冻住，只是每隔一段时间（例如每 100 次更新）把最新参数复制过去。这样内层循环里的标签 $r + \gamma\max_{a'} Q_{\bar\phi}(s',a')$ 在一段时间内保持不变，整个内层循环就退化成了普通的监督学习——监督学习通常稳定得多。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">加上目标网络之后，这就是 <strong>DQN（Deep Q-Network）</strong>。它于 2013 年提出，被普遍看作第一个成功的深度强化学习方法：直接以 Atari 游戏的<strong>像素</strong>为观测训练神经网络玩游戏，而在此之前，强化学习的例子大多停留在玩具问题上。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">训练时有两个反直觉的地方。第一，<strong>损失上升不一定是坏事</strong>：因为数据分布和 Q 值本身都在变（新数据里会出现更大的目标值），所以损失函数的数值会上升，别慌——要看的是训练中的奖励曲线，以及 Q 值是否在上升。第二，可以把 Q 值和<strong>真实回报</strong>画在一起对比（比如 Breakout 里，向上击球的 Q 值会高于向下或无操作）：一对比就会发现，估计值总是系统性地偏高——也就是说确实存在<strong>高估（overestimation）</strong>，下一步就是给它打补丁。</p>
+<h2 id="s-10" data-searchable data-search-kind="章节" data-search-target="s-10">Double DQN、n 步回报与落地经验</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">高估从哪里来？目标里的 $\max_{a'} Q(s',a')$ 用同一份带噪声的估计既<strong>选动作</strong>又<strong>评估动作</strong>：挑选时它偏爱被噪声高估的动作，评估时又用同一个高估值，噪声就被 $\max$ 放大了（数学上就是 $\mathbb{E}\big[\max_a \hat Q\big] \ge \max_a \mathbb{E}\big[\hat Q\big]$）。把“选动作”与“评估动作”解耦，正是 <strong>Double DQN</strong> 的核心。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">实践中的做法是：用<strong>当前网络</strong>选动作、用<strong>目标网络</strong>评估动作，$$y = r + \gamma\, Q_{\bar\phi}\big(s', \arg\max_{a'} Q_\phi(s',a')\big)$$ 有人会问“能保证两个网络的噪声互不相同吗”——没法保证，噪声可能同样来自网络架构、初始化或梯度更新；不过实验显示高估确实显著减少，即便没有完全消除。用更多网络未必更好，关键还是噪声之间的相关性。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">最后一个技巧是 <strong>n 步回报（n-step return）</strong>：单步目标 $r + \gamma\max_{a'}Q(s',a')$ 里 bootstrap 那一项依赖 Q 的准确性，训练初期 Q 不准时几乎全靠那一条立刻的奖励在教，而一条稀疏奖励帮不上什么忙。改成把接下来 $n$ 步的真实奖励加起来，再加最后一项：$$y^{(n)}_t = \sum_{k=0}^{n-1}\gamma^k r_{t+k} + \gamma^n \max_{a'} Q_{\bar\phi}(s_{t+n},a')$$ 与演员-评论家里的用法一样，n 步通常方差更小、偏差也更小。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">代价在于：这些奖励反映的是<strong>收集数据的策略</strong>，而不是我们要估计的目标策略，对离策略方法来说并不完全一致。常见的处理是干脆忽略这个不一致（实践上 n 步回报常常能显著提升表现），或者<strong>动态调整 $N$</strong>——只保留与当前策略动作一致的数据，或在训练后期 Q 变准时减小 $N$。最后的成功案例：DQN 在 Atari 上能击败大多数人类玩家（讲者图中上方是达到或超越人类水平的游戏，下方是不如人类的）；QT-Opt 用 Q 学习训练真机上的机器人抓取，成功率约 96%。选算法时：PPO 稳定、易用、不用怎么调参，但数据利用率低；SAC 这类离策略方法数据效率更高但更难调；面对离散或低维连续动作时，Q 学习（DQN）是很好的选择。</p>
+<!-- lecture-nav -->
+  </div>
+  <div class="pager">
+    <a href="../05-off-policy-actor-critic/"><small>上一讲</small><strong>05 Off-Policy Actor-Critic</strong></a>
+    <a class="next" href="../07-offline-rl/"><small>下一讲</small><strong>07 Offline RL</strong></a>
+  </div>
+</article>
+
+    </div>
+    <aside class="page-toc" aria-label="本页内容">
+  <p>本页内容</p>
+  <a href="#s-01" data-toc="s-01"><span>01</span> 开场：从 Q 函数到 Q 学习</a>
+  <a href="#s-02" data-toc="s-02"><span>02</span> 思维实验：贪心策略</a>
+  <a href="#s-03" data-toc="s-03"><span>03</span> 二维导航：逐行读出 Q 值</a>
+  <a href="#s-04" data-toc="s-04"><span>04</span> 一步改进与策略迭代</a>
+  <a href="#s-05" data-toc="s-05"><span>05</span> 连续动作与最大值操作</a>
+  <a href="#s-06" data-toc="s-06"><span>06</span> 贝尔曼最优方程与 Q 学习</a>
+  <a href="#s-07" data-toc="s-07"><span>07</span> 收敛性、表格与覆盖条件</a>
+  <a href="#s-08" data-toc="s-08"><span>08</span> 探索：ε-贪婪与玻尔兹曼</a>
+  <a href="#s-09" data-toc="s-09"><span>09</span> 目标网络与 DQN 稳定性</a>
+  <a href="#s-10" data-toc="s-10"><span>10</span> Double DQN、n 步回报与落地经验</a>
+  <div class="toc-foot">最后更新 · 2027-01-02<br>共 10 个主题章节</div>
+</aside>
+  </main>
+  <footer class="site-footer">
+    <span>CS224R Learning · 非官方中文学习笔记</span>
+    <span><a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a> · <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R</a></span>
+  </footer>
+</div>
+<dialog class="search-dialog" id="search-dialog" aria-label="搜索笔记">
+  <div class="search-input-row">
+    <span aria-hidden="true">⌕</span>
+    <input id="search-input" type="search" placeholder="搜索章节、小节或关键词…" autocomplete="off">
+    <button type="button" data-search-close>Esc</button>
+  </div>
+  <div id="search-results"><p class="search-help">输入中文、英文术语或小节名，例如：Q 学习、贝尔曼最优方程、ε-贪婪、目标网络、Double DQN、n 步回报。</p></div>
+  <div class="search-footer"><span>在页面正文中查找</span><span>↑ ↓ 选择 · ↵ 打开</span></div>
+</dialog>
+<script src="../assets/app.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'iframe']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

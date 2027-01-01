@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>11 Model-Based RL：基于模型的强化学习 · CS224R Learning</title>
+<meta name="description" content="斯坦福 CS224R 第十一课课程笔记：基于模型的强化学习（学习动力学、规划、模型偏差、MuZero 与想象）。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('cs224r-theme');if(t)document.documentElement.dataset.theme=t;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="nav-scrim" aria-hidden="true"></div>
+<header class="mobile-header">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <strong>CS224R <span>Learning</span></strong>
+  </a>
+  <div style="display:flex;align-items:center;gap:2px">
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span></button>
+    <button data-menu-toggle type="button" aria-label="打开目录" aria-expanded="false">☰</button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="侧边导航">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span><strong>CS224R <span>Learning</span></strong><small>深度强化学习</small></span>
+  </a>
+  <p class="edition"><span class="status-dot"></span>2026 · 中文学习笔记</p>
+  <button class="search-trigger" data-search-open type="button">
+    <span><span aria-hidden="true">⌕</span> 搜索笔记</span><kbd class="kbd">⌘K</kbd>
+  </button>
+  <nav aria-label="课程目录">
+    <div class="nav-group">
+      <p><span>01</span> Introduction</p>
+      <a class="" href="../01-introduction/index.html"><span class="nav-section">01</span> 课程介绍：什么是深度强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>02</span> Imitation Learning</p>
+      <a class="" href="../02-imitation-learning/index.html"><span class="nav-section">02</span> 模仿学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>03</span> Policy Gradients</p>
+      <a class="" href="../03-policy-gradients/index.html"><span class="nav-section">03</span> 策略梯度</a>
+    </div>
+    <div class="nav-group">
+      <p><span>04</span> Actor-Critic Methods</p>
+      <a class="" href="../04-actor-critic/index.html"><span class="nav-section">04</span> 演员-评论家方法</a>
+    </div>
+    <div class="nav-group">
+      <p><span>05</span> Off-Policy Actor-Critic</p>
+      <a class="" href="../05-off-policy-actor-critic/index.html"><span class="nav-section">05</span> 异策略演员-评论家</a>
+    </div>
+    <div class="nav-group">
+      <p><span>06</span> Q-Learning</p>
+      <a class="" href="../06-q-learning/index.html"><span class="nav-section">06</span> Q 学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>07</span> Offline RL</p>
+      <a class="" href="../07-offline-rl/index.html"><span class="nav-section">07</span> 离线强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>08</span> Reward Learning</p>
+      <a class="" href="../08-reward-learning/index.html"><span class="nav-section">08</span> 奖励学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>09</span> RL for LLMs</p>
+      <a class="" href="../09-rlhf-preference-optimization/index.html"><span class="nav-section">09</span> 用于大语言模型的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>10</span> RL for LLM Reasoning</p>
+      <a class="" href="../10-rl-llm-reasoning/index.html"><span class="nav-section">10</span> 用于大语言模型推理的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>11</span> Model-Based RL</p>
+      <a class="active" href="../11-model-based-rl/index.html"><span class="nav-section">11</span> 基于模型的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>12</span> Multi-Task RL</p>
+      <a class="" href="../12-multi-task-rl/index.html"><span class="nav-section">12</span> 多任务强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>13</span> Meta RL</p>
+      <a class="" href="../13-meta-rl/index.html"><span class="nav-section">13</span> 元强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>14</span> Exploration</p>
+      <a class="" href="../14-exploration/index.html"><span class="nav-section">14</span> 探索</a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R ↗</a><br>
+    <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    <p>非官方中文学习笔记<br>仅用于学习交流</p>
+  </div>
+</aside>
+<div class="page">
+  <header class="topbar">
+    <div><a href="../index.html">CS224R Learning</a><span class="crumb-sep">/</span><span class="crumb-current">11 Model-Based RL</span></div>
+    <div><a href="11-model-based-rl.md" download>Markdown ↓</a><span>·</span><span>10 个章节</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span><span>切换阅读外观</span></button></div>
+  </header>
+  <main id="main" class="reading-layout" tabindex="-1">
+    <div>
+      <article>
+  <p class="chapter-eyebrow">STANFORD CS224R <span>/</span> LECTURE 11 <span>/</span> MODEL-BASED RL</p>
+  <h1>11 Model-Based RL</h1>
+  <p class="chapter-subtitle">基于模型的强化学习</p>
+  <div class="chapter-meta">
+    <span>10 个主题章节</span><span class="meta-dot"></span>
+    <span>课程笔记</span>
+    <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=11" target="_blank" rel="noopener">Bilibili 原视频 ↗</a>
+    <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-11-model-based-rl.md" target="_blank" rel="noopener">参考资料 ↗</a>
+  </div>
+  <aside class="callout">
+    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=11" target="_blank" rel="noopener">CS224R 2025 春季第 11 讲课程视频</a>（中文配音，40:30），由自动转写后人工分段、起小标题并校正术语；符号统一用 LaTeX 排版。另参考 <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-11-model-based-rl.md" target="_blank" rel="noopener">ShaneLiu04/cs224-r · Lecture 11 笔记（Model-Based RL）</a> 对照整理。</p>
+  </aside>
+  <div class="prose">
+<h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">回顾与今日主题</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">开场先把之前见过的算法整体回顾一遍。从数据角度，强化学习分<strong>在线</strong>（用策略去收集数据，再据此改进）和<strong>离线</strong>（数据是现成给的、不能再从环境采新数据）两大类；按学什么来分，蓝色是只训练策略的<strong>策略梯度</strong>方法（REINFORCE 与基础策略梯度），同时学策略和评论家的是<strong>演员-评论家</strong>方法（PPO、SAC 等），只学评论家而不显式维护策略的是<strong>价值学习</strong>方法（DQN、SARSA）。这里要留意一个命名约定：PPO 虽然也学价值函数，本课程仍把它当作演员-评论家方法，以免和纯策略梯度混淆。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">数据复用上也有分别：只能从当前策略收集数据、不能复用历史数据或离线数据的是在线（on-policy）算法，如 REINFORCE；能复用其他策略数据、包括策略参数更新之前生成的数据的是离线（off-policy）算法，如重要性采样与 PPO。真正只能吃已有数据的<strong>离线强化学习</strong>又有两条路：一类限制只考虑数据里出现过的动作，如 AWR、AWAC、IQL；另一类靠保守性，如 CQL。这会带来成本上的现实：在线数据通常比离线数据贵得多，很难反复大量收集，这也是大家拼命想用好已有数据的原因。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">模仿学习也分在线与离线，假设条件略有不同：<strong>行为克隆</strong>用数据集里的动作来模仿，不需要奖励函数，但需要很昂贵的数据，而且表现无法超过数据中平均行为的水平；在线版本则可以不断向专家询问"新收集的数据该配什么正确动作"。而<strong>基于模型的强化学习</strong>（model-based RL）可以套在上面各种方法之上——讲者本人对它情有独钟，因为他曾深入研究过这条路线。今天的路线是：核心思想、怎么学模型、怎么用模型（规划、生成数据），最后以一个灵巧机器人操作（dexterous manipulation）的案例收尾——预告里那只手有 20 多个自由度，能做到很酷的操作；重点是理解如何学习并使用动力学模型，以及这条路线的挑战与权衡。</p>
+<h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">核心思想：学习模拟器</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">基于模型的强化学习，核心就是尝试训练一个<strong>模拟器</strong>：能不能学会预测"如果现在处在某个状态、采取某个动作，未来会怎样"。在机器人、自动驾驶这类真实物理系统中，如果底层物理实体可以被观察，这本质上就是对该系统物理特性的建模——动力学模型（dynamics model）学的是"状态与动作如何决定下一个状态"。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">如果底层实体没法直接观察，任务就更像"给定智能体动作的视频预测"：我说话时对方会有什么反应，我迈腿会不会摔倒或走偏。现实里这类预测已经有了很出色的成果——Veo、Sora 这类由神经网络生成图像与视频的模型，对训练汽车、机器人、四足机器人穿越不同地点很有用，因为它们能帮助智能体理解自身动作如何影响世界。模型也可以是别的东西的模型：想在股市获利，就学一个预测股市随时间变化的模拟器；训练游戏智能体时，模型就是游戏规则；而很多游戏的规则你本来就知道（比如下棋，走一步就知道棋子怎么动），根本不必学。多人游戏里对手的行为有时算作环境动态的一部分，但通常单独处理——你可以用自己学的一个模型去代表另一个智能体，不必硬塞进世界模拟器里。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">具体流程很朴素：先收集一些数据，用这些数据训练一个模拟器，让它给定当前状态与可能采取的动作去预测下一状态，然后在模拟器里跑你喜欢的强化学习算法。举个简单的例子：想从绿点走到红点，先由一个策略收集一些数据，再训练一个神经网络预测下一状态；一种学法是让预测的下一状态与数据里真实下一状态之间的 L2 损失最小。模型有了之后，在它里面既可以跑之前讲过的强化学习算法，也可以做规划——今天要讲的正是几种规划方法。</p>
+<h2 id="s-03" data-searchable data-search-kind="章节" data-search-target="s-03">挑战：模型误差与数据覆盖</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">照这个流程走，最容易出的岔子就是<strong>模拟器不可靠</strong>。就像奖励建模和训练 Q 函数时那样，优化器会钻模型不准确性的空子：模型给某个动作的预测稍微乐观一点，规划或 RL 就会盯上它；这些误差还会在序列推演中叠加，结果就是你在模拟器里学得很好的东西，搬到想练好策略的真实环境里完全不行。即便有出色的模拟器，也不代表好策略或精准的动作就手到擒来——你仍然得在这个并不完美的模型里跑强化学习流程，并继续处理模型失准。拿不到世界的完美模拟器，是这条路线成立的核心前提。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">第二个麻烦是<strong>数据覆盖</strong>。和训练 Q 函数一样，只要初始策略与你最终学到的策略不同，就会遇到不匹配：模型只在训练数据覆盖的状态上准确，策略最终会访问的那些状态上未必准。迷宫导航的例子很直观：先用某个策略收集一圈轨迹，就像图上黄箭头那样走，这些数据并不覆盖整个迷宫；一旦你想走到没被覆盖的区域，模型对那里的判断就不准，于是你学不到到达那里的策略，只能"看得见数据里那一小片世界"。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">第三个麻烦是模型本身怎么做：训练视频预测模型，或者训练带摩擦力的底层物理模型、别的什么模型，你得决定输入、训练方式和架构；有些领域的模拟比另一些容易得多。Sora 的示例视频（提示词是桌面有红绿蓝方块、一个人形机器人做"底部红、顶部蓝"的堆叠任务）里，物体还会变色或凭空多出来——这种"物理上的创意"看着挺有意思，却并不是现实机器人在现实世界能做的事。</p>
+<h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">动力学模型的学习</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">动力学模型的学习大致有三档情况。最理想的是<strong>模型已知</strong>，直接用就行；其次是<strong>部分已知</strong>，比如在简化的机器人控制里推断桌面上的物体，你懂物理定律，只是不知道摩擦系数；再比如驾驶时你已经有不错的车辆加速与运动模型，只需要对剩下的部分建模——这时把已知的世界知识写进模型、用数据拟合那几个未知参数，是把领域知识融进强化学习的巧妙做法。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">实际应用中通常<strong>完全不知道模型</strong>：物体属性多样、种类繁多，人对物体的操纵方式、人之间如何互动、对方会怎么反应，都没法事先写清楚。典型做法是用神经网络或其他函数逼近器来学；如果观测是图像，还有两种选择。一种是像上页那样生成整个未来视频（以动作为条件），但成本可能很高：要预测整段视频随时间的变化，得为所有像素的未来细节建模。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">另一种是<strong>不在原始图像空间建模</strong>，而是先学一个低维<strong>表示</strong>（representation）再在表示里建模：用编码器把状态映射到低维空间，记作 $z_t$，然后学一个模型去预测未来的 $z_{t+1}$。在完整模型代价极高的场景里这是很好的替代方案，难点在于先把高质量表示学出来。降维确实会损失信息，但主要目的是省算力，而这是值得的——观测里有些东西本来就无关紧要，比如路面是纯黑还是有点磨损，很多任务里都无所谓；能学会忽略无关信息，就不必花大量算力去建模细纹理。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">还有一点容易漏：用监督学习或生成建模训练动力学模型时，通常还要训练一个<strong>奖励模型</strong>。因为你要预测的不只是状态本身，还要评估这些状态的奖励；奖励如果已知（学走路时的前向速度、到目标的距离）就不必学，否则可以用之前讲的奖励学习技术写成 $r_\psi(s)$。"模型学得好不好"有两种理解：一种是预测的准确度，即给定当前状态，预测下一状态分布的能力有多强；另一种尤其适用于动力学比较确定的情形——预测的下一状态与实际值之间的误差有多小。</p>
+<h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">规划：对动作求梯度</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">拿到动力学模型后，用法之一是在仿真器里直接跑强化学习，今天重点讲另一种：<strong>规划</strong>（planning）。在马尔可夫决策过程里，你处在状态 $s_t$，选一个动作 $a_t$，它影响下一个状态 $s_{t+1}$ 并带来奖励，这个过程反复发生。之前讨论强化学习时我们假设不知道"动作如何影响未来状态"，只能在不直接对动力学求导的情况下优化奖励；但如果你能预测未来状态及其奖励、有了学好的奖励模型与动力学模型，就可以让奖励的梯度直接穿过模型反传到动作上。规划的目标就是找一串动作最大化未来的奖励总和：$$\max_{\hat a_{t:t+H}}\;\sum_{t'=t}^{t+H}\gamma^{t'-t}\,r(s_{t'},\,\hat a_{t'}),\qquad s_{t'+1}=f_\phi(s_{t'},\,\hat a_{t'})$$ 注意这里没有策略网络，优化的变量就是动作本身。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">把流程列出来：第一步，运行某个策略收集数据；第二步，训练模型，主要就是最小化预测状态与真实状态的误差；第三步，找一组动作 $\hat a_{t:t+H}$：像随机初始化神经网络参数那样随机初始化动作，然后对"奖励总和关于动作"的梯度做下降——这个梯度是用链式法则穿过奖励模型和动力学模型算出来的，即 $a \leftarrow a - \alpha\,\nabla_a \sum_{t'} \gamma^{t'-t} r(s_{t'}, a_{t'})$。因为要对动作求导、而不是只对参数求导，这一步有不少实现上的讲究；最后第四步，把选定的动作在环境中执行，执行完这 $H$ 步再回到第三步重新规划。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">有几个细节值得说清。动作可以是连续的，离散动作的情形也类似；奖励可以是已知的也可以是学出来的；如果动力学模型是随机的，怎么反传取决于你怎么建模随机性——用高斯分布时需要对采样做重参数化的技巧，用扩散模型做法又不一样，前面的讨论都是确定性模型。另外，这里没有在学习一个参数化策略，它只是"在每个状态下向前看、解一次优化、选出动作"，行为上像策略，但存储上只有模型参数，决策时每步都要付出不少计算。要警惕的是，这个优化过程会利用奖励模型和动力学模型里的误差：模型不准时，规划出来的动作在真实环境里可能表现很差，这一点后面还要谈。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">还要指出：目前只讨论<strong>短视界</strong>（short horizon）规划，只在 $H$ 步之内向前看。如果世界是无限的、需要长视界怎么办，后面会用价值函数来谈；这一节先把只要"模型 + 优化动作"就能开始的最简版本讲清楚。</p>
+<h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">采样优化与梯度取舍</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">优化动作不止梯度一条路。梯度下降的走法是：随机选一个动作，在那里算奖励对动作的梯度，看梯度指向哪边就沿那个方向走一小步、再采样、再算，直到梯度变成 0 就停在这个值上。<strong>基于采样的优化</strong>（也叫无梯度优化）反过来：完全不碰梯度，直接采一堆候选动作、看各自的奖励，然后挑最好的——最简单的版本叫<strong>随机射击</strong>（random shooting），并行采一大把动作序列、并行评估、返回得分最高的那个。这个方法有时比预想的还要好，但有个让人不爽的缺点：你采样的那个分布本身可能不好，好动作根本没被采到。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06"><strong>交叉熵方法</strong>（CEM，cross-entropy method，别和交叉熵损失搞混）就是迭代地改进采样分布：从某个初始分布（可以是均匀分布）出发采样，按损失或奖励排序，挑出表现最好的几个，用它们拟合一个新分布（通常就是高斯分布），再从新分布重采样、重新排序，如此循环。几轮之后返回这一轮找到的最好样本——它只要求"能采样、能评估目标"，所以对离散变量、以及"能拿到奖励值却拿不到奖励函数梯度"的情形都适用。反过来，采样也能近似梯度：<strong>有限差分</strong>（finite differences）就是采邻近点、用函数值的差去估梯度，虽然各有优劣，但确实有效。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">这里说的"策略"要加引号：我们并没有学习参数化的策略，也没有训练神经网络来表示策略，背后其实是一个迭代优化过程，不是闭式解。但它确实提供了"从状态到（一组）动作"的映射，所以从这个意义上是策略；之所以不直接称它为策略，是为了和更紧凑的神经网络策略区分开。存储上我们只存了动力学模型（以及可能的奖励模型）的参数，真正决策时并没有网络告诉你该做什么，每个时间步都要在模型里为候选动作"想"一遍，因此测试时计算量很大；而且采样出的动作可能偏离模型训练数据的分布，是分布外动作。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">两种优化方式各有优劣，这有助于解释为什么采样在规划里很受欢迎。梯度法可扩展性好，维度很高也不怕，在过参数化（例如用大神经网络表示的函数实际自由度可能并不多）的场景里尤其有效，但它要求好的优化景观——梯度得平滑、不能太崎岖。采样法不需要计算梯度，因此天然适用于离散变量，而且可以<strong>并行</strong>评估许多样本，而梯度下降必须是序列过程（算完一个梯度才能算下一个）；缺点是难以扩展到高维，维度太高时要用足够多样本覆盖整个空间才能找到好的解。规划时被优化的向量大小等于动作空间维度乘以规划视界 $H$，所以基于采样的优化最好在动作维度低、视界也不长时使用。另外算力耗时也是个现实问题：算了一会儿状态就变了，通常只能尽量提速，或者估算出耗时后直接从更晚的时刻开始执行，如何最好地处理这种"世界在同步变化"的问题至今还是开放的研究问题。</p>
+<h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">爬山例子与数据迭代</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">用一个小例子看基于采样的规划怎么跑。环境里奖励就是高度，目标是爬到最高处（风景最好）。用一个策略收集数据，用这些数据训练模型之后，模型会学到"向右走海拔会升高"（数据里通常确实如此），于是规划器在模型里找最大化奖励的动作，选出来的是向右。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">执行这些动作，起初效果挺好、奖励持续增加，然后突然跌落——就是前面说的数据分布不匹配：早期收集的数据覆盖不了最终策略产生的状态。解决办法非常简单：把执行得到的新数据加进数据集，用新数据重新训练模型让它更准确，然后重复。这样做下去它看起来就很像强化学习算法了——迭代地用数据拟合更好的动力学模型、在模型里采样并选出动作、到环境里执行。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">多迭代几轮后的效果是：模型知道越过某条线就会掉下悬崖、拿到一堆负奖励（很低的海拔），于是能学会爬到顶端就停下。这个算法本身还有好几处可以改进，比如把整串动作都执行掉是不是个好主意——这就引出了开环与闭环的讨论。</p>
+<h2 id="s-08" data-searchable data-search-kind="章节" data-search-target="s-08">开环、闭环与模型预测控制</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">前面默认的做法是把规划的 $a_t, a_{t+1}, \dots, a_{t+H}$ 整串执行掉，中间不接收任何来自环境或中间状态的反馈，这叫<strong>开环</strong>（open-loop）控制。另一种做法是每次规划远到 $t+H$，但只在环境里执行第一个动作 $a_t$、拿到新状态 $s_{t+1}$，再从新状态重新规划，这叫<strong>闭环</strong>（closed-loop）控制。开环的风险是环境变化剧烈或出现意外时无法做出反应，而闭环会根据最新状态重新评估，既能纠正自己的失误，还可能得到更优的策略；确定性较强的场景偶尔可以用开环，但 $H$ 不要设太大，否则对开环的依赖会过重。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">闭环规划就是<strong>模型预测控制</strong>（MPC，model predictive control）：仍然要规划一整段动作序列（因为必须考虑每个动作对未来奖励的影响），但只执行第一个动作，观察结果，再重新规划后续动作，同时把新数据存进数据集、定期用最新数据重新训练模型。它在机器人系统里应用非常广泛，也用于其他简单的控制系统；对足式机器人尤其有效——训练模型时规划接下来几秒的动作，找最优解；如果环境变化或自己失误，重规划能让你调整策略。而且它不只是适应环境变化，还能<strong>修正模型误差</strong>：模型在大多数状态准确、少数状态不准时，这种方法对误差更鲁棒。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">有两个常见疑问。其一，如果有多个同样正确的路径，会不会在路径间震荡？通常状态会明确显示你正在朝某个方向走，这种情况一般不会出现。其二，每一步都重规划很耗算力，对此常用的技巧是<strong>热启动</strong>：把上一个时间步的计划后半段作为当前时间步的初始值（上一轮在 $t$ 到 $t+H$ 上规划，这一轮在 $t+1$ 到 $t+1+H$ 上规划），只需把最后一个动作随机初始化，初始计划就相当合理，优化不用跑太久；在采样法里也可以让新采样分布贴近上一计划并加点噪声/方差，别死盯那个特定计划。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">重规划的频率也可以调：可以设定一个规划视界但不每步都规划，比如每三步或每十步一次，这时视界可以设到上百步；随着数据和模型变好，你对模型的信心增加，需要重规划的次数也会减少。学习结束后你有一个最终模型，可以针对最终策略用不同的超参数重新规划；学习过程中模型误差甚至是有好处的——它让你有动机去利用这些不准确性，从而探索模型不准的区域。另外请注意，整个流程可以用<strong>宽泛的策略</strong>（不限于当前策略）收集数据，好处是模型在更多地方准确，前提是模型足够强、能拟合这些宽数据；这也说明基于模型的规划完全可以做成离线算法。</p>
+<h2 id="s-09" data-searchable data-search-kind="章节" data-search-target="s-09">长视界、价值函数与策略训练</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">短视界规划的另一个漂亮之处在于模型的<strong>通用性</strong>：模型不依赖具体任务，测试阶段可以切换不同的奖励或目标，从而得到相应的策略——机器人想学走路，同一个模型就能指定前进、后退或者蹲下。代价是测试时计算量大：如果模型或规划过程本身成本很高，这种"测试时规划"的用法就不适用了。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">但短视界规划对长期问题不好使，除非奖励函数是<strong>密集</strong>（dense）的、能明确区分好坏状态：如果想学"永远向前走"的无限期策略，而奖励是前向速度这种密集信号，就可以用近似长期的方式来规划短期；如果长期问题没有密集的奖励信号，这就不是个好办法。原因一方面是规划长序列时模型的准确性会变差，另一方面长序列规划的成本很高——而且此时你还没有一个策略。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">能不能用模型来训练一个策略？第一种方案是<strong>把规划器产出的动作蒸馏到策略</strong>里：把规划出来的动作存下来，训练策略去拟合它们。这样计算密集的问题解决了——推理时只需一次前向传播就能拿到动作——但长视界的问题依然没解决，因为我们还是用这套流程去优化动作。第二种方案是引入<strong>价值函数</strong>：不再只优化接下来 $H$ 步的奖励总和，而是优化 $H$ 步的奖励总和再加上执行完这些动作后对最终状态的<strong>价值估计</strong>，即 $$\max_{\hat a_{t:t+H}}\;\sum_{t'=t}^{t+H} r(s_{t'},\hat a_{t'})+\gamma^{H}V(s_{t+H})$$ 在有限视界里做规划、视界之外直接让价值函数判断好坏，由此可以同时学习模型和价值函数，把规划与基于价值的强化学习结合起来。这正是 MuZero 这类方法的基本思路：用学到的模型配合价值函数，在有限视界内向前规划。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">那为什么不干脆只用 Q 函数、还要模型？这种方法确实要同时学价值函数和模型，学习对象更多、实现也更复杂，但很有实用价值：如果你已经有一个好模型，它对未来奖励的估计往往比价值函数更准确，于是可以在模型里做 <strong>rollout</strong>（只要算力允许），更准地评估每个动作的好坏，再据此规划后续行动。前提是你得拥有、或者能轻松学到一个高质量的模型。</p>
+<h2 id="s-10" data-searchable data-search-kind="章节" data-search-target="s-10">案例：灵巧机械手操作</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">案例研究是一个灵巧机械手操作任务，用来展示规划怎么用、以及哪些因素对好性能至关重要。状态是手和物体的位置：物体位置假设已知（可以用计算机视觉系统估计，或者贴动作捕捉标记），手的位置可以直接用传感器测出来。动作空间就是控制这只手，它由 24 个关节驱动；奖励是让物体沿目标轨迹运动，如果掉落了物体则受到惩罚。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">模型很朴素：两层隐藏层、每层 500 个节点的神经网络，但要训练一组这样的网络来做<strong>集成</strong>（ensemble）以降低模型误差——不只用不同的随机初始化和小批量采样训练三个网络，如果一个模型过于乐观，其他模型的误差就能抵消它，从而不依赖某一个模型的误差。规划器则改进了交叉熵方法：对动作做迭代重采样，使用更柔和的奖励变换（reward transformation），并对动作做时间平滑以鼓励搜索平滑轨迹；训练时交替进行——先收集 30 条轨迹，再更新模型。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">对比实验里，无模型方法包括 SAC、TD3 和自然策略梯度，基于模型的方法包括提出的 PDDM 以及 MPPI、PETS 等规划器。视频里这个算法在真实执行的循环中做规划，能完成一项高难度操作任务、还能在纸上写数字。结果上：在这个极具挑战的复杂任务里只有提出的方法能成功解决；不做迭代重采样的随机采样（黄色曲线）表现极差，因为它无法定位分布中的优质区域并聚焦过去。在较简单的书写任务中 SAC 和自然策略梯度表现不错，但数据量远超基于模型的方法——基于模型方法只用约 10 万时间步，无模型方法需要约 50 万时间步，效率高得多，性能也优于其他基于模型方法。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">由此得到的结论是：模型必须足够大，并且需要集成方法，才能保证良好性能；规划视界存在权衡，不应规划过长的未来，因为维度太高。他们还在真实机械手上做了实验——那台手非常脆弱（斯坦福盖茨楼里那台，学生都怕碰它、怕弄坏了还得想办法修好），所以数据效率对硬件至关重要：仅用四小时数据，90 度转向的成功率达到接近 100%，180 度更难、成功率稍低一些，但四小时数据仍能显著提升性能。下次课继续讲基于模型的强化学习，并转向多任务、目标条件（goal-conditioned）的强化学习。</p>
+<!-- lecture-nav -->
+  </div>
+  <div class="pager">
+    <a href="../10-rl-llm-reasoning/"><small>上一讲</small><strong>10 RL for LLM Reasoning</strong></a>
+    <a class="next" href="../12-multi-task-rl/"><small>下一讲</small><strong>12 Multi-Task RL</strong></a>
+  </div>
+</article>
+
+    </div>
+    <aside class="page-toc" aria-label="本页内容">
+  <p>本页内容</p>
+  <a href="#s-01" data-toc="s-01"><span>01</span> 回顾与今日主题</a>
+  <a href="#s-02" data-toc="s-02"><span>02</span> 核心思想：学习模拟器</a>
+  <a href="#s-03" data-toc="s-03"><span>03</span> 挑战：模型误差与数据覆盖</a>
+  <a href="#s-04" data-toc="s-04"><span>04</span> 动力学模型的学习</a>
+  <a href="#s-05" data-toc="s-05"><span>05</span> 规划：对动作求梯度</a>
+  <a href="#s-06" data-toc="s-06"><span>06</span> 采样优化与梯度取舍</a>
+  <a href="#s-07" data-toc="s-07"><span>07</span> 爬山例子与数据迭代</a>
+  <a href="#s-08" data-toc="s-08"><span>08</span> 开环、闭环与模型预测控制</a>
+  <a href="#s-09" data-toc="s-09"><span>09</span> 长视界、价值函数与策略训练</a>
+  <a href="#s-10" data-toc="s-10"><span>10</span> 案例：灵巧机械手操作</a>
+  <div class="toc-foot">最后更新 · 2027-01-02<br>共 10 个主题章节</div>
+</aside>
+  </main>
+  <footer class="site-footer">
+    <span>CS224R Learning · 非官方中文学习笔记</span>
+    <span><a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a> · <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R</a></span>
+  </footer>
+</div>
+<dialog class="search-dialog" id="search-dialog" aria-label="搜索笔记">
+  <div class="search-input-row">
+    <span aria-hidden="true">⌕</span>
+    <input id="search-input" type="search" placeholder="搜索章节、小节或关键词…" autocomplete="off">
+    <button type="button" data-search-close>Esc</button>
+  </div>
+  <div id="search-results"><p class="search-help">输入中文、英文术语或小节名，例如：模型、动力学、规划、模型偏差、MuZero、想象力、World Models。</p></div>
+  <div class="search-footer"><span>在页面正文中查找</span><span>↑ ↓ 选择 · ↵ 打开</span></div>
+</dialog>
+<script src="../assets/app.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'iframe']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>07 Offline RL：离线强化学习 · CS224R Learning</title>
+<meta name="description" content="斯坦福 CS224R 第七课课程笔记：离线强化学习（分布偏移、值函数高估、保守 Q 学习、行为克隆与离线策略评估）。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('cs224r-theme');if(t)document.documentElement.dataset.theme=t;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="nav-scrim" aria-hidden="true"></div>
+<header class="mobile-header">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <strong>CS224R <span>Learning</span></strong>
+  </a>
+  <div style="display:flex;align-items:center;gap:2px">
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span></button>
+    <button data-menu-toggle type="button" aria-label="打开目录" aria-expanded="false">☰</button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="侧边导航">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span><strong>CS224R <span>Learning</span></strong><small>深度强化学习</small></span>
+  </a>
+  <p class="edition"><span class="status-dot"></span>2026 · 中文学习笔记</p>
+  <button class="search-trigger" data-search-open type="button">
+    <span><span aria-hidden="true">⌕</span> 搜索笔记</span><kbd class="kbd">⌘K</kbd>
+  </button>
+  <nav aria-label="课程目录">
+    <div class="nav-group">
+      <p><span>01</span> Introduction</p>
+      <a class="" href="../01-introduction/index.html"><span class="nav-section">01</span> 课程介绍：什么是深度强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>02</span> Imitation Learning</p>
+      <a class="" href="../02-imitation-learning/index.html"><span class="nav-section">02</span> 模仿学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>03</span> Policy Gradients</p>
+      <a class="" href="../03-policy-gradients/index.html"><span class="nav-section">03</span> 策略梯度</a>
+    </div>
+    <div class="nav-group">
+      <p><span>04</span> Actor-Critic Methods</p>
+      <a class="" href="../04-actor-critic/index.html"><span class="nav-section">04</span> 演员-评论家方法</a>
+    </div>
+    <div class="nav-group">
+      <p><span>05</span> Off-Policy Actor-Critic</p>
+      <a class="" href="../05-off-policy-actor-critic/index.html"><span class="nav-section">05</span> 异策略演员-评论家</a>
+    </div>
+    <div class="nav-group">
+      <p><span>06</span> Q-Learning</p>
+      <a class="" href="../06-q-learning/index.html"><span class="nav-section">06</span> Q 学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>07</span> Offline RL</p>
+      <a class="active" href="../07-offline-rl/index.html"><span class="nav-section">07</span> 离线强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>08</span> Reward Learning</p>
+      <a class="" href="../08-reward-learning/index.html"><span class="nav-section">08</span> 奖励学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>09</span> RL for LLMs</p>
+      <a class="" href="../09-rlhf-preference-optimization/index.html"><span class="nav-section">09</span> 用于大语言模型的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>10</span> RL for LLM Reasoning</p>
+      <a class="" href="../10-rl-llm-reasoning/index.html"><span class="nav-section">10</span> 用于大语言模型推理的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>11</span> Model-Based RL</p>
+      <a class="" href="../11-model-based-rl/index.html"><span class="nav-section">11</span> 基于模型的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>12</span> Multi-Task RL</p>
+      <a class="" href="../12-multi-task-rl/index.html"><span class="nav-section">12</span> 多任务强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>13</span> Meta RL</p>
+      <a class="" href="../13-meta-rl/index.html"><span class="nav-section">13</span> 元强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>14</span> Exploration</p>
+      <a class="" href="../14-exploration/index.html"><span class="nav-section">14</span> 探索</a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R ↗</a><br>
+    <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    <p>非官方中文学习笔记<br>仅用于学习交流</p>
+  </div>
+</aside>
+<div class="page">
+  <header class="topbar">
+    <div><a href="../index.html">CS224R Learning</a><span class="crumb-sep">/</span><span class="crumb-current">07 Offline RL</span></div>
+    <div><a href="07-offline-rl.md" download>Markdown ↓</a><span>·</span><span>10 个章节</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span><span>切换阅读外观</span></button></div>
+  </header>
+  <main id="main" class="reading-layout" tabindex="-1">
+    <div>
+      <article>
+  <p class="chapter-eyebrow">STANFORD CS224R <span>/</span> LECTURE 07 <span>/</span> OFFLINE RL</p>
+  <h1>07 Offline RL</h1>
+  <p class="chapter-subtitle">离线强化学习</p>
+  <div class="chapter-meta">
+    <span>10 个主题章节</span><span class="meta-dot"></span>
+    <span>课程笔记</span>
+    <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=7" target="_blank" rel="noopener">Bilibili 原视频 ↗</a>
+    <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-07-offline-rl.md" target="_blank" rel="noopener">参考资料 ↗</a>
+  </div>
+  <aside class="callout">
+    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=7" target="_blank" rel="noopener">CS224R 2025 春季第 7 讲课程视频</a>（中文配音，39:18），由自动转写后人工分段、起小标题并校正术语；符号统一用 LaTeX 排版。另参考 <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-07-offline-rl.md" target="_blank" rel="noopener">ShaneLiu04/cs224-r · Lecture 07 笔记（Offline RL）</a> 对照整理。</p>
+  </aside>
+  <div class="prose">
+<h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">回顾价值估计与异策略</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">上一部分从<strong>策略梯度</strong>（policy gradient）讲到<strong>演员-评论家</strong>（actor-critic）：在环境中运行策略收集数据，增加那些带来好结果的动作的概率；引入<strong>价值函数</strong>判断动作好坏，再引导策略多做被评估为好的动作。PPO、SAC 这类算法都建立在 actor-critic 方法之上，而今天的内容又依赖对价值函数的拟合，所以先把几种估计方法快速过一遍。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">第一种做法直接以<strong>蒙特卡洛回报</strong>（Monte Carlo return）为目标：对数据集里的每个状态，把从当前时刻往后所有奖励加起来当作目标值，最小化预测与它的差距，即 $\min_{\phi}\sum_{(s,a)\in\mathcal{D}}\big(V_{\phi}(s)-\sum_{t'=t}^{T}r_{t'}\big)^{2}$。第二种做法可能更准，用<strong>自举</strong>（bootstrapping），也就是<strong>时序差分更新</strong>（temporal difference, TD）：目标不再是奖励总和，而是"这一步的奖励加上对下一状态价值的估计"，即 $r(s,a)+\gamma V_{\phi}(s')$。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">这两种方法都用从要评估的策略里采样的数据，属于 <strong>on-policy</strong> 的估计。如果数据来自一堆旧策略的混合，就换成 Q 函数：$(s,a)$ 与 $s'$ 取自数据集，$a'$ 从当前策略采样，目标设为 $r(s,a)+\gamma Q(s',a')$，再用自举估计值。区别在于 $a'$ 来自正在学习的策略而不是数据；正因为有自举，标签取决于当前的价值估计，训练数据就必须覆盖这些动作附近的区域，否则策略和旧策略差得太远，标签就不准，Q 函数也学不准。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">把这些合起来就是完整的 <strong>off-policy actor-critic</strong>：把当前策略的数据存进回放缓冲区，里面装着过去多个策略的数据；从缓冲区采样、用上述目标更新 Q 函数；再调整策略，让它更倾向选 Q 值高的动作；如此反复。Q-learning 是其中的一个变体：不再从当前策略采样动作，而是直接取 Q 值最好的动作，目标变成 $r(s,a)+\gamma\max_{a'}Q(s',a')$，学的是最优策略的 Q 函数，同样 off-policy，只要数据覆盖够好、哪怕没有最优策略的数据也行。今天要讲的离线强化学习，正是建立在这些想法之上。</p>
+<h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">离线强化学习的动机</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">在线强化学习的流程是"收集数据 → 更新策略 → 再用新策略收集数据"，反复迭代。<strong>离线强化学习</strong>（offline RL）不一样：数据是事先准备好的，你拿到一个现成的数据集，直接在上面训练策略，不再迭代地采集。今天的重点是两件事——离线强化学习面临的核心挑战，以及两类离线强化学习方法及其原理，最后还会讨论它相对模仿学习的优势。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">很多场景下离线比在线更实用。一是你手上已有现成数据集，可能由旧系统或人工收集；二是用当前策略收集数据可能危险甚至不安全——想学自动驾驶策略，别人收集的驾驶数据就能帮上大忙，而直接部署一个表现还不太好的策略去开车显然不安全；医疗也是如此，有人用强化学习帮病人寻找更好的治疗方法，比如防止癫痫发作的项目，用现成的离线数据学习，就不必去收集那些表现不佳的策略的数据。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">第三点是可以复用：做过多次在线强化学习，手里往往已经有策略产生的数据，直接用就好，不必每次跑算法都重新收集。比如训练机器人抓取物体，纯在线方法每跑一次算法就要重采一批数据，而第一轮时算法本身还在改进，这样效率很低；离线数据可以重复使用，所以在线数据通常比离线数据更昂贵。离线与在线也能结合：自动驾驶里先用人类驾驶数据训练策略，再收集少量在线数据微调，这一步通常在策略已经相当完善、并配一名安全驾驶员时进行。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">一个自然的问题是：离线强化学习能不能看成"不知道数据分布的异策略学习"？讲稿的回答是不完全是——纯离线有一个很严格的要求：<strong>你无法再收集更多数据</strong>，这一点在线 off-policy 方法并不具备；不过从算法角度看，很多技术确实借用了 off-policy 的思路，因为"可以用旧策略的数据"这件事非常有用。</p>
+<h2 id="s-03" data-searchable data-search-kind="章节" data-search-target="s-03">行为策略与数据分布</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">拿到一份来自未知策略的数据集，先把记法理清楚。数据集由若干轨迹组成——以驾车为例，可能涉及不同的人、不同的车、不同的地点和各种驾驶方式，我们把这些统统当作一个给定的数据集；数据是谁收集的、背后是哪些策略，我们无从得知，但从数据角度看，可以把它理解为由某个<strong>行为策略</strong>（behavior policy）$\pi_\beta$ 采样得到的。如果数据由多个策略收集，就把 $\pi_\beta$ 看作这些策略的混合（平均或加权平均），所以假设数据由单一行为策略采样不失一般性。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">数据背后的分布包含状态分布、动作分布、<strong>动力学模型</strong>（dynamics）和奖励函数。我们的目标是学一个策略 $\pi_\theta$，让它最大化累积奖励：$$\max_\theta\ \mathbb{E}_{\tau\sim p_{\pi_\theta}}\big[R(\tau)\big]$$ 也就是让从学习策略采样出的轨迹表现更好，理想情况下能用这组数据训出控制汽车的策略，有时甚至能漂亮地完成并线。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">难点在于：这个目标是对学习策略求期望，而数据来自另一个策略，我们无法直接从学习策略中采样——这就是<strong>分布偏移</strong>（distribution shift），也是离线强化学习的主要挑战。要注意环境动力学在两者之间保持不变，偏移只由策略的变化引起。那么如果数据集足够全面，学习策略与行为策略的分布是否会相同？讲稿认为这极其罕见：你通常希望超越数据集、学出比平均驾驶员更好的策略，得到的分布可能比原始策略更窄；即使行为策略本身就很好（类似模仿学习的场景），模型仍可能发散、偏离数据分布。</p>
+<h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">分布外动作导致高估</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">那能不能直接用 SAC 这样的 off-policy 算法去跑离线数据集？SAC 在估计 Q 的时候，用的是从当前策略里采样的动作，同时策略也在提高高 Q 值动作的概率。如果数据来自另一个策略，我们用来监督 Q 函数估计的数据里，可能根本没有当前策略会产生的动作，Q 函数就学不准，策略也就废了。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">想象一下数据里只有 $a_1,a_2,a_3$ 这几个动作，而车能做的事远不止这些——它还可以去探险（$a_4$）、在高架上掉头（$a_5$）、往后倒车（$a_6$）。Q 函数初始是随机的，所以在数据覆盖之外，Q 值是任意的：有些分布外动作被随机初始化得虚高，有些偏低。策略更新会提高高 Q 动作的概率，于是它专挑这些没在数据里出现过的动作，觉得"看起来不错"，而这些动作的 Q 值随后被不断强化、越估越高，因为数据里没有任何东西来纠正它。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">这就是通常说的<strong>外推误差</strong>（extrapolation error）：对数据里没出现过的状态—动作对评估 Q 函数，结果不可信。学习策略偏离行为策略太远时就会发生，因为这些分布外动作与行为策略的行为差异很大；反过来，只要策略贴近行为策略，这个问题就不会出现。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">离散动作空间的逻辑一样：动作虽然只有几个，但实践中总存在没覆盖到全部动作的状态，那些状态上仍然会高估。那能不能在更新 Q 时直接把分布外动作排除掉？技术上确有办法，可我们其实分不清哪些动作算分布内、哪些算分布外——我们手里只有状态和动作的样本，同一个状态可能一个样本选 $a_1$，另一个极相似的状态样本选 $a_2$。离线强化学习的两条核心思路由此而来：一是让策略不要偏离行为策略太远，二是尽量避免分布外动作。</p>
+<h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">模仿学习与轨迹拼接</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">最直接的方案是<strong>模仿学习</strong>（imitation learning）：只在数据里出现过的动作上做监督，所以它天然避开了分布外动作，相当于隐式地把策略约束住了。但离线数据未必是最优的——数据里人类司机的开法未必是你希望自动驾驶车采用的；离线的强化学习方法应当能靠奖励信息区分哪些行为表现好、哪些表现一般，从而学出比行为策略更好的策略，而普通模仿学习无法超越数据里专家的水平。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">另一个关键能力是<strong>轨迹拼接</strong>（trajectory stitching）。假设数据里有若干轨迹：一条的前半段是好的行为，另一条（绿色轨迹）的后半段也是好的，可是没有一条从头到尾都好的路径。好的离线强化学习算法应该意识到"这是良好行为"——当处于交汇的那些状态时，应该能把一条轨迹的前半段与绿色轨迹的后半段接起来；而基础模仿学习做不到，它只会在这个状态下对两种动作分布取平均。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">换个说法：假设 $s_1$ 到 $s_3$ 是良好的行为，$s_7$ 到 $s_9$ 也是良好的行为，那么离线强化学习在原则上能学会一条从 $s_1$ 走到 $s_9$ 的策略，模仿学习则不行。这正是"利用奖励信号超越数据"的具体含义。</p>
+<h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">过滤模仿与优势加权</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">在讲能做到拼接的方法之前，先看一个非常简单的基线——<strong>过滤</strong>：从离线数据集里只挑出奖励高的轨迹，组成一个新数据集，再在这个子集上做标准模仿学习。具体做法是保留奖励超过某个阈值的轨迹（阈值可以取奖励的某个分位数，比如第 70 百分位，也就是只留前 30%），然后最大化 $\sum_{(s,a)\in\mathcal{D}_{\text{top}}}\log\pi_\theta(a\mid s)$。它用到奖励信息的方式很原始，也无法做拼接——坏轨迹可能整条被过滤掉，连里面好的片段一起丢掉。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">尽管简单，它是个不错的基线：打算做离线 RL 时建议先跑一遍当参照，确保自己的方法比它更强。更好的思路是不筛选轨迹，而是按动作的优劣给模仿目标加权：用<strong>优势函数</strong>（advantage function）$A(s,a)$ 衡量某个动作比该状态的平均水平好多少，然后最大化 $$J(\theta)=\sum_{(s,a)\in\mathcal{D}}\exp\big(\beta A(s,a)\big)\log\pi_\theta(a\mid s)$$ 这正是<strong>优势加权回归</strong>（advantage-weighted regression, AWR）的目标，也是本讲第一个离线强化学习方法的目标函数；讲稿提到这个目标可以从一个 KL 约束目标推导出来，课件上有推导，课上不做。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">直觉上，优势大的动作其对数概率权重高，优势为负的动作权重低——策略在状态 $s$ 下被"告诉"该往好的结果走。回到拼接的例子：走绿线方向的动作 Q 值是 $1$，走另一条路的数据里 Q 值至少是 $0$，该状态的价值就是两个结果的平均，于是前者的优势为正、后者的优势为负，用优势加权就把策略引向了前者。这个目标还可以证明是在近似一个 <strong>KL 约束</strong>（Kullback-Leibler constraint）目标：在保持接近行为策略的前提下，最大化用 Q 值衡量的未来奖励——这对离线强化学习是合理的，因为偏离行为策略太远，就得不到关于改进的有效信息。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">常见疑问：指数项会不会爆炸？实现时会引入一个温度（temperature）超参数，比如把优势写成 $\frac{1}{100}A$，防止它变得过大。另一个疑问是拼接例子里的 $s_7$ 与 $s_3$ 并不完全相同——讲稿说不必完全相同，用神经网络表示策略与优势函数时，相近的状态和动作会有相近的输出，网络能自然泛化，效果取决于状态有多接近以及数据量是否足够。与之前 actor-critic 的目标相比，形式几乎一样（只是没有指数项），关键区别在于这里的 $(s,a)$ 从离线数据集中采样，动作也不是从当前策略采样的；讲稿提到，两者的差异还可以从 KL 散度的方向来理解——在线目标通常优化反向 KL，离线方法更侧重前向 KL。</p>
+<h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">优势函数的估计</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">优势函数依赖策略：$A^{\pi}(s,a)$ 是在状态 $s$ 采取动作 $a$、之后按 $\pi$ 执行所得到的好处，这里要估的是<strong>行为策略</strong> $\pi_\beta$ 的优势。第一步先拟合它的价值函数：数据确实来自我们要评估的这个策略，所以用蒙特卡洛回归没问题——把未来奖励的总和当监督信号，最小化 $\sum_{(s,a)\in\mathcal{D}}\big(V(s)-\sum_{t'=t}^{T}r_{t'}\big)^2$。这就是把监督学习用在未来奖励上，做完之后 $V$ 就有了。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">从 $V$ 得到优势，有两类做法。第一种就是我们最早见优势函数时的写法，用一步时序差分：$A(s,a)=r(s,a)+V(s')-V(s)$，其中的价值都来自刚估出的 $V$。这个做法要求价值函数相当准确，因为它做的是"奖励加下一状态的价值再减当前状态的价值"的单步更新，依赖 TD 关系成立。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">第二种更简单：不用下一状态的估计值，直接用这条轨迹真实的未来奖励总和，$A(s,a)=\sum_{t'=t}^{T}r_{t'}-V(s)$。这样只需要让 $V$ 与回报总和之间的差异最小，不必要求两者之间有精确的 TD 关系；它对应的就是简单且流行的 AWR。讲稿也提到，$r+V(s')$ 的差分写法同样正确、在离线数据上效果通常不错，只是方差比较大；想要更细的优势估计当然也可以用 GAE。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">为什么离线场景更愿意用蒙特卡洛？一是数据量大，方差的顾虑小，估计也更准确；二是它足够简单——先用监督学习拟合价值函数，再用加权监督学习拟合策略，写出来非常简洁。不过讲稿也指出，即便有离线数据，这里的估计方差仍比后面要讲的其他方法更大。</p>
+<h2 id="s-08" data-searchable data-search-kind="章节" data-search-target="s-08">零优势与加权演员评论家</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">留个思考题：如果数据集是确定性的——比如那辆车在车道里永远直着开，你从没见过它左转或右转——用这套算法拟合出的优势会是什么样？讨论后的答案是：总是执行同一个动作，累计奖励就等于 $V$，于是优势全是 $0$；代进目标里，指数项变成 $1$，算法退回了基础模仿学习。这其实很合理，因为看不到动作上的变化，你本来就不可能比行为策略做得更好。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">那实际中优势会不会总是接近 $0$？不是。策略对其他动作的真实优势本来就不为 $0$，只是数据里没记录这些动作；只要数据里的动作有变异性，从一个状态出发就会观察到各种动作，优势也会明显偏离 $0$。讲稿举的例子是：回报可能是 $10$、$1$、$-5$，价值函数估出来的是它们的平均（讲稿取约 $3$），于是对应的优势约为 $7$、$-2$、$-8$；状态稍有波动、哪怕与数据里的很像，优势也会跟着变。这也说明采集离线数据时偶尔偏离专家策略、多覆盖一些动作是有好处的——如果专家策略并非最优，你需要引入变异性，数据里才可能出现超越专家的表现。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">把算法完整写出来：先用蒙特卡洛回归拟合价值函数 $\hat V$，再以 $\exp\big(\beta\hat A\big)$ 为权重、最大化数据里各动作的对数概率来训练策略，其中 $\hat A=\sum_{t'=t}^{T}r_{t'}-\hat V(s)$，$\beta$ 是控制分布尖锐程度的温度超参数。它的优点是极其简单，可能是最容易实现的方案，有望超过过滤模仿；而且它只评估数据里存在的动作，不查询也不训练分布外的动作，因此更稳定。缺点是蒙特卡洛估计的方差可能较大，而且学到的是行为策略的优势、而不是当前学习策略的优势，基于这组数据能提升的空间有限。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">如果能去掉蒙特卡洛、改用自举，前提是不要查询分布外的 Q。改动其实很小：把目标里那个"从当前策略采样的动作"换成从数据集里采的 $a'$，得到 $A(s,a)\approx r(s,a)+\gamma Q(s',a')-V(s)$，其中 $(s',a')$ 都来自数据，这样就有监督目标了。这就是<strong>优势加权演员评论家</strong>（advantage-weighted actor-critic, AWAC），它补上了 AWR 不能使用自举的弱点；但它仍然在为 $\pi_\beta$ 估价值，这依然是个缺点。接下来的问题是：能不能直接估出一个比行为策略更优的 Q 函数？</p>
+<h2 id="s-09" data-searchable data-search-kind="章节" data-search-target="s-09">期望回归与隐式Q学习</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">先看清自举目标到底在拟合什么。在一个状态上，数据反映的是一种结果的分布，而不是一个数值：这个动作可能拿到 $10$，那个可能拿到 $1$，另一个是 $-5$。用蒙特卡洛回归、以 L2 损失训练时，拟合到的是这个分布的平均值；如果想得到比行为策略更优的价值函数，就可以去拟合别的百分位数，比如第 70 百分位。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">实现方式是把对称损失换掉，改用<strong>期望回归</strong>（expectile regression）的非对称损失：$$L^{\lambda}_{\text{exp}}(e)=|\lambda-\mathbf{1}(e&lt;0)|\,e^{2}$$ 其中 $\lambda\in(0,1)$，$e=\text{目标}-V$。$\lambda=0.5$ 时正负误差受到同等惩罚，就是标准的 L2 目标；$\lambda&lt;0.5$ 时大于 $0$ 的误差权重降低、小于 $0$ 的误差权重提高；$\lambda&gt;0.5$ 时反过来，轻微高估受到的惩罚更轻。直观地说，当取均值的结果是 $3$ 时，对某些 $\lambda$，期望分位数的最优解可能变成 $6$——拟合出的 $V$ 比均值更高，策略也就能更好。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">于是得到<strong>隐式 Q 学习</strong>（implicit Q-learning, IQL）：用期望回归损失拟合价值函数，用均方误差拟合 Q 函数，而 Q 的自举目标直接取价值函数：$$L_V(\psi)=\mathbb{E}\big[L^{\lambda}_{\text{exp}}(\hat Q(s,a)-V_\psi(s))\big],\qquad L_Q(\theta)=\mathbb{E}\big[(r(s,a)+\gamma V_\psi(s')-Q_\theta(s,a))^{2}\big]$$ 两个函数拟合好后，用 $\hat A=\hat Q-\hat V$ 估计优势，再按 AWR 的方式以 $\exp(\beta\hat A)$ 给对数概率加权训练策略。用 Q 配合自举、而不是用蒙特卡洛回报配合期望损失，是因为 Q 的方差比一串奖励之和要小；这套思路对蒙特卡洛同样适用。此外，actor 与 critic 的训练是分开的：先用数据把 value 和 Q 拟合好，训练够了再训练策略。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">关于 $\lambda$ 怎么设：离线时数据固定、不来自当前策略，设成固定值就行，因为我们就是想要一个比行为策略好的固定量；一旦开始收集在线数据，数据会偏向更优的策略，这时把 $\lambda$ 调回 $0.5$ 可能更合适。有人接着问这样会不会有高估——讲稿的澄清是，算法绝不把数据里没有的动作当输入，所以不存在分布外动作上的高估；我们确实是在有意识地估计一个比 $\pi_\beta$ 更好的策略的价值（也就是故意把 $\pi_\beta$ 的估值抬高），因为目标本来就是要比行为策略好一截。</p>
+<h2 id="s-10" data-searchable data-search-kind="章节" data-search-target="s-10">离线强化学习总结</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">收尾时把重点串起来：在线收集数据很贵，因为每跑一次算法都得重新获取数据，而复用离线数据非常有用；离线强化学习的一大难点是行为策略与学习策略之间的<strong>分布偏移</strong>。应对方式主要有两类：一是像过滤或加权的模仿学习那样，只监督数据里出现过的动作，把策略显式地约束在行为策略附近，从而缓解分布偏移；二是用奖励信息加权、用轨迹拼接的思路，超越基础模仿学习。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">实践建议：做离线训练时，<strong>行为克隆</strong>（behavior cloning, BC）和隐式 Q 学习都是不错的选择，尤其在数据量较大时 IQL 通常表现更好；如果打算"离线预训练 + 在线微调"，IQL 非常合适，用它来收集在线数据效果也不错。IQL 还有一个变体 <strong>IDQL</strong>，用扩散策略（diffusion policy）来构造策略网络，效果同样很好，对 IQL 这类算法感兴趣的话值得了解一下——它不仅用了扩散模型，更新方式也有所不同。</p>
+<!-- lecture-nav -->
+  </div>
+  <div class="pager">
+    <a href="../06-q-learning/"><small>上一讲</small><strong>06 Q-Learning</strong></a>
+    <a class="next" href="../08-reward-learning/"><small>下一讲</small><strong>08 Reward Learning</strong></a>
+  </div>
+</article>
+
+    </div>
+    <aside class="page-toc" aria-label="本页内容">
+  <p>本页内容</p>
+  <a href="#s-01" data-toc="s-01"><span>01</span> 回顾价值估计与异策略</a>
+  <a href="#s-02" data-toc="s-02"><span>02</span> 离线强化学习的动机</a>
+  <a href="#s-03" data-toc="s-03"><span>03</span> 行为策略与数据分布</a>
+  <a href="#s-04" data-toc="s-04"><span>04</span> 分布外动作导致高估</a>
+  <a href="#s-05" data-toc="s-05"><span>05</span> 模仿学习与轨迹拼接</a>
+  <a href="#s-06" data-toc="s-06"><span>06</span> 过滤模仿与优势加权</a>
+  <a href="#s-07" data-toc="s-07"><span>07</span> 优势函数的估计</a>
+  <a href="#s-08" data-toc="s-08"><span>08</span> 零优势与加权演员评论家</a>
+  <a href="#s-09" data-toc="s-09"><span>09</span> 期望回归与隐式Q学习</a>
+  <a href="#s-10" data-toc="s-10"><span>10</span> 离线强化学习总结</a>
+  <div class="toc-foot">最后更新 · 2027-01-02<br>共 10 个主题章节</div>
+</aside>
+  </main>
+  <footer class="site-footer">
+    <span>CS224R Learning · 非官方中文学习笔记</span>
+    <span><a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a> · <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R</a></span>
+  </footer>
+</div>
+<dialog class="search-dialog" id="search-dialog" aria-label="搜索笔记">
+  <div class="search-input-row">
+    <span aria-hidden="true">⌕</span>
+    <input id="search-input" type="search" placeholder="搜索章节、小节或关键词…" autocomplete="off">
+    <button type="button" data-search-close>Esc</button>
+  </div>
+  <div id="search-results"><p class="search-help">输入中文、英文术语或小节名，例如：离线强化学习、分布偏移、外推误差、保守 Q 学习、CQL、行为克隆、离线评估。</p></div>
+  <div class="search-footer"><span>在页面正文中查找</span><span>↑ ↓ 选择 · ↵ 打开</span></div>
+</dialog>
+<script src="../assets/app.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'iframe']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

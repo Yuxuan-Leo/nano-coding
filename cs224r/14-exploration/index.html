@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>14 Exploration：探索 · CS224R Learning</title>
+<meta name="description" content="斯坦福 CS224R 第十四课课程笔记：探索（探索与利用、不确定性、UCB、Thompson 采样、内在奖励与好奇心）。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('cs224r-theme');if(t)document.documentElement.dataset.theme=t;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="nav-scrim" aria-hidden="true"></div>
+<header class="mobile-header">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <strong>CS224R <span>Learning</span></strong>
+  </a>
+  <div style="display:flex;align-items:center;gap:2px">
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span></button>
+    <button data-menu-toggle type="button" aria-label="打开目录" aria-expanded="false">☰</button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="侧边导航">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span><strong>CS224R <span>Learning</span></strong><small>深度强化学习</small></span>
+  </a>
+  <p class="edition"><span class="status-dot"></span>2026 · 中文学习笔记</p>
+  <button class="search-trigger" data-search-open type="button">
+    <span><span aria-hidden="true">⌕</span> 搜索笔记</span><kbd class="kbd">⌘K</kbd>
+  </button>
+  <nav aria-label="课程目录">
+    <div class="nav-group">
+      <p><span>01</span> Introduction</p>
+      <a class="" href="../01-introduction/index.html"><span class="nav-section">01</span> 课程介绍：什么是深度强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>02</span> Imitation Learning</p>
+      <a class="" href="../02-imitation-learning/index.html"><span class="nav-section">02</span> 模仿学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>03</span> Policy Gradients</p>
+      <a class="" href="../03-policy-gradients/index.html"><span class="nav-section">03</span> 策略梯度</a>
+    </div>
+    <div class="nav-group">
+      <p><span>04</span> Actor-Critic Methods</p>
+      <a class="" href="../04-actor-critic/index.html"><span class="nav-section">04</span> 演员-评论家方法</a>
+    </div>
+    <div class="nav-group">
+      <p><span>05</span> Off-Policy Actor-Critic</p>
+      <a class="" href="../05-off-policy-actor-critic/index.html"><span class="nav-section">05</span> 异策略演员-评论家</a>
+    </div>
+    <div class="nav-group">
+      <p><span>06</span> Q-Learning</p>
+      <a class="" href="../06-q-learning/index.html"><span class="nav-section">06</span> Q 学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>07</span> Offline RL</p>
+      <a class="" href="../07-offline-rl/index.html"><span class="nav-section">07</span> 离线强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>08</span> Reward Learning</p>
+      <a class="" href="../08-reward-learning/index.html"><span class="nav-section">08</span> 奖励学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>09</span> RL for LLMs</p>
+      <a class="" href="../09-rlhf-preference-optimization/index.html"><span class="nav-section">09</span> 用于大语言模型的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>10</span> RL for LLM Reasoning</p>
+      <a class="" href="../10-rl-llm-reasoning/index.html"><span class="nav-section">10</span> 用于大语言模型推理的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>11</span> Model-Based RL</p>
+      <a class="" href="../11-model-based-rl/index.html"><span class="nav-section">11</span> 基于模型的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>12</span> Multi-Task RL</p>
+      <a class="" href="../12-multi-task-rl/index.html"><span class="nav-section">12</span> 多任务强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>13</span> Meta RL</p>
+      <a class="" href="../13-meta-rl/index.html"><span class="nav-section">13</span> 元强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>14</span> Exploration</p>
+      <a class="active" href="../14-exploration/index.html"><span class="nav-section">14</span> 探索</a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R ↗</a><br>
+    <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    <p>非官方中文学习笔记<br>仅用于学习交流</p>
+  </div>
+</aside>
+<div class="page">
+  <header class="topbar">
+    <div><a href="../index.html">CS224R Learning</a><span class="crumb-sep">/</span><span class="crumb-current">14 Exploration</span></div>
+    <div><a href="14-exploration.md" download>Markdown ↓</a><span>·</span><span>10 个章节</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span><span>切换阅读外观</span></button></div>
+  </header>
+  <main id="main" class="reading-layout" tabindex="-1">
+    <div>
+      <article>
+  <p class="chapter-eyebrow">STANFORD CS224R <span>/</span> LECTURE 14 <span>/</span> EXPLORATION</p>
+  <h1>14 Exploration</h1>
+  <p class="chapter-subtitle">探索</p>
+  <div class="chapter-meta">
+    <span>10 个主题章节</span><span class="meta-dot"></span>
+    <span>课程笔记</span>
+    <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=14" target="_blank" rel="noopener">Bilibili 原视频 ↗</a>
+    <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-14-exploration.md" target="_blank" rel="noopener">参考资料 ↗</a>
+  </div>
+  <aside class="callout">
+    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=14" target="_blank" rel="noopener">CS224R 2025 春季第 14 讲课程视频</a>（中文配音，39:48），由自动转写后人工分段、起小标题并校正术语；符号统一用 LaTeX 排版。另参考 <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-14-exploration.md" target="_blank" rel="noopener">ShaneLiu04/cs224-r · Lecture 14 笔记（Exploration）</a> 对照整理。</p>
+  </aside>
+  <div class="prose">
+<h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">稀疏奖励让探索变难</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">强化学习在很多任务上表现很好，比如训练智能体玩<strong>打砖块</strong>（breakout），奖励就是分数，信号密集、目标明确，很容易练出高分玩家。但换到《蒙特祖玛的复仇》（Montezuma's Revenge）这类游戏，强化学习系统就吃力得多。差别在于：后者的关键事件极其稀疏，而且往往要先完成一长串操作才能拿到奖励。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">在这款游戏里，捡到钥匙就有奖励，有了钥匙才能开门推进；画面里还有滚来滚去的骷髅要躲开，从平台边缘掉下去也得避免。这些因果关系人类一眼就能看懂，因为人知道每个图标代表什么、下一步该往哪走；算法却只能看到像素，并不知道哪些动作在长期里有用。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">讲者用一个“不知道规则、犯规就受罚”的小游戏来类比：智能体一开始完全不了解规则，一旦犯规就被扣分，但它只知道“被罚了”，并不知道为什么被罚；规则只能靠试错慢慢发现，而且往往界定模糊、看起来不合逻辑。任务越长，问题越难——强化学习要在不知道世界如何运转的前提下，找出足够长的动作序列，才能判断最终是拿到奖励还是受到惩罚。</p>
+<h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">探索与利用的权衡</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">探索问题可以从两个角度看：一是<strong>发现高回报策略</strong>，即寻找能带来奖励的动作序列——其中每个动作单独看收益都不高，组合起来才能拿到奖励；二是决定“该尝试新行为，还是坚持执行当前已知最优的策略”。这两种说法其实是一体两面：<strong>利用</strong>（exploitation）是沿用已知回报最高的做法，比如按 $Q$ 函数选动作；<strong>探索</strong>（exploration）则是尝试没做过的动作，以期获得更高回报。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">如果目标是最大化随时间累积的奖励总和，就必须在这两者之间权衡。打个比方：在陌生城市里，探索是去试一家新餐厅，利用是去你最爱的餐厅；在线广告投放中，利用是展示历史上效果最好的广告，探索是随机挑一则广告；石油钻探中，利用是开采已知能产油的地点，探索则是去新地点钻探。探索并不等于盲目乱试，关键在于决定<strong>怎样探索最有价值</strong>。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">分析探索的难度也随问题谱系上升：最简单的<strong>多臂赌博机</strong>（multi-armed bandit）没有状态、只有一个时间步；<strong>上下文赌博机</strong>（contextual bandit）在状态里加入特征；再往上是<strong>小型和大型 MDP</strong>（马尔可夫决策过程）。课程里讨论的许多大型 MDP 缺乏已知结构，无论是设计探索策略还是做理论分析都最具挑战。</p>
+<h2 id="s-03" data-searchable data-search-kind="章节" data-search-target="s-03">用遗憾衡量探索好坏</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">赌博机是理解探索的好起点：世界只相当于一个回合里的一个时间步，没有状态，奖励还是随机的。这个设定在实践里很常用。选餐厅就是标准的赌博机问题：你可以选一家从没去过的新餐厅（探索），也可以选之前给过你高回报的餐厅（利用）；而同一家餐厅每次的体验都可能不同，所以奖励是随机的。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">怎么衡量探索的效果？我们关心的是跑了 $T$ 个回合后，实际拿到的奖励和“采取最优策略时”相比差多少。这个差距叫<strong>遗憾</strong>（regret）：$$\mathrm{Regret}(T) = T\cdot \mathbb{E}[r(a^{*})] - \mathbb{E}\left[\sum_{t=1}^{T} r(a_t)\right]$$ 第一项是知道哪个动作最优、每个回合都选它所能得到的期望回报总和，第二项是实际采取动作 $a_t$ 所得的回报总和。最优策略的遗憾恒为 0；如果每一步都随机选动作，遗憾会随回合数线性增长，这说明算法根本没有利用探索来改善决策。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">好的算法应该呈现<strong>次线性</strong>的遗憾：先上升、再趋平，前面那段是探索期（收集关于问题的信息），后面平缓的那段是找到了最优解、进入利用期。画曲线时会对很多次学习过程取平均，单次运行可能因为一次坏运气出现非单调波动，但取期望后是单调的。讲者强调，遗憾主要用于<strong>分析</strong>，而不是直接优化的目标——因为最优动作并不知道，遗憾本身没法直接测出来。</p>
+<h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">乐观主义与上置信界</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">一种简单而常用的探索策略是<strong>乐观面对未知</strong>：为每个动作记录过去获得的平均收益，利用时就选平均收益最高的那个。为了鼓励探索，再给它加一项奖励估计的方差（或不确定性）：方差大说明我们对这个动作的收益没底，就把估计值往上抬，让算法愿意去试那些不确定的选项。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">如果某个动作从来没试过，它的方差估计接近无穷大，于是乐观的算法会把它排在前面——这自然保证了“每个动作至少试一次”。直觉是：在真正观察之前，先假定未知的东西是好的；观察到它其实很差，就相应下调估计。随着时间推移，方差和奖励估计都会下降，探索与利用的平衡也随之变化。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">这类方法叫<strong>上置信界</strong>（Upper Confidence Bound，UCB）算法或其变体。它在实践中使用广泛，理论上还能给出遗憾的保证。不过讲者提醒：即便是有理论保证的算法，实际表现也可能相差很大，所以接下来再看另一种思路——先对奖励分布建模，再做概率推断。</p>
+<h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">后验采样与汤普森采样</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">另一种思路是<strong>后验采样</strong>（posterior sampling），也叫<strong>汤普森采样</strong>（Thompson sampling）：假设每个动作的奖励服从某种分布，但分布参数未知，于是用已有数据对参数和不确定性建模。由于奖励函数的参数未知，可以把问题看成一个<strong>部分可观测的 MDP</strong>（POMDP）：你不确定会拿到高奖励还是低奖励，只能去估计“获得高奖励的概率”。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">接着从“世界可能的样子”这个模型集合中采样一个模型，假设它是对的，按这个假设采取最优动作；拿到新数据后更新信念，再采样新模型，如此循环。直觉是：<strong>采样带来探索，假设为真带来利用</strong>，反复迭代就把对世界的认识修得越来越准。这类方法在工业界的推荐系统和广告投放中应用广泛、研究充分，但理论分析比 UCB 难得多。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">讲者说明，这里只讨论单步、无状态的赌博机；虽然规模很小，但这些方法实际上非常实用。为了让大家有直观感受，他接着带大家玩一个模拟游戏。</p>
+<h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">药物试验里的算法对比</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">设定是这样的：你在一家顶尖医院当药物研发主管，突然爆发瘟疫，需要找出能治愈这种病的药。候选有 10 种药物、大约 5000 名患者，目标是用最有效的药尽可能多救人，同时还要为未来积累“哪种药更好”的信息。每种药的真实疗效都未知，所以这就是一个多臂赌博机：每选一种药，相当于拉一次老虎机的臂。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">现场演示里，同学先后选了 1、4、7 号药，患者活了；选 10 号、5 号、2 号，患者死亡。随后大家集中选 7 号和 9 号，发现 9 号确实最好、7 号也不错。把过程画成曲线，就能看到累计遗憾随时间下降，最终锁定 9 号为最优解的轨迹。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">更完整的对比图显示：<strong>后验采样</strong>（黄色/紫色）救的人最多、累计遗憾最低；纯<strong>贪心</strong>算法（绿色）只选当前看起来最好的药，随着患者数量增多表现明显变差，因为它从不再探索；<strong>$\epsilon$-贪心</strong>（红色）更贪，在患者较少时反而比 UCB 好，但长期看 <strong>UCB</strong>（蓝色）更强，因为它更重视探索、能做出更好的未来决策。讲者还提醒，$\epsilon$ 是对性能影响很大的超参数，通常要随时间逐渐变小——如果一直保持较大的 $\epsilon$，即使已经摸清了某个动作仍会偶尔随机选择，这是很糟糕的决定。</p>
+<h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">大问题中的探索困境</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">这些赌博机思路能不能迁移到机器人、大型语言模型和更复杂的 MDP 里？讲者的看法偏悲观：在大型 MDP 里从零开始探索通常很难。一些研究试图判断“这是不是新的状态或动作”并给它加奖励，或者像后验采样那样构造多个动力学模型再分别行动，但都不容易奏效。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">一方面，随机初始化的 Transformer 大语言模型想靠投票这类奖励从零训练去揣摩“怎么让用户满意”是行不通的——可能的 token 组合空间过于庞大，至少相对于大多数用户的耐心而言。另一方面，机器人要学“把水从一杯倒进另一杯”，起步时只会胡乱挥动机械臂，根本做不出有用的动作。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">实践中探索通常依赖<strong>演示数据</strong>（demonstration）和<strong>基于预训练模型的强化学习</strong>：基础模型已经掌握连贯写作，也大致知道如何对齐用户意图，能提供很好的初始化；机器人领域如果有能拿高奖励的行为示范，把它当作起点非常有效。此外<strong>奖励塑形</strong>（reward shaping）也很有用——可以在仿真里手工写出密集奖励，或者从偏好数据里学出单步奖励，从而提供相当密集的奖励信号；这些做法当然也能和示范、基础模型组合使用。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">就算在预训练模型上做强化学习，探索问题依然存在：部署时（比如厨房场景）得先拉开抽屉、打开橱柜找食材，才能动手做菜，这些动作是为了<strong>获取信息</strong>；推理型语言模型也需要先探索能解决问题的策略，而不是一上来就盲目写 token。这正是本讲后半段回到元强化学习（meta-RL）来讨论的问题。</p>
+<h2 id="s-08" data-searchable data-search-kind="章节" data-search-target="s-08">解耦探索与任务识别</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">想端到端地同时优化探索、利用和最终目标是很困难的，因为两者<strong>耦合</strong>：没学会怎么探索，就找不到食材、拿不到高奖励；可如果本来就不知道怎么完成任务，不管怎么探索奖励都很低。讲者说这是个“鸡生蛋”式的循环，端到端地一起优化时目标本身就很难优化。也有其他替代做法，它们更好优化，但最终效果可能差很多。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">讲者介绍的方法试图两全：让策略针对<strong>不同的环境或任务</strong>去探索并收集数据，从中学会“该怎么探索”。具体做法是给每个任务一个<strong>任务标识符</strong> $u_i$（任务 ID）——可以是离散索引，也可以是文本描述或连续向量。训练时先单独训练一个<strong>探索策略</strong>用于收集经验，同时训练一个<strong>任务识别模型</strong>，目标是根据已收集的经验准确预测当前任务 ID。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">然后单独训练一个<strong>执行策略</strong>，它以任务 ID 为条件，最大化每个任务上的奖励。这样探索目标就与任务执行彻底解耦：探索策略的奖励是任务 ID 预测的准确程度（误差的相反数），跟任务完成得好坏无关；执行策略拿到 ID 就能学，不再依赖高质量的探索。测试时的流程是：先用探索策略收集经验，再用任务识别模型得到任务 ID，最后把 ID 交给执行策略去执行。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">与前几讲的多任务/元强化学习相比，这里不需要对动力学或奖励函数建模，只需要学“预测任务”的模型；区别还在于探索阶段的目标不同，以及执行阶段虽然仍在最大化奖励，却通过提供任务 ID 摆脱了对好探索的依赖。剩下的挑战是：如果用 one-hot 向量表示任务 ID，模型很难泛化到训练时没见过的任务——下一节就是这个问题的解决办法。</p>
+<h2 id="s-09" data-searchable data-search-kind="章节" data-search-target="s-09">信息瓶颈与紧凑表示</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">关键是把 one-hot 的硬编码标识符换成<strong>更紧凑的任务表示</strong>：标识符里往往既有相关信息（比如食材的位置），也有无关信息（厨房墙的颜色、装饰）。如果能把表示压缩到只保留“解决任务真正需要的东西”，它就能更好地泛化到新任务。于是探索的目标变成：通过探索恢复压缩后的任务表示 $z_i$，而不是直接预测任务 ID。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">在网络里怎么实现压缩？流程是：任务标识符输入<strong>编码器</strong> $f$，得到向量 $z_i$；再给它加上从高斯分布采样的噪声 $\epsilon$，用 $z_i+\epsilon$ 连同状态一起输入执行策略 $\pi$。噪声会造成信息损失，相当于污染信号，也可能损失有用信息；更麻烦的是，如果只用噪声训练，策略可以放大 $z_i$ 的幅度，让噪声相比之下微不足道，信息照样透传过去。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">所以还要限制表示的最大幅度：在策略损失里加一项对表示模长的惩罚，模长过大时损失急剧上升，网络必须把它压低，于是被迫丢掉对预测动作无用的信息，只保留真正需要的部分。这就是<strong>变分信息瓶颈</strong>（variational information bottleneck）。由于 $z_i+\epsilon$ 是均值为 $z_i$、方差由 $\epsilon$ 决定的高斯分布，这一惩罚等价于最小化该分布与标准正态分布之间的 KL 散度。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">为什么不用 one-hot 呢？新任务可能根本映射不到已有的某一个向量上；而学习一个连续、紧凑的潜在空间，本质上是让相似任务的表示靠得更近（比如任务一和任务四很像，就该挨在一起）。讲者补充：如果任务表示本来就是字符串描述（比如“左转”“右转”“前进”）或目标坐标这类已经剔除多余信息的形式，这一步可以直接跳过；测试时看不到真实 ID，所以预测的是 $z$ 而不是 $u$。</p>
+<h2 id="s-10" data-searchable data-search-kind="章节" data-search-target="s-10">DREAM 算法与程序找错</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">回到探索策略的奖励设计：既然模型要预测 $z$，就可以把奖励设为预测误差的相反数——但只在轨迹结束时给奖励未免太稀疏。更密集的做法是给<strong>每一步的信息增益</strong>：用上一时间步的预测误差减去当前时间步的预测误差，也就是这个动作让模型对 $z$ 的估计准了多少。这里 $z$ 的估计只基于当前时间步之前看到的数据，不会偷看未来。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">这套算法在元强化学习里叫 <strong>DREAM</strong>（解耦探索与执行的奖励，讲者也说这个缩写略微生硬），作业四中会实现它。前面说过，端到端地同时优化探索和利用能得到最优解，但样本效率极低；DREAM 把两者分开，可以证明在相当温和的假设下它同样能恢复最优的探索与利用。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">样本复杂度能说明差距：讲者构造了一个简单问题——除普通动作外还有一个特殊动作 0，先选 0 就能知道最优动作是谁，于是“先选 0、再选最优动作”就是最优的探索与利用。这种情况下端到端元强化学习大约需要 $A\log A$ 个样本（$A$ 为动作数），而 DREAM 只需要 $\log A$ 量级。在“先看清墙上颜色、再走到对应颜色物体”的任务里，端到端算法学不到好的探索，而 DREAM 会先四处走动读出标识，再前往正确位置拿奖励。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">讲者最后讲了一个应用：用这套方法给学生的程序找 bug。CS106A 的作业里学生会写打砖块游戏，常见 bug 是球被球拍卡住，一直弹来弹去、既不得分也不掉血；也有程序一撞墙就生成大量不同的球。把不同学生的程序看作不同任务，就能训练出识别程序差异、主动试探边界行为的探索策略——它会试成功通关，也会故意不击球、让球撞地板，看会发生什么。2023 年春季 CS106A 的助教用元强化学习算法预先生成并填充了评分标准，再对照智能体玩游戏的视频核对，评分速度快了 44%、准确率提升了 6%，助教们很喜欢，后续学期继续沿用。</p>
+<!-- lecture-nav -->
+  </div>
+  <div class="pager">
+    <a href="../13-meta-rl/"><small>上一讲</small><strong>13 Meta RL</strong></a>
+    <a class="next" href="14-exploration.md" download><small>下载原稿</small><strong>Markdown 文稿 ↓</strong></a>
+  </div>
+</article>
+
+    </div>
+    <aside class="page-toc" aria-label="本页内容">
+  <p>本页内容</p>
+  <a href="#s-01" data-toc="s-01"><span>01</span> 稀疏奖励让探索变难</a>
+  <a href="#s-02" data-toc="s-02"><span>02</span> 探索与利用的权衡</a>
+  <a href="#s-03" data-toc="s-03"><span>03</span> 用遗憾衡量探索好坏</a>
+  <a href="#s-04" data-toc="s-04"><span>04</span> 乐观主义与上置信界</a>
+  <a href="#s-05" data-toc="s-05"><span>05</span> 后验采样与汤普森采样</a>
+  <a href="#s-06" data-toc="s-06"><span>06</span> 药物试验里的算法对比</a>
+  <a href="#s-07" data-toc="s-07"><span>07</span> 大问题中的探索困境</a>
+  <a href="#s-08" data-toc="s-08"><span>08</span> 解耦探索与任务识别</a>
+  <a href="#s-09" data-toc="s-09"><span>09</span> 信息瓶颈与紧凑表示</a>
+  <a href="#s-10" data-toc="s-10"><span>10</span> DREAM 算法与程序找错</a>
+  <div class="toc-foot">最后更新 · 2027-01-02<br>共 10 个主题章节</div>
+</aside>
+  </main>
+  <footer class="site-footer">
+    <span>CS224R Learning · 非官方中文学习笔记</span>
+    <span><a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a> · <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R</a></span>
+  </footer>
+</div>
+<dialog class="search-dialog" id="search-dialog" aria-label="搜索笔记">
+  <div class="search-input-row">
+    <span aria-hidden="true">⌕</span>
+    <input id="search-input" type="search" placeholder="搜索章节、小节或关键词…" autocomplete="off">
+    <button type="button" data-search-close>Esc</button>
+  </div>
+  <div id="search-results"><p class="search-help">输入中文、英文术语或小节名，例如：探索、利用、不确定性、UCB、Thompson 采样、内在奖励、好奇心、RND。</p></div>
+  <div class="search-footer"><span>在页面正文中查找</span><span>↑ ↓ 选择 · ↵ 打开</span></div>
+</dialog>
+<script src="../assets/app.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'iframe']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

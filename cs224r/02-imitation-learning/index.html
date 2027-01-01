@@ -99,6 +99,10 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-01">上一讲的强化学习目标是最大化期望回报；这一讲讨论如何通过<strong>模仿优秀策略</strong>来实现它。今天的安排是：先梳理模仿学习的基础知识；再讨论如何学习<strong>表达能力更强的策略分布</strong>，以及为什么这很重要；然后讲如何从<strong>在线干预</strong>中学习；时间允许的话，还会介绍初始演示数据的收集方法。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">这一讲有几个关键学习目标：用神经网络表示概率分布，而不是确定性函数；理解表达力强的策略分布对模仿学习的重要性；弄懂模仿学习面临的主要挑战——<strong>误差累积</strong>，以及如何解决它。模仿学习的目标与强化学习类似：获得一个高奖励的好策略，把任务做好；前提是我们已经有一批由专家收集的<strong>轨迹数据</strong>。</p>
 <h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">问题设定：演示数据与行为克隆</h2>
+<figure class="embedded-slide">
+<iframe id="cs224r-goal-imitation-frame" src="goal_of_imitation_learning_slide_zh.html" title="模仿学习的目标：问题设定、演示数据与行为克隆（中文幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>模仿学习的目标：给定专家演示数据 $\mathcal{D}=\{(s_1,a_1,\dots,s_T)\}$（从未知专家策略 $\pi_{\text{expert}}$ 采样），学习一个策略 $\pi_\theta$ 使其达到专家水平；示例为人类驾驶员数据（传感器读数 + 转向指令）。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">把专家收集的这类轨迹称为<strong>演示（demonstration）</strong>，用 $\mathcal{D}$ 表示。以自动驾驶为例：收集人类驾驶汽车的数据，记录车载传感器（图像）、转向指令、加速等动作，然后模仿这些数据训练一个自动驾驶智能体。我们并不清楚人类具体如何驾驶，可以把演示数据看作从某个<strong>未知专家策略</strong> $\pi^*$ 中采样得到的；目标是通过模仿演示数据，学到一个能达到专家水平的策略。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">一个最初步的做法是：给定包含状态—动作对的演示数据集，训练策略去模仿这些演示。具体来说，把演示中的状态 $s$ 输入策略，得到预测动作 $\hat{a} \sim \pi_\theta(\cdot \mid s)$，希望预测动作尽可能接近演示者的动作，即最小化预测动作与数据中实际动作之间的差距，对所有状态—动作都这样做。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">这本质上就是<strong>对专家动作做监督学习</strong>（监督回归）：如果策略是神经网络，就是采样一个小批量做一次前向传播，得到预测动作，算出损失，再反向传播回参数，用随机梯度下降等优化器反复迭代。训练好后，直接部署策略去模仿数据里的动作即可。</p>

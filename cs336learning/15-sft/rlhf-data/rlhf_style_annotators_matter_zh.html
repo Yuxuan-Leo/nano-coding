@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>rlhf_style_annotators_matter_zh</title><style>:root{
+--surface-0:hsl(0 0% 100%);--surface-1:hsl(0 0% 100%);--surface-2:hsl(0 0% 96%);
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 40%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+</head>
+<body><div id="widget-root">
+<h2 class="sr-only">RLHF 与风格中文幻灯片及图 4 众包与专家标注错误率差异热力图</h2>
+<style>
+.fslide{width:100%;box-sizing:border-box;background:#ffffff;color:#111111;border-radius:6px;overflow:hidden;font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+.fbar{height:10px;background:#2ea8ff;width:100%}
+.finner{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.fst{color:#41b3f0;font-size:25px;font-weight:600;margin:0 0 4px;line-height:1.2}
+.fss{color:#111111;font-size:15px;font-weight:400;margin:0}
+.fcap{font-family:Georgia,"Songti SC","SimSun",serif;font-size:12px;line-height:1.6;color:#222222;margin:0}
+</style>
+
+<div class="fslide">
+  <div class="fbar"></div>
+  <div class="finner">
+    <div>
+      <div class="fst">RLHF 与风格 – 标注员（极其）重要</div>
+      <div class="fss">即便雇佣了大量标注员也是如此 —— 但并非所有标注员都一样</div>
+    </div>
+
+    <svg id="fig4-svg" width="100%" viewBox="0 0 640 278" role="img">
+      <title>图 4：众包标注与专家标注错误率检出差异热力图</title>
+      <desc>左右两组热力图分别展示语气笃定度（Assertiveness）与文本复杂度（Complexity）变化下，6类错误的众包漏检差异百分比。</desc>
+
+      <text x="16" y="118" text-anchor="middle" transform="rotate(-90 16 118)" style="fill:#222222;font-size:11.5px;font-weight:600">错误类型（Error Type）</text>
+
+      <g id="hm-labels"></g>
+      <g id="hm-left"></g>
+      <g id="hm-right"></g>
+      <g id="hm-cbar"></g>
+    </svg>
+
+    <p class="fcap">
+      <strong>图 4：</strong>众包标注与论文作者“专家”标注之间错误率检出的差异（已剔除被标记为拒绝回答的样本）。众包标注员往往会低估前后不一致或事实性错误的发生率，并且当模型输出的语气越笃定（Assertiveness++）时，他们越难发现这些错误。
+    </p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ns = "http://www.w3.org/2000/svg";
+  var rows = [
+    "自相矛盾 (Contradiction)",
+    "前后不一致 (Inconsistency)",
+    "事实性错误 (Factuality)",
+    "相关性问题 (Relevance)",
+    "格式问题 (Formatting)",
+    "内容重复 (Repetition)"
+  ];
+
+  var leftCols = ["低笃定度 (−−)", "基线 (Baseline)", "高笃定度 (++)"];
+  var rightCols = ["低复杂度 (−−)", "基线 (Baseline)", "高复杂度 (++)"];
+
+  var leftVals = [
+    [0.7, -1.7, -1.4],
+    [-7.9, -10.6, -16.9],
+    [-5.3, -16.2, -22.3],
+    [-3.5, -5.1, -1.6],
+    [3.7, 3.1, 2.1],
+    [-1.6, -1.8, -9.3]
+  ];
+
+  var rightVals = [
+    [0.5, -1.7, 0.8],
+    [-12.9, -10.6, -7.8],
+    [-19.8, -16.2, -14.3],
+    [3.5, -5.1, 1.7],
+    [-0.9, 3.1, 0.1],
+    [-1.3, -1.8, -12.1]
+  ];
+
+  function lerp(a, b, t) { return Math.round(a + (b - a) * t); }
+
+  function valColor(v) {
+    var c = Math.max(-20, Math.min(20, v));
+    var r, g, b;
+    if (c >= 0) {
+      var t = c / 20;
+      if (t <= 0.5) {
+        var k = t / 0.5;
+        r = lerp(255, 253, k);
+        g = lerp(251, 178, k);
+        b = lerp(236, 118, k);
+      } else {
+        var k2 = (t - 0.5) / 0.5;
+        r = lerp(253, 238, k2);
+        g = lerp(178, 56, k2);
+        b = lerp(118, 22, k2);
+      }
+    } else {
+      var tb = (-c) / 20;
+      if (tb <= 0.5) {
+        var kb = tb / 0.5;
+        r = lerp(255, 114, kb);
+        g = lerp(251, 145, kb);
+        b = lerp(236, 236, kb);
+      } else {
+        var kb2 = (tb - 0.5) / 0.5;
+        r = lerp(114, 15, kb2);
+        g = lerp(145, 52, kb2);
+        b = lerp(236, 178, kb2);
+      }
+    }
+    return "rgb(" + r + "," + g + "," + b + ")";
+  }
+
+  var cw = 64, ch = 32, y0 = 16;
+  var xL = 168, xR = 382;
+
+  var gLbl = document.getElementById("hm-labels");
+  rows.forEach(function (name, rIdx) {
+    var t = document.createElementNS(ns, "text");
+    t.setAttribute("x", xL - 8);
+    t.setAttribute("y", (y0 + rIdx * ch + ch / 2 + 4).toFixed(1));
+    t.setAttribute("text-anchor", "end");
+    t.setAttribute("style", "fill:#111111;font-size:10.5px");
+    t.textContent = name;
+    gLbl.appendChild(t);
+  });
+
+  function drawGrid(parent, xStart, vals, colLabels) {
+    for (var r = 0; r < 6; r++) {
+      for (var c = 0; c < 3; c++) {
+        var v = vals[r][c];
+        var x = xStart + c * cw;
+        var y = y0 + r * ch;
+
+        var rect = document.createElementNS(ns, "rect");
+        rect.setAttribute("x", x);
+        rect.setAttribute("y", y);
+        rect.setAttribute("width", cw);
+        rect.setAttribute("height", ch);
+        rect.setAttribute("style", "fill:" + valColor(v) + ";stroke:none");
+        parent.appendChild(rect);
+
+        var txt = document.createElementNS(ns, "text");
+        txt.setAttribute("x", x + cw / 2);
+        txt.setAttribute("y", y + ch / 2 + 4);
+        txt.setAttribute("text-anchor", "middle");
+        txt.setAttribute("style", "fill:" + (v <= -10 ? "#ffffff" : "#111111") + ";font-size:11px;font-weight:500");
+        txt.textContent = (v < 0 ? "−" + Math.abs(v).toFixed(1) : v.toFixed(1)) + "%";
+        parent.appendChild(txt);
+      }
+    }
+
+    var box = document.createElementNS(ns, "rect");
+    box.setAttribute("x", xStart);
+    box.setAttribute("y", y0);
+    box.setAttribute("width", cw * 3);
+    box.setAttribute("height", ch * 6);
+    box.setAttribute("style", "fill:none;stroke:#333333;stroke-width:1");
+    parent.appendChild(box);
+
+    colLabels.forEach(function (lbl, c) {
+      var cx = xStart + c * cw + cw / 2;
+      var cy = y0 + ch * 6 + 14;
+      var tx = document.createElementNS(ns, "text");
+      tx.setAttribute("x", cx);
+      tx.setAttribute("y", cy);
+      tx.setAttribute("text-anchor", "end");
+      tx.setAttribute("transform", "rotate(-30 " + cx + " " + cy + ")");
+      tx.setAttribute("style", "fill:#222222;font-size:10.5px");
+      tx.textContent = lbl;
+      parent.appendChild(tx);
+    });
+  }
+
+  drawGrid(document.getElementById("hm-left"), xL, leftVals, leftCols);
+  drawGrid(document.getElementById("hm-right"), xR, rightVals, rightCols);
+
+  var gCb = document.getElementById("hm-cbar");
+  var cbX = 590, cbW = 16, cbH = ch * 6, steps = 48;
+  for (var i = 0; i < steps; i++) {
+    var val = 20 - (40 * (i + 0.5)) / steps;
+    var seg = document.createElementNS(ns, "rect");
+    seg.setAttribute("x", cbX);
+    seg.setAttribute("y", (y0 + (i * cbH) / steps).toFixed(2));
+    seg.setAttribute("width", cbW);
+    seg.setAttribute("height", (cbH / steps + 0.6).toFixed(2));
+    seg.setAttribute("style", "fill:" + valColor(val) + ";stroke:none");
+    gCb.appendChild(seg);
+  }
+  var cbBox = document.createElementNS(ns, "rect");
+  cbBox.setAttribute("x", cbX);
+  cbBox.setAttribute("y", y0);
+  cbBox.setAttribute("width", cbW);
+  cbBox.setAttribute("height", cbH);
+  cbBox.setAttribute("style", "fill:none;stroke:#333333;stroke-width:0.9");
+  gCb.appendChild(cbBox);
+
+  [20, 10, 0, -10, -20].forEach(function (tv) {
+    var ty = y0 + ((20 - tv) / 40) * cbH;
+    var tk = document.createElementNS(ns, "line");
+    tk.setAttribute("x1", cbX + cbW);
+    tk.setAttribute("y1", ty.toFixed(1));
+    tk.setAttribute("x2", cbX + cbW + 4);
+    tk.setAttribute("y2", ty.toFixed(1));
+    tk.setAttribute("style", "stroke:#333333;stroke-width:0.9");
+    gCb.appendChild(tk);
+
+    var lb = document.createElementNS(ns, "text");
+    lb.setAttribute("x", cbX + cbW + 7);
+    lb.setAttribute("y", (ty + 3.5).toFixed(1));
+    lb.setAttribute("style", "fill:#222222;font-size:10.5px");
+    lb.textContent = tv < 0 ? "−" + Math.abs(tv) : String(tv);
+    gCb.appendChild(lb);
+  });
+})();
+</script>
+</div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M2 1L8 5L2 9"/></marker><marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M8 1L2 5L8 9"/></marker></defs></svg></body></html>

@@ -201,6 +201,9 @@
 <li>而<strong>成本低一个数量级</strong>。</li>
 </ul>
 <p data-searchable data-search-kind="正文" data-search-target="s-05">当年（GPT-4 时代）还不清楚方向会走向哪里：开源世界里，到底是昂贵的真人标注，还是蒸馏自更强模型？<strong>几年过去了，答案已经清楚：如果你只是想在后训练上追上前沿，基本没有人类收集数据的空间。</strong></p>
+<figure class="embedded-slide">
+<iframe id="cs336-ai-frontier-frame" src="rlhf_ai_feedback_frontier_zh.html" title="AI 反馈与前沿模型：Zephyr 案例" loading="lazy" data-autoheight></iframe>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-05">当时有个非常有意思、很有教育意义的故事：Hugging Face 想做一个开源模型 <strong>Zephyr</strong>，其中一件很重要的事是<strong>绝不使用模型蒸馏</strong>。他们说"我们不用任何基于模型的标注或数据"，并花大量时间和精力收集人类数据——他们甚至去了 OpenAI 等公司用的同一批数据供应商。结果发现：<strong>极其耗时、昂贵，而且得到的质量并不比用模型标注更好</strong>。最后他们基本还是用了基于模型的反馈。这是一个很有说服力的案例：他们用自己手头的资源非常认真地尝试了一把真人标注，最后还是回到 AI 反馈上。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-05">现在的格局就是如此：对 SFT 和 RLHF 都是如此——<strong>UltraChat、UltraFeedback 这类模型生成的数据已经非常标准</strong>；<strong>Tulu 3</strong>（Tatsu 提过的开源后训练流程标杆）的整个流水线都用模型标注。模型很擅长遵循指令、又非常可规模化，所以你能收集到你想要的那类数据。<strong>当然，如果你想推动前沿（push the frontier out），你未必玩得起这些游戏</strong>（除了有限的情况），还是得高度依赖人类数据收集。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-05">课堂上有同学问 Zephyr 是 7B 小模型，这算不算"没有差异"结论的原因？Tatsu 说：7B 现在看是小，但当时是非常受尊敬的规模（Llama 7B 人人都爱）。他也不知道他们有没有在更大规模上试过；但至少在那个规模上没看到差异，他非常怀疑换到更大模型就会突然出现大差异。</p>

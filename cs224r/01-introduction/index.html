@@ -100,6 +100,10 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-04">深度强化学习被用于各种高性能系统。举两个真实机器人的例子：通过强化学习习得行为的机器狗跳舞、人形机器人，它们先在仿真中训练，再迁移到现实，策略由深度强化学习训练而成。除了走路和跳舞，机器人还能用机械臂操作：这里用的有模仿学习（这仍属于本课程的范围），左边的机器人可以卸货和叠衣服，右边的能折简单的纸飞机。利用这些方法，你能做出不少很酷的东西。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">我们还可以学习如何玩复杂游戏：几年前 DeepMind 利用深度强化学习让 AI 下围棋，击败了围棋冠军李世石；另一个亮点是 AI 展现了<strong>发现新招式</strong>的天赋——有一步棋让所有围棋专家都感到惊讶，那就是<strong>第 37 手</strong>，它找到了一种人类此前未曾想到的策略。这说明强化学习能帮我们找到新的解决方案，而且不仅局限于游戏，还能帮助发现疾病或进行实验。</p>
 <figure class="embedded-slide">
+<iframe id="cs224r-why-study-slide-frame" src="why_study_deep_rl_slide_zh_hq.html" title="为什么要学习深度强化学习：精细重绘版幻灯片（中文幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>为什么要学习深度强化学习？广泛应用于高性能人工智能系统，不仅限于机器人与游戏——以训练图像生成模型遵循提示词为例：「一只骑自行车的海豚」「一只正在下国际象棋的蚂蚁」，生成效果从左到右逐步贴合提示词（每条 5 个阶段）。</figcaption>
+</figure>
+<figure class="embedded-slide">
 <iframe id="cs224r-why-study-llm-frame" src="why_study_deep_rl_llm_slide_zh.html" title="为什么现代语言模型在后训练阶段使用强化学习（中文幻灯片）" loading="lazy" data-autoheight></iframe>
 <figcaption>现代语言模型的后训练：ChatGPT、Claude、Gemini、DeepSeek、Cursor 等几乎都在后训练（post-training）阶段使用某种形式的强化学习——深度强化学习的影响远不止机器人和游戏。</figcaption>
 </figure>
@@ -121,6 +125,10 @@
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">接下来深入聊聊<strong>行为建模和强化学习</strong>。核心问题是：如何将经验转化为数据。机器人训练过程中，关键是如何把视频中的视觉信息转化为可供学习的数据；同样也可以思考如何表示 ChatGPT 中的文本信息。这两种场景下，都需关注智能体收集的经验——如何把这些经验记录为数据？在强化学习中，我们通常首先关注<strong>世界状态</strong>，用 $s$ 表示。以机器人为例，世界状态可能包括机械臂、毛巾和挂钩的位置；如果无法直接获取毛巾的信息，可能只能依赖机器人头部拍摄的图像，此外还有可获得的机械臂关节位置信息。但世界状态并不总是能直接获取，因此有时我们会用<strong>观测值</strong> $o$ 来指代它。观测值可能无法捕捉决策所需的全部信息：在 Chatbot 里，一步的观测可以看作你发给它的最新消息，单看这条最新消息没法告诉 agent 下一步该怎么回复，所以为了做决策，你得把过去的<strong>观测历史</strong>一起给它。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">接下来看 agent 怎么行动，也就是怎么做决策，这类决策称为<strong>动作</strong> $a$。我们把 agent 与环境的一次交互称为一条<strong>轨迹（trajectory）</strong>：状态和动作的序列，或者观测与动作的序列。这是一种表示行为的方式，从而生成轨迹数据集。然后，这个任务的目标是什么？这就是<strong>奖励函数</strong>的作用：它用来评估在特定状态下采取某个动作的好坏。很多时候奖励函数只关注当前状态，比如评估毛巾挂得是否平整、是否已经挂好；对聊天机器人，奖励可能来自用户满意度，或者是否点了赞。</p>
+<figure class="embedded-slide">
+<iframe id="cs224r-states-vs-observations-frame" src="states_vs_observations_slide_zh.html" title="状态与观测对比：马尔可夫状态转移图与动力学特性（中文幻灯片）" loading="lazy" data-autoheight></iframe>
+<figcaption>状态与观测对比（States vs. observations）：下一状态纯粹是当前状态和动作的函数（以及随机性）——图中 s<sub>1</sub> → s<sub>2</sub> → s<sub>3</sub>，未知动力学模型 $p(s_{t+1}|s_t,a_t)$ 与 $s_{t-1}$ 相互独立（马尔可夫性）；观测 $o_t$ 由状态 $s_t$ 决定，动作 $a_t$ 影响下一状态。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">现在看状态与观测的区别，这特别像马尔可夫链。先看世界的初始状态（比如毛巾在桌上、旁边有挂钩、机器人摆出中立姿势），接着机器人采取行动（比如把机械臂移动到某个位置）；下一个状态由当前状态和动作决定——我们可把环境的变化看作一种<strong>动力学函数</strong>：给定状态 $s_2$ 和动作 $a_2$，存在到 $s_3$ 的概率分布。$s_3$ 与 $s_2$ 和 $a_2$ 有关，与 $s_1$ 无关；以 $s_2, a_2$ 为条件时，$s_3$ 与 $s_1$ 独立——这叫<strong>马尔可夫性质</strong>，它在深度强化学习中非常有用，能帮你把问题拆解、不用管前面的依赖关系。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">如果改用观测值代替状态，情况就有点不一样：下一时刻的观测 $o_3$ 不只是 $o_2$ 和 $a_2$ 的函数；在无法观察状态时，它也是 $o_1$ 的函数。世界如何演变的动态我们并不知晓，也无法直接观察（比如电力情况），更无法预测未来；这些动态变化与历史无关时，就是马尔可夫性质。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">课堂问答：实际操作中需要多少历史观测数据来推断当前状态？这得看具体应用领域。在机器人场景里，往往只需要当前传感器数据就够了，不过也取决于传感器类型——触觉传感器提供的信息通常没那么丰富，毕竟不如视觉直观：没碰到桌子时，你根本不知道离它有多近，一碰就知道了；所以它比图像更部分可观测，加上图像数据就能拼凑出更完整的状态图景。奖励函数为何是状态和动作的函数，而非仅状态？比如省电，就得从动作设计上想办法（别让电机一直紧绷），为防止电机过载必须对动作加以约束，比如给关节扭矩加惩罚项；很多情况下只依赖当前状态就够了，但有时需要对过度动作施加惩罚。既然观测只是状态的一部分，为什么未来的观测不能独立于过去的观测？可以用触觉例子：先接触物体、断开、再次接触，这种情况下最近过去的观测对当前状态的信息量其实很有限，而当前观测能揭示更多细节；熟悉图模型的人可以通过边缘化这些变量来理解。要预测 $o_3$ 就必须利用所有历史观测，而观测依赖状态，状态往往未知。</p>

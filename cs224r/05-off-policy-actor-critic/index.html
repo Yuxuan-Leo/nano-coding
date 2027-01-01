@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>05 Off-Policy Actor-Critic：异策略演员-评论家 · CS224R Learning</title>
+<meta name="description" content="斯坦福 CS224R 第五课课程笔记：异策略演员-评论家（重要性权重、PPO、经验回放、Q 函数拟合）。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('cs224r-theme');if(t)document.documentElement.dataset.theme=t;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="nav-scrim" aria-hidden="true"></div>
+<header class="mobile-header">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <strong>CS224R <span>Learning</span></strong>
+  </a>
+  <div style="display:flex;align-items:center;gap:2px">
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span></button>
+    <button data-menu-toggle type="button" aria-label="打开目录" aria-expanded="false">☰</button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="侧边导航">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span><strong>CS224R <span>Learning</span></strong><small>深度强化学习</small></span>
+  </a>
+  <p class="edition"><span class="status-dot"></span>2026 · 中文学习笔记</p>
+  <button class="search-trigger" data-search-open type="button">
+    <span><span aria-hidden="true">⌕</span> 搜索笔记</span><kbd class="kbd">⌘K</kbd>
+  </button>
+  <nav aria-label="课程目录">
+    <div class="nav-group">
+      <p><span>01</span> Introduction</p>
+      <a class="" href="../01-introduction/index.html"><span class="nav-section">01</span> 课程介绍：什么是深度强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>02</span> Imitation Learning</p>
+      <a class="" href="../02-imitation-learning/index.html"><span class="nav-section">02</span> 模仿学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>03</span> Policy Gradients</p>
+      <a class="" href="../03-policy-gradients/index.html"><span class="nav-section">03</span> 策略梯度</a>
+    </div>
+    <div class="nav-group">
+      <p><span>04</span> Actor-Critic Methods</p>
+      <a class="" href="../04-actor-critic/index.html"><span class="nav-section">04</span> 演员-评论家方法</a>
+    </div>
+    <div class="nav-group">
+      <p><span>05</span> Off-Policy Actor-Critic</p>
+      <a class="active" href="../05-off-policy-actor-critic/index.html"><span class="nav-section">05</span> 异策略演员-评论家</a>
+    </div>
+    <div class="nav-group">
+      <p><span>06</span> 更多</p>
+      <a class="is-disabled" href="#" aria-disabled="true" tabindex="-1"><span class="nav-section">—</span> 后续课程整理中</a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R ↗</a><br>
+    <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    <p>非官方中文学习笔记<br>仅用于学习交流</p>
+  </div>
+</aside>
+<div class="page">
+  <header class="topbar">
+    <div><a href="../index.html">CS224R Learning</a><span class="crumb-sep">/</span><span class="crumb-current">05 Off-Policy Actor-Critic</span></div>
+    <div><a href="05-off-policy-actor-critic.md" download>Markdown ↓</a><span>·</span><span>10 个章节</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span><span>切换阅读外观</span></button></div>
+  </header>
+  <main id="main" class="reading-layout" tabindex="-1">
+    <div>
+      <article>
+  <p class="chapter-eyebrow">STANFORD CS224R <span>/</span> LECTURE 05 <span>/</span> OFF-POLICY ACTOR-CRITIC</p>
+  <h1>05 Off-Policy Actor-Critic</h1>
+  <p class="chapter-subtitle">异策略演员-评论家</p>
+  <div class="chapter-meta">
+    <span>10 个主题章节</span><span class="meta-dot"></span>
+    <span>课程笔记</span>
+    <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=5" target="_blank" rel="noopener">Bilibili 原视频 ↗</a>
+    <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-05-off-policy-actor-critic.md" target="_blank" rel="noopener">参考资料 ↗</a>
+  </div>
+  <aside class="callout">
+    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=5" target="_blank" rel="noopener">CS224R 2025 春季第 5 讲课程视频</a>（中文配音，42:36），由自动转写后人工分段、起小标题并校正术语；符号统一用 LaTeX 排版。另参考 <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-05-off-policy-actor-critic.md" target="_blank" rel="noopener">ShaneLiu04/cs224-r · Lecture 05 笔记（Off-Policy Actor-Critic）</a> 对照整理。</p>
+  </aside>
+  <div class="prose">
+<h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">开场回顾与今天的主题</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">先回顾前几讲：策略梯度是第一个强化学习算法——运行策略收集一批数据、用数据改进策略、重复这个过程；具体使用未来奖励较高的动作概率上升，减去平均奖励作为基线等；还讲了<strong>重要性权重</strong>（新旧策略动作概率之比），用来在<strong>同一批数据上做多次梯度更新</strong>。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">然后讲了<strong>价值函数</strong> $V^\pi(s)$（从状态 $s$ 按策略 $\pi$ 执行能获得的期望奖励总和）和 <strong>Q 函数</strong> $Q^\pi(s,a)$（先从 $s$ 采取动作 $a$ 再按策略走），以及<strong>优势函数</strong> $A^\pi(s,a) = Q^\pi(s,a) - V^\pi(s)$——采取某个动作比遵循策略好多少。用 AlphaGo 的例子：reward 是比赛输赢，价值函数是给定棋盘状态和策略的预期结果，策略越好价值越高。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">上周讲了 on-policy 的演员-评论家方法：用优势函数代替轨迹回报来引导策略梯度，以及如何通过蒙特卡洛/自举/N 步回报来估计优势（策略评估）。<strong>今天的主题</strong>：把 actor-critic 变成 <strong>off-policy</strong>（异策略）——更高效地复用旧数据，并对比 PPO、SAC 和模仿学习；核心目标是理解 PPO 和 SAC 这些实用算法背后的关键概念。</p>
+<h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">多步梯度更新与重要性权重</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">在 on-policy 的 actor-critic 中：第一步用当前策略采样数据、拟合价值函数和优势；然后用这个方程估计优势并计算策略梯度、更新参数。如果想对同一批数据做<strong>多次梯度更新</strong>，就需要能评估“数据不是当前策略采样时”的梯度：例如第五步之后的参数 $\theta'$ 与第一步收集数据时的 $\theta$ 已经不一样了。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">为此使用<strong>重要性权重</strong>，与前几讲相同：在给定状态—动作下，新策略概率与旧策略概率之比 $\frac{\pi_{\theta'}(a\mid s)}{\pi_{\theta}(a\mid s)}$。新的目标/梯度就是：$\nabla_{\theta'} J \approx \mathbb{E}\left[\frac{\pi_{\theta'}(a\mid s)}{\pi_{\theta}(a\mid s)}\, A^\pi(s,a)\right]$，其中优势 $A$ 还是基于<strong>旧策略</strong> $\pi_\theta$ 估计的。这样一来就能对同一批数据做多次梯度更新，减少重新采样的次数。</p>
+<h2 id="s-03" data-searchable data-search-kind="章节" data-search-target="s-03">构造替代目标函数</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">实际操作时我们借助一个<strong>替代目标函数（surrogate objective）</strong>，让 PyTorch 自动微分直接算出梯度。做法：利用 $\nabla_\theta \pi_\theta = \pi_\theta \nabla_\theta \log \pi_\theta$ 这个恒等式，把梯度写成某个目标函数的梯度。替代目标函数是：$J(\theta') = \mathbb{E}\left[\frac{\pi_{\theta'}(a\mid s)}{\pi_{\theta}(a\mid s)}\, A^\pi(s,a)\right]$，对 $\theta'$ 求导就得到上面的梯度（其他项不变）。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">直觉上：策略会倾向于选那些<strong>优势为正</strong>的动作、提高这些动作的概率——尤其那些原本概率很低、需要大幅提升的动作（这样比率才能很高）；对负优势动作则降低其概率。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">但要注意：这些优势仍然基于<strong>旧策略</strong>计算，而且是基于<strong>一批有限数据</strong>估计的。如果在替代目标上做太多梯度步，就可能“过拟合”这些优势——它们已经过时、不再适合新策略，导致学习过程非常不稳定。</p>
+<h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">梯度步数太多会怎样</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">怎么看这个问题：横轴是收集到的数据量，纵轴是学习过程中策略的奖励。如果每收集一批数据只做一个梯度更新，学习可能很慢（需要大量数据点）。稍微加大梯度步数（比如 5 步）学习会快一些；但如果太贪心、对这个目标做太多梯度步，就会<strong>过拟合优势</strong>——起初 reward 可能飙升，随后学习不稳定甚至崩溃。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">原因是：新策略会大幅偏离旧策略；旧优势在新策略下过时，继续优化只会把一些动作的概率推得极高（比如接近 1）。过拟合的策略在外面的表现可能很糟：比如一个 2D 网格中的智能体本来应该向右走到目标，过拟合的策略可能只学会“一直向右走”但没学会在该停的地方停下，最后卡在角落——它只知道怎么走，不知道什么时候停。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">所以需要一个约束：<strong>让新策略不要偏离旧策略太远</strong>。有两条路径：在替代目标里加一个鼓励策略保持相似的项（KL 惩罚），或者直接改造重要性比率（PPO 的裁剪）。从替代目标看会更直观，从梯度看 PPO 有点复杂。</p>
+<h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">约束一：KL 惩罚</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">方法之一：在替代目标中加入一项，专门鼓励策略保持相似——策略代表动作分布，所以加两个分布之间的 <strong>KL 散度</strong>：$$J(\theta') = \mathbb{E}\left[\frac{\pi_{\theta'}(a\mid s)}{\pi_{\theta}(a\mid s)}\, A\right] - \beta\, \mathrm{KL}\big(\pi_{\theta'}(\cdot\mid s)\,\|\,\pi_{\theta}(\cdot\mid s)\big)$$ 我们在最大化原始目标的基础上加一个惩罚项，防止策略偏离之前的行为太远；β 是超参数，控制允许偏移的程度，通常在一个数量级内调即可。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">这个惩罚项限制了重要性比率的范围，鼓励比率接近 1——既不能把它推到无穷大（旧策略概率很小时），也不能直接推到 0（新策略概率很小时）。在实践中，有时要对旧策略的概率做缓存（而不必保留完整旧模型权重），但大模型时内存开销还是挺麻烦的。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">这种带 KL 惩罚的版本对应基于 KL 的 PPO 变体（现在不算主流，但在偏好优化中应用很广泛，几周后可能还会遇到）。实际操作时把 KL 项加进替代目标，让 PyTorch 计算梯度即可。</p>
+<h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">约束二：PPO 裁剪目标</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">第二种方法不去显式惩罚偏离，而是直接消除“大幅改变比率”的动机：<strong>裁剪（clip）重要性比率</strong>，使其不超过/不低于某个阈值。记 $r_t(\theta') = \frac{\pi_{\theta'}(a\mid s)}{\pi_{\theta}(a\mid s)}$，把比率截断到 $[1-\epsilon, 1+\epsilon]$（比如 $\epsilon = 0.2$：低于 0.8 取 0.8，高于 1.2 取 1.2；写成 $\min(\max(r, 1-\epsilon), 1+\epsilon)$）。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">如果比率一旦超过 1.2 就不能再通过继续增大概率而获益（目标固定为 1.2×优势），它就不再被激励进一步偏离旧策略——这不是显式的约束，而是消除了偏离的动机。这就是 PPO 的核心思路。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">但还有一个小问题：极少数情况下，裁剪反而能让目标变得更好（比如负优势时把过大的比率裁剪到 1.2 反而“更不坏”；正优势而比率很小被裁剪到 0.8 同理）。所以 PPO 的最终目标是：$$J^{\text{CLIP}}(\theta') = \mathbb{E}\left[\min\left(r\, A,\; \mathrm{clip}(r, 1-\epsilon, 1+\epsilon)\, A\right)\right]$$ 取<strong>最小值</strong>是为了保证裁剪不会让目标函数变得更好——即裁剪后的目标是原始代理目标的<strong>下界</strong>。我们最大化这个下界就足够安全；这是 PPO 的第一个技巧。</p>
+<h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">PPO 的技巧三：GAE 与完整流程</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">PPO 的第三个技巧是优势估计：不再是单步 TD（$r + V(s') - V(s)$），而是使用<strong>多步回报/广义优势估计（GAE）</strong>。直觉上，不同步数的回报方差、偏差不同，可以把它们加权平均：用参数 $\lambda$（常取 0.95 左右）把不同步数的回报按权重 $\lambda^k$ 组合；实现上先拟合 $V$，再计算各步 TD 误差 $\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)$，然后用递推 $A_t^{GAE} = \delta_t + \gamma\lambda\, A_{t+1}^{GAE}$ 从后向前算。这个技巧我自己不太确定是否必要、没做过对比，但实践中常用。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">完整的 PPO 流程：采样一批数据（约 2000 timesteps）→ 拟合价值函数 $V$ → 用 GAE 估计优势 → 用带裁剪的替代目标做多次梯度更新（常见设置：10 epochs、batch size 64、约 300 个梯度步、clip $\epsilon\approx 0.2$）→ 重复；外层循环约 500 次、总计约 100 万 timesteps 经验。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">对比曲线：PPO 比 vanilla policy gradient（不拟合优势函数、不做裁剪）经验更少却提升更快——因为它拟合优势函数且对梯度做裁剪，使得同一批数据上多走几步也不失稳。超参数因环境而异（1Hz 控制与 50Hz 控制不同、语言模型和人形机器人不同），一般在一两个环境上调好再迁移。</p>
+<h2 id="s-08" data-searchable data-search-kind="章节" data-search-target="s-08">更 off-policy：经验回放</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">目前我们还是在用一批数据做多次梯度更新；能不能更 off-policy 一些——<strong>复用之前的数据批次</strong>，甚至全部历史经验？思路之一：保留所有过往数据并引入<strong>回放缓冲区（replay buffer）</strong>：不断往里面添加新数据、偶尔删掉过时的样本；之所以叫“重放”，是因为你在重放过去的经验。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">流程：从空 buffer 开始 → 用策略收集经验并存入 buffer → 从 buffer 中随机采一个小批量 $(s, a, r, s')$（有时也会采到刚存入的经验）→ 用这批数据更新价值函数/优势函数 → 计算策略梯度并更新策略 → 重复。可以逐时间步实时更新，而不是整批处理。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">关键改动是：更新策略时数据来自回放缓冲区，而不是仅仅使用最近的数据——即对整个历史经验做梯度更新，所以数据效率更高。但这样会带来两个新问题。</p>
+<h2 id="s-09" data-searchable data-search-kind="章节" data-search-target="s-09">回放带来的问题与 Q 函数拟合</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">第一，若用 buffer 的所有数据拟合 V，它们来自不同的历史策略；我们到底是在为哪个策略学习价值函数？答案不是那么干脆：当前策略的数据很少（最多一个点），其余都是别的策略产生的；学到的 V 对应的是<strong>所有过去策略的混合</strong>（某种混合分布），肯定不是当前策略的价值函数。而动作也不是当前策略会采取的动作；把这些优势拿来用就不匹配了。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">解决思路：与其拟合 $V$，不如拟合 <strong>$Q$ 函数</strong>——$Q^\pi(s,a)$ 作为输入包含状态和动作，定义良好，不受“动作必须来自策略”的限制。利用递归关系：$$Q^\pi(s,a) = r(s,a) + \mathbb{E}_{s'}\big[V^\pi(s')\big] = r(s,a) + \mathbb{E}_{s'}\big[\mathbb{E}_{a'\sim\pi(\cdot\mid s')}[Q^\pi(s', a')]\big]$$ 即当前时间步的 Q 等于当前奖励加上下一时间步 Q 的期望（对下一状态和策略动作求期望）。这个方程对任意状态—动作都成立，没有额外假设。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">于是可以这样做：从 buffer 采 $(s, a, r, s')$（状态、动作都来自旧策略），但对 <strong>$s'$ 用当前策略采样一个动作 $a'$</strong>（而不是用数据里的动作），目标标签就是 $r + \gamma Q_\phi(s', a')$；用监督学习（L2）拟合 $Q_\phi(s,a)$。因为 $a'$ 来自当前策略，这实际上是在估计<strong>当前策略</strong>的 Q。需要注意：数据必须覆盖与当前策略动作相似的情况——如果状态/动作覆盖不足，Q 的估计会失真，必须补采当前策略数据；另外需要对下一状态和策略动作的期望取 (多个) 样本近似。</p>
+<h2 id="s-10" data-searchable data-search-kind="章节" data-search-target="s-10">完整的 off-policy 演员-评论家算法与对比</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">最后的完整算法：采样一个小批量 $(s, a, r, s')$（$s,a$ 来自 buffer）→ 用当前策略在 $s'$ 下采样动作 $a'$ → 目标 $y = r + \gamma Q_\phi(s', a')$ → 用 L2 损失拟合 Q 函数 → 策略梯度更新：$\nabla_\theta \log \pi_\theta(a\mid s)\, Q_\phi(s,a)$（动作 $a$ 从当前策略采样）→ 重复。这里不再减基线 V（用 Q 而不是优势），方差会更高，但数据更多（可利用全部 buffer 数据）；另外用当前策略采样的动作通常优于过去的动作。缓冲区中的状态不是当前策略产生的，我们无能为力，但这未必是坏事：相当于在更广的状态分布上训练策略。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">这就是 <strong>SAC（Soft Actor-Critic）</strong> 的前身/近亲；还有更高级的方法（如 SAC 的熵正则化）下节课看。与 PPO 对比：使用回放缓冲区的 SAC 数据效率高很多，但超参数更难调、使用价值函数时稳定性通常不如 PPO；PPO 稳定但数据效率低，在仿真中可大量采样、再把策略迁移到现实（例如仿真里训练的策略可以直接在真机器人上 2 小时学会走路；把魔方复原的策略在仿真中约 5 分钟训练出来）。看结果：某些操作任务上 RL 在测试任务上取得 100% 成功率，而模仿学习低很多，且 RL 策略速度更快。</p>
+<!-- lecture-nav -->
+  </div>
+  <div class="pager">
+    <a href="../04-actor-critic/"><small>上一讲</small><strong>04 Actor-Critic Methods</strong></a>
+    <a class="next" href="05-off-policy-actor-critic.md" download><small>下载原稿</small><strong>Markdown 文稿 ↓</strong></a>
+  </div>
+</article>
+
+    </div>
+    <aside class="page-toc" aria-label="本页内容">
+  <p>本页内容</p>
+  <a href="#s-01" data-toc="s-01"><span>01</span> 开场回顾与今天的主题</a>
+  <a href="#s-02" data-toc="s-02"><span>02</span> 多步梯度更新与重要性权重</a>
+  <a href="#s-03" data-toc="s-03"><span>03</span> 构造替代目标函数</a>
+  <a href="#s-04" data-toc="s-04"><span>04</span> 梯度步数太多会怎样</a>
+  <a href="#s-05" data-toc="s-05"><span>05</span> 约束一：KL 惩罚</a>
+  <a href="#s-06" data-toc="s-06"><span>06</span> 约束二：PPO 裁剪目标</a>
+  <a href="#s-07" data-toc="s-07"><span>07</span> PPO 的技巧三：GAE 与完整流程</a>
+  <a href="#s-08" data-toc="s-08"><span>08</span> 更 off-policy：经验回放</a>
+  <a href="#s-09" data-toc="s-09"><span>09</span> 回放带来的问题与 Q 函数拟合</a>
+  <a href="#s-10" data-toc="s-10"><span>10</span> 完整的 off-policy 演员-评论家算法与对比</a>
+  <div class="toc-foot">最后更新 · 2027-01-02<br>共 10 个主题章节</div>
+</aside>
+  </main>
+  <footer class="site-footer">
+    <span>CS224R Learning · 非官方中文学习笔记</span>
+    <span><a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a> · <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R</a></span>
+  </footer>
+</div>
+<dialog class="search-dialog" id="search-dialog" aria-label="搜索笔记">
+  <div class="search-input-row">
+    <span aria-hidden="true">⌕</span>
+    <input id="search-input" type="search" placeholder="搜索章节、小节或关键词…" autocomplete="off">
+    <button type="button" data-search-close>Esc</button>
+  </div>
+  <div id="search-results"><p class="search-help">输入中文、英文术语或小节名，例如：异策略、重要性采样、PPO、裁剪、KL 约束、经验回放、Q 函数。</p></div>
+  <div class="search-footer"><span>在页面正文中查找</span><span>↑ ↓ 选择 · ↵ 打开</span></div>
+</dialog>
+<script src="../assets/app.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'iframe']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>03 Policy Gradients：策略梯度 · CS224R Learning</title>
+<meta name="description" content="斯坦福 CS224R 第三课课程笔记：策略梯度（REINFORCE、基线、重要性采样）。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('cs224r-theme');if(t)document.documentElement.dataset.theme=t;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="nav-scrim" aria-hidden="true"></div>
+<header class="mobile-header">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <strong>CS224R <span>Learning</span></strong>
+  </a>
+  <div style="display:flex;align-items:center;gap:2px">
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span></button>
+    <button data-menu-toggle type="button" aria-label="打开目录" aria-expanded="false">☰</button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="侧边导航">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span><strong>CS224R <span>Learning</span></strong><small>深度强化学习</small></span>
+  </a>
+  <p class="edition"><span class="status-dot"></span>2026 · 中文学习笔记</p>
+  <button class="search-trigger" data-search-open type="button">
+    <span><span aria-hidden="true">⌕</span> 搜索笔记</span><kbd class="kbd">⌘K</kbd>
+  </button>
+  <nav aria-label="课程目录">
+    <div class="nav-group">
+      <p><span>01</span> Introduction</p>
+      <a class="" href="../01-introduction/index.html"><span class="nav-section">01</span> 课程介绍：什么是深度强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>02</span> Imitation Learning</p>
+      <a class="" href="../02-imitation-learning/index.html"><span class="nav-section">02</span> 模仿学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>03</span> Policy Gradients</p>
+      <a class="active" href="../03-policy-gradients/index.html"><span class="nav-section">03</span> 策略梯度</a>
+    </div>
+    <div class="nav-group">
+      <p><span>04</span> Actor-Critic Methods</p>
+      <a class="" href="../04-actor-critic/index.html"><span class="nav-section">04</span> 演员-评论家方法</a>
+    </div>
+    <div class="nav-group">
+      <p><span>05</span> Off-Policy Actor-Critic</p>
+      <a class="" href="../05-off-policy-actor-critic/index.html"><span class="nav-section">05</span> 异策略演员-评论家</a>
+    </div>
+    <div class="nav-group">
+      <p><span>06</span> 更多</p>
+      <a class="is-disabled" href="#" aria-disabled="true" tabindex="-1"><span class="nav-section">—</span> 后续课程整理中</a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R ↗</a><br>
+    <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    <p>非官方中文学习笔记<br>仅用于学习交流</p>
+  </div>
+</aside>
+<div class="page">
+  <header class="topbar">
+    <div><a href="../index.html">CS224R Learning</a><span class="crumb-sep">/</span><span class="crumb-current">03 Policy Gradients</span></div>
+    <div><a href="03-policy-gradients.md" download>Markdown ↓</a><span>·</span><span>10 个章节</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span><span>切换阅读外观</span></button></div>
+  </header>
+  <main id="main" class="reading-layout" tabindex="-1">
+    <div>
+      <article>
+  <p class="chapter-eyebrow">STANFORD CS224R <span>/</span> LECTURE 03 <span>/</span> POLICY GRADIENTS</p>
+  <h1>03 Policy Gradients</h1>
+  <p class="chapter-subtitle">策略梯度</p>
+  <div class="chapter-meta">
+    <span>10 个主题章节</span><span class="meta-dot"></span>
+    <span>课程笔记</span>
+    <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=3" target="_blank" rel="noopener">Bilibili 原视频 ↗</a>
+    <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-03-policy-gradients.md" target="_blank" rel="noopener">参考资料 ↗</a>
+  </div>
+  <aside class="callout">
+    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=3" target="_blank" rel="noopener">CS224R 2025 春季第 3 讲课程视频</a>（中文配音，37:31），由自动转写后人工分段、起小标题并校正术语；符号统一用 LaTeX 排版。另参考 <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-03-policy-gradients.md" target="_blank" rel="noopener">ShaneLiu04/cs224-r · Lecture 03 笔记（Policy Gradients）</a> 对照整理。</p>
+  </aside>
+  <div class="prose">
+<h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">开场：从强化学习回顾到在线算法</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">先回顾之前的内容：我们把强化学习问题表述为包含<strong>状态</strong> $s$ 和<strong>动作</strong> $a$ 的形式，收集<strong>轨迹</strong>（状态和动作的序列），用<strong>奖励函数</strong> $r(s,a)$ 评估特定状态和动作的好坏，还有一个<strong>策略</strong> $\pi$——通常就是我们试图学习的对象，代表要学习的行为。强化学习的目标如第一讲所述，是最大化奖励的期望总和，即产生导致积极结果的行为。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">与模仿学习对比：模仿专家演示所采取的动作简单好用，但<strong>没法比专家做得更好</strong>，也不能靠试错来优化。之前还讲了<strong>离线算法</strong>（只用现成数据、不碰新数据）和<strong>在线算法</strong>（利用新产生的数据）。今天的主题是<strong>如何用强化学习超越专家</strong>：在实践中不断变强，从在线强化学习算法讲起——第一个在线强化学习算法就是<strong>策略梯度</strong>。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">将讲几种变体、数学推导和直觉理解。策略梯度是很多流行算法的基础，比如训练足式机器人的算法、训练语言模型的算法，也是默认项目的一部分。今天不会讲完整的训练算法，重点是理解策略梯度的直觉、实现和用法，其余策略梯度算法周五前会搞定。</p>
+<h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">在线强化学习的流程</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">在线强化学习算法的流程大致如下：<strong>第一步初始化策略</strong>——就像训练神经网络要初始化权重，可以随机初始化策略权重，也可以用模仿学习或启发式方法初始化，这取决于具体问题；然后<strong>运行策略来收集数据</strong>，策略会在环境中尝试各种操作；随后用这批数据<strong>优化策略</strong>；再用更新后的策略收集新数据，用最新数据更新策略，如此重复。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">可以打个比方：第一轮迭代时随便试一下（比如一个简单的 2D 导航任务），有些轨迹拿到的奖励挺差，有些轨迹表现还行；多迭代几次后，可能得到一个稍微好点的策略，能拿高分但还不完美；再用这些数据优化策略，多迭代几轮，希望能练出一个好策略。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">这就是<strong>在线强化学习</strong>的概念：在交互中收集数据，并用这些数据来优化模型。要评估一个策略的好坏，光看神经网络权重可不行——需要运行策略、多次采样、看拿到的奖励，再求平均，这就是对策略优劣的评估（对策略生成的样本求和/求期望）。</p>
+<h2 id="s-03" data-searchable data-search-kind="章节" data-search-target="s-03">目标函数与对数导数技巧</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">把目标写下来：假设存在策略 $\pi_\theta$，目标是最大化从该策略采样得到的期望奖励，即 $J(\theta) = \mathbb{E}_{\tau \sim p_\theta}[R(\tau)]$，其中 $R(\tau)$ 是整条轨迹的奖励总和。下标 $\theta$ 表示轨迹分布取决于策略。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">想用梯度下降优化它，就需要算 $\nabla_\theta J(\theta)$。难点在于：$J$ 与 $\theta$ 的关系是通过<strong>采样过程</strong>建立的，我们没法直接对采样求导，而且采样还取决于未知的世界动力学。把期望写成积分形式会更方便，但直接算梯度仍不行。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">这里用到<strong>对数导数技巧</strong>：$\nabla_\theta p_\theta = p_\theta \nabla_\theta \log p_\theta$（用链式法则可验证）。把它代入梯度积分，就能把 $p_\theta$ 提出来，得到 $$\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim p_\theta}\big[\nabla_\theta \log p_\theta(\tau)\, R(\tau)\big]$$ 这样 $\theta$ 显式地出现在期望内部，虽然仍有采样，但可以用样本估计这个期望——这就是后面一切算法的出发点。</p>
+<h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">展开对数概率：REINFORCE</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">把 $\log p_\theta(\tau)$ 展开。策略生成一条轨迹的概率是 $p_\theta(s_1)\prod_t \pi_\theta(a_t\mid s_t)\,p(s_{t+1}\mid s_t, a_t)$，取对数后变成各项对数之和。注意<strong>初始状态分布和环境动力学不依赖 $\theta$</strong>，对 $\theta$ 求导后这两项消失，只剩下 $\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)$。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">代入梯度公式就得到<strong>基础策略梯度</strong>（也叫 <strong>REINFORCE</strong>）：$\nabla_\theta J(\theta) = \mathbb{E}_{\tau\sim p_\theta}\left[\sum_t \nabla_\theta \log \pi_\theta(a_t\mid s_t) \cdot R(\tau)\right]$。这个形式好多了：采样轨迹、算出回报、对每个动作计算对数策略的梯度，再求加权和，就能得到更新神经网络权重的梯度。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">如何用数据估计：采 $N$ 条轨迹，对每条轨迹的每个时间步把状态输入策略做前向传播，拿到动作概率（分类分布就直接取概率值）再取对数、求梯度（一次反向传播）；$N$ 越大估计越准（无限样本才精确）。流程是：<strong>采样轨迹 → 用样本估计梯度 → 更新参数 → 重复</strong>，收集新一批数据重新计算。这种使用策略采样数据再求梯度的做法常称为 REINFORCE。</p>
+<h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">直觉：加权模仿学习</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">先把数学放一边。第一项 $\sum_t \nabla_\theta \log \pi_\theta(a_t\mid s_t)$ 其实就是<strong>模仿学习目标</strong>的梯度——模仿学习本质上是在最大化数据中动作的对数概率（等价于最小化负对数概率）。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">第二项用该轨迹的奖励 $R(\tau)$ 加权。因此整个梯度可以理解为<strong>加权的模仿梯度</strong>：权重就是轨迹的奖励总和。要高奖励轨迹里的动作概率上升，负奖励轨迹里的动作概率下降（奖励为负时梯度方向反过来）——也就是“多重复你观察到的好事、少做坏事”，是试错法的正式表述。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">与模仿学习的关键区别：这里用的是<strong>自己的策略</strong>收集的数据，并对这些数据应用目标；而且用到了<strong>奖励函数</strong>，能区分对错的程度，不再盲目模仿。原则上也能用于奖励极稀疏（成功为 1、否则为 0）的场景，只是可能表现不佳。实践上可以先用专家演示/模仿学习初始化策略，再切换到该方法（后面课程还会讲奖励学习）。</p>
+<h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">高方差：机器人走路的例子</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">梯度直觉：提高高奖励轨迹的概率、降低低奖励轨迹的概率。红色表示初始的轨迹分布，梯度会提升绿色区域（高奖励轨迹）的概率、降低红色区域（低奖励轨迹）的概率。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">举个例子：让模拟中的机器人学走路，奖励函数设为<strong>前进速度</strong>——向前移动得正，向后移动得负，不动为 0。假设采样了五条轨迹：一条往后倒（总奖励负）、一条往前倒（往前有正奖励，总奖励正）、一条站稳（总奖励 0）、一条迈一小步然后往后倒（总奖励负）、一条后退一大步再向前一小步（总奖励负）。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">这个梯度会起什么作用？它会<strong>鼓励向前倒</strong>（第 2 条轨迹概率上升），并抑制第 1、4、5 条轨迹里的动作——包括“迈步”。也就是说策略被鼓励向前倒，而不是迈步，这显然不是我们想要的。这展示了梯度估计的<strong>高方差</strong>：轨迹不同，梯度可能剧烈波动。方差来源有二：策略本身是随机性的（探索需要）、环境本身也可能随机。不过高方差并不意味着收敛到局部最优——更多数据都会推动它向前跑，最终仍会收敛，只是可能更慢。</p>
+<h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">因果关系与 reward-to-go</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">现在看一个改进：如果你处于轨迹中间并执行一个动作，该动作<strong>不会影响之前的状态</strong>；但当前公式却用了轨迹里所有状态的奖励加权，包括动作之前的奖励。可以改成<strong>只对未来的奖励求和</strong>：用 $\sum_{t'=t}^{T}$ 代替从 $t=1$ 开始的求和。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">为什么可以这样做？因为当前动作只影响未来、不影响过去（第 100 步的动作与第 50、51、99 步的状态独立），这就是世界的<strong>因果关系</strong>。用上“只乘未来奖励”后，之前“前进一步导致向后摔、总回报为负”的例子会得到修正：真正向前的小步会被鼓励，后退那一步的概率会被降低。另外要留意：如果用一个固定的时间预算，策略不知道何时结束，那当前状态就不会是真正的 Markov 状态，需要把剩余步数等信息纳入状态。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">再看第二个例子：假设策略已经变好了一些，轨迹有向前缓缓走的、有稳步前进的、有快速奔跑的。此时所有轨迹奖励都是正的（不过速度不同），梯度会<strong>同时鼓励</strong>这些行为（只要奖励为正，对数概率就都往上升）。方差仍然很大，但最终奖励最高的“往前跑”会逐渐成为主导并收敛（只是更慢）。另一个结论是：该方法对奖励函数的<strong>尺度很敏感</strong>——如果奖励全是负的，策略就只会收到负梯度。</p>
+<h2 id="s-08" data-searchable data-search-kind="章节" data-search-target="s-08">减去基线：降低方差</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">解决奖励尺度与方差问题的一个简单办法：把 $R$ 换成 $R - b$，其中 $b$ 是常数（例如这一批数据的平均奖励）。减去平均奖励后，优于平均水平的表现会被增加对数概率，低于平均水平的表现会被降低对数概率。但这样做会改变梯度的期望吗？不会。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">证明：$$\mathbb{E}[\nabla_\theta \log p_\theta(\tau)\cdot b] = b\int p_\theta(\tau)\nabla_\theta \log p_\theta(\tau)\,d\tau = b\,\nabla_\theta \int p_\theta(\tau)\,d\tau = b\,\nabla_\theta 1 = 0$$ 所以减去常数<strong>不改变梯度期望</strong>（无偏），它纯粹是一个降低估计方差的手段。最优的基线可以推出，跟平均奖励很接近，还多了一点加权效果；实践中用平均奖励已经不错，并且要用最新数据重新计算。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">看一个新例子：折叠夹克，折整齐得 1 分、有褶皱 0.5 分、没折 0 分。采样中：没碰过夹克、紧折袖子、没完全折、抚平但没折——前三种奖励 0，最后一种成功奖励正。加基线后，第四种的梯度为正（鼓励），前三种被抑制——这是好事；但前三种的梯度<strong>完全一样</strong>，没区分出有些比别的更好——因为奖励函数太稀疏了。周五会讲如何利用这些轨迹的<strong>优势</strong>来改进。目前这个算法的要点是：策略梯度仍有噪声、方差高，<strong>密集奖励</strong>效果优于稀疏奖励，<strong>数据批次越大</strong>效果越好。</p>
+<h2 id="s-09" data-searchable data-search-kind="章节" data-search-target="s-09">代理目标与训练要点</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">实现上：可以直接对所有项做一次反向传播；如果分开计算每个 $\sum$ 项就需要做很多次反向传播，效率低。更有效的做法是构造一个<strong>代理目标函数（surrogate objective）</strong>，使其梯度与我们推导的梯度相同，然后用 PyTorch 自动微分一次算出梯度。写公式时注意求和顺序：对 $t$ 的求和应在对 $N$ 条轨迹平均的内部。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">对这个例子的代理目标，具体实现形式通常是：<strong>离散策略</strong>对应交叉熵损失，<strong>高斯策略</strong>对应平方误差；更复杂的策略（自回归、扩散等）也可以使用。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">总结一下：我们用对数导数技巧推导出如何估计强化学习目标的梯度——用未来奖励对策略对数概率加权；减去平均奖励等基线可以进一步稳定梯度；梯度仍有噪声，但大批量和密集奖励更好。这是第一个<strong>在线强化学习算法</strong>：在采样批次与改进策略之间迭代，把“多做高奖励的事、少做低奖励的事”形式化。</p>
+<h2 id="s-10" data-searchable data-search-kind="章节" data-search-target="s-10">On-policy 的问题：重要性采样</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">这个算法还有一个问题：梯度假设从当前策略 $\pi_\theta$ 中采样，然后更新 $\theta$——意味着<strong>每做一次梯度更新就要重新收集一批数据</strong>。而通常我们需要对神经网络做数千次梯度更新，这有点遗憾。这种性质称为<strong>策略相关（on-policy）</strong>：要估计的梯度必须用当前策略生成的数据；相对的 <strong>off-policy</strong> 算法允许复用旧数据。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">能不能推导出策略无关版本的策略梯度？有限的做法是：对<strong>同一批数据执行多次梯度更新</strong>。为此使用<strong>重要性采样</strong>：想估计 $\mathbb{E}_{x\sim p}[f(x)]$ 却只能从 $q$ 采样，只要 $q$ 的支撑集覆盖 $p$，就可以写成 $\mathbb{E}_{x\sim p}[f(x)] = \mathbb{E}_{x\sim q}\left[\frac{p(x)}{q(x)} f(x)\right]$。用旧策略的样本来估新策略的期望，权重就是新旧策略概率之比。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">套用到我们这里，就是用旧策略收集的数据、按 $\frac{\pi_\theta(a\mid s)}{\pi_{\theta_{\text{old}}}(a\mid s)}$ 加权。这要求旧策略在相应动作上的概率不能为 0（否则定义失效）——这是唯一的难点；新旧策略接近时重要性采样效果最好。轨迹级别直接展开会得到连乘的比率，轨迹一长就可能极小或极大；实践中通常按每步比率近似（近似为 1），最终得到带有重要性比率的策略梯度：对同一批数据可做多次梯度更新。今天没时间讲 KL 约束，下次讲<strong>演员-评论家方法</strong>，那时会讲 PPO。</p>
+<!-- lecture-nav -->
+  </div>
+  <div class="pager">
+    <a href="../02-imitation-learning/"><small>上一讲</small><strong>02 Imitation Learning</strong></a>
+    <a class="next" href="../04-actor-critic/"><small>下一讲</small><strong>04 Actor-Critic Methods</strong></a>
+  </div>
+</article>
+
+    </div>
+    <aside class="page-toc" aria-label="本页内容">
+  <p>本页内容</p>
+  <a href="#s-01" data-toc="s-01"><span>01</span> 开场：从强化学习回顾到在线算法</a>
+  <a href="#s-02" data-toc="s-02"><span>02</span> 在线强化学习的流程</a>
+  <a href="#s-03" data-toc="s-03"><span>03</span> 目标函数与对数导数技巧</a>
+  <a href="#s-04" data-toc="s-04"><span>04</span> 展开对数概率：REINFORCE</a>
+  <a href="#s-05" data-toc="s-05"><span>05</span> 直觉：加权模仿学习</a>
+  <a href="#s-06" data-toc="s-06"><span>06</span> 高方差：机器人走路的例子</a>
+  <a href="#s-07" data-toc="s-07"><span>07</span> 因果关系与 reward-to-go</a>
+  <a href="#s-08" data-toc="s-08"><span>08</span> 减去基线：降低方差</a>
+  <a href="#s-09" data-toc="s-09"><span>09</span> 代理目标与训练要点</a>
+  <a href="#s-10" data-toc="s-10"><span>10</span> On-policy 的问题：重要性采样</a>
+  <div class="toc-foot">最后更新 · 2027-01-02<br>共 10 个主题章节</div>
+</aside>
+  </main>
+  <footer class="site-footer">
+    <span>CS224R Learning · 非官方中文学习笔记</span>
+    <span><a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a> · <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R</a></span>
+  </footer>
+</div>
+<dialog class="search-dialog" id="search-dialog" aria-label="搜索笔记">
+  <div class="search-input-row">
+    <span aria-hidden="true">⌕</span>
+    <input id="search-input" type="search" placeholder="搜索章节、小节或关键词…" autocomplete="off">
+    <button type="button" data-search-close>Esc</button>
+  </div>
+  <div id="search-results"><p class="search-help">输入中文、英文术语或小节名，例如：策略梯度、REINFORCE、基线、重要性采样、reward-to-go。</p></div>
+  <div class="search-footer"><span>在页面正文中查找</span><span>↑ ↓ 选择 · ↵ 打开</span></div>
+</dialog>
+<script src="../assets/app.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'iframe']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

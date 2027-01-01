@@ -123,8 +123,7 @@
 <figure class="embedded-slide">
 <iframe id="takeaways-knowledge-extraction-frame" src="takeaways_knowledge_extraction_alignment_zh.html" title="关于知识提取与对齐的核心要点" loading="lazy" data-autoheight></iframe>
 </figure>
-<p data-searchable data-search-kind="正文" data-search-target="s-03">把这两件事拼起来就是：<strong>如果模型还不知道某条数据，那么即便它质量很高，你也未必想拿它来训练</strong>。<strong>长尾知识（tail knowledge）实际上有时会主动有害</strong>——它可能诱发幻觉，尤其是当它和"References:"这样的格式标记绑在一起时，那会迫使模型在回答末尾输出一个引用。</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-03">RL 后面再细讲，但这正是强化学习重要且有价值的原因之一：<strong>对于"知道自己知道什么"这类依赖模型自身状态的事情，RL 是一种很好的教学方式——教模型别说自己不知道的话</strong>。总之，知识存储是一个非常混乱、非常精细的概念：你不能简单地说"把知识塞进去就好"，而要非常小心到底往后训练阶段扔进去什么样的监督信号。这也是后训练如此"脏"的原因之一——你不得不去处理"最终要把系统交付给真实用户"的所有现实。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">把这两件事拼起来就是：<strong>如果模型还不知道某条数据，那么即便它质量很高，你也未必想拿它来训练</strong>。<strong>长尾知识（tail knowledge）实际上有时会主动有害</strong>——它可能诱发幻觉，尤其是当它和"References:"这样的格式标记绑在一起时，那会迫使模型在回答末尾输出一个引用。RL 后面再细讲，但这正是强化学习重要且有价值的原因之一：<strong>对于"知道自己知道什么"这类依赖模型自身状态的事情，RL 是一种很好的教学方式——教模型别说自己不知道的话</strong>。总之，知识存储是一个非常混乱、非常精细的概念：你不能简单地说"把知识塞进去就好"，而要非常小心到底往后训练阶段扔进去什么样的监督信号。这也是后训练如此"脏"的原因之一——你不得不去处理"最终要把系统交付给真实用户"的所有现实。</p>
 <h3 id="s-03-1" data-searchable data-search-kind="小节" data-search-target="s-03-1">课堂问答：长尾知识的定义</h3>
 <p data-searchable data-search-kind="正文" data-search-target="s-03-1">有同学问：长尾知识（tail knowledge）的定义是什么？</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-03-1">Tatsu 承认，<strong>并不存在长尾知识的正式定义</strong>。他过去做这类工作时，用过类似"维基百科文章的长度"这种代理指标来衡量一条知识的"知名度"：如果你在不知名的东西上训练，确实会看到模型幻觉更多。但并没有"这是长尾、这不是长尾"的形式化切分——因为知识本身就无法被精确定义。</p>

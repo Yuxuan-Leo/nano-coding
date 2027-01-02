@@ -170,6 +170,10 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-03">幻灯片上直行数据是黄色，向左变道的数据是蓝色，合并后的数据集因为更多人选择直行而显示为黑色。训练模型最小化 L2 误差时，确定性策略会选择黑色分布的平均值，而这在数据分布下的概率很低。实践中这很常见：人和演示者做事方式各异，数据由多人采集时尤其如此——大家偏好不同、有各自的潜在习惯，而且这些没法直接看出来。如果只有一个始终策略一致的专家，用确定性策略没问题；但很多情况下，考虑到数据中的<strong>多模态性</strong>非常重要。</p>
 <h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">为什么需要表达力强的策略分布</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">能不能不只学均值，而是把专家数据的<strong>分布特征</strong>也学出来？这就引出了用神经网络来学习分布。回顾确定性策略：只把状态输入网络、输出均值动作——它只表示分布的均值，根本算不上一个分布。相反，我们希望神经网络输出<strong>动作分布的参数</strong>，这样就能捕捉均值之外的更多信息。用神经网络学习分布的常用方法是直接输出分布参数：只要选用的分布类别表达能力强，输出分布的表达能力也会很强。</p>
+<figure class="embedded-slide">
+  <iframe id="cs224r-learning-distributions-frame" src="learning_distributions_slide_07_zh_v2.html" title="用神经网络学习概率分布：离散动作的分类分布与连续动作的高斯分布（中文幻灯片）" loading="lazy" data-autoheight></iframe>
+  <figcaption>用神经网络表示动作分布：离散动作（超级马里奥按键）→ 分类分布 $\mathrm{Cat}(\pi(a\mid s))$；连续动作（自动驾驶转向）→ 高斯 $\mathcal{N}(\mu, \Sigma)$；只输出均值等于最小化平方误差，表达能力不足。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">几个例子：如果动作是离散的，比如玩超级马里奥（上、下、A、B、右……），神经网络可以输出动作上的<strong>分类分布</strong>——第一个动作的概率、第二个动作的概率……本质上是一个分类问题。这种分布实际上具有最强的表达能力：对于这组离散选项，没有任何动作分布是它无法表示的。但现实世界常遇到更复杂的动作，不只是离散选择。对连续动作（如转向指令），最自然的做法是高斯分布：只输出均值对应最小化平方误差，那能不能让网络也输出方差？直接输出方差帮助不大——它只会输出方差更宽的高斯，试图覆盖更多概率质量，表达能力不够强。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">假设有个动作分布，如果完美建模它会满意吗？会不会出问题，比如策略优柔寡断、模式崩溃？只要<strong>状态表示</strong>做得好，就没问题：比如你选择了向左并线，状态本身就告诉你正在向左，数据就会继续往左，分布也会相应地偏向左侧。所以如果有好的演示数据和状态表征，且能完美拟合这些演示，就能得到好策略。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">模仿学习的目标是模仿专家，而不是超越专家——我们默认要模仿的东西是好的，但未必是最优策略；想超越专家水平就得借助强化学习等工具。动作分布的参数应该依赖状态吗？虽然写作 $\pi_\theta$，实际上参数由状态条件的网络输出：某些状态下可能输出多模态分布，另一些状态下则是单峰分布。</p>

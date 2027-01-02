@@ -232,7 +232,7 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-07">训练流程慢放：从数据集采一个样本（或小批量，为简化设为 1）$(s,a)$，前向传播得到各个维度动作的概率分布。接下来确定目标：有一个通用目标函数，适用于所有生成模型——<strong>最大化输出分布中数据动作出现的概率</strong>，等价于最小化它的负对数：$\mathcal{L} = -\mathbb{E}_{(s,a)\sim\mathcal{D}}[\log \pi_\theta(a \mid s)]$。也就是让策略采样出的专家动作概率尽可能高。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-07">这个目标的具体形式因模型而异：GMM 要先写出概率密度函数，再对网络输出的均值、方差和权重求导；自回归模型就是各维度上的交叉熵；扩散模型有其对应的去噪目标。对自回归模型训练时，输入是状态加上数据里的前几维动作，每一维计算交叉熵损失再反向传播；测试时把预测结果输入。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-07">再看生成模型的表达能力：神经网络的表达能力（状态到参数的映射函数能表示多少种函数）和顶层分布的表达能力（这些参数本身能表示多少种分布）是两回事，后者取决于你允许它表示的分布类型。只输出均值和方差，网络可以灵活表示状态到均值的映射，但表示不了比高斯更复杂的东西——把网络做大也没用。</p>
-<h2 id="s-08" data-searchable data-search-kind="章节" data-search-target="s-08">误差累积与分布偏移</h2>
+<h2 id="s-08" data-searchable data-search-kind="章节" data-search-target="s-08">在线算法和离线算法</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-08">模仿学习看似直接，但背后有个重要挑战：<strong>误差累积（compounding errors）</strong>。和监督学习对比：监督学习通常有固定的数据集，模型在上面训练；模仿学习要“跑起来”——从数据里的某个状态出发 rollout 策略，刚开始可能表现不错，但策略不可能完美，一旦出错就会偏离演示覆盖的区域。某些状态在数据中覆盖不够，数据越少越容易出错，进而进一步偏离分布、离得更远、犯更大的错。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-08">部署策略时你会看到<strong>被访问状态分布</strong>的变化：策略下的状态分布和专家访问的状态分布不一样，这叫<strong>协变量偏移（covariate shift）</strong>，本质上是一种分布偏移，会让性能变差。拟合得好不好也很关键：只学均值、分布拟合差，出现误差累积的可能性更高。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-08">注意这里的“离线/在线”：模仿学习通常是完全离线的——只使用现有数据、不收集新数据。之前讲的强化学习里是关键区别：<strong>离线算法</strong>只用现有数据，<strong>在线算法</strong>用学到的策略生成新数据。在线意味着运行算法时要实际收集数据，成本高，而且策略可能还不成熟（训练不够时运行策略可能不安全，比如医疗领域）；但离线的模仿学习不需要定义奖励函数——这很难写（开车时你不需要列出所有期望的行为），缺点是可能需要海量数据、大量演示才能保持稳定。</p>
@@ -300,7 +300,7 @@
   <a href="#s-05" data-toc="s-05"><span>05</span> 高表达力策略分布：高斯混合、自回归、扩散</a>
   <a href="#s-06" data-toc="s-06"><span>06</span> 自回归模型：离散化与训练</a>
   <a href="#s-07" data-toc="s-07"><span>07</span> 最大似然训练目标</a>
-  <a href="#s-08" data-toc="s-08"><span>08</span> 误差累积与分布偏移</a>
+  <a href="#s-08" data-toc="s-08"><span>08</span> 在线算法和离线算法</a>
   <a href="#s-09" data-toc="s-09"><span>09</span> 解决方案：DAgger 与在线干预</a>
   <a href="#s-10" data-toc="s-10"><span>10</span> 离线与在线、总结</a>
   <div class="toc-foot">最后更新 · 2027-01-02<br>共 10 个主题章节</div>

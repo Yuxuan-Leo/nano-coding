@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>状态与观测对比（States vs. observations）逐步骤动图</title>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --panel: #162032;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --primary: #93c5fd;
+      --primary-fg: #0f172a;
+      --success: #86efac;
+      --warning: #fcd34d;
+      --error: #fca5a5;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --panel: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #334155;
+      --primary: #1d4ed8;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #92400e;
+      --error: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary, .step-btn.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 700; }
+    .step-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .badge {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .svg-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; overflow-x: auto; }
+    svg { width: 100%; height: auto; display: block; user-select: none; }
+    .caption { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; font-size: 13.5px; }
+    .caption code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--panel); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+    .tex { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-style: italic; }
+    .tex-rm { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-style: normal; }
+    .el { transition: opacity 0.28s ease; }
+    .hidden-el { opacity: 0.14; }
+    .invisible-el { opacity: 0; }
+    @keyframes flowDash { to { stroke-dashoffset: -16; } }
+    .flow-active { stroke-dasharray: 5 3; animation: flowDash 0.75s linear infinite; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="btn-group">
+        <button id="btnPrev" class="btn">← 上一步</button>
+        <button id="btnNext" class="btn btn-primary">下一步 →</button>
+        <button id="btnAuto" class="btn">▶ 自动演示</button>
+        <button data-step="1" class="step-btn active">1</button>
+        <button data-step="2" class="step-btn">2</button>
+        <button data-step="3" class="step-btn">3</button>
+        <button data-step="4" class="step-btn">4</button>
+        <button data-step="5" class="step-btn">5</button>
+        <button data-step="6" class="step-btn">6·马尔可夫</button>
+      </div>
+      <div class="btn-group">
+        <span id="stepBadge" class="badge"></span>
+        <button id="btnTheme" class="btn">☀️ 浅色</button>
+      </div>
+    </div>
+
+    <div class="svg-box">
+      <svg id="diagram" viewBox="0 0 860 306" role="img" aria-label="状态与观测对比（States vs. observations）马尔可夫性逐步骤动画">
+        <defs>
+          <marker id="arrPrimary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="var(--primary)" />
+          </marker>
+          <marker id="arrSuccess" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="var(--success)" />
+          </marker>
+          <marker id="arrWarning" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="var(--warning)" />
+          </marker>
+          <marker id="arrError" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="var(--error)" />
+          </marker>
+        </defs>
+
+        <text x="24" y="25" font-size="15" font-weight="700" fill="var(--text)">
+          状态与观测对比（States vs. observations）
+        </text>
+        <text x="24" y="45" font-size="11.5" fill="var(--muted)">
+          下一状态纯粹是当前状态和动作的函数（以及随机性）
+        </text>
+
+        <g font-size="10.5" fill="var(--muted)">
+          <rect x="20" y="79" width="94" height="34" rx="6" fill="var(--panel)" stroke="var(--border)" />
+          <text x="67" y="94" text-anchor="middle" font-weight="700" fill="var(--text)">上排</text>
+          <text x="67" y="108" text-anchor="middle" font-size="9.6">观测 <tspan class="tex">o</tspan> / 动作 <tspan class="tex">a</tspan></text>
+
+          <rect x="20" y="167" width="94" height="34" rx="6" fill="var(--panel)" stroke="var(--primary)" stroke-opacity="0.5" />
+          <text x="67" y="182" text-anchor="middle" font-weight="700" fill="var(--primary)">下排</text>
+          <text x="67" y="196" text-anchor="middle" font-size="9.6">真实状态 <tspan class="tex">s</tspan></text>
+        </g>
+
+        <!-- ARROWS -->
+        <line id="e-s1-o1" class="el" x1="184" y1="158" x2="167" y2="123" stroke="var(--success)" stroke-width="2" marker-end="url(#arrSuccess)" />
+        <line id="e-s1-s2" class="el" x1="221" y1="184" x2="401" y2="184" stroke="var(--primary)" stroke-width="2.2" marker-end="url(#arrPrimary)" />
+        <line id="e-a1-s2" class="el" x1="296" y1="109" x2="407" y2="170" stroke="var(--warning)" stroke-width="2.2" marker-end="url(#arrWarning)" />
+        <line id="e-s2-o2" class="el" x1="422" y1="158" x2="405" y2="123" stroke="var(--success)" stroke-width="2" marker-end="url(#arrSuccess)" />
+        <line id="e-s2-s3" class="el" x1="459" y1="184" x2="639" y2="184" stroke="var(--primary)" stroke-width="2.2" marker-end="url(#arrPrimary)" />
+        <line id="e-a2-s3" class="el" x1="534" y1="109" x2="645" y2="170" stroke="var(--warning)" stroke-width="2.2" marker-end="url(#arrWarning)" />
+        <line id="e-s3-o3" class="el" x1="660" y1="158" x2="643" y2="123" stroke="var(--success)" stroke-width="2" marker-end="url(#arrSuccess)" />
+
+        <line id="e-o1-a1" class="el" x1="182" y1="96" x2="245" y2="96" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3" />
+        <text id="lbl-pi1" class="el" x="214" y="90" text-anchor="middle" font-size="9.2" fill="var(--muted)">策略选</text>
+        <line id="e-o2-a2" class="el" x1="420" y1="96" x2="483" y2="96" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3" />
+        <text id="lbl-pi2" class="el" x="452" y="90" text-anchor="middle" font-size="9.2" fill="var(--muted)">策略选</text>
+
+        <!-- NODES -->
+        <g id="n-s1" class="el">
+          <circle cx="194" cy="184" r="25" fill="var(--primary)" fill-opacity="0.14" stroke="var(--primary)" stroke-width="2" />
+          <text x="194" y="189" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)"><tspan class="tex">s</tspan><tspan dy="3" font-size="10.5" class="tex-rm">1</tspan></text>
+          <text x="194" y="222" text-anchor="middle" font-size="9.5" fill="var(--muted)">位置+速度(完整)</text>
+        </g>
+
+        <g id="n-o1" class="el">
+          <circle cx="156" cy="96" r="24" fill="var(--success)" fill-opacity="0.12" stroke="var(--success)" stroke-width="1.8" />
+          <text x="156" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)"><tspan class="tex">o</tspan><tspan dy="3" font-size="10.5" class="tex-rm">1</tspan></text>
+          <text x="156" y="64" text-anchor="middle" font-size="9.5" fill="var(--success)">单帧画面₁</text>
+        </g>
+
+        <g id="n-a1" class="el">
+          <circle cx="274" cy="96" r="24" fill="var(--warning)" fill-opacity="0.14" stroke="var(--warning)" stroke-width="1.8" />
+          <text x="274" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)"><tspan class="tex">a</tspan><tspan dy="3" font-size="10.5" class="tex-rm">1</tspan></text>
+          <text x="274" y="64" text-anchor="middle" font-size="9.5" fill="var(--warning)">动作₁(左转)</text>
+        </g>
+
+        <g id="n-s2" class="el">
+          <circle cx="432" cy="184" r="25" fill="var(--primary)" fill-opacity="0.14" stroke="var(--primary)" stroke-width="2" />
+          <text x="432" y="189" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)"><tspan class="tex">s</tspan><tspan dy="3" font-size="10.5" class="tex-rm">2</tspan></text>
+          <text x="432" y="222" text-anchor="middle" font-size="9.5" fill="var(--muted)">当前完整态</text>
+        </g>
+
+        <g id="n-o2" class="el">
+          <circle cx="394" cy="96" r="24" fill="var(--success)" fill-opacity="0.12" stroke="var(--success)" stroke-width="1.8" />
+          <text x="394" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)"><tspan class="tex">o</tspan><tspan dy="3" font-size="10.5" class="tex-rm">2</tspan></text>
+          <text x="394" y="64" text-anchor="middle" font-size="9.5" fill="var(--success)">单帧画面₂</text>
+        </g>
+
+        <g id="n-a2" class="el">
+          <circle cx="512" cy="96" r="24" fill="var(--warning)" fill-opacity="0.14" stroke="var(--warning)" stroke-width="1.8" />
+          <text x="512" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)"><tspan class="tex">a</tspan><tspan dy="3" font-size="10.5" class="tex-rm">2</tspan></text>
+          <text x="512" y="64" text-anchor="middle" font-size="9.5" fill="var(--warning)">动作₂(继续左)</text>
+        </g>
+
+        <g id="n-s3" class="el">
+          <circle cx="670" cy="184" r="25" fill="var(--primary)" fill-opacity="0.14" stroke="var(--primary)" stroke-width="2" />
+          <text x="670" y="189" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)"><tspan class="tex">s</tspan><tspan dy="3" font-size="10.5" class="tex-rm">3</tspan></text>
+          <text x="670" y="222" text-anchor="middle" font-size="9.5" fill="var(--muted)">下一完整态</text>
+        </g>
+
+        <g id="n-o3" class="el">
+          <circle cx="632" cy="96" r="24" fill="var(--success)" fill-opacity="0.12" stroke="var(--success)" stroke-width="1.8" />
+          <text x="632" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)"><tspan class="tex">o</tspan><tspan dy="3" font-size="10.5" class="tex-rm">3</tspan></text>
+          <text x="632" y="64" text-anchor="middle" font-size="9.5" fill="var(--success)">单帧画面₃</text>
+        </g>
+
+        <!-- STEP 6: MARKOV INDEPENDENCE -->
+        <g id="grpMarkov" class="el">
+          <path d="M 194,230 Q 432,262 666,230" fill="none" stroke="var(--error)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrError)" />
+          <rect x="292" y="232" width="174" height="20" rx="5" fill="var(--card)" stroke="var(--error)" stroke-width="1" />
+          <text x="379" y="245.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">
+            ✗ 已知 s₂ 时，s₁ 不再直连 s₃
+          </text>
+
+          <rect x="486" y="252" width="350" height="46" rx="8" fill="var(--panel)" stroke="var(--primary)" stroke-width="1.3" />
+          <text x="661" y="271" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">
+            未知动力学模型
+            <tspan class="tex" fill="var(--primary)"> p</tspan><tspan class="tex-rm" fill="var(--primary)">(</tspan><tspan class="tex" fill="var(--primary)">s</tspan><tspan dy="2.5" font-size="8.5" class="tex" fill="var(--primary)">t+1</tspan><tspan dy="-2.5" class="tex-rm" fill="var(--primary)"> | </tspan><tspan class="tex" fill="var(--primary)">s</tspan><tspan dy="2.5" font-size="8.5" class="tex" fill="var(--primary)">t</tspan><tspan dy="-2.5" class="tex-rm" fill="var(--primary)">, </tspan><tspan class="tex" fill="var(--primary)">a</tspan><tspan dy="2.5" font-size="8.5" class="tex" fill="var(--primary)">t</tspan><tspan dy="-2.5" class="tex-rm" fill="var(--primary)">)</tspan>
+          </text>
+          <text x="661" y="290" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--error)" font-weight="600">
+            与 <tspan class="tex">s</tspan><tspan dy="2" font-size="8.5" class="tex">t−1</tspan><tspan dy="-2"> 相互独立（马尔可夫性）</tspan>
+          </text>
+        </g>
+
+        <g id="sideHint">
+          <rect x="716" y="74" width="128" height="122" rx="8" fill="var(--panel)" stroke="var(--border)" />
+          <text x="780" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--primary)">三类圆圈含义</text>
+          <text x="726" y="116" font-size="10" fill="var(--text)"><tspan font-weight="700" fill="var(--primary)">● s</tspan> 真实状态</text>
+          <text x="726" y="130" font-size="9.2" fill="var(--muted)">  含全部物理信息</text>
+          <text x="726" y="149" font-size="10" fill="var(--text)"><tspan font-weight="700" fill="var(--success)">● o</tspan> 局部观测</text>
+          <text x="726" y="163" font-size="9.2" fill="var(--muted)">  传感器拍到的画面</text>
+          <text x="726" y="182" font-size="10" fill="var(--text)"><tspan font-weight="700" fill="var(--warning)">● a</tspan> 动作指令</text>
+        </g>
+      </svg>
+    </div>
+
+    <div id="captionBar" class="caption"></div>
+  </div>
+
+  <script>
+    (function () {
+      let step = 1;
+      let autoTimer = null;
+
+      const BADGES = {
+        1: "1 / 6 · 状态 s₁ 产生观测 o₁",
+        2: "2 / 6 · 智能体做出动作 a₁",
+        3: "3 / 6 · s₁ 与 a₁ 推动进入 s₂",
+        4: "4 / 6 · s₂ 产生 o₂ 并决策 a₂",
+        5: "5 / 6 · s₂ 与 a₂ 推动进入 s₃ → o₃",
+        6: "6 / 6 · 核心：马尔可夫性（与上一步独立）"
+      };
+
+      const CAPTIONS = {
+        1: `<strong>① 真实状态 <code>s₁</code> → 观测 <code>o₁</code></strong>：箭头由下向上，表示<strong>真实状态 <code>s₁</code> 决定了传感器拍到的观测 <code>o₁</code></strong>。区别在于：<code>s₁</code> 包含全部真相（位置、朝向、速度），而 <code>o₁</code> 往往只是一张局部画面。`,
+        2: `<strong>② 智能体选出动作 <code>a₁</code></strong>：智能体看到观测 <code>o₁</code> 后，通过策略决定采取动作 <code>a₁</code>（例如向左打方向盘），准备作用于环境。`,
+        3: `<strong>③ 环境演化（<code>s₁</code> + <code>a₁</code> → <code>s₂</code>）</strong>：看这两条汇合箭头！物理世界按未知的动力学规律 <code>p(s₂ | s₁, a₁)</code>（再加环境随机性）演算出下一时刻的真实状态 <code>s₂</code>。注意：<strong>是真实状态 <code>s₁</code> 而非观测 <code>o₁</code> 推动世界演化</strong>。`,
+        4: `<strong>④ 新状态生成新观测（<code>s₂ → o₂</code>）并做出 <code>a₂</code></strong>：到达新状态 <code>s₂</code> 后，传感器拍到新观测 <code>o₂</code>，智能体再据此做出下一步动作 <code>a₂</code>。`,
+        5: `<strong>⑤ 链条延续（<code>s₂</code> + <code>a₂</code> → <code>s₃ → o₃</code>）</strong>：同样由 <code>s₂</code> 和 <code>a₂</code> 共同决定下一状态 <code>s₃</code>，再产生观测 <code>o₃</code>。这就拼出了原图完整的因果图！`,
+        6: `<strong>⑥ 核心结论：马尔可夫性</strong>：决定 <code>s₃</code> 的动力学 <code>p(s₃ | s₂, a₂)</code> 只依赖当前的完整状态 <code>s₂</code> 和动作 <code>a₂</code>，<strong>与过去的状态 <code>s₁</code> 相互独立</strong>（红线打叉）！但如果只拿残缺的观测 <code>o₂</code> 冒充状态，就不满足独立性，所以前文才强调“状态表示要做好”。`
+      };
+
+      const REVEAL_STEP = {
+        "n-s1": 1, "n-o1": 1, "e-s1-o1": 1,
+        "n-a1": 2, "e-o1-a1": 2, "lbl-pi1": 2,
+        "n-s2": 3, "e-s1-s2": 3, "e-a1-s2": 3,
+        "n-o2": 4, "e-s2-o2": 4, "n-a2": 4, "e-o2-a2": 4, "lbl-pi2": 4,
+        "n-s3": 5, "n-o3": 5, "e-s2-s3": 5, "e-a2-s3": 5, "e-s3-o3": 5
+      };
+
+      const ACTIVE_ARROWS = {
+        1: ["e-s1-o1"],
+        2: ["e-o1-a1"],
+        3: ["e-s1-s2", "e-a1-s2"],
+        4: ["e-s2-o2", "e-o2-a2"],
+        5: ["e-s2-s3", "e-a2-s3", "e-s3-o3"],
+        6: ["e-s2-s3", "e-a2-s3"]
+      };
+
+      function render() {
+        Object.entries(REVEAL_STEP).forEach(([id, minStep]) => {
+          const el = document.getElementById(id);
+          el.classList.toggle("hidden-el", step < minStep);
+          el.classList.remove("flow-active");
+        });
+
+        (ACTIVE_ARROWS[step] || []).forEach((id) => {
+          document.getElementById(id).classList.add("flow-active");
+        });
+
+        document.getElementById("grpMarkov").classList.toggle("invisible-el", step < 6);
+        document.getElementById("stepBadge").textContent = BADGES[step];
+        document.getElementById("captionBar").innerHTML = CAPTIONS[step];
+        document.getElementById("btnPrev").disabled = step === 1;
+        document.getElementById("btnNext").disabled = step === 6;
+
+        document.querySelectorAll(".step-btn").forEach((btn) => {
+          btn.classList.toggle("active", Number(btn.dataset.step) === step);
+        });
+      }
+
+      function stopAuto() {
+        if (autoTimer) { clearInterval(autoTimer); autoTimer = null; document.getElementById("btnAuto").textContent = "▶ 自动演示"; }
+      }
+
+      document.getElementById("btnPrev").addEventListener("click", () => { stopAuto(); if (step > 1) { step--; render(); } });
+      document.getElementById("btnNext").addEventListener("click", () => { stopAuto(); if (step < 6) { step++; render(); } });
+      document.querySelectorAll(".step-btn").forEach((btn) => {
+        btn.addEventListener("click", () => { stopAuto(); step = Number(btn.dataset.step); render(); });
+      });
+      document.getElementById("btnAuto").addEventListener("click", () => {
+        if (autoTimer) { stopAuto(); return; }
+        document.getElementById("btnAuto").textContent = "⏸ 暂停";
+        if (step === 6) { step = 1; render(); }
+        autoTimer = setInterval(() => { if (step < 6) { step++; render(); } else { stopAuto(); } }, 2400);
+      });
+      document.getElementById("btnTheme").addEventListener("click", () => {
+        const root = document.documentElement;
+        const isDark = root.getAttribute("data-theme") === "dark";
+        root.setAttribute("data-theme", isDark ? "light" : "dark");
+        document.getElementById("btnTheme").textContent = isDark ? "🌙 深色" : "☀️ 浅色";
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

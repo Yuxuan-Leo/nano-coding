@@ -176,8 +176,8 @@
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">几个例子：如果动作是离散的，比如玩超级马里奥（上、下、A、B、右……），神经网络可以输出动作上的<strong>分类分布</strong>——第一个动作的概率、第二个动作的概率……本质上是一个分类问题。这种分布实际上具有最强的表达能力：对于这组离散选项，没有任何动作分布是它无法表示的。但现实世界常遇到更复杂的动作，不只是离散选择。对连续动作（如转向指令），最自然的做法是高斯分布：只输出均值对应最小化平方误差，那能不能让网络也输出方差？直接输出方差帮助不大——它只会输出方差更宽的高斯，试图覆盖更多概率质量，表达能力不够强。<strong>因此我们需要使用表达能力更强的分布类。</strong></p>
 <figure class="embedded-slide">
-  <iframe id="cs224r-gaussian-mean-variance-frame" src="gaussian_mean_vs_variance_stepper.html" title="为什么只加输出方差还是不够：均值、方差与双峰分布的对比（交互演示）" loading="lazy" data-autoheight></iframe>
-  <figcaption>为什么只加「输出方差」还是不够：只输出均值（MSE）→ 均值 + 方差（只会把单峰拉宽）→ 双峰分布（GMM），以及平均 NLL 损失与踩坑概率的变化。</figcaption>
+  <iframe id="cs224r-gaussian-variance-vs-multimodal-frame" src="gaussian_variance_vs_multimodal.html" title="动作概率密度对比图：单峰高斯输出均值/均值+方差与 GMM 拟合双峰专家数据（交互演示）" loading="lazy" data-autoheight></iframe>
+  <figcaption>为什么只加「输出方差」还是不够：只输出均值（固定方差）→ 输出均值 + 方差（单峰高斯被拉宽，山顶仍在 −0.5，越界+压线概率反而升高）→ 双峰分布（GMM）；可以拖动方差滑块、切换三种模式对比 NLL 损失与踩坑概率。</figcaption>
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">假设有个动作分布，如果完美建模它会满意吗？会不会出问题，比如策略优柔寡断、模式崩溃？只要<strong>状态表示</strong>做得好，就没问题：比如你选择了向左并线，状态本身就告诉你正在向左，数据就会继续往左，分布也会相应地偏向左侧。所以如果有好的演示数据和状态表征，且能完美拟合这些演示，就能得到好策略。</p>
 <figure class="embedded-slide">

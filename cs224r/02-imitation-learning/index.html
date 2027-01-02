@@ -205,6 +205,10 @@
   <iframe id="cs224r-two-routes-frame" src="embodied_two_routes_zh.html" title="具身大模型与模仿学习高表达策略两条核心路线：扩散/流匹配 vs 离散化+自回归" loading="lazy" data-autoheight></iframe>
   <figcaption>具身大模型的两条核心路线：左侧 Diffusion / Flow Matching（Physical Intelligence π₀、NVIDIA Gr00t N1、Figure Helix），右侧 Discretize + Auto-reg（OpenVLA，每维离散为 256 个分箱 Token、复用 LLM 自回归逐维采样）。</figcaption>
 </figure><p data-searchable data-search-kind="正文" data-search-target="s-05">总结：如果数据来自单一且一致的演示者，应该学习单峰策略分布；如果多个演示者的数据呈现多模态，就需要学习分布；多元数据需要表达能力强的生成模型。在大规模演示数据训练的基础模型（如 NVIDIA、Figure 等机器人基础模型）中，表达力强的策略分布非常关键：VIMA 和 Wayve 的模型，一个用离散化自回归预测，另一个用离散动作自回归预测。</p>
+<figure class="embedded-slide">
+  <iframe id="cs224r-emma-lingo2-frame" src="waymo_emma_wayve_lingo2_zh.html" title="Waymo EMMA 与 Wayve LINGO-2 的离散化与自回归驾驶路线" loading="lazy" data-autoheight></iframe>
+  <figcaption>离散化 + 自回归的两条驾驶路线：Waymo EMMA 先把障碍物与行驶意图写成文本、再逐点自回归生成未来轨迹；Wayve LINGO-2 边开车边输出驾驶旁白，同一模型直接吐出离散动作 Token（转向与加减速）。</figcaption>
+</figure>
 <h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">自回归模型：离散化与训练</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">先看连续动作（如自动驾驶的转向指令）怎么用自回归模型：有两件事要做，第一步<strong>离散化</strong>，第二步建立<strong>自回归模型</strong>。假设动作是转向角和加速度两维。转向角分布可能是多峰的（比如向左并线与直行），单峰高斯表示不了它，于是离散化成区间（分箱）——每个区间对应一个转向角，网络输出每个区间的概率（柱子的高度），柱状图就是原分布的近似。离散化越细表达能力越强，但需要输出更多维度（柱子），存在权衡。</p>
 <figure class="embedded-slide">

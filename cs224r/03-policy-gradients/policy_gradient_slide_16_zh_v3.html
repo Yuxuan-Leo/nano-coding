@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>policy_gradient_slide_16_zh_v3</title><style>:root{
+--surface-0:hsl(0 0% 100%);--surface-1:hsl(0 0% 100%);--surface-2:hsl(0 0% 96%);
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 40%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+</head>
+<body><div id="widget-root">
+<h2 class="sr-only">改进梯度：引入基线（第16页）修复排版版</h2>
+<style>
+  .s16 { color: var(--text-primary); font-size: 14px; line-height: 1.6; padding: 8px 4px; }
+  .s16-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+  .s16-title { font-size: 26px; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 4px 0; }
+  .s16-sub { font-size: 15px; color: var(--text-secondary); margin: 0; }
+  .s16-id { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 16px; }
+  .s16-id-t { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+
+  .s16-mid { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-bottom: 18px; }
+  .s16-eqcol { flex: 1 1 280px; min-width: 0; }
+  .s16-viscol { flex: 0 0 auto; display: flex; align-items: center; gap: 14px; }
+  .s16-thumb { width: 112px; height: 116px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface-1); flex-shrink: 0; }
+
+  .s16-brow { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 14px; }
+  .s16-bnote { font-size: 14px; color: var(--text-secondary); line-height: 1.45; }
+  .s16-hl { background: var(--c-teal-fill); color: var(--c-teal-text); padding: 1px 6px; border-radius: 5px; margin: 0 2px; }
+
+  .s16-say { color: var(--text-secondary); margin: 8px 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .s16-proof { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin: 14px 0 16px 0; overflow-x: auto; }
+  .s16-conc { margin: 8px 0; }
+  .s16-foot { display: flex; justify-content: center; margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
+
+  /* inline-flex 数学排版：保证分式、求和上下限、积分全部居中对齐 */
+  .eq { font-family: "Times New Roman", "Cambria Math", Georgia, serif; font-size: 17px; display: inline-flex; align-items: center; white-space: nowrap; line-height: 1.2; color: var(--text-primary); }
+  .eq i { font-style: italic; }
+  .eq-op { margin: 0 5px; }
+  .eq-fn { font-style: normal; margin: 0 4px 0 3px; }
+  .eq-sub { font-size: 0.7em; line-height: 1; align-self: flex-end; margin: 0 2px -2px 1px; }
+  .eq-sup { font-size: 0.7em; line-height: 1; align-self: flex-start; margin: -2px 1px 0 1px; }
+  .eq-frac { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.86em; line-height: 1.15; margin: 0 4px; }
+  .eq-bar { width: 100%; height: 1px; background: currentColor; margin: 2px 0; min-width: 16px; }
+  .eq-sum { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 0.95; margin: 0 5px; }
+  .eq-lim { font-size: 0.62em; line-height: 1; }
+  .eq-sym { font-size: 1.38em; line-height: 1; margin: 1px 0; }
+  .eq-int { font-size: 1.45em; line-height: 1; margin: 0 3px 0 2px; }
+  .nw { white-space: nowrap; }
+  .ico { display: inline-block; vertical-align: -0.16em; margin-left: 4px; }
+</style>
+
+<div class="s16">
+  <div class="s16-head">
+    <div>
+      <h3 class="s16-title">改进梯度</h3>
+      <p class="s16-sub">引入基线（Baselines）</p>
+    </div>
+
+    <div class="s16-id">
+      <div class="s16-id-t">一个便利的恒等式</div>
+      <div class="eq">
+        <i>p</i><span class="eq-sub"><i>θ</i></span><span>(<i>τ</i>)</span>
+        <span style="margin-left:5px;">∇</span><span class="eq-sub"><i>θ</i></span>
+        <span class="eq-fn">log</span>
+        <i>p</i><span class="eq-sub"><i>θ</i></span><span>(<i>τ</i>)</span>
+        <span class="eq-op">=</span>
+        <span>∇</span><span class="eq-sub"><i>θ</i></span>
+        <i>p</i><span class="eq-sub"><i>θ</i></span><span>(<i>τ</i>)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="s16-mid">
+    <div class="s16-eqcol">
+      <div style="overflow-x:auto;padding:2px 0;">
+        <div class="eq">
+          <span>∇</span><span class="eq-sub"><i>θ</i></span><i>J</i>(<i>θ</i>)
+          <span class="eq-op">=</span>
+          <span>𝔼</span><span class="eq-sub"><i>τ</i>~<i>p</i><sub><i>θ</i></sub>(<i>τ</i>)</span>
+          <span style="margin:0 2px;">[</span>
+          <span>∇</span><span class="eq-sub"><i>θ</i></span>
+          <span class="eq-fn">log</span>
+          <i>p</i><span class="eq-sub"><i>θ</i></span><span>(<i>τ</i>)</span>
+          <span style="margin-left:3px;">(<i>r</i>(<i>τ</i>)</span>
+          <span class="s16-hl">− <i>b</i></span>
+          <span>)]</span>
+        </div>
+      </div>
+
+      <div class="s16-brow">
+        <div class="eq">
+          <i>b</i>
+          <span class="eq-op">=</span>
+          <span class="eq-frac"><span>1</span><span class="eq-bar"></span><span><i>N</i></span></span>
+          <span class="eq-sum"><span class="eq-lim"><i>N</i></span><span class="eq-sym">∑</span><span class="eq-lim"><i>i</i>=1</span></span>
+          <span><i>r</i>(<i>τ</i>)</span>
+        </div>
+        <div class="s16-bnote">
+          减去一个<span style="color:var(--c-teal-text);font-weight:500;">常数</span><br/>“基线”（baseline）
+        </div>
+      </div>
+    </div>
+
+    <div class="s16-viscol">
+      <div class="s16-thumb">
+        <svg viewBox="0 0 140 145" width="100%" height="100%" role="img">
+          <title>仿真行走机器人示意图</title>
+          <desc>仿真网格地面上呈行走姿态的人形机器人实体模型及地面投影</desc>
+          <rect x="0" y="0" width="140" height="32" style="fill:var(--surface-2);stroke:none;"/>
+          <rect x="0" y="32" width="140" height="113" style="fill:var(--surface-1);stroke:none;"/>
+          <g style="stroke:var(--border);stroke-width:0.9;fill:none;">
+            <line x1="0" y1="32" x2="140" y2="32"/>
+            <line x1="0" y1="56" x2="140" y2="66"/>
+            <line x1="0" y1="90" x2="140" y2="106"/>
+            <line x1="0" y1="130" x2="90" y2="145"/>
+            <line x1="40" y1="32" x2="4" y2="145"/>
+            <line x1="86" y1="32" x2="52" y2="145"/>
+            <line x1="128" y1="32" x2="106" y2="145"/>
+          </g>
+          <ellipse cx="76" cy="116" rx="22" ry="4.5" transform="rotate(-12 76 116)" style="fill:var(--text-muted);stroke:none;" opacity="0.28"/>
+          <g>
+            <path d="M64 42 L51 55 L55 58 L67 45 Z" style="fill:var(--text-secondary);stroke:none;"/>
+            <path d="M51 55 L45 66 L48 68 L55 58 Z" style="fill:var(--text-secondary);stroke:none;"/>
+            <path d="M60 72 L49 92 L54 94 L64 75 Z" style="fill:var(--text-secondary);stroke:none;"/>
+            <path d="M49 92 L40 107 L44 109 L54 94 Z" style="fill:var(--text-secondary);stroke:none;"/>
+            <path d="M36 106 L44 109 L40 114 L34 110 Z" style="fill:var(--text-secondary);stroke:none;"/>
+
+            <ellipse cx="73" cy="27" rx="5.5" ry="4" transform="rotate(-14 73 27)" style="fill:var(--text-primary);stroke:none;"/>
+            <path d="M68 33 L73 34 L71 40 L66 39 Z" style="fill:var(--text-primary);stroke:none;"/>
+            <path d="M65 38 L78 41 L73 65 L61 62 Z" style="fill:var(--text-primary);stroke:none;"/>
+            <path d="M62 62 L71 65 L68 75 L59 73 Z" style="fill:var(--text-primary);stroke:none;"/>
+            <path d="M64 74 L70 96 L63 97 L58 75 Z" style="fill:var(--text-primary);stroke:none;"/>
+            <path d="M70 96 L64 117 L58 115 L63 96 Z" style="fill:var(--text-primary);stroke:none;"/>
+            <path d="M57 115 L70 118 L69 122 L56 119 Z" style="fill:var(--text-primary);stroke:none;"/>
+            <path d="M72 42 L84 53 L79 57 L68 46 Z" style="fill:var(--text-primary);stroke:none;"/>
+            <path d="M82 52 L100 56 L99 60 L80 57 Z" style="fill:var(--text-primary);stroke:none;"/>
+          </g>
+        </svg>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:15px;">
+        <div>
+          <span class="eq" style="font-size:17px;"><i>τ</i><span class="eq-sup">1</span></span>：向前<span class="nw">摔倒<svg class="ico" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5 L5.5 10.5 L11.5 3.5" style="fill:none;stroke:var(--c-amber);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;"/></svg></span>
+        </div>
+        <div>
+          <span class="eq" style="font-size:17px;"><i>τ</i><span class="eq-sup">4</span></span>：向前<span class="nw">奔跑<svg class="ico" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5 L5.5 10.5 L11.5 3.5" style="fill:none;stroke:var(--c-green);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s16-say">
+    <span>如果我们减去平均奖励，低于平均水平的行为就会获得负梯度。</span>
+    <svg width="17" height="17" viewBox="0 0 20 20" style="flex-shrink:0;"><circle cx="10" cy="10" r="8.5" style="fill:var(--c-amber-fill);stroke:var(--c-amber);stroke-width:1.4;"/><circle cx="7.2" cy="8.2" r="1.1" style="fill:var(--text-primary);stroke:none;"/><circle cx="12.8" cy="8.2" r="1.1" style="fill:var(--text-primary);stroke:none;"/><path d="M6.8 12.2 Q10 15 13.2 12.2" style="fill:none;stroke:var(--text-primary);stroke-width:1.5;stroke-linecap:round;"/></svg>
+  </div>
+  <div class="s16-say">
+    <span>但是，我们真的可以这样做吗？</span>
+    <svg width="17" height="17" viewBox="0 0 20 20" style="flex-shrink:0;"><circle cx="10" cy="10" r="8.5" style="fill:var(--c-amber-fill);stroke:var(--c-amber);stroke-width:1.4;"/><circle cx="7.2" cy="8.2" r="1.1" style="fill:var(--text-primary);stroke:none;"/><circle cx="12.8" cy="8.2" r="1.1" style="fill:var(--text-primary);stroke:none;"/><line x1="7" y1="13" x2="13" y2="13" style="stroke:var(--text-primary);stroke-width:1.5;stroke-linecap:round;"/></svg>
+  </div>
+
+  <div class="s16-proof">
+    <div class="eq">
+      <i>E</i>[<span>∇</span><span class="eq-sub"><i>θ</i></span><span class="eq-fn">log</span><i>p</i><span class="eq-sub"><i>θ</i></span>(<i>τ</i>)<i>b</i>]
+      <span class="eq-op">=</span>
+      <span class="eq-int">∫</span>
+      <i>p</i><span class="eq-sub"><i>θ</i></span>(<i>τ</i>)<span>∇</span><span class="eq-sub"><i>θ</i></span><span class="eq-fn">log</span><i>p</i><span class="eq-sub"><i>θ</i></span>(<i>τ</i>)<i>b</i><span style="margin-left:3px;"><i>dτ</i></span>
+      <span class="eq-op">=</span>
+      <span class="eq-int">∫</span>
+      <span>∇</span><span class="eq-sub"><i>θ</i></span><i>p</i><span class="eq-sub"><i>θ</i></span>(<i>τ</i>)<i>b</i><span style="margin-left:3px;"><i>dτ</i></span>
+      <span class="eq-op">=</span>
+      <i>b</i><span>∇</span><span class="eq-sub"><i>θ</i></span><span class="eq-int">∫</span><i>p</i><span class="eq-sub"><i>θ</i></span>(<i>τ</i>)<span style="margin-left:3px;"><i>dτ</i></span>
+      <span class="eq-op">=</span>
+      <i>b</i><span>∇</span><span class="eq-sub"><i>θ</i></span>1
+      <span class="eq-op">=</span>
+      0
+    </div>
+  </div>
+
+  <p class="s16-conc">
+    减去常数基线不会在期望上改变梯度。它是<span style="font-weight:500;">无偏的</span>（unbiased），并且可以降低梯度的<span style="font-weight:500;">方差</span>（variance）。
+  </p>
+  <p class="s16-conc" style="font-weight:500;margin-top:10px;">
+    平均奖励就是一个相当不错的基线。
+  </p>
+
+  <div class="s16-foot">16</div>
+</div>
+</div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M2 1L8 5L2 9"/></marker><marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M8 1L2 5L8 9"/></marker></defs></svg></body></html>

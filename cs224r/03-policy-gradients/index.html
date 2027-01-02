@@ -148,6 +148,11 @@
 
 <p data-searchable data-search-kind="正文" data-search-target="s-01">与模仿学习对比：模仿专家演示所采取的动作简单好用，但<strong>没法比专家做得更好</strong>，也不能靠试错来优化。之前还讲了<strong>离线算法</strong>（只用现成数据、不碰新数据）和<strong>在线算法</strong>（利用新产生的数据）。今天的主题是<strong>如何用强化学习超越专家</strong>：在实践中不断变强，从在线强化学习算法讲起——第一个在线强化学习算法就是<strong>策略梯度</strong>。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">将讲几种变体、数学推导和直觉理解。策略梯度是很多流行算法的基础，比如训练足式机器人的算法、训练语言模型的算法，也是默认项目的一部分。今天不会讲完整的训练算法，重点是理解策略梯度的直觉、实现和用法，其余策略梯度算法周五前会搞定。</p>
+
+<figure class="embedded-slide">
+  <iframe id="cs224r-slide05-plan-frame" src="slide_05_plan_today.html" title="第5页：今日课程计划中文幻灯片" loading="lazy" data-autoheight></iframe>
+  <figcaption>第 5 页幻灯片：今日课程计划——策略梯度是第一个在线强化学习算法；同策略策略梯度（推导与直觉、完整算法、因果性与基线）与异策略策略梯度（重要性采样、KL 散度约束）；图 1 宇树人形机器人、图 2 推理大模型对话与向量化代码生成界面（默认项目的一部分）。</figcaption>
+</figure>
 <h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">在线强化学习的流程</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">在线强化学习算法的流程大致如下：<strong>第一步初始化策略</strong>——就像训练神经网络要初始化权重，可以随机初始化策略权重，也可以用模仿学习或启发式方法初始化，这取决于具体问题；然后<strong>运行策略来收集数据</strong>，策略会在环境中尝试各种操作；随后用这批数据<strong>优化策略</strong>；再用更新后的策略收集新数据，用最新数据更新策略，如此重复。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">可以打个比方：第一轮迭代时随便试一下（比如一个简单的 2D 导航任务），有些轨迹拿到的奖励挺差，有些轨迹表现还行；多迭代几次后，可能得到一个稍微好点的策略，能拿高分但还不完美；再用这些数据优化策略，多迭代几轮，希望能练出一个好策略。</p>

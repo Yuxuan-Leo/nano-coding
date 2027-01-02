@@ -229,6 +229,10 @@
   <figcaption>第 13 页（换行排版版）：对比“改进前”两段求和各自带括号的写法，与改进后的 ① 理论期望形式 $\nabla_\theta J(\theta)=\mathbb{E}_{\tau\sim p_\theta(\tau)}\left[\sum_{t=1}^T\nabla_\theta\log\pi_\theta(a_t\mid s_t)\sum_{t'=t}^T r(s_{t'},a_{t'})\right]\approx\frac1N\sum_{i=1}^N\sum_{t=1}^T\nabla_\theta\log\pi_\theta(a_{i,t}\mid s_{i,t})\left(\sum_{t'=t}^T r(s_{i,t'},a_{i,t'})\right)$，以及 ② 采样估计形式；红笔括出只对未来奖励求和的 $t'=t\ldots T$ 那一段，并注明时刻 $t$ 的行为不会影响 $t'<t$ 的过去奖励（如白板举例 $a_{100}$ 不影响 $s_{50},s_{51},\ldots,s_{99}$）。</figcaption>
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-07">为什么可以这样做？因为当前动作只影响未来、不影响过去（第 100 步的动作与第 50、51、99 步的状态独立），这就是世界的<strong>因果关系</strong>。用上“只乘未来奖励”后，之前“前进一步导致向后摔、总回报为负”的例子会得到修正：真正向前的小步会被鼓励，后退那一步的概率会被降低。另外要留意：如果用一个固定的时间预算，策略不知道何时结束，那当前状态就不会是真正的 Markov 状态，需要把剩余步数等信息纳入状态。</p>
+<figure class="embedded-slide">
+  <iframe id="cs224r-slide14-gradient-meaning-frame" src="policy_gradient_slide_14_zh.html" title="第14页：梯度究竟在做什么——仿真行走示例与奖励尺度敏感性" loading="lazy" data-autoheight></iframe>
+  <figcaption>第 14 页：梯度究竟在做什么？——仿真中学习人形机器人行走，奖励 $r(s,a)$ 为机器人的前向速度（向后移动可能为负）；从 $\pi_\theta(a_t\mid s_t)$ 采样得到 4 条轨迹：$\tau_1$ 向前摔倒、$\tau_2$ 缓慢向前踉跄行走、$\tau_3$ 稳定向前行走、$\tau_4$ 向前奔跑；梯度 $\nabla_\theta J(\theta)\approx\sum_i\left(\sum_t\nabla_\theta\log\pi_\theta(a_t^i\mid s_t^i)\right)\left(\sum_t r(s_t^i,a_t^i)\right)$ 会鼓励策略"有时摔倒、向前踉跄行走"。底部结论：策略梯度具有噪声 / 高方差，且对奖励尺度敏感。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-07">再看第二个例子：假设策略已经变好了一些，轨迹有向前缓缓走的、有稳步前进的、有快速奔跑的。此时所有轨迹奖励都是正的（不过速度不同），梯度会<strong>同时鼓励</strong>这些行为（只要奖励为正，对数概率就都往上升）。方差仍然很大，但最终奖励最高的“往前跑”会逐渐成为主导并收敛（只是更慢）。另一个结论是：该方法对奖励函数的<strong>尺度很敏感</strong>——如果奖励全是负的，策略就只会收到负梯度。</p>
 <h2 id="s-08" data-searchable data-search-kind="章节" data-search-target="s-08">减去基线：降低方差</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-08">解决奖励尺度与方差问题的一个简单办法：把 $R$ 换成 $R - b$，其中 $b$ 是常数（例如这一批数据的平均奖励）。减去平均奖励后，优于平均水平的表现会被增加对数概率，低于平均水平的表现会被降低对数概率。但这样做会改变梯度的期望吗？不会。</p>

@@ -135,6 +135,11 @@
   </aside>
   <div class="prose">
 <h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">开场：从强化学习回顾到在线算法</h2>
+<figure class="embedded-slide">
+  <iframe id="cs224r-recap-slide3-frame" src="recap_slide3_cn.html" title="第3页：强化学习核心概念与目标函数回顾中文幻灯片" loading="lazy" data-autoheight></iframe>
+  <figcaption>第 3 页幻灯片：回顾关键概念（状态 $s_t$、动作 $a_t$、轨迹 $\tau$、奖励函数 $r(s,a)$、策略 $\pi(a\mid s)$）与目标 $\max_\theta \mathbb E_{\tau\sim p_\theta(\tau)} \sum_{t=1}^{T} r(s_t,a_t)$，其中 $p(s_1,a_1,\dots,s_T,a_T)=p(s_1)\prod_t \pi_\theta(a_t\mid s_t)p(s_{t+1}\mid s_t,a_t)$。</figcaption>
+</figure>
+
 <p data-searchable data-search-kind="正文" data-search-target="s-01">先回顾之前的内容：我们把强化学习问题表述为包含<strong>状态</strong> $s$ 和<strong>动作</strong> $a$ 的形式，收集<strong>轨迹</strong>（状态和动作的序列），用<strong>奖励函数</strong> $r(s,a)$ 评估特定状态和动作的好坏，还有一个<strong>策略</strong> $\pi$——通常就是我们试图学习的对象，代表要学习的行为。强化学习的目标如第一讲所述，是最大化奖励的期望总和，即产生导致积极结果的行为。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">与模仿学习对比：模仿专家演示所采取的动作简单好用，但<strong>没法比专家做得更好</strong>，也不能靠试错来优化。之前还讲了<strong>离线算法</strong>（只用现成数据、不碰新数据）和<strong>在线算法</strong>（利用新产生的数据）。今天的主题是<strong>如何用强化学习超越专家</strong>：在实践中不断变强，从在线强化学习算法讲起——第一个在线强化学习算法就是<strong>策略梯度</strong>。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-01">将讲几种变体、数学推导和直觉理解。策略梯度是很多流行算法的基础，比如训练足式机器人的算法、训练语言模型的算法，也是默认项目的一部分。今天不会讲完整的训练算法，重点是理解策略梯度的直觉、实现和用法，其余策略梯度算法周五前会搞定。</p>

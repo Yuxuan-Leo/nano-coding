@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>three_models_objective_animator</title><style>:root{
+--surface-0:hsl(0 0% 100%);--surface-1:hsl(0 0% 100%);--surface-2:hsl(0 0% 96%);
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 40%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+</head>
+<body><div id="widget-root">
+<h2 class="sr-only">GMM、自回归与扩散模型训练目标及自回归训练测试对比交互动图</h2>
+<style>
+  .tm-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .tm-grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tm-cards { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tm-card { flex: 1 1 200px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .tm-ctrl { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; margin-top: 10px; }
+  .tm-h { font-size: 13px; font-weight: 500; margin: 0; }
+  .tm-p { font-size: 12px; color: var(--text-secondary); margin: 0; line-height: 1.5; }
+  .tm-math { font-size: 12.5px; background: var(--surface-2); border-radius: 6px; padding: 6px 8px; text-align: center; line-height: 1.45; }
+  .tex { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+  .tex-up { font-family: Georgia, "Times New Roman", serif; font-style: normal; }
+  .tex sub, .tex sup, .tex-up sub, .tex-up sup { font-size: 0.72em; line-height: 0; }
+  .tm-slider { width: 100%; margin: 6px 0 2px 0; cursor: pointer; accent-color: var(--c-purple); }
+</style>
+
+<div class="tm-top">
+  <div class="tm-grp">
+    <button id="vt-all" class="c-purple">总览：三模型目标同场对比</button>
+    <button id="vt-gmm">① GMM 概率密度求导</button>
+    <button id="vt-ar">② 自回归：训练 vs 测试</button>
+    <button id="vt-diff">③ 扩散模型去噪目标</button>
+  </div>
+  <div class="tm-grp">
+    <button id="vt-replay">重播</button>
+    <button id="vt-play" class="primary">暂停</button>
+  </div>
+</div>
+
+<!-- 视图 0：三模型同场对比 -->
+<div id="view-all">
+  <div class="tm-math" style="margin-bottom:10px;border:1px solid var(--border)">
+    统一本质：<span class="tex-up">min<sub>θ</sub></span> −<span class="tex">𝔼</span><sub>(<span class="tex">s</span>,<span class="tex">a</span>)~<span class="tex">𝒟</span></sub>[<span class="tex-up">log</span> <span class="tex">π<sub>θ</sub></span>(<span class="tex">a</span> | <span class="tex">s</span>)]
+    <span style="color:var(--text-muted);margin:0 8px">→</span>
+    <span style="font-size:12px;color:var(--text-secondary)">同一路况 <span class="tex">s</span> 下的双峰转向角（-2° 左并线 / 0° 直行），三种模型如何各自实现该目标？</span>
+  </div>
+
+  <div class="tm-cards">
+    <!-- GMM 卡片 -->
+    <div class="tm-card">
+      <p class="tm-h" style="color:var(--c-teal-text)">① 混合高斯模型 (GMM)</p>
+      <div class="tm-math">
+        −<span class="tex-up">log</span> <span class="tex-up">∑</span><sub><span class="tex">k</span></sub> <span class="tex">w<sub>k</sub></span> <span class="tex">𝒩</span>(<span class="tex">a</span>; <span class="tex">μ<sub>k</sub></span>, <span class="tex">σ<sub>k</sub></span><sup>2</sup>)
+      </div>
+      <svg id="svg-all-gmm" width="100%" viewBox="0 0 200 124" role="img"></svg>
+      <p id="txt-all-gmm" class="tm-p">写出概率密度函数，直接对网络输出的均值 <span class="tex">μ<sub>k</sub></span>、方差 <span class="tex">σ<sub>k</sub></span><sup>2</sup> 和权重 <span class="tex">w<sub>k</sub></span> 求导。</p>
+    </div>
+
+    <!-- AR 卡片 -->
+    <div class="tm-card">
+      <p class="tm-h" style="color:var(--c-purple-text)">② 自回归模型 (Auto-Reg)</p>
+      <div class="tm-math">
+        −<span class="tex-up">∑</span><sub><span class="tex">d</span></sub> <span class="tex-up">log</span> <span class="tex">P<sub>θ</sub></span>(<span class="tex">a<sub>d</sub></span> | <span class="tex">s</span>, <span class="tex">a<sub>&lt;d</sub></span>)
+      </div>
+      <svg id="svg-all-ar" width="100%" viewBox="0 0 200 124" role="img"></svg>
+      <p id="txt-all-ar" class="tm-p">离散分箱后变为分类问题，对每个动作维度逐一计算交叉熵损失并反传。</p>
+    </div>
+
+    <!-- Diffusion 卡片 -->
+    <div class="tm-card">
+      <p class="tm-h" style="color:var(--c-coral-text)">③ 扩散模型 (Diffusion)</p>
+      <div class="tm-math">
+        ‖<span class="tex">ε<sub>θ</sub></span>(<span class="tex">a<sub>t</sub></span>, <span class="tex">t</span> | <span class="tex">s</span>) − <span class="tex">ε</span>‖<sup>2</sup>
+      </div>
+      <svg id="svg-all-diff" width="100%" viewBox="0 0 200 124" role="img"></svg>
+      <p id="txt-all-diff" class="tm-p">不直接写出密度函数，而是通过预测并消除噪声 <span class="tex">ε</span> 的去噪目标完成分布拟合。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 视图 1：GMM 细节 -->
+<div id="view-gmm" style="display:none">
+  <div class="tm-card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px">
+      <p class="tm-h" style="color:var(--c-teal-text)">GMM 训练过程：网络输出 (<span class="tex">w<sub>k</sub></span>, <span class="tex">μ<sub>k</sub></span>, <span class="tex">σ<sub>k</sub></span><sup>2</sup>) → 写入密度函数求导更新</p>
+      <span id="gmm-loss-badge" class="chip c-teal">NLL 损失: 2.15</span>
+    </div>
+    <svg id="svg-det-gmm" width="100%" viewBox="0 0 640 210" role="img"></svg>
+    <p id="txt-det-gmm" class="tm-p"></p>
+  </div>
+</div>
+
+<!-- 视图 2：自回归 训练 vs 测试 -->
+<div id="view-ar" style="display:none">
+  <div class="tm-card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px">
+      <p class="tm-h" style="color:var(--c-purple-text)">自回归模型：训练用「数据里的真实前几维」，测试用「模型自己的预测结果」</p>
+      <div class="tm-grp">
+        <button id="ar-sub-tr" class="c-purple">训练过程（输入 <span class="tex">s</span> + 真实 <span class="tex">a<sub>1</sub></span>）</button>
+        <button id="ar-sub-te">测试过程（输入 <span class="tex">s</span> + 预测 <span class="tex">â<sub>1</sub></span>）</button>
+      </div>
+    </div>
+    <svg id="svg-det-ar" width="100%" viewBox="0 0 640 230" role="img"></svg>
+    <p id="txt-det-ar" class="tm-p"></p>
+  </div>
+</div>
+
+<!-- 视图 3：扩散模型细节 -->
+<div id="view-diff" style="display:none">
+  <div class="tm-card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px">
+      <p class="tm-h" style="color:var(--c-coral-text)">扩散模型：前向加噪构建 <span class="tex">a<sub>t</sub></span> → 预测噪声 <span class="tex">ε<sub>θ</sub></span>(<span class="tex">a<sub>t</sub></span>, <span class="tex">t</span> | <span class="tex">s</span>) 实现去噪目标</p>
+      <span id="diff-loss-badge" class="chip c-coral">去噪进度</span>
+    </div>
+    <svg id="svg-det-diff" width="100%" viewBox="0 0 640 210" role="img"></svg>
+    <p id="txt-det-diff" class="tm-p"></p>
+  </div>
+</div>
+
+<!-- 统一可调节进度条 -->
+<div class="tm-ctrl">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span id="ctrl-lbl" class="tm-h">动画进度 <span class="tex">p</span> ∈ [0%, 100%]（可拖动调节任意时刻）</span>
+    <span id="ctrl-val" style="font-family:var(--font-mono);font-size:12px;font-weight:500">0%</span>
+  </div>
+  <input id="tm-slider" class="tm-slider" type="range" min="0" max="1" step="0.01" value="0">
+  <p id="ctrl-note" class="tm-p" style="margin-top:2px"></p>
+</div>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, txt) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (txt !== undefined) n.textContent = txt;
+    return n;
+  }
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function gauss(x, m, s) {
+    return Math.exp(-0.5 * Math.pow((x - m) / s, 2)) / (s * Math.sqrt(2 * Math.PI));
+  }
+
+  function arrow(parent, x1, y1, x2, y2, color, w, dash) {
+    var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if (len < 4) return;
+    var ux = dx / len, uy = dy / len;
+    var ex = x2 - ux * 5, ey = y2 - uy * 5;
+    var attrs = { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: ex.toFixed(1), y2: ey.toFixed(1), stroke: color, "stroke-width": w || 1.5 };
+    if (dash) attrs["stroke-dasharray"] = dash;
+    parent.appendChild(el("line", attrs));
+    var px = -uy * 3.2, py = ux * 3.2;
+    var pts = x2.toFixed(1) + "," + y2.toFixed(1) + " " + (ex + px).toFixed(1) + "," + (ey + py).toFixed(1) + " " + (ex - px).toFixed(1) + "," + (ey - py).toFixed(1);
+    parent.appendChild(el("polygon", { points: pts, fill: color }));
+  }
+
+  var tab = "all"; // all | gmm | ar | diff
+  var arSub = "train"; // train | test
+  var prog = 0;
+  var playing = true;
+  var lastTs = 0;
+
+  // GMM 参数插值：从错位初始 -> 精准包住 -2° 和 0° 双峰
+  function getGmmParams(p) {
+    var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    return {
+      w1: lerp(0.50, 0.56, e), m1: lerp(-1.15, -2.00, e), s1: lerp(0.90, 0.36, e),
+      w2: lerp(0.50, 0.44, e), m2: lerp(-0.85,  0.00, e), s2: lerp(0.95, 0.38, e)
+    };
+  }
+
+  // 绘制总览模式三张小图
+  function renderOverview(p) {
+    // 1. GMM 小图
+    var sG = document.getElementById("svg-all-gmm");
+    sG.innerHTML = "";
+    sG.appendChild(el("line", { x1: 14, y1: 102, x2: 186, y2: 102, stroke: "var(--border-strong)", "stroke-width": 1 }));
+    // 真实专家样本点 (-2 和 0)
+    [-2.15, -2.0, -1.85, -0.1, 0.0, 0.15].forEach(function (xv) {
+      var px = 100 + xv * 32;
+      sG.appendChild(el("circle", { cx: px.toFixed(1), cy: 102, r: 3.2, fill: "var(--c-coral)" }));
+    });
+    var gp = getGmmParams(p);
+    var dMix = "", d1 = "", d2 = "";
+    for (var i = 0; i <= 60; i++) {
+      var x = -3.0 + (i / 60) * 4.5;
+      var px = 100 + x * 32;
+      var y1 = gp.w1 * gauss(x, gp.m1, gp.s1);
+      var y2 = gp.w2 * gauss(x, gp.m2, gp.s2);
+      var pyMix = 102 - (y1 + y2) * 110;
+      var py1 = 102 - y1 * 110;
+      var py2 = 102 - y2 * 110;
+      dMix += (i === 0 ? "M" : "L") + px.toFixed(1) + " " + pyMix.toFixed(1) + " ";
+      d1 += (i === 0 ? "M" : "L") + px.toFixed(1) + " " + py1.toFixed(1) + " ";
+      d2 += (i === 0 ? "M" : "L") + px.toFixed(1) + " " + py2.toFixed(1) + " ";
+    }
+    sG.appendChild(el("path", { d: d1, fill: "none", stroke: "var(--c-amber)", "stroke-width": 1.2, "stroke-dasharray": "3 2", opacity: 0.8 }));
+    sG.appendChild(el("path", { d: d2, fill: "none", stroke: "var(--c-blue)", "stroke-width": 1.2, "stroke-dasharray": "3 2", opacity: 0.8 }));
+    sG.appendChild(el("path", { d: dMix, fill: "none", stroke: "var(--c-teal)", "stroke-width": 2.2 }));
+    sG.appendChild(el("text", { x: 36, y: 116, "text-anchor": "middle", "font-size": 10, fill: "var(--text-muted)" }, "-2°"));
+    sG.appendChild(el("text", { x: 100, y: 116, "text-anchor": "middle", "font-size": 10, fill: "var(--text-muted)" }, "0°"));
+    sG.appendChild(el("text", { x: 100, y: 14, "text-anchor": "middle", "font-size": 10.5, fill: "var(--c-teal-text)" }, "双峰概率密度逐步拟合样本"));
+
+    // 2. AR 小图（柱子随训练在 -2° 和 0° 抬升）
+    var sA = document.getElementById("svg-all-ar");
+    sA.innerHTML = "";
+    sA.appendChild(el("line", { x1: 14, y1: 102, x2: 186, y2: 102, stroke: "var(--border-strong)", "stroke-width": 1 }));
+    var lbls = ["-3°", "-2°", "-1°", "0°", "+1°"];
+    var pInit = [0.20, 0.22, 0.21, 0.22, 0.15];
+    var pEnd  = [0.05, 0.44, 0.07, 0.39, 0.05];
+    lbls.forEach(function (lb, idx) {
+      var prob = lerp(pInit[idx], pEnd[idx], p);
+      var h = Math.round(prob * 145);
+      var x = 22 + idx * 33;
+      var hit = (idx === 1 || idx === 3);
+      sA.appendChild(el("rect", {
+        x: x, y: 102 - h, width: 22, height: h, rx: 3,
+        fill: hit ? "var(--c-purple)" : "var(--c-purple-fill)",
+        stroke: "var(--c-purple-stroke)", "stroke-width": 1.1
+      }));
+      sA.appendChild(el("text", { x: x + 11, y: 116, "text-anchor": "middle", "font-size": 10, fill: "var(--text-muted)" }, lb));
+    });
+    sA.appendChild(el("text", { x: 100, y: 14, "text-anchor": "middle", "font-size": 10.5, fill: "var(--c-purple-text)" }, "交叉熵把正确分箱柱子推高"));
+
+    // 3. Diffusion 小图（去噪：噪声粒子逐步收拢回 -2° 和 0° 两个目标点）
+    var sD = document.getElementById("svg-all-diff");
+    sD.innerHTML = "";
+    sD.appendChild(el("line", { x1: 14, y1: 102, x2: 186, y2: 102, stroke: "var(--border-strong)", "stroke-width": 1 }));
+    // 目标中心标识
+    sD.appendChild(el("circle", { cx: 52, cy: 52, r: 16, fill: "var(--c-coral-fill)", stroke: "var(--c-coral-stroke)", "stroke-dasharray": "3 2" }));
+    sD.appendChild(el("circle", { cx: 148, cy: 76, r: 16, fill: "var(--c-coral-fill)", stroke: "var(--c-coral-stroke)", "stroke-dasharray": "3 2" }));
+    sD.appendChild(el("text", { x: 52, y: 116, "text-anchor": "middle", "font-size": 10, fill: "var(--text-muted)" }, "簇A (-2°, +2)"));
+    sD.appendChild(el("text", { x: 148, y: 116, "text-anchor": "middle", "font-size": 10, fill: "var(--text-muted)" }, "簇B (0°, 0)"));
+    var ptsD = [
+      { n: [96, 36], d: [48, 48] }, { n: [108, 46], d: [56, 56] }, { n: [86, 62], d: [46, 55] },
+      { n: [112, 82], d: [144, 74] }, { n: [92, 84], d: [152, 80] }, { n: [120, 62], d: [150, 70] }
+    ];
+    ptsD.forEach(function (pt) {
+      var cx = lerp(pt.n[0], pt.d[0], p), cy = lerp(pt.n[1], pt.d[1], p);
+      sD.appendChild(el("line", { x1: pt.n[0], y1: pt.n[1], x2: cx.toFixed(1), y2: cy.toFixed(1), stroke: "var(--c-coral)", "stroke-width": 1.1, opacity: 0.45 }));
+      sD.appendChild(el("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 3.6, fill: p > 0.85 ? "var(--c-coral)" : "var(--c-teal)" }));
+    });
+    sD.appendChild(el("text", { x: 100, y: 14, "text-anchor": "middle", "font-size": 10.5, fill: "var(--c-coral-text)" }, "预测并减去噪声 ε 回到双峰"));
+
+    document.getElementById("ctrl-note").textContent = "拖动进度条可见：三种模型用完全不同的目标形式，最终都能学出同一个双峰动作分布！";
+  }
+
+  // 视图 1：GMM 细节动画
+  function renderGmmDetail(p) {
+    var svg = document.getElementById("svg-det-gmm");
+    svg.innerHTML = "";
+
+    // 左侧：网络输出参数框
+    var gp = getGmmParams(p);
+    svg.appendChild(el("rect", { x: 12, y: 18, width: 174, height: 174, rx: 8, fill: "var(--surface-2)", stroke: "var(--border)" }));
+    svg.appendChild(el("text", { x: 99, y: 38, "text-anchor": "middle", "font-size": 12, "font-weight": 500, fill: "var(--text-primary)" }, "策略网络输出参数"));
+    svg.appendChild(el("text", { x: 24, y: 66, "font-size": 11.5, fill: "var(--c-amber-text)" }, "分量 1 (左并线):"));
+    svg.appendChild(el("text", { x: 24, y: 84, "font-size": 11, fill: "var(--text-secondary)" }, "w₁=" + gp.w1.toFixed(2) + "  μ₁=" + gp.m1.toFixed(2) + "°  σ₁=" + gp.s1.toFixed(2)));
+    svg.appendChild(el("text", { x: 24, y: 116, "font-size": 11.5, fill: "var(--c-blue-text)" }, "分量 2 (直行):"));
+    svg.appendChild(el("text", { x: 24, y: 134, "font-size": 11, fill: "var(--text-secondary)" }, "w₂=" + gp.w2.toFixed(2) + "  μ₂=" + gp.m2.toFixed(2) + "°  σ₂=" + gp.s2.toFixed(2)));
+    svg.appendChild(el("text", { x: 99, y: 170, "text-anchor": "middle", "font-size": 11, fill: "var(--c-coral-text)" }, "← 对 (w, μ, σ) 求导更新"));
+
+    arrow(svg, 188, 104, 218, 104, "var(--c-teal)", 1.8);
+
+    // 右侧：密度曲线坐标系
+    svg.appendChild(el("rect", { x: 222, y: 14, width: 406, height: 182, rx: 8, fill: "var(--surface-0)", stroke: "var(--border)" }));
+    svg.appendChild(el("line", { x1: 242, y1: 168, x2: 608, y2: 168, stroke: "var(--border-strong)", "stroke-width": 1.2 }));
+
+    var samples = [-2.12, -2.0, -1.88, -1.96, -0.1, 0.0, 0.12, 0.04];
+    var nll = 0;
+    samples.forEach(function (xv) {
+      var prob = gp.w1 * gauss(xv, gp.m1, gp.s1) + gp.w2 * gauss(xv, gp.m2, gp.s2);
+      nll += -Math.log(Math.max(1e-6, prob));
+      var px = 425 + xv * 72;
+      svg.appendChild(el("circle", { cx: px.toFixed(1), cy: 168, r: 4, fill: "var(--c-coral)", stroke: "var(--surface-0)", "stroke-width": 1 }));
+    });
+    nll /= samples.length;
+
+    var dMix = "", d1 = "", d2 = "";
+    for (var i = 0; i <= 90; i++) {
+      var x = -3.1 + (i / 90) * 4.7;
+      var px = 425 + x * 72;
+      var y1 = gp.w1 * gauss(x, gp.m1, gp.s1);
+      var y2 = gp.w2 * gauss(x, gp.m2, gp.s2);
+      var pyM = 168 - (y1 + y2) * 185;
+      var py1 = 168 - y1 * 185;
+      var py2 = 168 - y2 * 185;
+      dMix += (i === 0 ? "M" : "L") + px.toFixed(1) + " " + pyM.toFixed(1) + " ";
+      d1 += (i === 0 ? "M" : "L") + px.toFixed(1) + " " + py1.toFixed(1) + " ";
+      d2 += (i === 0 ? "M" : "L") + px.toFixed(1) + " " + py2.toFixed(1) + " ";
+    }
+    svg.appendChild(el("path", { d: d1, fill: "none", stroke: "var(--c-amber)", "stroke-width": 1.5, "stroke-dasharray": "4 3" }));
+    svg.appendChild(el("path", { d: d2, fill: "none", stroke: "var(--c-blue)", "stroke-width": 1.5, "stroke-dasharray": "4 3" }));
+    svg.appendChild(el("path", { d: dMix, fill: "none", stroke: "var(--c-teal)", "stroke-width": 2.5 }));
+
+    svg.appendChild(el("text", { x: 281, y: 184, "text-anchor": "middle", "font-size": 11, fill: "var(--text-secondary)" }, "-2° (左并线)"));
+    svg.appendChild(el("text", { x: 425, y: 184, "text-anchor": "middle", "font-size": 11, fill: "var(--text-secondary)" }, "0° (直行)"));
+    svg.appendChild(el("text", { x: 569, y: 184, "text-anchor": "middle", "font-size": 11, fill: "var(--text-secondary)" }, "+2°"));
+
+    document.getElementById("gmm-loss-badge").textContent = "负对数似然损失: " + nll.toFixed(2);
+    document.getElementById("txt-det-gmm").innerHTML =
+      '当前进度下，两根虚线高斯分量正移动均值 <span class="tex">μ<sub>1</sub>, μ<sub>2</sub></span> 并收窄方差 <span class="tex">σ<sub>1</sub>, σ<sub>2</sub></span>，使绿色混合概率密度函数精准罩住红点样本。';
+    document.getElementById("ctrl-note").textContent = "GMM 的关键：先把概率密度公式写出来，再用梯度下降直接调均值、方差和权重。";
+  }
+
+  // 视图 2：自回归 训练 vs 测试
+  function renderArDetail(p) {
+    var isTr = arSub === "train";
+    document.getElementById("ar-sub-tr").className = isTr ? "c-purple" : "";
+    document.getElementById("ar-sub-te").className = !isTr ? "c-coral" : "";
+
+    var svg = document.getElementById("svg-det-ar");
+    svg.innerHTML = "";
+
+    var step = p < 0.28 ? 0 : (p < 0.58 ? 1 : (p < 0.85 ? 2 : 3));
+
+    // 左列：第 1 维
+    svg.appendChild(el("rect", { x: 14, y: 12, width: 282, height: 158, rx: 8, fill: "var(--surface-2)", stroke: "var(--border)" }));
+    svg.appendChild(el("text", { x: 155, y: 31, "text-anchor": "middle", "font-size": 12.5, "font-weight": 500, fill: "var(--c-purple-text)" }, "第 1 维：预测转向角 a₁"));
+
+    svg.appendChild(el("rect", { x: 28, y: 42, width: 254, height: 30, rx: 6, fill: "var(--surface-0)", stroke: "var(--border-strong)" }));
+    svg.appendChild(el("text", { x: 155, y: 57, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 11.5 }, "输入：状态 s"));
+
+    arrow(svg, 155, 72, 155, 92, "var(--c-purple)", 1.5);
+
+    svg.appendChild(el("rect", { x: 28, y: 94, width: 254, height: 32, rx: 6, fill: "var(--c-purple-fill)", stroke: "var(--c-purple-stroke)" }));
+    svg.appendChild(el("text", { x: 155, y: 110, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 11.5, fill: "var(--c-purple-text)" }, "输出 P(a₁ | s) → " + (isTr ? "与真实 -2° 算交叉熵 L₁" : "采样预测结果 â₁ = -2°")));
+
+    if (isTr) {
+      svg.appendChild(el("rect", { x: 28, y: 134, width: 254, height: 24, rx: 5, fill: "var(--bg-warning)", stroke: "var(--warning)", opacity: step >= 1 ? 1 : 0.35 }));
+      svg.appendChild(el("text", { x: 155, y: 146, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 11, fill: "var(--warning)" }, "数据集中真实标签：a₁ = -2°"));
+    }
+
+    // 中间传送箭头
+    if (isTr) {
+      arrow(svg, 282, 146, 344, 57, "var(--c-amber)", 1.8, "4 3");
+      svg.appendChild(el("text", { x: 318, y: 102, "text-anchor": "middle", "font-size": 10.5, "font-weight": 500, fill: "var(--warning)" }, "传数据真值"));
+    } else {
+      arrow(svg, 282, 110, 344, 57, "var(--c-coral)", 1.8, "4 3");
+      svg.appendChild(el("text", { x: 318, y: 102, "text-anchor": "middle", "font-size": 10.5, "font-weight": 500, fill: "var(--c-coral-text)" }, "传预测结果"));
+    }
+
+    // 右列：第 2 维
+    var c2On = step >= 1 ? 1 : 0.3;
+    svg.appendChild(el("g", { opacity: c2On }));
+    svg.appendChild(el("rect", { x: 344, y: 12, width: 282, height: 158, rx: 8, fill: "var(--surface-2)", stroke: "var(--border)" }));
+    svg.appendChild(el("text", { x: 485, y: 31, "text-anchor": "middle", "font-size": 12.5, "font-weight": 500, fill: "var(--c-teal-text)" }, "第 2 维：预测加速度 a₂"));
+
+    svg.appendChild(el("rect", { x: 358, y: 42, width: 254, height: 30, rx: 6, fill: isTr ? "var(--bg-warning)" : "var(--c-coral-fill)", stroke: isTr ? "var(--warning)" : "var(--c-coral-stroke)" }));
+    svg.appendChild(el("text", { x: 485, y: 57, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 11.5 }, isTr ? "输入：状态 s + 真实前维 a₁ = -2°" : "输入：状态 s + 预测前维 â₁ = -2°"));
+
+    arrow(svg, 485, 72, 485, 92, "var(--c-teal)", 1.5);
+
+    svg.appendChild(el("rect", { x: 358, y: 94, width: 254, height: 32, rx: 6, fill: "var(--c-teal-fill)", stroke: "var(--c-teal-stroke)" }));
+    svg.appendChild(el("text", { x: 485, y: 110, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 11.5, fill: "var(--c-teal-text)" }, "输出 P(a₂ | s, " + (isTr ? "a₁" : "â₁") + ") → " + (isTr ? "算交叉熵 L₂" : "采样 â₂ = +2")));
+
+    if (isTr) {
+      svg.appendChild(el("rect", { x: 358, y: 134, width: 254, height: 24, rx: 5, fill: "var(--bg-warning)", stroke: "var(--warning)" }));
+      svg.appendChild(el("text", { x: 485, y: 146, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 11, fill: "var(--warning)" }, "数据集中真实标签：a₂ = +2"));
+    }
+
+    // 底部汇总栏
+    var bOn = step >= 2 ? 1 : 0.3;
+    svg.appendChild(el("rect", { x: 14, y: 182, width: 612, height: 38, rx: 7, fill: isTr ? "var(--c-coral-fill)" : "var(--c-teal-fill)", stroke: isTr ? "var(--c-coral-stroke)" : "var(--c-teal-stroke)", opacity: bOn }));
+    svg.appendChild(el("text", { x: 320, y: 201, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 12, "font-weight": 500, fill: isTr ? "var(--c-coral-text)" : "var(--c-teal-text)", opacity: bOn },
+      isTr ? "每一维计算交叉熵损失 (L₁ + L₂) 再反向传播更新网络参数 θ" : "测试时无标准答案，只能把上一维的预测结果输入下一维，最终输出 [-2°, +2] 执行"));
+
+    document.getElementById("txt-det-ar").innerHTML = isTr
+      ? '<b>训练阶段</b>：把状态 <span class="tex">s</span> 加上数据里的真实前几维动作 <span class="tex">a<sub>&lt;d</sub></span> 直接输入模型，每一维并行计算交叉熵损失后反向传播。'
+      : '<b>测试阶段</b>：手里没有数据里的真实动作，因此第 1 维输出概率后先采样得到 <span class="tex">â<sub>1</sub></span>，再把预测结果 <span class="tex">â<sub>1</sub></span> 喂给第 2 维。';
+    document.getElementById("ctrl-note").textContent = "可点击上方「训练过程 / 测试过程」按钮切换，再用进度条逐段查看。";
+  }
+
+  // 视图 3：扩散模型细节
+  function renderDiffDetail(p) {
+    var svg = document.getElementById("svg-det-diff");
+    svg.innerHTML = "";
+
+    var tNoise = 1 - p; // p=0 时纯噪声, p=1 时去噪完成
+    document.getElementById("diff-loss-badge").textContent = "去噪步 t = " + tNoise.toFixed(2) + " → 0.00";
+
+    svg.appendChild(el("rect", { x: 14, y: 14, width: 612, height: 180, rx: 8, fill: "var(--surface-0)", stroke: "var(--border)" }));
+    svg.appendChild(el("line", { x1: 30, y1: 162, x2: 610, y2: 162, stroke: "var(--border-strong)", "stroke-width": 1.2 }));
+
+    // 两个目标动作簇
+    svg.appendChild(el("ellipse", { cx: 168, cy: 66, rx: 52, ry: 32, fill: "var(--c-coral-fill)", stroke: "var(--c-coral-stroke)", "stroke-dasharray": "4 3" }));
+    svg.appendChild(el("text", { x: 168, y: 28, "text-anchor": "middle", "font-size": 11.5, "font-weight": 500, fill: "var(--c-coral-text)" }, "动作簇 A：左并线 [-2°, +2]"));
+
+    svg.appendChild(el("ellipse", { cx: 472, cy: 118, rx: 52, ry: 32, fill: "var(--c-coral-fill)", stroke: "var(--c-coral-stroke)", "stroke-dasharray": "4 3" }));
+    svg.appendChild(el("text", { x: 472, y: 158, "text-anchor": "middle", "font-size": 11.5, "font-weight": 500, fill: "var(--c-coral-text)" }, "动作簇 B：直行 [0°, 0]"));
+
+    var pairs = [
+      { n: [315, 58], d: [158, 62] }, { n: [338, 86], d: [178, 72] }, { n: [292, 92], d: [164, 70] },
+      { n: [322, 128], d: [462, 114] }, { n: [348, 108], d: [484, 124] }, { n: [305, 112], d: [472, 118] }
+    ];
+    pairs.forEach(function (pr) {
+      var cx = lerp(pr.n[0], pr.d[0], p), cy = lerp(pr.n[1], pr.d[1], p);
+      // 剩余预测噪声方向箭头
+      if (p < 0.92) {
+        var rx = lerp(cx, pr.d[0], 0.35), ry = lerp(cy, pr.d[1], 0.35);
+        arrow(svg, cx, cy, rx, ry, "var(--c-amber)", 1.6);
+      }
+      svg.appendChild(el("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 5, fill: p > 0.85 ? "var(--c-coral)" : "var(--c-teal)", stroke: "var(--surface-0)", "stroke-width": 1.2 }));
+    });
+
+    svg.appendChild(el("text", { x: 320, y: 30, "text-anchor": "middle", "font-size": 11.5, fill: "var(--c-teal-text)" }, "起点：纯高斯噪声 ε ~ N(0, I)"));
+
+    document.getElementById("txt-det-diff").innerHTML =
+      '扩散模型先往真实动作 <span class="tex">a</span> 里加噪得到 <span class="tex">a<sub>t</sub></span>，训练网络拟合噪声 <span class="tex">ε<sub>θ</sub></span>(<span class="tex">a<sub>t</sub></span>, <span class="tex">t</span> | <span class="tex">s</span>) ≈ <span class="tex">ε</span>；去噪时沿黄色箭头不断减去预测噪声，即可回到双峰动作簇。';
+    document.getElementById("ctrl-note").textContent = "拖动进度条体验：从 t=1.00 的混乱高斯噪声，沿预测去噪方向平滑收敛到双峰专家动作。";
+  }
+
+  function render() {
+    document.getElementById("vt-all").className = tab === "all" ? "c-purple" : "";
+    document.getElementById("vt-gmm").className = tab === "gmm" ? "c-teal" : "";
+    document.getElementById("vt-ar").className  = tab === "ar"  ? "c-purple" : "";
+    document.getElementById("vt-diff").className = tab === "diff" ? "c-coral" : "";
+
+    document.getElementById("view-all").style.display  = tab === "all"  ? "block" : "none";
+    document.getElementById("view-gmm").style.display  = tab === "gmm"  ? "block" : "none";
+    document.getElementById("view-ar").style.display   = tab === "ar"   ? "block" : "none";
+    document.getElementById("view-diff").style.display = tab === "diff" ? "block" : "none";
+
+    var p = Math.min(1, Math.max(0, prog));
+    document.getElementById("tm-slider").value = p.toFixed(2);
+    document.getElementById("ctrl-val").textContent = Math.round(p * 100) + "%";
+
+    if (tab === "all") renderOverview(p);
+    else if (tab === "gmm") renderGmmDetail(p);
+    else if (tab === "ar") renderArDetail(p);
+    else renderDiffDetail(p);
+  }
+
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    var dt = ts - lastTs;
+    lastTs = ts;
+    if (playing) {
+      prog += dt / 4000;
+      if (prog > 1.2) prog = 0;
+      render();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  document.getElementById("vt-all").onclick  = function () { tab = "all";  prog = 0; render(); };
+  document.getElementById("vt-gmm").onclick  = function () { tab = "gmm";  prog = 0; render(); };
+  document.getElementById("vt-ar").onclick   = function () { tab = "ar";   prog = 0; render(); };
+  document.getElementById("vt-diff").onclick = function () { tab = "diff"; prog = 0; render(); };
+
+  document.getElementById("ar-sub-tr").onclick = function () { arSub = "train"; prog = 0; render(); };
+  document.getElementById("ar-sub-te").onclick = function () { arSub = "test";  prog = 0; render(); };
+
+  document.getElementById("tm-slider").oninput = function () {
+    playing = false;
+    document.getElementById("vt-play").textContent = "继续";
+    prog = parseFloat(this.value);
+    render();
+  };
+  document.getElementById("vt-replay").onclick = function () {
+    prog = 0;
+    playing = true;
+    document.getElementById("vt-play").textContent = "暂停";
+    render();
+  };
+  document.getElementById("vt-play").onclick = function () {
+    playing = !playing;
+    if (prog > 1) prog = 1;
+    this.textContent = playing ? "暂停" : "继续";
+  };
+
+  render();
+  requestAnimationFrame(tick);
+})();
+</script>
+</div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M2 1L8 5L2 9"/></marker><marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M8 1L2 5L8 9"/></marker></defs></svg></body></html>

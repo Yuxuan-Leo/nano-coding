@@ -187,8 +187,8 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-04">模仿学习的目标是模仿专家，而不是超越专家——我们默认要模仿的东西是好的，但未必是最优策略；想超越专家水平就得借助强化学习等工具。动作分布的参数应该依赖状态吗？虽然写作 $\pi_\theta$，实际上参数由状态条件的网络输出：某些状态下可能输出多模态分布，另一些状态下则是单峰分布。</p>
 <h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">高表达力策略分布：高斯混合、自回归、扩散</h2>
 <figure class="embedded-slide">
-  <iframe id="cs224r-generative-modeling-frame" src="generative_modeling_distributions_stepper.html" title="用神经网络学习分布 — 生成式建模逐步骤动图" loading="lazy" data-autoheight></iframe>
-  <figcaption>用神经网络学习分布（6 步）：扩散模型学 $p(\text{图像}\mid\text{文本})$、自回归模型学 $p(\text{下一个词}\mid\text{上文})$，同样思路可以学策略分布 $p(\text{动作}\mid\text{观测})$。</figcaption>
+  <iframe id="cs224r-three-models-objective-frame" src="three_models_objective_animator.html" title="GMM、自回归与扩散模型训练目标及自回归训练测试对比交互动图" loading="lazy" data-autoheight></iframe>
+  <figcaption>三种高表达力策略模型的目标函数同场对比（可切到各自视图、重播/暂停，扩散可拖进度）：统一目标都是 $\min_\theta -\mathbb{E}_{(s,a)\sim\mathcal{D}}[\log \pi_\theta(a\mid s)]$——① GMM 直接对混合高斯的 $w_k,\mu_k,\sigma_k^2$ 求负对数似然；② 自回归把动作分箱后逐维算交叉熵，训练用真实前维、测试用预测前维；③ 扩散模型不写密度，用预测/消除噪声 $\varepsilon_\theta(a_t,t\mid s)$ 的去噪目标拟合分布。</figcaption>
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-05">神经网络中表达能力更强的策略分布会用到生成模型中的工具。生成模型的例子：<strong>扩散模型</strong>（生成图像/视频，能表示非常多样的图像分布）、<strong>自回归模型</strong>（像语言建模那样一次预测一个 token）。这些技术都是通用的，可以用同样思路学给定观测或状态下的动作分布。</p>
 <figure class="embedded-slide">

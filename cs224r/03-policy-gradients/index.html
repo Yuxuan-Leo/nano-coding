@@ -167,6 +167,11 @@
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">这就是<strong>在线强化学习</strong>的概念：在交互中收集数据，并用这些数据来优化模型。要评估一个策略的好坏，光看神经网络权重可不行——需要运行策略、多次采样、看拿到的奖励，再求平均，这就是对策略优劣的评估（对策略生成的样本求和/求期望）。</p>
 <h2 id="s-03" data-searchable data-search-kind="章节" data-search-target="s-03">目标函数与对数导数技巧</h2>
+
+<figure class="embedded-slide">
+  <iframe id="cs224r-slide08-redrawn-v2-frame" src="slide_08_redrawn_v2.html" title="第8页重画：轨迹视角的RL目标梯度推导与对数导数恒等式" loading="lazy" data-autoheight></iframe>
+  <figcaption>第 8 页（重画）：轨迹视角的强化学习目标梯度推导——$J(\theta)=\mathbb{E}_{\tau\sim p_\theta(\tau)}[r(\tau)]=\int p_\theta(\tau)r(\tau)\,d\tau$；对数导数恒等式 $p_\theta(\tau)\nabla_\theta\log p_\theta(\tau)=\nabla_\theta p_\theta(\tau)$，于是 $\nabla_\theta J(\theta)=\mathbb{E}_{\tau\sim p_\theta(\tau)}[\nabla_\theta\log p_\theta(\tau)r(\tau)]$。幻灯片改编自 Sergey Levine。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-03">把目标写下来：假设存在策略 $\pi_\theta$，目标是最大化从该策略采样得到的期望奖励，即 $J(\theta) = \mathbb{E}_{\tau \sim p_\theta}[R(\tau)]$，其中 $R(\tau)$ 是整条轨迹的奖励总和。下标 $\theta$ 表示轨迹分布取决于策略。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-03">想用梯度下降优化它，就需要算 $\nabla_\theta J(\theta)$。难点在于：$J$ 与 $\theta$ 的关系是通过<strong>采样过程</strong>建立的，我们没法直接对采样求导，而且采样还取决于未知的世界动力学。把期望写成积分形式会更方便，但直接算梯度仍不行。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-03">这里用到<strong>对数导数技巧</strong>：$\nabla_\theta p_\theta = p_\theta \nabla_\theta \log p_\theta$（用链式法则可验证）。把它代入梯度积分，就能把 $p_\theta$ 提出来，得到 $$\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim p_\theta}\big[\nabla_\theta \log p_\theta(\tau)\, R(\tau)\big]$$ 这样 $\theta$ 显式地出现在期望内部，虽然仍有采样，但可以用样本估计这个期望——这就是后面一切算法的出发点。</p>

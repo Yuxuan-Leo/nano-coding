@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>policy_gradient_slide_18_zh</title><style>:root{
+--surface-0:hsl(0 0% 100%);--surface-1:hsl(0 0% 100%);--surface-2:hsl(0 0% 96%);
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 40%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+</head>
+<body><div id="widget-root">
+<h2 class="sr-only">如何实现策略梯度（第18页）：策略梯度公式与代理目标函数中文幻灯片</h2>
+<svg width="100%" viewBox="0 0 680 402" role="img">
+  <title>如何实现策略梯度（第18页）</title>
+  <desc>策略梯度公式与代理目标函数的中文幻灯片矢量排版</desc>
+  <style>
+    .s-title { font-size: 24px; font-weight: 500; fill: var(--text-primary); }
+    .s-sec { font-size: 15.5px; font-weight: 400; fill: var(--text-primary); }
+    .s-sub { font-size: 13.5px; font-weight: 400; fill: var(--text-secondary); }
+    .s-note { font-size: 13px; font-weight: 400; fill: var(--text-secondary); }
+    .s-page { font-size: 12px; font-weight: 400; fill: var(--text-muted); }
+    .m-base { font-family: "Times New Roman", "Cambria Math", Georgia, serif; font-size: 16px; font-weight: 400; fill: var(--text-primary); }
+    .m-it { font-family: "Times New Roman", "Cambria Math", Georgia, serif; font-size: 16px; font-weight: 400; font-style: italic; fill: var(--text-primary); }
+    .m-vec { font-family: "Times New Roman", "Cambria Math", Georgia, serif; font-size: 16px; font-weight: 500; fill: var(--text-primary); }
+    .m-sub { font-family: "Times New Roman", "Cambria Math", Georgia, serif; font-size: 11px; font-weight: 400; font-style: italic; fill: var(--text-primary); }
+    .m-sub-n { font-family: "Times New Roman", "Cambria Math", Georgia, serif; font-size: 11px; font-weight: 400; fill: var(--text-primary); }
+    .m-sum { font-family: "Times New Roman", "Cambria Math", Georgia, serif; font-size: 23px; font-weight: 400; fill: var(--text-primary); }
+    .m-frac { font-family: "Times New Roman", "Cambria Math", Georgia, serif; font-size: 13.5px; font-weight: 400; fill: var(--text-primary); }
+    .m-par { fill: none; stroke: var(--text-secondary); stroke-width: 1.25; stroke-linecap: round; }
+  </style>
+
+  <rect x="20" y="12" width="640" height="378" rx="10" style="fill:var(--surface-1);stroke:var(--border);stroke-width:1;"/>
+
+  <text class="s-title" x="40" y="48">如何实现策略梯度？</text>
+  <text class="s-sec" x="44" y="84">我们的梯度</text>
+
+  <!-- 公式 1: 基线 y = 128 -->
+  <text class="m-base" x="44" y="128">∇</text>
+  <text class="m-sub" x="56" y="132">θ</text>
+  <text class="m-it" x="64" y="128">J<tspan font-style="normal">(</tspan>θ<tspan font-style="normal">)</tspan></text>
+  <text class="m-base" x="98" y="128">≈</text>
+
+  <!-- 1 / N -->
+  <text class="m-frac" x="126" y="118" text-anchor="middle">1</text>
+  <line x1="118" y1="123" x2="134" y2="123" style="stroke:var(--text-primary);stroke-width:1;"/>
+  <text class="m-frac" x="126" y="136" text-anchor="middle" font-style="italic">N</text>
+
+  <!-- sum i=1..N -->
+  <text class="m-sub" x="152" y="106" text-anchor="middle">N</text>
+  <text class="m-sum" x="152" y="131" text-anchor="middle">∑</text>
+  <text class="m-sub-n" x="152" y="144" text-anchor="middle"><tspan font-style="italic">i</tspan>=1</text>
+
+  <!-- 左括号 ( -->
+  <path class="m-par" d="M178 104 C171 114 171 134 178 144"/>
+
+  <!-- sum t=1..T -->
+  <text class="m-sub" x="193" y="106" text-anchor="middle">T</text>
+  <text class="m-sum" x="193" y="131" text-anchor="middle">∑</text>
+  <text class="m-sub-n" x="193" y="144" text-anchor="middle"><tspan font-style="italic">t</tspan>=1</text>
+
+  <!-- ∇_θ log π_θ(a_{i,t}|s_{i,t}) -->
+  <text class="m-base" x="212" y="128">∇</text>
+  <text class="m-sub" x="224" y="132">θ</text>
+  <text class="m-base" x="234" y="128">log</text>
+  <text class="m-it" x="260" y="128">π</text>
+  <text class="m-sub" x="269" y="132">θ</text>
+  <text class="m-base" x="276" y="128">(</text>
+  <text class="m-vec" x="282" y="128">a</text>
+  <text class="m-sub" x="291" y="132">i,t</text>
+  <text class="m-base" x="304" y="128">|</text>
+  <text class="m-vec" x="309" y="128">s</text>
+  <text class="m-sub" x="316" y="132">i,t</text>
+  <text class="m-base" x="329" y="128">)</text>
+
+  <!-- 右括号 ) -->
+  <path class="m-par" d="M339 104 C346 114 346 134 339 144"/>
+
+  <!-- 外层 ( 与内层 ( -->
+  <path class="m-par" d="M360 100 C351 112 351 136 360 148"/>
+  <path class="m-par" d="M370 104 C364 114 364 134 370 144"/>
+
+  <!-- sum t'=t..T -->
+  <text class="m-sub" x="385" y="106" text-anchor="middle">T</text>
+  <text class="m-sum" x="385" y="131" text-anchor="middle">∑</text>
+  <text class="m-sub-n" x="385" y="144" text-anchor="middle"><tspan font-style="italic">t</tspan>′=<tspan font-style="italic">t</tspan></text>
+
+  <!-- r(s_{i,t'}, a_{i,t'}) -->
+  <text class="m-it" x="403" y="128">r<tspan font-style="normal">(</tspan></text>
+  <text class="m-vec" x="415" y="128">s</text>
+  <text class="m-sub" x="422" y="132">i,t′</text>
+  <text class="m-base" x="438" y="128">,</text>
+  <text class="m-vec" x="444" y="128">a</text>
+  <text class="m-sub" x="453" y="132">i,t′</text>
+  <text class="m-base" x="469" y="128">)</text>
+
+  <!-- 内层 ) - b 外层 ) -->
+  <path class="m-par" d="M479 104 C485 114 485 134 479 144"/>
+  <text class="m-base" x="491" y="128">−</text>
+  <text class="m-it" x="506" y="128">b</text>
+  <path class="m-par" d="M520 100 C529 112 529 136 520 148"/>
+
+  <!-- 弯曲箭头与注释 1 -->
+  <path d="M278 172 Q238 172 230 148" style="fill:none;stroke:var(--text-primary);stroke-width:1.4;stroke-linecap:round;"/>
+  <path d="M225 154 L230 147 L236 152" style="fill:none;stroke:var(--text-primary);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;"/>
+  <text class="s-note" x="286" y="175">逐项计算这些梯度效率很低。</text>
+  <text class="s-note" x="286" y="195">（需要 <tspan font-family="Times New Roman, serif" font-style="italic">N</tspan> × <tspan font-family="Times New Roman, serif" font-style="italic">T</tspan> 次反向传播）</text>
+
+  <!-- 第二部分标题 -->
+  <text class="s-sec" x="44" y="232">我们能直接对整个目标函数使用自动微分吗？</text>
+  <text class="s-sub" x="62" y="256">实现一个梯度与 <tspan font-family="Times New Roman, serif">∇</tspan><tspan font-family="Times New Roman, serif" font-style="italic">J</tspan> 相同的“代理目标”（surrogate objective）</text>
+
+  <!-- 公式 2: 基线 y = 304 -->
+  <text class="m-it" x="52" y="304">J</text>
+  <text class="m-base" x="54" y="294">~</text>
+  <text class="m-base" x="62" y="304">(<tspan font-style="italic">θ</tspan>)</text>
+  <text class="m-base" x="88" y="304">≈</text>
+
+  <text class="m-frac" x="116" y="294" text-anchor="middle">1</text>
+  <line x1="108" y1="299" x2="124" y2="299" style="stroke:var(--text-primary);stroke-width:1;"/>
+  <text class="m-frac" x="116" y="312" text-anchor="middle" font-style="italic">N</text>
+
+  <text class="m-sub" x="142" y="282" text-anchor="middle">N</text>
+  <text class="m-sum" x="142" y="307" text-anchor="middle">∑</text>
+  <text class="m-sub-n" x="142" y="320" text-anchor="middle"><tspan font-style="italic">i</tspan>=1</text>
+
+  <path class="m-par" d="M168 280 C161 290 161 310 168 320"/>
+
+  <text class="m-sub" x="183" y="282" text-anchor="middle">T</text>
+  <text class="m-sum" x="183" y="307" text-anchor="middle">∑</text>
+  <text class="m-sub-n" x="183" y="320" text-anchor="middle"><tspan font-style="italic">t</tspan>=1</text>
+
+  <!-- 蓝色高亮块 -->
+  <rect x="199" y="287" width="110" height="28" rx="6" style="fill:var(--c-blue-fill);stroke:none;"/>
+  <text class="m-base" x="206" y="304">log</text>
+  <text class="m-it" x="232" y="304">π</text>
+  <text class="m-sub" x="241" y="308">θ</text>
+  <text class="m-base" x="248" y="304">(</text>
+  <text class="m-vec" x="254" y="304">a</text>
+  <text class="m-sub" x="263" y="308">i,t</text>
+  <text class="m-base" x="276" y="304">|</text>
+  <text class="m-vec" x="281" y="304">s</text>
+  <text class="m-sub" x="288" y="308">i,t</text>
+  <text class="m-base" x="301" y="304">)</text>
+
+  <path class="m-par" d="M316 280 C323 290 323 310 316 320"/>
+
+  <path class="m-par" d="M337 276 C328 288 328 312 337 324"/>
+  <path class="m-par" d="M347 280 C341 290 341 310 347 320"/>
+
+  <text class="m-sub" x="362" y="282" text-anchor="middle">T</text>
+  <text class="m-sum" x="362" y="307" text-anchor="middle">∑</text>
+  <text class="m-sub-n" x="362" y="320" text-anchor="middle"><tspan font-style="italic">t</tspan>′=<tspan font-style="italic">t</tspan></text>
+
+  <text class="m-it" x="380" y="304">r<tspan font-style="normal">(</tspan></text>
+  <text class="m-vec" x="392" y="304">s</text>
+  <text class="m-sub" x="399" y="308">i,t′</text>
+  <text class="m-base" x="415" y="304">,</text>
+  <text class="m-vec" x="421" y="304">a</text>
+  <text class="m-sub" x="430" y="308">i,t′</text>
+  <text class="m-base" x="446" y="304">)</text>
+
+  <path class="m-par" d="M456 280 C462 290 462 310 456 320"/>
+  <text class="m-base" x="468" y="304">−</text>
+  <text class="m-it" x="483" y="304">b</text>
+  <path class="m-par" d="M497 276 C506 288 506 312 497 324"/>
+
+  <text class="s-note" x="520" y="304" font-style="italic">加权最大似然</text>
+
+  <!-- 蓝色向上箭头与注释 2 -->
+  <line x1="254" y1="342" x2="254" y2="321" style="stroke:var(--c-blue);stroke-width:1.6;stroke-linecap:round;"/>
+  <path d="M249 327 L254 320 L259 327" style="fill:none;stroke:var(--c-blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;"/>
+  <text x="160" y="362" style="font-size:13.5px;fill:var(--c-blue-text);">离散动作策略对应交叉熵，高斯策略对应平方误差</text>
+
+  <text class="s-page" x="340" y="382" text-anchor="middle">18</text>
+</svg>
+
+</div></body></html>

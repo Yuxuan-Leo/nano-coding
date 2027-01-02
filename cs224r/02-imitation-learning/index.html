@@ -200,6 +200,10 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-05">总结：如果数据来自单一且一致的演示者，应该学习单峰策略分布；如果多个演示者的数据呈现多模态，就需要学习分布；多元数据需要表达能力强的生成模型。在大规模演示数据训练的基础模型（如 NVIDIA、Figure 等机器人基础模型）中，表达力强的策略分布非常关键：VIMA 和 Wayve 的模型，一个用离散化自回归预测，另一个用离散动作自回归预测。</p>
 <h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">自回归模型：离散化与训练</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">先看连续动作（如自动驾驶的转向指令）怎么用自回归模型：有两件事要做，第一步<strong>离散化</strong>，第二步建立<strong>自回归模型</strong>。假设动作是转向角和加速度两维。转向角分布可能是多峰的（比如向左并线与直行），单峰高斯表示不了它，于是离散化成区间（分箱）——每个区间对应一个转向角，网络输出每个区间的概率（柱子的高度），柱状图就是原分布的近似。离散化越细表达能力越强，但需要输出更多维度（柱子），存在权衡。</p>
+<figure class="embedded-slide">
+  <iframe id="cs224r-driving-bimodal-ar-frame" src="driving_bimodal_ar_combined_v2.html" title="自动驾驶双峰决策与离散化自回归联动动图：转向角双峰分布、采样并回传条件、加速度条件分布" loading="lazy" data-autoheight></iframe>
+  <figcaption>自动驾驶的离散化 + 自回归策略（5 步）：路况 $s_t$ 先给出转向角的双峰分箱分布（如 $-2^\circ$ 左并线与 $0^\circ$ 直行）；从分布中采样转向角并把它回传给模型，再生成以该转向角为条件的加速度分布。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">定好转向分布后，还要输出加速度的分布：它取决于转向角（向左并线时左侧有车，更可能加速；直行时通常保持当前速度），因此加速度分布要<strong>以转向角为条件</strong>。做法是把预测（采样）的动作回传给模型，让它输出新的条件分布：例如以转向角 $-2$ 为条件，加速度分布会向高加速度倾斜。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">训练数据怎么构建？数据集是状态—动作对：拿到 $(s, a)$ 后直接按策略分箱，计算损失——即模型预测分布与采样动作（某个分箱）之间的差异，直接用<strong>交叉熵损失</strong>即可，相当于对每个动作维度做分类。利用自回归特性：把状态输入序列模型（Transformer 等）→ 输出第一维分布并采样 → 把采样到的转向角（或真实值）再传回模型 → 输出下一维分布……就像语言模型给定前文预测下一个词。测试时用模型自己的预测；训练时通常用数据集中的真实维度做条件。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">顺序怎么定？语言模型里词本来有顺序；动作这里一般得人工定，或当超参——也可以选比较自然的选择，比如机械臂沿运动链从基座到各关节。好消息是，原则上分布的表达能力不随顺序改变：目标是表示所有维度的完整联合分布；用顺序是因为一次性预测所有维度的联合分布需要太多成对概率，逐维处理更高效。</p>

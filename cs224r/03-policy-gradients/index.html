@@ -181,6 +181,11 @@
   <figcaption>第 8 页重画（精确括号大小）：从轨迹视角推导 RL 目标梯度——$J(\theta)=\mathbb{E}_{\tau\sim p_\theta(\tau)}[r(\tau)]=\int p_\theta(\tau)r(\tau)\,d\tau$，用对数导数恒等式 $p_\theta(\tau)\nabla_\theta\log p_\theta(\tau)=\nabla_\theta p_\theta(\tau)$，得到 $\nabla_\theta J(\theta)=\mathbb{E}_{\tau\sim p_\theta(\tau)}[\nabla_\theta\log p_\theta(\tau)r(\tau)]$。幻灯片改编自 Sergey Levine。</figcaption>
 </figure>
 <h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">展开对数概率：REINFORCE</h2>
+
+<figure class="embedded-slide">
+  <iframe id="cs224r-slide09-trajectory-final-frame" src="slide_09_trajectory_to_final.html" title="第9页：从轨迹形式推导至最终策略梯度形式" loading="lazy" data-autoheight></iframe>
+  <figcaption>第 9 页：从轨迹形式推导至最终策略梯度形式——$p_\theta(\tau)=p(s_1)\prod_t \pi_\theta(a_t\mid s_t)\,p(s_{t+1}\mid s_t,a_t)$，取 log 展开后，不含 $\theta$ 的 $\log p(s_1)$ 与环境动力学项梯度为 0（红划线项），最终 $\nabla_\theta J(\theta)=\mathbb{E}_{\tau\sim p_\theta(\tau)}\left[\sum_t \nabla_\theta \log \pi_\theta(a_t\mid s_t)\sum_t r(s_t,a_t)\right]$。幻灯片改编自 Sergey Levine。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">把 $\log p_\theta(\tau)$ 展开。策略生成一条轨迹的概率是 $p_\theta(s_1)\prod_t \pi_\theta(a_t\mid s_t)\,p(s_{t+1}\mid s_t, a_t)$，取对数后变成各项对数之和。注意<strong>初始状态分布和环境动力学不依赖 $\theta$</strong>，对 $\theta$ 求导后这两项消失，只剩下 $\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)$。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">代入梯度公式就得到<strong>基础策略梯度</strong>（也叫 <strong>REINFORCE</strong>）：$\nabla_\theta J(\theta) = \mathbb{E}_{\tau\sim p_\theta}\left[\sum_t \nabla_\theta \log \pi_\theta(a_t\mid s_t) \cdot R(\tau)\right]$。这个形式好多了：采样轨迹、算出回报、对每个动作计算对数策略的梯度，再求加权和，就能得到更新神经网络权重的梯度。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">如何用数据估计：采 $N$ 条轨迹，对每条轨迹的每个时间步把状态输入策略做前向传播，拿到动作概率（分类分布就直接取概率值）再取对数、求梯度（一次反向传播）；$N$ 越大估计越准（无限样本才精确）。流程是：<strong>采样轨迹 → 用样本估计梯度 → 更新参数 → 重复</strong>，收集新一批数据重新计算。这种使用策略采样数据再求梯度的做法常称为 REINFORCE。</p>

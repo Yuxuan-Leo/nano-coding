@@ -102,6 +102,10 @@
       <p><span>17</span> RL for VLAs</p>
       <a class="" href="../17-rl-for-vlas/index.html"><span class="nav-section">17</span> 推进机器人智能</a>
     </div>
+    <div class="nav-group">
+      <p><span>18</span> Frontiers</p>
+      <a class="" href="../18-frontiers/index.html"><span class="nav-section">18</span> 前沿</a>
+    </div>
   </nav>
   <div class="sidebar-foot">
     <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R ↗</a><br>
@@ -199,6 +203,42 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-10">这一讲还强调了一个关键思路：<strong>离线和在线</strong>的区别。模仿学习使用的演示数据是现成的（离线）；而如果要边运行边收集数据（如 DAgger 的在线干预），就成了在线方法，成本更高、还涉及安全性。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-10">关于“如何从在线干预中学习”的研究：不只是在做今天讲的这些——数据整理、模型架构都很新颖（比如 VLA 类工作利用仿真数据，因为收集人形机器人数据极具挑战；还有能以极高频率运行的模型架构、联合训练目标和架构等方面的投入，如 OpenVLA）。不过今天讲的这些确实是这些案例背后的主要推动力。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-10">模仿学习看起来直接，但难点在于易出错（误差累积），这也是它与监督学习的本质区别。把分布拟合好、学会处理多模态，是其中关键。</p>
+
+<h2 id="qa-1" data-searchable data-search-kind="章节" data-search-target="qa-1">问题 1：</h2>
+<p data-searchable data-search-kind="正文" data-search-target="qa-1">我还是不懂：就是为啥这里画了两个曲线就是两个高斯混合分布？老师这里讲的我没明白。</p>
+<figure class="embedded-slide">
+  <iframe id="cs224r-gmm-mixture-frame" src="gmm_mixture_intuition.html" title="两个单高斯分布加权组合成一个双峰高斯混合分布（交互图）" loading="lazy" data-autoheight></iframe>
+  <figcaption>两个单峰高斯分布按比例加权，合成一个双峰的高斯混合分布（GMM）；拖动权重滑块可以看两条曲线和合成曲线怎么变。</figcaption>
+</figure>
+<p data-searchable data-search-kind="正文" data-search-target="qa-1">图里的两条独立曲线（<strong>蓝线和黄线</strong>）并不是“两个高斯混合分布”——它们分别代表<strong>两个单独的单峰高斯分布</strong>；而下面那条<strong>同时有两个峰的曲线（黑虚线 / 教室白板上的红线）</strong>，才是把它们按比例加权后得到的<strong>1 个双峰高斯混合分布（GMM）</strong>。</p>
+<p data-searchable data-search-kind="正文" data-search-target="qa-1">可以对照这三层关系来理解：</p>
+<ol data-searchable data-search-kind="正文" data-search-target="qa-1">
+  <li><strong>为什么先画出两条独立的曲线（蓝线、黄线）？</strong>
+    <ul>
+      <li>在同一个路况 $s$ 下，人类司机可能有两种合理选择，每种选择的转向指令各有波动：</li>
+      <li><strong>选择 A（向左并线）</strong>：动作集中在 $-2$ 附近，本身是一个单峰高斯分布 $\mathcal{N}(-2, \sigma^2)$（蓝线），曲线下面积是 $1$。</li>
+      <li><strong>选择 B（保持直行）</strong>：动作集中在 $0$ 附近，本身也是一个单峰高斯分布 $\mathcal{N}(0, \sigma^2)$（黄线），曲线下面积也是 $1$。</li>
+      <li>蓝线和黄线是把两种驾驶意图<strong>分开画</strong>出来的各自概率分布。</li>
+    </ul>
+  </li>
+  <li><strong>为什么黑虚线（和白板上的红线）会变矮，还连成了一条“双峰”曲线？</strong>
+    <ul>
+      <li>真实数据集中，直行的人比向左并线的人多（图中大约是 $75\%$ 直行、$25\%$ 并线）。</li>
+      <li>如果直接把蓝线和黄线相加，总面积会变成 $1 + 1 = 2$，这就不再是一个合法的概率分布了（概率密度积分必须等于 $1$）。</li>
+      <li>所以把它们按出现比例<strong>加权求和</strong>：$$p(a \mid s) = 0.25 \cdot \mathcal{N}(a \mid -2, \sigma^2) + 0.75 \cdot \mathcal{N}(a \mid 0, \sigma^2)$$</li>
+      <li>你看你截的第 2 张图里的纵坐标数值，恰好严丝合缝地对上了：蓝线峰值原本是 $2.0$，乘以权重 $0.25$ 后变成黑虚线的左峰 <strong>$0.50$</strong>；黄线峰值原本也是 $2.0$，乘以权重 $0.75$ 后变成黑虚线的右峰 <strong>$1.50$</strong>；两条加权后的曲线叠在一起，形成<strong>一条</strong>同时拥有两个峰、且总面积仍等于 $1$ 的曲线——这就是<strong>高斯混合模型（GMM, $K=2$）</strong>。</li>
+    </ul>
+  </li>
+  <li><strong>这和白板上老师想讲的“L2 回归为什么会失败”有什么关系？</strong>
+    <ul>
+      <li>你可以用上面的滑块试一下（默认 $25\% / 75\%$）：如果用确定性策略或单个高斯去拟合这个混合分布并最小化 L2 误差，模型只能输出整个混合分布的<strong>均值</strong>：$$0.25 \times (-2) + 0.75 \times 0 = -0.5$$</li>
+      <li>对应图里的绿色虚线（转向 $-0.5$）。在这个位置上，黑虚线的概率密度几乎是 $0$——既没有好好直行，也没有果断并线，车子会直接压到车道分界线上。</li>
+      <li>而让神经网络去输出这个 <strong>GMM 的参数</strong>（两个峰的权重 $w_1, w_2$、均值 $\mu_1, \mu_2$、方差 $\sigma_1, \sigma_2$），模型就能学出那条双峰曲线；采样动作时只会落到 $-2$ 附近或 $0$ 附近，不会傻傻地取中间值 $-0.5$。</li>
+    </ul>
+  </li>
+</ol>
+<p data-searchable data-search-kind="正文" data-search-target="qa-1">总结一句话：<strong>蓝线和黄线是“原材料”（两个单高斯组件），把它们按比例 $w_1, w_2$ 加权拼成的那一条双峰曲线（黑虚线 / 红线），才叫一个（2 成分的）高斯混合分布。</strong></p>
+
 <!-- lecture-nav -->
   </div>
   <div class="pager">

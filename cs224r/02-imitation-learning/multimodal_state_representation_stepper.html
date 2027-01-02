@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>为什么好状态表示能避免多模态策略优柔寡断？</title>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --panel: #162032;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --primary: #93c5fd;
+      --primary-fg: #0f172a;
+      --success: #86efac;
+      --warning: #fcd34d;
+      --error: #fca5a5;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --panel: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #334155;
+      --primary: #1d4ed8;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #92400e;
+      --error: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary, .step-btn.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 700; }
+    .step-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .badge {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .svg-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; overflow-x: auto; }
+    svg { width: 100%; height: auto; display: block; user-select: none; }
+    .car-smooth { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .caption { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; font-size: 13.5px; }
+    .caption code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--panel); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="btn-group">
+        <button id="btnPrev" class="btn">← 上一帧</button>
+        <button id="btnNext" class="btn btn-primary">下一帧 →</button>
+        <button id="btnAuto" class="btn">▶ 自动演示</button>
+        <button data-t="1" class="step-btn active">t=1 遇障</button>
+        <button data-t="2" class="step-btn">t=2 分水岭</button>
+        <button data-t="3" class="step-btn">t=3 延续</button>
+        <button data-t="4" class="step-btn">t=4 结局</button>
+      </div>
+      <div class="btn-group">
+        <span id="stepBadge" class="badge"></span>
+        <button id="btnTheme" class="btn">☀️ 浅色</button>
+      </div>
+    </div>
+
+    <div class="svg-box">
+      <svg id="scene" viewBox="0 0 880 316" role="img" aria-label="状态表示差与状态表示好在完美双峰分布下的轨迹与条件分布对比动画">
+        <!-- LEFT PANEL -->
+        <rect x="10" y="6" width="422" height="304" rx="10" fill="var(--panel)" stroke="var(--error)" stroke-opacity="0.55" stroke-width="1.2" />
+        <text x="221" y="23" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--error)">
+          ❌ 状态表示差（只有静态画面，缺朝向 / 横向速度 / 历史）
+        </text>
+
+        <rect x="20" y="31" width="402" height="154" rx="8" fill="var(--card)" stroke="var(--border)" />
+        <rect x="128" y="33" width="186" height="150" fill="var(--panel)" />
+        <line x1="128" y1="33" x2="128" y2="183" stroke="var(--muted)" stroke-width="1.5" stroke-opacity="0.5" />
+        <line x1="314" y1="33" x2="314" y2="183" stroke="var(--muted)" stroke-width="1.5" stroke-opacity="0.5" />
+        <line x1="221" y1="33" x2="221" y2="183" stroke="var(--muted)" stroke-width="1" stroke-dasharray="5 5" stroke-opacity="0.35" />
+
+        <rect x="191" y="62" width="60" height="24" rx="5" fill="var(--error)" fill-opacity="0.22" stroke="var(--error)" stroke-width="1.4" />
+        <text x="221" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--error)">障碍物</text>
+
+        <path id="trailBad" fill="none" stroke="var(--error)" stroke-width="2.2" stroke-dasharray="4 3" />
+        <g id="carBad" class="car-smooth" transform="translate(221, 162) rotate(0)">
+          <rect x="-11" y="-17" width="22" height="34" rx="5" fill="var(--error)" fill-opacity="0.25" stroke="var(--error)" stroke-width="1.8" />
+          <polygon points="0,-13 -5,-4 5,-4" fill="var(--error)" />
+        </g>
+        <g id="crashMark" style="opacity:0; transition: opacity 0.3s ease;">
+          <circle cx="221" cy="88" r="14" fill="var(--error)" fill-opacity="0.28" stroke="var(--error)" stroke-width="1.6" />
+          <text x="221" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="var(--error)">撞!</text>
+        </g>
+
+        <rect x="26" y="40" width="96" height="58" rx="6" fill="var(--panel)" stroke="var(--border)" />
+        <text x="74" y="55" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--muted)">模型看到的 s</text>
+        <text id="badState1" x="74" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)"></text>
+        <text id="badState2" x="74" y="88" text-anchor="middle" font-size="9.5" fill="var(--error)"></text>
+
+        <rect x="320" y="40" width="96" height="58" rx="6" fill="var(--panel)" stroke="var(--error)" stroke-opacity="0.5" />
+        <text x="368" y="55" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--muted)">本帧抽签结果</text>
+        <text id="badDraw1" x="368" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="var(--primary)"></text>
+        <text id="badDraw2" x="368" y="89" text-anchor="middle" font-size="9.3" fill="var(--muted)"></text>
+
+        <rect x="20" y="192" width="402" height="110" rx="8" fill="var(--card)" stroke="var(--border)" />
+        <text id="badDistTitle" x="32" y="209" font-size="10.8" font-weight="700" fill="var(--error)"></text>
+        <line x1="56" y1="283" x2="386" y2="283" stroke="var(--muted)" stroke-width="1.2" />
+        <path id="badDistArea" fill="var(--error)" fill-opacity="0.16" />
+        <path id="badDistLine" fill="none" stroke="var(--error)" stroke-width="2.2" />
+        <circle id="badSampleDot" cx="140" cy="245" r="5" fill="var(--error)" />
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="140" y="297">← 向左绕</text>
+          <text x="221" y="297">中间(直撞)</text>
+          <text x="302" y="297">向右绕 →</text>
+        </g>
+
+        <!-- RIGHT PANEL -->
+        <rect x="448" y="6" width="422" height="304" rx="10" fill="var(--panel)" stroke="var(--success)" stroke-opacity="0.6" stroke-width="1.2" />
+        <text x="659" y="23" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--success)">
+          ✅ 状态表示好（含精确位置 + 车头朝向 + 横向速度 + 历史）
+        </text>
+
+        <rect x="458" y="31" width="402" height="154" rx="8" fill="var(--card)" stroke="var(--border)" />
+        <rect x="566" y="33" width="186" height="150" fill="var(--panel)" />
+        <line x1="566" y1="33" x2="566" y2="183" stroke="var(--muted)" stroke-width="1.5" stroke-opacity="0.5" />
+        <line x1="752" y1="33" x2="752" y2="183" stroke="var(--muted)" stroke-width="1.5" stroke-opacity="0.5" />
+        <line x1="659" y1="33" x2="659" y2="183" stroke="var(--muted)" stroke-width="1" stroke-dasharray="5 5" stroke-opacity="0.35" />
+
+        <rect x="629" y="62" width="60" height="24" rx="5" fill="var(--error)" fill-opacity="0.22" stroke="var(--error)" stroke-width="1.4" />
+        <text x="659" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--error)">障碍物</text>
+
+        <path id="trailGood" fill="none" stroke="var(--success)" stroke-width="2.4" stroke-dasharray="4 3" />
+        <g id="carGood" class="car-smooth" transform="translate(659, 162) rotate(0)">
+          <rect x="-11" y="-17" width="22" height="34" rx="5" fill="var(--success)" fill-opacity="0.25" stroke="var(--success)" stroke-width="1.8" />
+          <polygon points="0,-13 -5,-4 5,-4" fill="var(--success)" />
+        </g>
+        <g id="passMark" style="opacity:0; transition: opacity 0.3s ease;">
+          <rect x="664" y="36" width="84" height="20" rx="5" fill="var(--success)" fill-opacity="0.2" stroke="var(--success)" />
+          <text x="706" y="49.5" text-anchor="middle" font-size="10" font-weight="800" fill="var(--success)">✓ 果断通过！</text>
+        </g>
+
+        <rect x="464" y="40" width="96" height="58" rx="6" fill="var(--panel)" stroke="var(--success)" stroke-opacity="0.55" />
+        <text x="512" y="55" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--muted)">模型看到的 s</text>
+        <text id="goodState1" x="512" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)"></text>
+        <text id="goodState2" x="512" y="88" text-anchor="middle" font-size="9.5" fill="var(--success)"></text>
+
+        <rect x="758" y="40" width="96" height="58" rx="6" fill="var(--panel)" stroke="var(--success)" stroke-opacity="0.55" />
+        <text x="806" y="55" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--muted)">本帧抽签结果</text>
+        <text id="goodDraw1" x="806" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="var(--primary)"></text>
+        <text id="goodDraw2" x="806" y="89" text-anchor="middle" font-size="9.3" fill="var(--muted)"></text>
+
+        <rect x="458" y="192" width="402" height="110" rx="8" fill="var(--card)" stroke="var(--border)" />
+        <text id="goodDistTitle" x="470" y="209" font-size="10.8" font-weight="700" fill="var(--success)"></text>
+        <line x1="494" y1="283" x2="824" y2="283" stroke="var(--muted)" stroke-width="1.2" />
+        <path id="goodDistArea" fill="var(--success)" fill-opacity="0.16" />
+        <path id="goodDistLine" fill="none" stroke="var(--success)" stroke-width="2.2" />
+        <circle id="goodSampleDot" cx="578" cy="245" r="5" fill="var(--success)" />
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="578" y="297">← 向左绕</text>
+          <text x="659" y="297">中间(直撞)</text>
+          <text x="740" y="297">向右绕 →</text>
+        </g>
+      </svg>
+    </div>
+
+    <div id="captionBar" class="caption"></div>
+  </div>
+
+  <script>
+    (function () {
+      let t = 1;
+      let autoTimer = null;
+      const gauss = (x, mu, s) => Math.exp(-0.5 * Math.pow((x - mu) / s, 2));
+
+      function makeDist(xL, xR, wLeft, wRight) {
+        const steps = 100, baseY = 283, maxH = 58;
+        let lineD = "", areaD = `M ${xL},${baseY} `;
+        for (let i = 0; i <= steps; i++) {
+          const u = -2.0 + (i / steps) * 4.0;
+          const val = wLeft * gauss(u, -1.0, 0.28) + wRight * gauss(u, 1.0, 0.28);
+          const px = (xL + (i / steps) * (xR - xL)).toFixed(1);
+          const py = (baseY - val * maxH).toFixed(1);
+          lineD += (i === 0 ? "M " : " L ") + px + "," + py;
+          areaD += `L ${px},${py} `;
+        }
+        return { lineD, areaD: areaD + `L ${xR},${baseY} Z` };
+      }
+
+      const BAD_FRAMES = {
+        1: { x: 221, y: 162, rot: 0, trail: "M 221,162", s1: "前方有障碍", s2: "（看不出偏角）", d1: "← 抽中向左", d2: "50/50 首次抽", dColor: "var(--primary)", distTitle: "t=1 条件分布 π(a | s₁)：50% 左 / 50% 右（双峰）", wL: 0.55, wR: 0.55, dotX: 138.5, dotY: 251, crash: false },
+        2: { x: 199, y: 137, rot: -18, trail: "M 221,162 L 199,137", s1: "前方有障碍", s2: "s₂ 和 s₁ 几乎一样!", d1: "→ 改抽向右!", d2: "又按 50/50 重抽", dColor: "var(--error)", distTitle: "t=2 条件分布 π(a | s₂)：依然 50% 左 / 50% 右（没变!）", wL: 0.55, wR: 0.55, dotX: 303.5, dotY: 251, crash: false },
+        3: { x: 222, y: 112, rot: 18, trail: "M 221,162 L 199,137 L 222,112", s1: "前方有障碍", s2: "还是分不清趋势!", d1: "← 又抽向左!", d2: "来回画龙犹豫", dColor: "var(--error)", distTitle: "t=3 条件分布 π(a | s₃)：依然 50% 左 / 50% 右（横跳!）", wL: 0.55, wR: 0.55, dotX: 138.5, dotY: 251, crash: false },
+        4: { x: 215, y: 92, rot: -12, trail: "M 221,162 L 199,137 L 222,112 L 215,92", s1: "来不及了!", s2: "正对障碍物", d1: "💥 撞上障碍", d2: "优柔寡断失败", dColor: "var(--error)", distTitle: "t=4 结局：每帧重新 50/50 摇摆 → 反复横跳直接撞车！", wL: 0.55, wR: 0.55, dotX: 221, dotY: 282, crash: true }
+      };
+
+      const GOOD_FRAMES = {
+        1: { x: 659, y: 162, rot: 0, trail: "M 659,162", s1: "正中 · 朝正前", s2: "横向速度 = 0", d1: "← 抽中向左", d2: "50/50 首次抽", dColor: "var(--primary)", distTitle: "t=1 条件分布 π(a | s₁)：50% 左 / 50% 右（双峰起步）", wL: 0.55, wR: 0.55, dotX: 576.5, dotY: 251, pass: false },
+        2: { x: 634, y: 137, rot: -24, trail: "M 659,162 L 634,137", s1: "已偏左 · 左斜", s2: "速度向左! (关键)", d1: "← 果断继续左", d2: "分布已自动偏左!", dColor: "var(--success)", distTitle: "t=2 条件分布 π(a | s₂)：自动坍缩成 95% 左 / 5% 右！", wL: 0.96, wR: 0.08, dotX: 576.5, dotY: 228, pass: false },
+        3: { x: 594, y: 102, rot: -16, trail: "M 659,162 Q 624,132 594,102", s1: "位于障碍左侧", s2: "稳定绕行中", d1: "← 稳步贴左过", d2: "99% 锁定左线", dColor: "var(--success)", distTitle: "t=3 条件分布 π(a | s₃)：99% 锁定左绕（绝不回头）", wL: 1.0, wR: 0.02, dotX: 576.5, dotY: 225, pass: false },
+        4: { x: 596, y: 54, rot: 4, trail: "M 659,162 Q 608,124 594,95 T 596,54", s1: "已越过障碍", s2: "顺利回正车道", d1: "✓ 完美绕过!", d2: "一气呵成", dColor: "var(--success)", distTitle: "t=4 结局：第一步任选一边，后续状态自动锁死路线！", wL: 0.96, wR: 0.02, dotX: 576.5, dotY: 228, pass: true }
+      };
+
+      const BADGES = {
+        1: "t=1 / 4 · 两边完全相同起步",
+        2: "t=2 / 4 · 关键分水岭！看下方分布变化",
+        3: "t=3 / 4 · 左边画龙，右边稳绕",
+        4: "t=4 / 4 · 结局对比：撞车 vs 完美通过"
+      };
+
+      const CAPTIONS = {
+        1: `<strong>第 1 帧（遇障碍起步）</strong>：左右两边都是<strong>100% 完美拟合的双峰分布</strong>（50% 左绕 / 50% 右绕），而且第一帧<strong>都抽中了「向左」</strong>。此时两者完全一样！`,
+        2: `<strong>第 2 帧（最关键的分水岭！）</strong>：车已经往左偏了一点。<strong>左侧</strong>状态里缺少朝向与速度信息，看到的 <code>s₂ ≈ s₁</code>，下方曲线<strong>依然是 50/50 双峰</strong>，这次改抽中了「向右」！而<strong>右侧</strong>状态清晰写着“已偏左 + 向左速度”，专家数据里这种情况 95%+ 都继续向左，所以曲线<strong>自动变成偏左单峰</strong>！`,
+        3: `<strong>第 3 帧（轨迹彻底分化）</strong>：左侧还在 50/50 里反复抽签、原地左右横跳（这就是担心的<strong>“策略优柔寡断”</strong>）；右侧的分布已经 99% 锁定左边，顺滑地贴着障碍物左侧绕行。`,
+        4: `<strong>第 4 帧（最终结局）</strong>：左侧因犹豫画龙直接撞上障碍；右侧一气呵成安全通过。所以老师才说：<strong>“只要状态表示做得好，完美拟合多模态分布就不会优柔寡断！”</strong>`
+      };
+
+      function render() {
+        const b = BAD_FRAMES[t], g = GOOD_FRAMES[t];
+
+        document.getElementById("carBad").setAttribute("transform", `translate(${b.x}, ${b.y}) rotate(${b.rot})`);
+        document.getElementById("trailBad").setAttribute("d", b.trail);
+        document.getElementById("badState1").textContent = b.s1;
+        document.getElementById("badState2").textContent = b.s2;
+        document.getElementById("badDraw1").textContent = b.d1;
+        document.getElementById("badDraw1").setAttribute("fill", b.dColor);
+        document.getElementById("badDraw2").textContent = b.d2;
+        document.getElementById("badDistTitle").textContent = b.distTitle;
+        const badCurve = makeDist(56, 386, b.wL, b.wR);
+        document.getElementById("badDistLine").setAttribute("d", badCurve.lineD);
+        document.getElementById("badDistArea").setAttribute("d", badCurve.areaD);
+        document.getElementById("badSampleDot").setAttribute("cx", b.dotX);
+        document.getElementById("badSampleDot").setAttribute("cy", b.dotY);
+        document.getElementById("crashMark").style.opacity = b.crash ? "1" : "0";
+
+        document.getElementById("carGood").setAttribute("transform", `translate(${g.x}, ${g.y}) rotate(${g.rot})`);
+        document.getElementById("trailGood").setAttribute("d", g.trail);
+        document.getElementById("goodState1").textContent = g.s1;
+        document.getElementById("goodState2").textContent = g.s2;
+        document.getElementById("goodDraw1").textContent = g.d1;
+        document.getElementById("goodDraw1").setAttribute("fill", g.dColor);
+        document.getElementById("goodDraw2").textContent = g.d2;
+        document.getElementById("goodDistTitle").textContent = g.distTitle;
+        const goodCurve = makeDist(494, 824, g.wL, g.wR);
+        document.getElementById("goodDistLine").setAttribute("d", goodCurve.lineD);
+        document.getElementById("goodDistArea").setAttribute("d", goodCurve.areaD);
+        document.getElementById("goodSampleDot").setAttribute("cx", g.dotX);
+        document.getElementById("goodSampleDot").setAttribute("cy", g.dotY);
+        document.getElementById("passMark").style.opacity = g.pass ? "1" : "0";
+
+        document.getElementById("stepBadge").textContent = BADGES[t];
+        document.getElementById("captionBar").innerHTML = CAPTIONS[t];
+        document.getElementById("btnPrev").disabled = t === 1;
+        document.getElementById("btnNext").disabled = t === 4;
+
+        document.querySelectorAll(".step-btn").forEach((btn) => {
+          btn.classList.toggle("active", Number(btn.dataset.t) === t);
+        });
+      }
+
+      function stopAuto() {
+        if (autoTimer) { clearInterval(autoTimer); autoTimer = null; document.getElementById("btnAuto").textContent = "▶ 自动演示"; }
+      }
+
+      document.getElementById("btnPrev").addEventListener("click", () => { stopAuto(); if (t > 1) { t--; render(); } });
+      document.getElementById("btnNext").addEventListener("click", () => { stopAuto(); if (t < 4) { t++; render(); } });
+      document.querySelectorAll(".step-btn").forEach((btn) => {
+        btn.addEventListener("click", () => { stopAuto(); t = Number(btn.dataset.t); render(); });
+      });
+      document.getElementById("btnAuto").addEventListener("click", () => {
+        if (autoTimer) { stopAuto(); return; }
+        document.getElementById("btnAuto").textContent = "⏸ 暂停";
+        if (t === 4) { t = 1; render(); }
+        autoTimer = setInterval(() => { if (t < 4) { t++; render(); } else { stopAuto(); } }, 2400);
+      });
+      document.getElementById("btnTheme").addEventListener("click", () => {
+        const root = document.documentElement;
+        const isDark = root.getAttribute("data-theme") === "dark";
+        root.setAttribute("data-theme", isDark ? "light" : "dark");
+        document.getElementById("btnTheme").textContent = isDark ? "🌙 深色" : "☀️ 浅色";
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

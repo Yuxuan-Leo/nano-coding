@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>slide19_exact_animated_cn</title><style>:root{
+--surface-0:hsl(0 0% 100%);--surface-1:hsl(0 0% 100%);--surface-2:hsl(0 0% 96%);
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 40%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+</head>
+<body><div id="widget-root">
+<h2 class="sr-only">第19页模仿学习累积误差与纠偏办法原样动态幻灯片</h2>
+<style>
+  .s19-ctrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .s19-grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .s19-wrap { display: flex; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; font-family: var(--font-sans); color: var(--text-primary); }
+  .s19-main { flex: 1; background: var(--surface-1); padding: 20px 24px 12px 24px; }
+  .s19-edge { width: 5%; min-width: 18px; background: var(--surface-0); border-left: 1px solid var(--border); }
+  .s19-h1 { font-size: 21px; font-weight: 400; text-align: center; margin: 0 0 6px 0; }
+  .s19-sub { font-size: 15.5px; font-weight: 500; text-align: center; margin: 0 0 16px 0; }
+  .s19-cols { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .s19-col { flex: 1 1 275px; }
+  .s19-col-h { font-size: 15.5px; font-weight: 400; margin: 0 0 10px 0; }
+  .s19-foot { text-align: center; font-size: 11px; color: var(--text-secondary); margin-top: 6px; }
+  .tex { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+</style>
+
+<div class="s19-ctrl">
+  <div class="s19-grp">
+    <span id="s19-badge" class="chip c-purple">时刻 t = 0</span>
+    <span id="s19-status" class="muted" style="font-size:12.5px">左右同步演示：累积误差偏移 vs 纠偏行为拉回</span>
+  </div>
+  <div class="s19-grp">
+    <input id="s19-slider" type="range" min="0" max="3" step="0.02" value="0" style="width:120px;accent-color:var(--c-amber);cursor:pointer">
+    <button id="s19-replay">重播</button>
+    <button id="s19-play" class="primary">暂停</button>
+  </div>
+</div>
+
+<div class="s19-wrap">
+  <div class="s19-main">
+    <div class="s19-h1">模仿学习哪里会出错？</div>
+    <div class="s19-sub">累积误差</div>
+
+    <div class="s19-cols">
+      <!-- 左列：与原图完全一致 -->
+      <div class="s19-col">
+        <div class="s19-col-h" style="text-align:center">行为的监督学习</div>
+        <svg id="svg-left" width="100%" viewBox="0 0 320 202" role="img">
+          <title>行为的监督学习累积误差过程</title>
+          <desc>动态展示 s₁ 到 s₄ 的专家轨迹与 â₁ 到 â₃ 的偏离轨迹，右侧对应三句解释和分布偏移公式</desc>
+          <g id="left-traj"></g>
+
+          <g id="txt-p1" opacity="0.35">
+            <text x="144" y="28" font-size="13.5" fill="var(--text-primary)">预测的动作会影响</text>
+            <text x="144" y="47" font-size="13.5" fill="var(--text-primary)">下一个状态。</text>
+          </g>
+          <g id="txt-p2" opacity="0.35">
+            <text x="144" y="75" font-size="13.5" fill="var(--text-primary)">误差会导致偏离</text>
+            <text x="144" y="94" font-size="13.5" fill="var(--text-primary)">训练数据分布！</text>
+          </g>
+          <g id="txt-p3" opacity="0.35">
+            <text x="144" y="122" font-size="13.5" fill="var(--text-primary)">误差随后会滚雪球累积！</text>
+          </g>
+
+          <g id="txt-eq" opacity="0.35">
+            <text x="160" y="174" text-anchor="middle" font-size="16" fill="var(--text-primary)">
+              <tspan class="tex">p</tspan><tspan dy="3" font-size="10.5" class="tex">expert</tspan><tspan dy="-3">(<tspan class="tex">s</tspan>)  ≠  </tspan><tspan class="tex">p</tspan><tspan dy="3" font-size="10.5" class="tex">π</tspan><tspan dy="-3">(<tspan class="tex">s</tspan>)</tspan>
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 右列：与原图完全一致 -->
+      <div class="s19-col">
+        <div class="s19-col-h">解决办法？</div>
+        <div style="font-size:13.5px;line-height:1.65;margin-bottom:8px">
+          <div style="margin-bottom:6px">1. 收集<b>海量</b>示范数据，然后祈祷一切顺利。</div>
+          <div>2. 收集<span style="color:var(--c-amber-text);font-weight:500">纠偏行为数据 (corrective behavior data)</span></div>
+        </div>
+        <svg id="svg-right" width="100%" viewBox="0 0 300 138" role="img">
+          <title>纠偏行为数据拉回轨迹过程</title>
+          <desc>展示当策略出现偏差到达灰色状态后，橙色纠偏动作将其拉回青绿色专家轨迹点 s₃ 和 s₄</desc>
+          <g id="right-traj"></g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="s19-foot">19</div>
+  </div>
+  <div class="s19-edge"></div>
+</div>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, txt) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (txt !== undefined) n.textContent = txt;
+    return n;
+  }
+
+  function arrow(parent, x1, y1, x2, y2, color, width, dash, op) {
+    var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if (len < 5) return;
+    var ux = dx / len, uy = dy / len;
+    var sx = x1 + ux * 5, sy = y1 + uy * 5;
+    var ex = x2 - ux * 6, ey = y2 - uy * 6;
+    var attrs = { x1: sx.toFixed(1), y1: sy.toFixed(1), x2: ex.toFixed(1), y2: ey.toFixed(1), stroke: color, "stroke-width": width, opacity: op !== undefined ? op : 1 };
+    if (dash) attrs["stroke-dasharray"] = dash;
+    parent.appendChild(el("line", attrs));
+    var px = -uy * 3.2, py = ux * 3.2;
+    var tipX = x2 - ux * 3, tipY = y2 - uy * 3;
+    var baseX = x2 - ux * 8.5, baseY = y2 - uy * 8.5;
+    var pts = tipX.toFixed(1) + "," + tipY.toFixed(1) + " " + (baseX + px).toFixed(1) + "," + (baseY + py).toFixed(1) + " " + (baseX - px).toFixed(1) + "," + (baseY - py).toFixed(1);
+    parent.appendChild(el("polygon", { points: pts, fill: color, opacity: op !== undefined ? op : 1 }));
+  }
+
+  function mathLbl(parent, x, y, base, sub, color) {
+    var t = el("text", { x: x, y: y, "text-anchor": "middle", "font-size": 12.5, fill: color });
+    t.appendChild(el("tspan", { "class": "tex" }, base));
+    t.appendChild(el("tspan", { dy: "2", "font-size": 8.5, "class": "tex" }, sub));
+    parent.appendChild(t);
+  }
+
+  var leftExp = [{x:22,y:130},{x:42,y:82},{x:74,y:48},{x:118,y:36}];
+  var leftDev = [{x:22,y:130},{x:47,y:88},{x:86,y:59},{x:126,y:50}];
+
+  var rightExp = [{x:70,y:112},{x:90,y:64},{x:124,y:32},{x:170,y:20}];
+  var rightDev = [{x:70,y:112},{x:95,y:70},{x:135,y:43},{x:177,y:35}];
+
+  var tVal = 0, playing = true, lastTs = 0;
+
+  function drawScene(parent, exp, dev, withCorrective) {
+    parent.innerHTML = "";
+    // 底层淡预览虚线，保持版面结构完整
+    for (var p = 0; p < 3; p++) {
+      arrow(parent, exp[p].x, exp[p].y, exp[p + 1].x, exp[p + 1].y, "var(--border)", 1.2, "3 2", 0.55);
+      arrow(parent, dev[p].x, dev[p].y, dev[p + 1].x, dev[p + 1].y, "var(--border)", 1.1, "2 2", 0.45);
+    }
+
+    // 专家节点与箭头
+    for (var i = 0; i <= 3; i++) {
+      if (i <= tVal + 0.02) {
+        if (i > 0) arrow(parent, exp[i - 1].x, exp[i - 1].y, exp[i].x, exp[i].y, "var(--text-primary)", 1.5);
+        parent.appendChild(el("circle", { cx: exp[i].x, cy: exp[i].y, r: 4.5, fill: "var(--c-teal)" }));
+        mathLbl(parent, exp[i].x - 10, exp[i].y - 8, "s", String(i + 1), "var(--text-primary)");
+      }
+    }
+
+    // 偏离轨迹与 â₁, â₂, â₃
+    for (var j = 1; j <= 3; j++) {
+      if (j <= tVal + 0.02) {
+        arrow(parent, dev[j - 1].x, dev[j - 1].y, dev[j].x, dev[j].y, "var(--text-muted)", 1.4);
+        parent.appendChild(el("circle", { cx: dev[j].x, cy: dev[j].y, r: 4.2, fill: "var(--text-muted)", opacity: 0.7 }));
+        var mx = (dev[j - 1].x + dev[j].x) / 2 + 8;
+        var my = (dev[j - 1].y + dev[j].y) / 2 + 13;
+        mathLbl(parent, mx, my, "â", String(j), "var(--text-muted)");
+      }
+    }
+
+    // 右图橙色纠偏箭头（从偏离点拉回 s3 和 s4）
+    if (withCorrective) {
+      if (tVal >= 1.3) {
+        var op1 = Math.min(1, (tVal - 1.3) / 0.45);
+        arrow(parent, dev[1].x, dev[1].y, exp[2].x, exp[2].y, "var(--c-amber)", 2.3, null, op1);
+      }
+      if (tVal >= 2.3) {
+        var op2 = Math.min(1, (tVal - 2.3) / 0.45);
+        arrow(parent, dev[2].x, dev[2].y, exp[3].x, exp[3].y, "var(--c-amber)", 2.3, null, op2);
+      }
+    }
+
+    // 实时推进小圆点
+    if (tVal < 3) {
+      var seg = Math.min(2, Math.floor(tVal));
+      var f = tVal - seg;
+      var ex = exp[seg].x + f * (exp[seg + 1].x - exp[seg].x);
+      var ey = exp[seg].y + f * (exp[seg + 1].y - exp[seg].y);
+      parent.appendChild(el("circle", { cx: ex.toFixed(1), cy: ey.toFixed(1), r: 3.5, fill: "var(--c-teal)", stroke: "var(--surface-1)", "stroke-width": 1.2 }));
+
+      var px, py, col;
+      if (withCorrective && seg >= 1) {
+        px = dev[seg].x + f * (exp[seg + 1].x - dev[seg].x);
+        py = dev[seg].y + f * (exp[seg + 1].y - dev[seg].y);
+        col = "var(--c-amber)";
+      } else {
+        px = dev[seg].x + f * (dev[seg + 1].x - dev[seg].x);
+        py = dev[seg].y + f * (dev[seg + 1].y - dev[seg].y);
+        col = "var(--c-coral)";
+      }
+      parent.appendChild(el("circle", { cx: px.toFixed(1), cy: py.toFixed(1), r: 3.5, fill: col, stroke: "var(--surface-1)", "stroke-width": 1.2 }));
+    }
+  }
+
+  function render() {
+    drawScene(document.getElementById("left-traj"), leftExp, leftDev, false);
+    drawScene(document.getElementById("right-traj"), rightExp, rightDev, true);
+
+    // 随轨迹进度逐句点亮左侧解释文字与公式
+    document.getElementById("txt-p1").setAttribute("opacity", tVal >= 0.4 ? "1" : "0.3");
+    document.getElementById("txt-p2").setAttribute("opacity", tVal >= 1.3 ? "1" : "0.3");
+    document.getElementById("txt-p3").setAttribute("opacity", tVal >= 2.2 ? "1" : "0.3");
+    document.getElementById("txt-eq").setAttribute("opacity", tVal >= 2.5 ? "1" : "0.3");
+
+    document.getElementById("s19-slider").value = tVal.toFixed(2);
+    var step = Math.min(3, Math.floor(tVal) + 1);
+    document.getElementById("s19-badge").textContent = tVal >= 2.95 ? "完成对比" : ("步进 " + step + " / 3");
+    var notes = [
+      "时刻 1 (s₁ → s₂)：预测动作 â₁ 略微偏离专家轨迹",
+      "时刻 2 (s₂ → s₃)：左侧继续偏移 â₂，右侧出现橙色纠偏箭头拉回 s₃",
+      "时刻 3 (s₃ → s₄)：左侧误差滚雪球扩大，右侧再次用纠偏数据拉回 s₄"
+    ];
+    document.getElementById("s19-status").textContent = notes[Math.min(2, Math.floor(tVal))];
+  }
+
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    var dt = ts - lastTs;
+    lastTs = ts;
+    if (playing) {
+      tVal += dt / 1200;
+      if (tVal > 3.9) tVal = 0;
+      render();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  document.getElementById("s19-replay").onclick = function () { tVal = 0; playing = true; document.getElementById("s19-play").textContent = "暂停"; render(); };
+  document.getElementById("s19-play").onclick = function () {
+    playing = !playing;
+    if (tVal > 3) tVal = 0;
+    this.textContent = playing ? "暂停" : "继续";
+  };
+  document.getElementById("s19-slider").oninput = function () {
+    playing = false;
+    document.getElementById("s19-play").textContent = "继续";
+    tVal = parseFloat(this.value);
+    render();
+  };
+
+  render();
+  requestAnimationFrame(tick);
+})();
+</script>
+</div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M2 1L8 5L2 9"/></marker><marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M8 1L2 5L8 9"/></marker></defs></svg></body></html>

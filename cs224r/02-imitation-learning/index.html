@@ -252,6 +252,11 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-08">注意这里的“离线/在线”：模仿学习通常是完全离线的——只使用现有数据、不收集新数据。之前讲的强化学习里是关键区别：<strong>离线算法</strong>只用现有数据，<strong>在线算法</strong>用学到的策略生成新数据。在线意味着运行算法时要实际收集数据，成本高，而且策略可能还不成熟（训练不够时运行策略可能不安全，比如医疗领域）；但离线的模仿学习不需要定义奖励函数——这很难写（开车时你不需要列出所有期望的行为），缺点是可能需要海量数据、大量演示才能保持稳定。</p>
 <h2 id="s-09" data-searchable data-search-kind="章节" data-search-target="s-09">解决方案：DAgger 与在线干预</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-09">如何解决误差累积？一个方案是收集大量数据、尽可能长时间训练以拟合数据，然后听天由命。如果具备这种能力的话，这不是糟糕的方案。更流行的替代方案是收集<strong>纠正数据</strong>：当策略开始犯错时，介入并告诉它“在这种状态下正确动作应该这么做”；这些纠正数据（图中绿色）能帮策略从错误中恢复。把纠正数据与原始演示混合，用合并后的数据训练策略——这样它犯错时就有恢复、回到正常分布的范例。</p>
+
+<figure class="embedded-slide">
+  <iframe id="cs224r-slide19-frame" src="slide19_exact_animated_cn.html" title="第19页模仿学习累积误差与纠偏办法动态幻灯片" loading="lazy" data-autoheight></iframe>
+  <figcaption>第 19 页动态幻灯片：左侧展示专家轨迹 $s_1$–$s_4$ 与策略偏离轨迹 $\hat a_1$–$\hat a_3$，误差累积导致 $p_{\mathrm{expert}}(s) \neq p_\pi(s)$；右侧展示纠偏行为数据（橙色纠偏动作）如何把偏离轨迹拉回专家状态 $s_3$、$s_4$；列出两种办法：收集海量示范数据，或收集纠偏行为数据。可重播、暂停。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-09">算法原型叫<strong>数据集聚合（DAgger，Dataset Aggregation）</strong>：先运行策略得到轨迹；在访问到的状态上向专家查询正确动作；把纠正数据汇总并与原始演示数据集合并；用聚合数据更新策略（常微调，也可以从头训练）；然后重复——新策略可能以另一种方式出错，就再收集一批纠正数据。这是个反复循环的过程。难点是向专家查询很难：让人对每个状态给出精确的转向指令不现实。另一种收集方式是让专家<strong>直接接管</strong>：当 agent 偏离时，专家察觉到失误直接接管开车，把这类“部分演示”加到数据里；策略到达的状态由专家给出部分演示，再汇总更新，反复覆盖策略的各种潜在失误。需要主动检测错误（比如快撞前就接管），但错误有时很难快速发现（策略突然大幅变动作），最好能预测策略偏了。自动驾驶公司的安全员就是这个角色——但安全驾驶员也未必能阻止更严重的错误；很多场景下这种做法仍能大幅提升表现。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-09">场景多样性很重要：若纠正数据只来自斯坦福校园，而原始数据遍布全美，模型可能只学会在特定场景下的修正动作，过拟合到校园数据，泛化能力下降。理想情况下纠正数据要覆盖比校园更广泛的场景。最后，模仿学习的策略表现上限就是专家水平。</p>
 <h2 id="s-10" data-searchable data-search-kind="章节" data-search-target="s-10">离线与在线、总结</h2>

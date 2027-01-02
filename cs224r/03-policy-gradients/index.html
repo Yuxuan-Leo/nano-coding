@@ -224,6 +224,10 @@
   <figcaption>第 13 页：利用因果性改进梯度（红笔标出改动处）——把 $\nabla_\theta J(\theta)\approx\frac1N\sum_{i=1}^N\sum_{t=1}^T\nabla_\theta\log\pi_\theta(a_{i,t}\mid s_{i,t})\sum_{t'=1}^T r(s_{i,t'},a_{i,t'})$ 中对奖励的求和从 $\sum_{t'=1}^T$ 改为 $\sum_{t'=t}^T$（“仅对未来奖励求和”），因为时刻 $t$ 的行为不会影响时刻 $t'<t$ 的过去奖励；图中用仿真机器人行走的 5 条轨迹 $\tau_1$–$\tau_5$（图 8）说明这一改动。</figcaption>
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-07">现在看一个改进：如果你处于轨迹中间并执行一个动作，该动作<strong>不会影响之前的状态</strong>；但当前公式却用了轨迹里所有状态的奖励加权，包括动作之前的奖励。可以改成<strong>只对未来的奖励求和</strong>：用 $\sum_{t'=t}^{T}$ 代替从 $t=1$ 开始的求和。</p>
+<figure class="embedded-slide">
+  <iframe id="cs224r-slide13-two-line-frame" src="slide_13_two_line_layout.html" title="第13页重画：利用因果性改进梯度（期望形式与采样估计形式，公式换行排版）" loading="lazy" data-autoheight></iframe>
+  <figcaption>第 13 页（换行排版版）：对比“改进前”两段求和各自带括号的写法，与改进后的 ① 理论期望形式 $\nabla_\theta J(\theta)=\mathbb{E}_{\tau\sim p_\theta(\tau)}\left[\sum_{t=1}^T\nabla_\theta\log\pi_\theta(a_t\mid s_t)\sum_{t'=t}^T r(s_{t'},a_{t'})\right]\approx\frac1N\sum_{i=1}^N\sum_{t=1}^T\nabla_\theta\log\pi_\theta(a_{i,t}\mid s_{i,t})\left(\sum_{t'=t}^T r(s_{i,t'},a_{i,t'})\right)$，以及 ② 采样估计形式；红笔括出只对未来奖励求和的 $t'=t\ldots T$ 那一段，并注明时刻 $t$ 的行为不会影响 $t'<t$ 的过去奖励（如白板举例 $a_{100}$ 不影响 $s_{50},s_{51},\ldots,s_{99}$）。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-07">为什么可以这样做？因为当前动作只影响未来、不影响过去（第 100 步的动作与第 50、51、99 步的状态独立），这就是世界的<strong>因果关系</strong>。用上“只乘未来奖励”后，之前“前进一步导致向后摔、总回报为负”的例子会得到修正：真正向前的小步会被鼓励，后退那一步的概率会被降低。另外要留意：如果用一个固定的时间预算，策略不知道何时结束，那当前状态就不会是真正的 Markov 状态，需要把剩余步数等信息纳入状态。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-07">再看第二个例子：假设策略已经变好了一些，轨迹有向前缓缓走的、有稳步前进的、有快速奔跑的。此时所有轨迹奖励都是正的（不过速度不同），梯度会<strong>同时鼓励</strong>这些行为（只要奖励为正，对数概率就都往上升）。方差仍然很大，但最终奖励最高的“往前跑”会逐渐成为主导并收敛（只是更慢）。另一个结论是：该方法对奖励函数的<strong>尺度很敏感</strong>——如果奖励全是负的，策略就只会收到负梯度。</p>
 <h2 id="s-08" data-searchable data-search-kind="章节" data-search-target="s-08">减去基线：降低方差</h2>

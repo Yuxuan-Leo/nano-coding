@@ -204,6 +204,10 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-05">与模仿学习的关键区别：这里用的是<strong>自己的策略</strong>收集的数据，并对这些数据应用目标；而且用到了<strong>奖励函数</strong>，能区分对错的程度，不再盲目模仿。原则上也能用于奖励极稀疏（成功为 1、否则为 0）的场景，只是可能表现不佳。实践上可以先用专家演示/模仿学习初始化策略，再切换到该方法（后面课程还会讲奖励学习）。</p>
 <h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">高方差：机器人走路的例子</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">梯度直觉：提高高奖励轨迹的概率、降低低奖励轨迹的概率。红色表示初始的轨迹分布，梯度会提升绿色区域（高奖励轨迹）的概率、降低红色区域（低奖励轨迹）的概率。</p>
+<figure class="embedded-slide">
+  <iframe id="cs224r-slide12-humanoid-frame" src="slide_12_humanoid_example.html" title="第12页：仿真人形机器人行走示例与高方差问题及图7" loading="lazy" data-autoheight></iframe>
+  <figcaption>第 12 页：高方差示例——仿真人形机器人行走（图 7）：奖励函数设为前进速度，梯度会被高奖励轨迹牵引，可能“鼓励向前倒”而不是迈步，说明梯度估计的高方差。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">举个例子：让模拟中的机器人学走路，奖励函数设为<strong>前进速度</strong>——向前移动得正，向后移动得负，不动为 0。假设采样了五条轨迹：一条往后倒（总奖励负）、一条往前倒（往前有正奖励，总奖励正）、一条站稳（总奖励 0）、一条迈一小步然后往后倒（总奖励负）、一条后退一大步再向前一小步（总奖励负）。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">这个梯度会起什么作用？它会<strong>鼓励向前倒</strong>（第 2 条轨迹概率上升），并抑制第 1、4、5 条轨迹里的动作——包括“迈步”。也就是说策略被鼓励向前倒，而不是迈步，这显然不是我们想要的。这展示了梯度估计的<strong>高方差</strong>：轨迹不同，梯度可能剧烈波动。方差来源有二：策略本身是随机性的（探索需要）、环境本身也可能随机。不过高方差并不意味着收敛到局部最优——更多数据都会推动它向前跑，最终仍会收敛，只是可能更慢。</p>
 <h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">因果关系与 reward-to-go</h2>

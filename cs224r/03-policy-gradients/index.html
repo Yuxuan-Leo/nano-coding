@@ -188,7 +188,11 @@
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">把 $\log p_\theta(\tau)$ 展开。策略生成一条轨迹的概率是 $p_\theta(s_1)\prod_t \pi_\theta(a_t\mid s_t)\,p(s_{t+1}\mid s_t, a_t)$，取对数后变成各项对数之和。注意<strong>初始状态分布和环境动力学不依赖 $\theta$</strong>，对 $\theta$ 求导后这两项消失，只剩下 $\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)$。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">代入梯度公式就得到<strong>基础策略梯度</strong>（也叫 <strong>REINFORCE</strong>）：$\nabla_\theta J(\theta) = \mathbb{E}_{\tau\sim p_\theta}\left[\sum_t \nabla_\theta \log \pi_\theta(a_t\mid s_t) \cdot R(\tau)\right]$。这个形式好多了：采样轨迹、算出回报、对每个动作计算对数策略的梯度，再求加权和，就能得到更新神经网络权重的梯度。</p>
-<p data-searchable data-search-kind="正文" data-search-target="s-04">如何用数据估计：采 $N$ 条轨迹，对每条轨迹的每个时间步把状态输入策略做前向传播，拿到动作概率（分类分布就直接取概率值）再取对数、求梯度（一次反向传播）；$N$ 越大估计越准（无限样本才精确）。流程是：<strong>采样轨迹 → 用样本估计梯度 → 更新参数 → 重复</strong>，收集新一批数据重新计算。这种使用策略采样数据再求梯度的做法常称为 REINFORCE。</p>
+
+<figure class="embedded-slide">
+  <iframe id="cs224r-slide10-reinforce-frame" src="slide_10_reinforce.html" title="第10页：估计梯度与REINFORCE算法及图5" loading="lazy" data-autoheight></iframe>
+  <figcaption>第 10 页：估计梯度与 REINFORCE 算法及图 5——$\nabla_\theta J(\theta)=\mathbb{E}_{\tau\sim p_\theta(\tau)}\left[\sum_t\nabla_\theta\log\pi_\theta(a_t\mid s_t)\sum_t r(s_t,a_t)\right]\approx\frac1N\sum_i\left[\sum_t\nabla_\theta\log\pi_\theta(a_{i,t}\mid s_{i,t})\sum_t r(s_{i,t},a_{i,t})\right]$，更新 $\theta\leftarrow\theta+\alpha\nabla_\theta J(\theta)$；完整算法：从 $\pi_\theta(a_t\mid s_t)$ 采样 $\{\tau_i\}$ → 估计梯度 → 更新参数（循环）。图 5 为三维采样轨迹示意（同图 4）。幻灯片改编自 Sergey Levine。</figcaption>
+</figure><p data-searchable data-search-kind="正文" data-search-target="s-04">如何用数据估计：采 $N$ 条轨迹，对每条轨迹的每个时间步把状态输入策略做前向传播，拿到动作概率（分类分布就直接取概率值）再取对数、求梯度（一次反向传播）；$N$ 越大估计越准（无限样本才精确）。流程是：<strong>采样轨迹 → 用样本估计梯度 → 更新参数 → 重复</strong>，收集新一批数据重新计算。这种使用策略采样数据再求梯度的做法常称为 REINFORCE。</p>
 <h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">直觉：加权模仿学习</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-05">先把数学放一边。第一项 $\sum_t \nabla_\theta \log \pi_\theta(a_t\mid s_t)$ 其实就是<strong>模仿学习目标</strong>的梯度——模仿学习本质上是在最大化数据中动作的对数概率（等价于最小化负对数概率）。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-05">第二项用该轨迹的奖励 $R(\tau)$ 加权。因此整个梯度可以理解为<strong>加权的模仿梯度</strong>：权重就是轨迹的奖励总和。要高奖励轨迹里的动作概率上升，负奖励轨迹里的动作概率下降（奖励为负时梯度方向反过来）——也就是“多重复你观察到的好事、少做坏事”，是试错法的正式表述。</p>

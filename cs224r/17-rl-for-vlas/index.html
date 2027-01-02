@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>17 RL for VLAs：推进机器人智能 · CS224R Learning</title>
+<meta name="description" content="斯坦福 CS224R 第十七课课程笔记：推进机器人智能（强化学习与模仿学习对比、VLA 模型、机器人后训练与在线 RL）。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('cs224r-theme');if(t)document.documentElement.dataset.theme=t;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="nav-scrim" aria-hidden="true"></div>
+<header class="mobile-header">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <strong>CS224R <span>Learning</span></strong>
+  </a>
+  <div style="display:flex;align-items:center;gap:2px">
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span></button>
+    <button data-menu-toggle type="button" aria-label="打开目录" aria-expanded="false">☰</button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="侧边导航">
+  <a class="brand" href="../index.html" aria-label="CS224R Learning 首页">
+    <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span><strong>CS224R <span>Learning</span></strong><small>深度强化学习</small></span>
+  </a>
+  <p class="edition"><span class="status-dot"></span>2026 · 中文学习笔记</p>
+  <button class="search-trigger" data-search-open type="button">
+    <span><span aria-hidden="true">⌕</span> 搜索笔记</span><kbd class="kbd">⌘K</kbd>
+  </button>
+  <nav aria-label="课程目录">
+    <div class="nav-group">
+      <p><span>01</span> Introduction</p>
+      <a class="" href="../01-introduction/index.html"><span class="nav-section">01</span> 课程介绍：什么是深度强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>02</span> Imitation Learning</p>
+      <a class="" href="../02-imitation-learning/index.html"><span class="nav-section">02</span> 模仿学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>03</span> Policy Gradients</p>
+      <a class="" href="../03-policy-gradients/index.html"><span class="nav-section">03</span> 策略梯度</a>
+    </div>
+    <div class="nav-group">
+      <p><span>04</span> Actor-Critic Methods</p>
+      <a class="" href="../04-actor-critic/index.html"><span class="nav-section">04</span> 演员-评论家方法</a>
+    </div>
+    <div class="nav-group">
+      <p><span>05</span> Off-Policy Actor-Critic</p>
+      <a class="" href="../05-off-policy-actor-critic/index.html"><span class="nav-section">05</span> 异策略演员-评论家</a>
+    </div>
+    <div class="nav-group">
+      <p><span>06</span> Q-Learning</p>
+      <a class="" href="../06-q-learning/index.html"><span class="nav-section">06</span> Q 学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>07</span> Offline RL</p>
+      <a class="" href="../07-offline-rl/index.html"><span class="nav-section">07</span> 离线强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>08</span> Reward Learning</p>
+      <a class="" href="../08-reward-learning/index.html"><span class="nav-section">08</span> 奖励学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>09</span> RL for LLMs</p>
+      <a class="" href="../09-rlhf-preference-optimization/index.html"><span class="nav-section">09</span> 用于大语言模型的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>10</span> RL for LLM Reasoning</p>
+      <a class="" href="../10-rl-llm-reasoning/index.html"><span class="nav-section">10</span> 用于大语言模型推理的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>11</span> Model-Based RL</p>
+      <a class="" href="../11-model-based-rl/index.html"><span class="nav-section">11</span> 基于模型的强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>12</span> Multi-Task RL</p>
+      <a class="" href="../12-multi-task-rl/index.html"><span class="nav-section">12</span> 多任务强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>13</span> Meta RL</p>
+      <a class="" href="../13-meta-rl/index.html"><span class="nav-section">13</span> 元强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>14</span> Exploration</p>
+      <a class="" href="../14-exploration/index.html"><span class="nav-section">14</span> 探索</a>
+    </div>
+    <div class="nav-group">
+      <p><span>15</span> Hierarchical RL</p>
+      <a class="" href="../15-hierarchical-rl/index.html"><span class="nav-section">15</span> 分层强化学习与模仿学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>16</span> Robot RL</p>
+      <a class="" href="../16-robot-rl/index.html"><span class="nav-section">16</span> 机器人强化学习</a>
+    </div>
+    <div class="nav-group">
+      <p><span>17</span> RL for VLAs</p>
+      <a class="active" href="../17-rl-for-vlas/index.html"><span class="nav-section">17</span> 推进机器人智能</a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R ↗</a><br>
+    <a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    <p>非官方中文学习笔记<br>仅用于学习交流</p>
+  </div>
+</aside>
+<div class="page">
+  <header class="topbar">
+    <div><a href="../index.html">CS224R Learning</a><span class="crumb-sep">/</span><span class="crumb-current">17 RL for VLAs</span></div>
+    <div><a href="17-rl-for-vlas.md" download>Markdown ↓</a><span>·</span><span>10 个章节</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="切换阅读外观"><span aria-hidden="true">◐</span><span>切换阅读外观</span></button></div>
+  </header>
+  <main id="main" class="reading-layout" tabindex="-1">
+    <div>
+      <article>
+  <p class="chapter-eyebrow">STANFORD CS224R <span>/</span> LECTURE 17 <span>/</span> RL FOR VLAS</p>
+  <h1>17 RL for VLAs</h1>
+  <p class="chapter-subtitle">推进机器人智能</p>
+  <div class="chapter-meta">
+    <span>10 个主题章节</span><span class="meta-dot"></span>
+    <span>课程笔记</span>
+    <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=17" target="_blank" rel="noopener">Bilibili 原视频 ↗</a>
+    <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-17-rl-for-vlas.md" target="_blank" rel="noopener">参考资料 ↗</a>
+  </div>
+  <aside class="callout">
+    <p><strong>内容来源</strong>：本页正文整理自 <a href="https://www.bilibili.com/video/BV1JgLQ6HEx6/?p=17" target="_blank" rel="noopener">CS224R 2025 春季第 17 讲课程视频</a>（中文配音，31:54），由自动转写后人工分段、起小标题并校正术语；符号统一用 LaTeX 排版。另参考 <a href="https://github.com/ShaneLiu04/cs224-r/blob/main/notes/lecture-17-rl-for-vlas.md" target="_blank" rel="noopener">ShaneLiu04/cs224-r · Lecture 17 笔记（RL for VLAs）</a> 对照整理。</p>
+  </aside>
+  <div class="prose">
+<h2 id="s-01" data-searchable data-search-kind="章节" data-search-target="s-01">模仿学习与强化学习的分工</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">今天讲的是<strong>用强化学习推进机器人智能</strong>。开始之前先退一步，把<strong>模仿学习</strong>（imitation learning）和<strong>强化学习</strong>（reinforcement learning）放在一起对比——这里比较的是真正行之有效的那两类算法，而不是笼统地说谁更好。模仿学习常被用来训练视觉语言模型，也用于视频生成和图像分割（前两类应用更常见），现在最好的模型基本都是模仿学习训练出来的；强化学习取得最佳成果的领域则是围棋、游戏和仿真环境，以及大语言模型的推理，它能大幅突破模仿学习预训练的上限。机器人学属于后者，也是本讲的主题。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">两者的关键区别在于<strong>数据的来源</strong>。模仿学习的成功依赖由人收集或生成的数据，数据来源与你想要优化的策略本身无关：你面对的是一个数据集，清洗出优质数据，再用它训练模型。成功的强化学习则通常是<strong>同策略</strong>（on-policy）的：你要优化的那个策略自己负责生成 rollout 数据，而 rollout 期间产生的每一个数据点都可以用来改进和更新策略——因此它能从正负样本中学习，得到你想要的精确行为。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-01">用形式化的语言说，模仿学习最大化数据集里动作的对数概率，即 $\max_\theta \mathbb{E}_{(s,a)\sim\mathcal{D}}[\log \pi_\theta(a\mid s)]$，它的数据分布 $\mathcal{D}$ 与 $\theta$ 无关；强化学习最大化策略自己采样出的轨迹回报，即 $J(\theta)=\mathbb{E}_{\tau\sim\pi_\theta}[R(\tau)]$，数据随策略一起变化。一般说来，模仿学习赋予<strong>通用能力</strong>——一个模型能处理多种任务；强化学习则要么给出<strong>专家</strong>，要么帮模型<strong>专精</strong>。但这不意味着某一方严格更优：下围棋时先用模仿学习，再用搜索提升；语言模型也先用模仿学习预热，再在此基础上提升推理等性能。</p>
+<h2 id="s-02" data-searchable data-search-kind="章节" data-search-target="s-02">规模化的两个关键要素</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">强化学习在三个领域做到了什么？<strong>AlphaGo</strong> 学会了人类从未见过的创新走法，击败当时最强的棋手；大语言模型的推理能突破单纯模仿的上限，在超长任务上做连贯而精准的推理；还有机器人的灵巧性，马上就会讲到。这三个成果有一个共同点：都能把同策略强化学习大规模跑起来。讲者把它归结为两点。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">第一，<strong>奖励定义得很清晰</strong>。AlphaGo 的奖励非常稀疏，但明确到只需要看棋盘：赢一盘就是奖励，输赢一目了然。推理与大模型领域的代表是 DeepSeek R1 的论文——他们使用<strong>基于规则的奖励函数</strong>，评估标准明确，既然是规则就可以自动化处理，于是能大规模、廉价地拿到清晰反馈。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-02">第二，<strong>能否大规模运行这些策略</strong>。围棋的规则已知、可以模拟，算力增加时效果明显：把算力投进去评估策略，算力就转化成数据，再拿这些数据用强化学习改进模型。大模型同样如此——在集群上大量 rollout，用自动奖励函数评估，就能大规模收集强化学习数据。这两个要素凑齐花了七八年，前述成果都建立在它们之上。</p>
+<h2 id="s-03" data-searchable data-search-kind="章节" data-search-target="s-03">仿真训练与参数随机化</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">机器人学里最接近这两个要素的途径是<strong>仿真</strong>：仿真中我们掌握世界的完整状态，可以直接计算奖励；物理问题转成数值问题之后，策略的规模也能随算力扩展。麻烦在于仿真与现实有差距，所以要解决的是 <strong>sim-to-real</strong>：怎么在仿真里训练策略，再把它迁移到现实世界。在讲方法之前，先证明它有效：伯克利的四足机器人在野外完成了行走，全部计算都在板载完成；机器人是"盲"的，翻石头时脚卡住会自己反复试探再继续走，楼梯、草地、斜沟、泥地、沙地也一样，而且靠的是<strong>同一个策略、完全相同的权重</strong>，零样本直接部署。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">方法来自 2021 年 RSS 上<strong>快速运动适应</strong>（RMA，rapid motor adaptation）的工作。在仿真里训练一个神经网络作为<strong>基础策略</strong>，它输出动作，仿真返回更新后的状态，如此循环；但如果只针对单一场景训练，即使能调物理参数，也拿不到需要的通用策略。因此做法是把所有物理参数<strong>随机化</strong>，而且<strong>策略必须能获取这些参数信息</strong>——讲者把压缩后的物理参数向量称为<strong>外参</strong>（extrinsics）$z$（完整的物理参数大约有十七八个，对外参再压缩）。这样训练时它并非只针对某个质量或摩擦值，而是经历过各种场景，知道如何适应；它不是对周围视而不见，而是清楚自己正在处理什么。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-03">奖励函数用来追踪目标速度，同时最小化能耗与地面冲击，用 <strong>PPO</strong> 端到端训练。讲者一共设计了 10 种奖励，分三组：一类只定义任务（比如区分前向与侧向移动），一类最小化能耗，一类关注稳定性和减少硬件损坏——仿真里不存在硬件损坏，所以要主动注入这些偏好，确保学到的策略能真正用到现实世界。可以写成 $$r = r_{\text{task}} + r_{\text{energy}} + r_{\text{safety}}$$ 其中各项的比例需要反复调整。</p>
+<h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">在线估计外参的适配模块</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">部署时外参 $z$ 是未知的，在客厅里估出来也不够——一旦到了沙地或木屑地面就失效。核心思路是<strong>在运行时用不到一秒的时间在线估计它</strong>。依据是<strong>观测历史</strong>，也就是已经执行的动作序列和实际发出的指令：你命令它往前走，但腿比预计打滑得更厉害，于是"指令与实际运动"的差异就告诉你确实在打滑，而且这不是它有意为之。利用这种差异的历史去估外参，就能在几分之一秒内得到 $z$，速度足够快。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-04">问题变成怎么训练这个估算模块。答案还是回到仿真：那里有真值和历史。用 <strong>DAgger</strong>，先让学生策略生成自己的数据分布，再让教师策略（能拿到真值）来监督学生策略在每一个时间步上的动作，学生则只使用观测历史，因此它必须学会从历史里<strong>推断外参</strong>，再把估出来的 $z$ 输入基础策略，而基础策略的权重来自强化学习。监督目标可写成 $$\min_\phi\ \mathbb{E}\left[\left\| f_\phi(\text{history}_t) - z_t \right\|^2\right]$$ 训练时所有模块都以 100 Hz 同步运行；部署受板载算力限制，基础策略仍跑 100 Hz，估算外参的<strong>适配模块只跑 10 Hz</strong>，性能并没有明显下降。这种"在推理时读历史、直接估参"的方式很像<strong>上下文学习</strong>：参数估计在前向传播里完成，不必再在线做策略优化。</p>
+<h2 id="s-05" data-searchable data-search-kind="章节" data-search-target="s-05">盲走实验与泛化表现</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">先看室内：客厅里铺一块塑料防水布，上面倒了橄榄油，机器人的脚还包了塑料——既增加难度，也起保护作用。它有点打滑，但继续往前走；放慢看会发现它从某处开始打滑、随后重新找回平衡。加上 5 公斤负载（机器人自重 12 公斤，5 公斤几乎是一半体重）也没问题：慢放时机器人其实往下倒了一下，但几步之内就爬回去恢复姿态，这是它自己适应出来的运动方式。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">同样能应付的是脚下不稳的地面：木板会跟着脚动，根本没法准确判断地面在哪，它照样走。讲者强调这些结果全部是<strong>盲测</strong>——没有用视觉，只依赖<strong>本体感觉</strong>（proprioception）的历史；评估覆盖了泡沫床垫、上下台阶等多种情况，在所有场景中都表现相对稳健。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-05">把适配模块关掉会怎样？也就是只在第一步估计一次外参、随后冻结不再更新。这时 8 公斤负载（机器人 12 公斤，购买时厂商标称负载只有 3 公斤左右，属于超限使用，电极会更快发热）让机器人明显吃力：它无法通过前腿施加更大的力或扭矩来修正姿态、恢复离地间隙，最终前倾摔倒。在泡沫上被卡住时也一样，它不知道是加大力度还是抬腿继续，因为它根本没察觉到被卡住——这正是"感知不到状态变化"的代价。</p>
+<h2 id="s-06" data-searchable data-search-kind="章节" data-search-target="s-06">定量对比与误差来源</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">适配模块到底在做什么？把来看它的信号分成三张图：最上面是<strong>门控图</strong>（gating），用足部接触传感器画出四只脚何时踩地（实线表示踩在地上）；第二张是右前膝请求的扭矩；再从适配模块提取外参 $z$ 的若干分量画出来，它们在运行中变化最明显。一旦打滑，门控会被扰动、扭矩曲线发生变化，适配模块调整数值来捕捉异常——学出来的外参很难直接解释，但异常过去之后，它似乎恢复了之前的步态与扭矩模式。负载掉落这类事件冲击更大，同样能看到门控打乱后恢复、常规步态回归。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">定量对比用了几个基线，效果一目了然。最朴素的一个是只训练一个"又盲又鲁棒"的策略，不感知环境变化，也就是对随机化环境一味硬扛；第二个是<strong>系统辨识</strong>（system identification），显式估计摩擦、质量等参数供下游使用，但精确预测摩擦很难（打滑范围和质量都测不准），而且其实也没有必要，性能反而不如那个盲目策略；第三个是在推理时用现实数据 rollout 再微调，要花时间；最后是关掉自适应模块，性能明显下降。与盲目鲁棒方法相比，RMA 略显保守，但同样鲁棒；盲目策略为了不摔倒只能尽量激进，成功率更低，施加的扭矩和加加速度（jerk）也更高。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-06">还有一个关键的参照是带<strong>特权数据</strong>的教师策略。可部署的 RMA 与教师策略之间只有很小的差距，说明用教师蒸馏来学外参估计是可行的——在推理时用历史信息、靠一次前向传播估出环境参数，就能拿到接近"开卷考试"专家的效果，而代价只是板载算力限制下把适配模块降到 10 Hz。</p>
+<h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">引入视觉与端到端策略</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">前面展示的都是无视觉行走。要往<strong>视觉-语言-动作模型</strong>（VLA，vision-language-action model）这样的通用机器人模型走，就必须有视觉。那行走真的需要视觉吗？在跨越间隙、踩石头或跳跃时，视觉是必需的——得靠它判断怎么起跳；此外视觉还关乎效率、优雅和持久性，如果每次爬楼梯都发生碰撞，说明策略不够聪明，硬件也难以持久。所以引入视觉通常能带来显著更好的结果，这也是 CoRL 2022 上那项工作的重点。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">把视觉加进控制的常见做法，是先建一张显式的地形图（height map），再作为控制器输入来引导行走，但它有个根本缺陷：你被迫先解一个极难的问题——建图。地图里总带着噪声（非刚性物体、位置估计的漂移都会污染它），信息丢失后无法恢复；喂给控制器之后，策略还得学着对抗各种噪声。其实对真实地形来说，也许<strong>只有边缘信息</strong>就足够决定怎么迈步；一旦转成度量地图，简单场景还行，要精准判断间隙、不踩空就难了。作者的假设正好相反：<strong>不需要专门建地形图，直接把视觉和控制合在一起</strong>，做成端到端系统。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-07">训练分两个阶段。第一阶段与之前相同（PPO、Isaac Gym、追踪目标速度并加惩罚项），只是额外加入<strong>地形高度信息</strong>，而且不加任何噪声，编码后送入 MLP，再用强化学习训练——因为不用渲染任何感知输入，速度快很多，最后得到一个能在所有地形上行走的策略。第二阶段处理深度：因为仿真里可以渲染深度，就用第一阶段训练好的编码器对它做监督，方式与 DAgger 类似——运行学生的 rollout，用教师的数据监督，深度历史也照此处理；如果直接从零端到端训练第二阶段，渲染深度非常耗时，会慢 10 倍，所以这种两段式做法能大幅加速。最终部署的策略使用机载相机拍到的深度和完整的本体感觉历史；唯一改动是用 <strong>RNN</strong> 提供更长的上下文（RNN 能随时间整合信息但难以保留长程信息，社区因此转向 Transformer，这里没有测试 Transformer 能否进一步提升）。</p>
+<h2 id="s-08" data-searchable data-search-kind="章节" data-search-target="s-08">手内旋转与跨本体迁移</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">部署出来的策略能同样应对各种地形：在客厅摆 20 个凳子练踩踏，走台阶高低不平的徒步小径（台阶几乎和机器人一样高），上下楼梯和陡坡，以及很滑、几乎找不到稳固落脚点的地面、高台阶、碎石堆。它不总能一次搞定，有时得反复试几次，而且重试比之前的尝试更合理——这是模型根据输入上下文学习的一个例子。值得注意的是<strong>没有使用任何预设的步态或落脚点</strong>：步态由强化学习搜索自发形成，只在需要时才迈步，走得平稳、看起来有目的且轻盈，同一个策略就能覆盖所有环境，不用显式地图和步态。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">对比实验同样有说服力：简单地形（斜坡）上各方法差距不大，但到了复杂地形，基于地图的方法就和盲走一样差；楼梯和离散障碍上本方法更好，其他方法仍落后一些。有意思的是走楼梯时"盲走 + 直接学习"反而比用地图更好——盲着迈步，总比用一张噪声大、还估不准落脚点的地图强。结论很直接：<strong>直接从感知里拿它需要的信息，不要额外的噪声或瓶颈</strong>，这在该场景下才跑得好。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">同样的逻辑用在灵巧操作里，就是<strong>手内转物体</strong>（in-hand rotation）：同一个策略能处理所有这些变体，重量从 5 克到近 200 克，尺寸和摩擦系数各异——纸巾、羽毛球（连里面的东西）、冰球、表面粗糙的猕猴桃，还有立方体、杯子等形状差异很大的物体；有的重心在手指下方（内部挂配重），有的略高于手指。它同样在仿真中训练、直接零样本部署到现实。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-08">依据仍是<strong>本体感觉历史</strong>：模型具体怎么运作并不完全清楚，讲者的假设是它靠本体感觉历史来检测接触。看底部关节的图可以印证——动作与实际的关节位置在没接触时基本重叠，接触时刻与关节位置偏差相关，接触之后就无法达到指令要求的位置；这个信号足够让网络估计出接触，进而了解物体的形状和大小、适应各种变化。同一套方法也用于无人机：两架总重相同的无人机，上方一架的机身质量是下方的四倍、臂长是三倍，同一个策略能识别当前形态并适应飞行，还直接控制每个螺旋桨的电机转速而没有简化问题；用网球击打其中一个螺旋桨，它依然保持稳定，抗干扰能力很强。</p>
+<h2 id="s-09" data-searchable data-search-kind="章节" data-search-target="s-09">通用机器人与操作的瓶颈</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">讲了这么多成功案例，还有哪些问题没解决？讲者说几乎还一无所有——<strong>我们还没造出能操控通用硬件、完成人类任务的通用机器人模型</strong>。他把重点放在人形机器人上：作为通用形态，它有希望搞定人类能做的一切。特斯拉的进展包括在坡上行走的双足机器人（四足机器人已有类似结果），但双足的容错率低得多、系统不稳定、需要更快的反应速度；这些结果都是仿真训练、在硬件上零样本部署的。跳舞视频同样是实时的自主运行，第一条和第十条视频的产出耗时差不多——流程一旦跑通，就能轻松批量产出更多结果。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">操作方面，展示的是一个以语言为输入的神经网络：它按语言指令执行各种任务，关键在于<strong>用视频数据</strong>——主要从人类第一人称视角的视频中学习，再结合少量机器人数据。目前同一个策略完成了所有任务，表现在讲者看来"尚可"，但可靠性还不够高，而这正是最终要解决的问题；目标是达到人类水平的可靠性和灵巧度，期望系统具备一致性、灵巧性、敏捷性和可靠性。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-09">为什么 locomotion 在三、四年前就已经敏捷、灵巧、可靠，操作却达不到同样的水平？两个关键原因。第一是<strong>仿真</strong>的成熟度：刚体接触的模拟已经足够准确，所以能练出稳健的步态；操作任务却要处理切菜这类场景，得模拟面团之类可变形物体，sim-to-real 才行得通。第二是<strong>奖励</strong>：运动的奖励好写，追踪特定速度、随机化地形就能得到一个通用策略；切菜即便在仿真里有完整状态，也还得设计一个衡量切片大小的奖励，而它取决于你到底想做什么菜——一个奖励只对应一个任务，揉面、撒粉都得另设计奖励，很费人工，而且搞定一个也推广不到别处。</p>
+<h2 id="s-10" data-searchable data-search-kind="章节" data-search-target="s-10">苦涩教训与超越人类</h2>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">操作领域的瓶颈也要放到<strong>赌算力</strong>的框架里看：可变形物体确实能仿真，只是跑得太慢；更复杂的交互目前还模拟不了，但没有什么根本理由说算力上去之后仍然搞不定。如果赌算力，那么仿真水平会随时间变强，覆盖更多场景后，现实世界也能得到更好的效果。讲者引用 Rich Sutton 的短文《<strong>苦涩教训</strong>》（the bitter lesson）："AI 研究 70 年历史中最大的教训是，利用算力的通用方法最终最为有效，而且优势明显。"因此最可靠的策略，就是指望仿真水平随时间进步。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">另一个思路是<strong>通用奖励模型</strong>：训练一个大模型来理解世界，再用它定义奖励来优化策略。它行得通，但强化学习会<strong>利用模型的弱点</strong>——如果在做 RL 微调时还继续更新这个模型，模型的表现会完全跑偏；DeepSeek 的论文也印证了这一点：不用可验证的或基于规则的奖励，强化学习迟早会钻奖励定义的空子。尽管看起来极难，讲者对通用奖励模型仍然乐观，理由是：最坏情况下可以让人类来标注所有奖励，而人类具备极强的可扩展性，毕竟有数十亿人。</p>
+<p data-searchable data-search-kind="正文" data-search-target="s-10">最后回到方法论。机器人学习领域的大多数工作——包括讲者提到的定义——都想让机器人达到人类水平；真到了那一天会是改变文明的大事，但这只是第一步。今天用的执行器靠电磁扭矩驱动，硅基计算机不像碳基生物那样受限，因此可以利用这些优势去做人类做不到的事：它们不必像人类那样思考，甚至根本想不到人类的做法，所以能更快、更高效、更好，甚至比人类更敏捷、更灵巧。AlphaGo 已经证明了这一点——用奖励信号配合大量搜索或强化学习，就能发现人类想不到的新行为。因此更普遍的问题是：<strong>我们能否让机器人不仅达到人类水平，还能超越人类？</strong></p>
+<!-- lecture-nav -->
+  </div>
+  <div class="pager">
+    <a href="../16-robot-rl/"><small>上一讲</small><strong>16 Robot RL</strong></a>
+    <a class="next" href="17-rl-for-vlas.md" download><small>下载原稿</small><strong>Markdown 文稿 ↓</strong></a>
+  </div>
+</article>
+
+    </div>
+    <aside class="page-toc" aria-label="本页内容">
+  <p>本页内容</p>
+  <a href="#s-01" data-toc="s-01"><span>01</span> 模仿学习与强化学习的分工</a>
+  <a href="#s-02" data-toc="s-02"><span>02</span> 规模化的两个关键要素</a>
+  <a href="#s-03" data-toc="s-03"><span>03</span> 仿真训练与参数随机化</a>
+  <a href="#s-04" data-toc="s-04"><span>04</span> 在线估计外参的适配模块</a>
+  <a href="#s-05" data-toc="s-05"><span>05</span> 盲走实验与泛化表现</a>
+  <a href="#s-06" data-toc="s-06"><span>06</span> 定量对比与误差来源</a>
+  <a href="#s-07" data-toc="s-07"><span>07</span> 引入视觉与端到端策略</a>
+  <a href="#s-08" data-toc="s-08"><span>08</span> 手内旋转与跨本体迁移</a>
+  <a href="#s-09" data-toc="s-09"><span>09</span> 通用机器人与操作的瓶颈</a>
+  <a href="#s-10" data-toc="s-10"><span>10</span> 苦涩教训与超越人类</a>
+  <div class="toc-foot">最后更新 · 2027-01-02<br>共 10 个主题章节</div>
+</aside>
+  </main>
+  <footer class="site-footer">
+    <span>CS224R Learning · 非官方中文学习笔记</span>
+    <span><a href="https://github.com/Yuxuan-Leo/nano-coding" target="_blank" rel="noopener">GitHub</a> · <a href="https://cs224r.stanford.edu/" target="_blank" rel="noopener">Stanford CS224R</a></span>
+  </footer>
+</div>
+<dialog class="search-dialog" id="search-dialog" aria-label="搜索笔记">
+  <div class="search-input-row">
+    <span aria-hidden="true">⌕</span>
+    <input id="search-input" type="search" placeholder="搜索章节、小节或关键词…" autocomplete="off">
+    <button type="button" data-search-close>Esc</button>
+  </div>
+  <div id="search-results"><p class="search-help">输入中文、英文术语或小节名，例如：推进机器人智能、强化学习、模仿学习、VLA、机器人后训练、在线强化学习。</p></div>
+  <div class="search-footer"><span>在页面正文中查找</span><span>↑ ↓ 选择 · ↵ 打开</span></div>
+</dialog>
+<script src="../assets/app.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'iframe']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

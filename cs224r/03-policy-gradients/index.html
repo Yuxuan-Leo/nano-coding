@@ -241,6 +241,10 @@
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-08">解决奖励尺度与方差问题的一个简单办法：把 $R$ 换成 $R - b$，其中 $b$ 是常数（例如这一批数据的平均奖励）。减去平均奖励后，优于平均水平的表现会被增加对数概率，低于平均水平的表现会被降低对数概率。但这样做会改变梯度的期望吗？不会。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-08">证明：$$\mathbb{E}[\nabla_\theta \log p_\theta(\tau)\cdot b] = b\int p_\theta(\tau)\nabla_\theta \log p_\theta(\tau)\,d\tau = b\,\nabla_\theta \int p_\theta(\tau)\,d\tau = b\,\nabla_\theta 1 = 0$$ 所以减去常数<strong>不改变梯度期望</strong>（无偏），它纯粹是一个降低估计方差的手段。最优的基线可以推出，跟平均奖励很接近，还多了一点加权效果；实践中用平均奖励已经不错，并且要用最新数据重新计算。</p>
+<figure class="embedded-slide">
+  <iframe id="cs224r-slide17-jacket-frame" src="policy_gradient_slide_17_zh.html" title="第17页：梯度究竟在做什么（基线版）——学习折叠夹克示例" loading="lazy" data-autoheight></iframe>
+  <figcaption>第 17 页：梯度究竟在做什么（基线版）——学习折叠夹克：双臂机器人站在白桌旁折叠灰色夹克，奖励 $r(s,a)$ 分段为：折叠整齐 1 分、叠好了但有些褶皱 0.5 分、未折叠 0 分；从 $\pi_\theta(a_t\mid s_t)$ 采样 4 条轨迹 $\tau_1$ 完全没碰夹克、$\tau_2$ 只折叠了袖子、$\tau_3$ 把夹克摊平但没有折叠、$\tau_4$ 折叠了夹克；梯度 $\nabla_\theta J(\theta)\approx\sum_i\left(\sum_t\nabla_\theta\log\pi_\theta(a_t^i\mid s_t^i)\right)\left(\sum_t r(s_t^i,a_t^i)-b\right)$ 会鼓励折叠，但除了一条轨迹外其余所有轨迹的梯度均为常数；结论：策略梯度依然具有噪声 / 高方差，最适用于稠密奖励、大批量（large batches）。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-08">看一个新例子：折叠夹克，折整齐得 1 分、有褶皱 0.5 分、没折 0 分。采样中：没碰过夹克、紧折袖子、没完全折、抚平但没折——前三种奖励 0，最后一种成功奖励正。加基线后，第四种的梯度为正（鼓励），前三种被抑制——这是好事；但前三种的梯度<strong>完全一样</strong>，没区分出有些比别的更好——因为奖励函数太稀疏了。周五会讲如何利用这些轨迹的<strong>优势</strong>来改进。目前这个算法的要点是：策略梯度仍有噪声、方差高，<strong>密集奖励</strong>效果优于稀疏奖励，<strong>数据批次越大</strong>效果越好。</p>
 <h2 id="s-09" data-searchable data-search-kind="章节" data-search-target="s-09">代理目标与训练要点</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-09">实现上：可以直接对所有项做一次反向传播；如果分开计算每个 $\sum$ 项就需要做很多次反向传播，效率低。更有效的做法是构造一个<strong>代理目标函数（surrogate objective）</strong>，使其梯度与我们推导的梯度相同，然后用 PyTorch 自动微分一次算出梯度。写公式时注意求和顺序：对 $t$ 的求和应在对 $N$ 条轨迹平均的内部。</p>

@@ -29,7 +29,7 @@
     <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2c2.9-.9 5.1-.2 6.5 1.1 1.3-1.3 3.6-2 6.5-1.1v11.4c-2.9-.9-5.1-.2-6.5 1.1-1.3-1.3-3.6-2-6.5-1.1V5.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.3v11.4" stroke="currentColor" stroke-width="1.6"/></svg>
     <span><strong>CS224R <span>Learning</span></strong><small>深度强化学习</small></span>
   </a>
-  <p class="edition"><span class="status-dot"></span>2026 · 中文学习笔记</p>
+  <p class="edition"><span class="status-dot"></span>2025 Spring · 中文学习笔记</p>
   <button class="search-trigger" data-search-open type="button">
     <span><span aria-hidden="true">⌕</span> 搜索笔记</span><kbd class="kbd">⌘K</kbd>
   </button>
@@ -214,6 +214,10 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-06">为什么需要离散化？第一，能建模很复杂的多模态分布——柱状图高度可任意设定，表达能力可以比 GMM 更强，取决于离散化精细程度。第二，与自回归配合处理多维问题。挑战是：若某维有 100 个区间、动作空间是多维的，离散化后的动作维度会急剧膨胀。原则上也可以把自回归模型与 GMM/高斯结合使用。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">一个小缺点是，交叉熵没有考虑相邻分箱的误差成本（偏差一个分箱就被当作完全错误），但离散化动作这种距离很快就能学会，结果通常还行，只是可能需要更多数据；离散化精细度是关键超参，太细就难获得信号，可以对数据和标签做平滑（标签不再是 one-hot），这有帮助。反向传播怎么处理离散？只有输出是离散的（标签层面），网络输出的是每个“柱子”的高度（连续概率），损失可直接反传。</p>
 <h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">最大似然训练目标</h2>
+<figure class="embedded-slide">
+  <iframe id="cs224r-imitation-v1-frame" src="imitation_learning_v1_cn_slide.html" title="模仿学习版本 1 高表达能力策略幻灯片中文版：专家示范数据、生成模型最大似然目标、部署策略" loading="lazy" data-autoheight></iframe>
+  <figcaption>模仿学习版本 1（高表达能力策略）幻灯片中文版：给定专家示范数据 $\mathcal{D}$；训练专家动作的生成模型，最大化示范动作的对数概率，并使 $\pi(\cdot\mid s)$ 为高表达能力分布；再部署学到的策略 $\pi_\theta$。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-07">训练流程慢放：从数据集采一个样本（或小批量，为简化设为 1）$(s,a)$，前向传播得到各个维度动作的概率分布。接下来确定目标：有一个通用目标函数，适用于所有生成模型——<strong>最大化输出分布中数据动作出现的概率</strong>，等价于最小化它的负对数：$\mathcal{L} = -\mathbb{E}_{(s,a)\sim\mathcal{D}}[\log \pi_\theta(a \mid s)]$。也就是让策略采样出的专家动作概率尽可能高。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-07">这个目标的具体形式因模型而异：GMM 要先写出概率密度函数，再对网络输出的均值、方差和权重求导；自回归模型就是各维度上的交叉熵；扩散模型有其对应的去噪目标。对自回归模型训练时，输入是状态加上数据里的前几维动作，每一维计算交叉熵损失再反向传播；测试时把预测结果输入。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-07">再看生成模型的表达能力：神经网络的表达能力（状态到参数的映射函数能表示多少种函数）和顶层分布的表达能力（这些参数本身能表示多少种分布）是两回事，后者取决于你允许它表示的分布类型。只输出均值和方差，网络可以灵活表示状态到均值的映射，但表示不了比高斯更复杂的东西——把网络做大也没用。</p>

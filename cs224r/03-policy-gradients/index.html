@@ -161,6 +161,10 @@
   <figcaption>第 6 页幻灯片：在线强化学习流程概览——初始化策略（随机初始化、模仿学习或启发式方法）→ 运行策略收集一批数据 → 利用这批数据改进策略，闭环迭代；图 3 展示三轮迭代轨迹演化（第 1 轮错优错 → 第 2 轮错对对 → 第 3 轮对对对，采样轨迹逐步收敛到高奖励方向）。</figcaption>
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">可以打个比方：第一轮迭代时随便试一下（比如一个简单的 2D 导航任务），有些轨迹拿到的奖励挺差，有些轨迹表现还行；多迭代几次后，可能得到一个稍微好点的策略，能拿高分但还不完美；再用这些数据优化策略，多迭代几轮，希望能练出一个好策略。</p>
+<figure class="embedded-slide">
+  <iframe id="cs224r-slide07-eval-objective-frame" src="slide_07_evaluating_rl_objective.html" title="第7页：评估强化学习目标函数中文幻灯片" loading="lazy" data-autoheight></iframe>
+  <figcaption>第 7 页幻灯片：评估强化学习目标函数——$J(\theta)=\mathbb{E}_{\tau\sim p_\theta(\tau)}\sum_t r(s_t,a_t)\approx \frac1N\sum_i\sum_t r(s_{i,t},a_{i,t})$（对来自策略 $\pi_\theta$ 的采样轨迹求和）；图 4 为从同一初始状态出发的三条采样轨迹及其奖励评价标记（绿=优、黄=中、红=差），改编自 Sergey Levine。</figcaption>
+</figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-02">这就是<strong>在线强化学习</strong>的概念：在交互中收集数据，并用这些数据来优化模型。要评估一个策略的好坏，光看神经网络权重可不行——需要运行策略、多次采样、看拿到的奖励，再求平均，这就是对策略优劣的评估（对策略生成的样本求和/求期望）。</p>
 <h2 id="s-03" data-searchable data-search-kind="章节" data-search-target="s-03">目标函数与对数导数技巧</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-03">把目标写下来：假设存在策略 $\pi_\theta$，目标是最大化从该策略采样得到的期望奖励，即 $J(\theta) = \mathbb{E}_{\tau \sim p_\theta}[R(\tau)]$，其中 $R(\tau)$ 是整条轨迹的奖励总和。下标 $\theta$ 表示轨迹分布取决于策略。</p>

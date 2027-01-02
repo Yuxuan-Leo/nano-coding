@@ -175,6 +175,11 @@
 <p data-searchable data-search-kind="正文" data-search-target="s-03">把目标写下来：假设存在策略 $\pi_\theta$，目标是最大化从该策略采样得到的期望奖励，即 $J(\theta) = \mathbb{E}_{\tau \sim p_\theta}[R(\tau)]$，其中 $R(\tau)$ 是整条轨迹的奖励总和。下标 $\theta$ 表示轨迹分布取决于策略。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-03">想用梯度下降优化它，就需要算 $\nabla_\theta J(\theta)$。难点在于：$J$ 与 $\theta$ 的关系是通过<strong>采样过程</strong>建立的，我们没法直接对采样求导，而且采样还取决于未知的世界动力学。把期望写成积分形式会更方便，但直接算梯度仍不行。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-03">这里用到<strong>对数导数技巧</strong>：$\nabla_\theta p_\theta = p_\theta \nabla_\theta \log p_\theta$（用链式法则可验证）。把它代入梯度积分，就能把 $p_\theta$ 提出来，得到 $$\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim p_\theta}\big[\nabla_\theta \log p_\theta(\tau)\, R(\tau)\big]$$ 这样 $\theta$ 显式地出现在期望内部，虽然仍有采样，但可以用样本估计这个期望——这就是后面一切算法的出发点。</p>
+
+<figure class="embedded-slide">
+  <iframe id="cs224r-slide08-redrawn-perfect-frame" src="slide_08_redrawn_perfect.html" title="第8页重画（精确括号大小）：RL目标梯度推导与对数导数恒等式" loading="lazy" data-autoheight></iframe>
+  <figcaption>第 8 页重画（精确括号大小）：从轨迹视角推导 RL 目标梯度——$J(\theta)=\mathbb{E}_{\tau\sim p_\theta(\tau)}[r(\tau)]=\int p_\theta(\tau)r(\tau)\,d\tau$，用对数导数恒等式 $p_\theta(\tau)\nabla_\theta\log p_\theta(\tau)=\nabla_\theta p_\theta(\tau)$，得到 $\nabla_\theta J(\theta)=\mathbb{E}_{\tau\sim p_\theta(\tau)}[\nabla_\theta\log p_\theta(\tau)r(\tau)]$。幻灯片改编自 Sergey Levine。</figcaption>
+</figure>
 <h2 id="s-04" data-searchable data-search-kind="章节" data-search-target="s-04">展开对数概率：REINFORCE</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">把 $\log p_\theta(\tau)$ 展开。策略生成一条轨迹的概率是 $p_\theta(s_1)\prod_t \pi_\theta(a_t\mid s_t)\,p(s_{t+1}\mid s_t, a_t)$，取对数后变成各项对数之和。注意<strong>初始状态分布和环境动力学不依赖 $\theta$</strong>，对 $\theta$ 求导后这两项消失，只剩下 $\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)$。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-04">代入梯度公式就得到<strong>基础策略梯度</strong>（也叫 <strong>REINFORCE</strong>）：$\nabla_\theta J(\theta) = \mathbb{E}_{\tau\sim p_\theta}\left[\sum_t \nabla_\theta \log \pi_\theta(a_t\mid s_t) \cdot R(\tau)\right]$。这个形式好多了：采样轨迹、算出回报、对每个动作计算对数策略的梯度，再求加权和，就能得到更新神经网络权重的梯度。</p>

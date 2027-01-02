@@ -210,6 +210,14 @@
 </figure>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">举个例子：让模拟中的机器人学走路，奖励函数设为<strong>前进速度</strong>——向前移动得正，向后移动得负，不动为 0。假设采样了五条轨迹：一条往后倒（总奖励负）、一条往前倒（往前有正奖励，总奖励正）、一条站稳（总奖励 0）、一条迈一小步然后往后倒（总奖励负）、一条后退一大步再向前一小步（总奖励负）。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-06">这个梯度会起什么作用？它会<strong>鼓励向前倒</strong>（第 2 条轨迹概率上升），并抑制第 1、4、5 条轨迹里的动作——包括“迈步”。也就是说策略被鼓励向前倒，而不是迈步，这显然不是我们想要的。这展示了梯度估计的<strong>高方差</strong>：轨迹不同，梯度可能剧烈波动。方差来源有二：策略本身是随机性的（探索需要）、环境本身也可能随机。不过高方差并不意味着收敛到局部最优——更多数据都会推动它向前跑，最终仍会收敛，只是可能更慢。</p>
+<aside class="red-pen-note" style="margin:1.4em 0;padding:.85em 1em .9em 1.15em;border-left:3px solid #c0392b;border-radius:6px;background:rgba(192,57,43,.07);color:#b03a2e;font-family:'Kaiti SC','KaiTi','STKaiti','Segoe Print',cursive;font-size:.98em;line-height:1.85" aria-label="红笔批注">
+<p style="margin:.2em 0 .6em;font-weight:700;letter-spacing:.05em">✎ 红笔批注：为什么这里说“高方差”</p>
+<p style="margin:.45em 0">这里的高方差指的是<strong>梯度估计量的方差</strong>，而不是奖励本身波动。REINFORCE 的估计式是 $\hat g \propto \nabla_\theta\log\pi_\theta(a_t\mid s_t)\cdot R(\tau)$：整条轨迹的总奖励 $R(\tau)$ 被当成一个标量，同时给这条轨迹里<em>所有</em>动作的对数概率梯度加权。</p>
+<p style="margin:.45em 0"><strong>① 同一个动作被随机地增强或削弱。</strong>“迈步”本身是好动作，但它出现在第 4、5 条轨迹里时，整条轨迹总奖励为负，它的梯度也被乘成负的而遭到抑制；换一批采样，如果“迈步”恰好出现在一条总奖励为正的轨迹里，它又被增强。同一个动作在不同采样里收到方向相反的更新——这就是方差大的直观含义。</p>
+<p style="margin:.45em 0"><strong>② 奖励归因错位。</strong>第 2 条“往前倒”总分之所以为正，是因为“往前”拿到了奖励，但梯度会把整条轨迹里<em>所有</em>动作（包括最后摔那一下）一起增强。单次样本里这些动作的贡献混在一起，估计方向很偏。</p>
+<p style="margin:.45em 0"><strong>③ Monte Carlo 回报本身噪声很大。</strong>一条轨迹的 $R(\tau)$ 只采样一次，受策略随机性和环境随机性影响、波动很大；用它乘 $\nabla\log\pi$ 就把噪声直接注入梯度。$N$ 条轨迹取平均后方差 $\sim \mathrm{Var}/N$ 才会下降，所以样本少时估计量会剧烈跳动。</p>
+<p style="margin:.45em 0">因此这个例子说明的是：<strong>单次（少量样本）估计可能把合理动作推错方向</strong>。这也正是后面两条改进的动机——<strong>因果性 / reward-to-go</strong>（动作只该由它之后的奖励加权，砍掉动作之前奖励的污染）和<strong>减去基线 $b$</strong>（用 $R(\tau)-b$ 减小方差而不改变期望）。期望方向仍然是对的，所以数据越多最终仍会收敛，只是样本效率低、慢。</p>
+</aside>
 <h2 id="s-07" data-searchable data-search-kind="章节" data-search-target="s-07">因果关系与 reward-to-go</h2>
 <p data-searchable data-search-kind="正文" data-search-target="s-07">现在看一个改进：如果你处于轨迹中间并执行一个动作，该动作<strong>不会影响之前的状态</strong>；但当前公式却用了轨迹里所有状态的奖励加权，包括动作之前的奖励。可以改成<strong>只对未来的奖励求和</strong>：用 $\sum_{t'=t}^{T}$ 代替从 $t=1$ 开始的求和。</p>
 <p data-searchable data-search-kind="正文" data-search-target="s-07">为什么可以这样做？因为当前动作只影响未来、不影响过去（第 100 步的动作与第 50、51、99 步的状态独立），这就是世界的<strong>因果关系</strong>。用上“只乘未来奖励”后，之前“前进一步导致向后摔、总回报为负”的例子会得到修正：真正向前的小步会被鼓励，后退那一步的概率会被降低。另外要留意：如果用一个固定的时间预算，策略不知道何时结束，那当前状态就不会是真正的 Markov 状态，需要把剩余步数等信息纳入状态。</p>
